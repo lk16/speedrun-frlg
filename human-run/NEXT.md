@@ -53,6 +53,10 @@ valid, but its plans, rankings and next steps are not.
   ±19, but no setting reproduces his TM1 2708 in mGBA (best 2690). So the simulator writes seed 51591
   directly. Category rule (host research 2026-11-27, external claim: the FRLG community guide's "Game Options" section): a pre-set options save is standard; the run is New Game on that cartridge. The guide recommends the L=A button mode (mash A, B and L). The decomp confirms New Game keeps the options: `NewGameInitData` (`new_game.c:107+`) never calls `SetDefaultOptions` (`new_game.c:60-69`), and defaults apply only to an empty or invalid save (`title_screen.c:739-741`). Playbook setup: a save with Fast text, scene Off, style Set, L=A. The sound mode is free (Stereo is closest to his seed in mGBA).
 
+- Starter workflow (human input 2026-11-27): the first thing in the bedroom, the human reads his trainer ID.
+  An off-screen program maps the TID to the seed and picks the Squirtle to aim for, if any; then he times the
+  ball press. Grounding in his streams: `video-analysis/main97-tid-starter.md` (in progress).
+
 **First deliverable: power-on to Misty**, including the seed and starter manip and a Spearow catch
 (Spearow is traded for Farfetch'd in Vermilion, `decompiled/src/data/ingame_trades.h:66-80`). LeafGreen
 Spearow: Route 3 35 % Lv 6-8, Route 4 35 % Lv 8-12, Route 22 10 % Lv 3-5 (`src/data/wild_encounters.json`).
