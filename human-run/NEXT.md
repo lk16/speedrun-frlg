@@ -64,6 +64,13 @@ valid, but its plans, rankings and next steps are not.
   s). The naming-screen gap is TID_hw = TM1_mGBA - about 220 cycles (sd 25-30), which is irrelevant for the
   table.
 
+**Status 2026-11-28 (fidelity + p2-misty, journal `2026-11-28-18-00-playbook-fidelity-p2.md`).** The
+simulator's battles match tier 1 fight by fight (`frlg-human pbfid`, 1074 played fights); the death gap
+was the arrival state (the controller's Rare Candy at Cerulean, missing in the sim; calib v2). Playbook
+`p2-misty` (Mega Kick on Staryu, hidden Cerulean candy, no grind/hunt/wild fights): sim 82.6 % beat Misty,
+p50 30:43, (b) 2 585 s per Misty, (a) 176.6 h at WR+20m; played from power-on 27:53, 28:50, 28:53, 29:51
+(4 of 4 that reached Misty). Open list in `playbook/DESIGN.md`.
+
 **Status 2026-11-27 (playbook agent): first deliverable built.** `human-run/playbook/`: `playbook.json`
 (`p1-misty-opt1`), generated `playbook.md`, `DESIGN.md` (architecture, assumptions, results, open list),
 `calib.json` (simulator times from played runs), `tools/calib.py`. Code: `crates/frlg-human/src/playbook/`

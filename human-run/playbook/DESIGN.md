@@ -245,6 +245,49 @@ Half honest: the post-Misty part is the old full-knowledge model.
   15 parameters on objective (b) (wall seconds per Misty beaten under the 35:00 reset), then hand probes
   of the Misty rules and the grind. Result: `p1-misty-opt1` (below).
 
+- **Phase 6 (2026-11-28)**: fidelity (section "Fidelity" above; calib v2), re-optimisation, and the
+  faster Brock-to-Misty line `p2-misty` (calib v3). Journal `2026-11-28-18-00-playbook-fidelity-p2.md`.
+
+## Results (2026-11-28, corrected simulator)
+
+Reproduce: `frlg-human pbsim --n 10000 --seed 21 --rung WR+20m` (the committed playbook and calib; the other
+rows with `--playbook` / `--calib` / `--set` as listed in the journal).
+
+| | p1-misty-opt1, calib v1 (old sim) | p1-misty-opt1, calib v2 (fixed sim) | p1 structure re-optimised (v2) | **p2-misty, calib v3** | played p2-misty (`pbook-p5c-s11..16`) | Main97 |
+| --- | --- | --- | --- | --- | --- | --- |
+| P(death before Misty) | 64.0 % | 40.2 % | 26.4 % | **17.4 %** | 1 of 5 finished seeds (lab rival; s11 was killed mid-run) | |
+| of which Misty | 49.7 % | 25.8 % | 12.4 % | **4.3 %** | 0 of 4 | |
+| Misty beaten | 16.8 % | 37.0 % | 73.5 % | **82.6 %** | 4 of 4 that reached her | |
+| time at Misty p10 / p50 / p90 | 32:11 / 35:09 / 37:10 | 31:22 / 32:52 / 34:36 | 29:37 / 30:54 / 32:14 | **29:30 / 30:43 / 32:04** | 27:53, 28:50, 28:53, 29:51 | 27:43 (LG PB) |
+| Brock to Misty (section ends) | 19-21 min | 19:00 (p50) | | 17:17 (p50) | 14:21, 15:24, 15:53, 16:31 | 13:20 |
+| (b) wall s per Misty beaten | 13 664 | 6 191 | 2 908 | **2 585** | | |
+| (a) EHT at WR+20m | 1138 h | 558.7 h | 193.7 h | **176.6 h** (88 successes / 10 000) | | |
+
+What changed in `p2-misty` (optimiser: `pbsim --opt`, n 4000, seed 31, two passes):
+- **Mega Kick on Staryu** (`staryu_kick_from_level` 99 -> 19): a 2-hit kick instead of 9 Water Guns and the
+  Super Potion. Played Misty fights went from 10-20 turns to 3-12. The largest single gain (+24 points of
+  Misty beaten in the simulator).
+- **The hidden Cerulean Rare Candy** (`cerulean_hidden_candy` 1, a new controller decision): (18, 7),
+  `FLAG_HIDDEN_ITEM_CERULEAN_CITY_RARE_CANDY` (`decompiled/data/maps/CeruleanCity/map.json:389-395`), 76 tiles
+  of detour (28 s measured), eaten with the Mt. Moon candy: Lv 20 at Misty, Bite guaranteed, no grind.
+  Without it the optimiser keeps the grind (`grind_if_level_le` 17).
+- **No Route 4 grind, no Spearow hunt** (Main97: no grind; Spearow when it appears, `STRATEGY.md` 4-5): the
+  hunt and grind cost 60-90 s and Potions. Cost: Spearow owned at Misty 23 % (was 53 %); the Farfetch'd trade
+  (`decompiled/src/data/ingame_trades.h:66-80`) then needs a Spearow after Misty (assumption: one is caught
+  later; the old post-Misty model does not price it).
+- **No wild fights** (`wild_fight_above` 1.1: run from everything that is not a catch).
+- **Robby optional** (controller `early::pb_skips`; `forced-audit.md`: Mt. Moon forces only the B2F Rocket
+  and Miguel). The optimiser fights him at Lv <= 15, i.e. almost always: skipping him saves about 40 s but
+  without his exp the carry reaches Cerulean at Lv 17 and Misty without Bite even with both candies (played
+  `pbook-p5a-s4`: Lv 18, Water Gun on Staryu, Mega Kick on Starmie, death).
+- Not changed by the optimiser: the Mt. Moon Center (`center_below` 1), the Misty Potion threshold 0.5,
+  the resets (`misty_reset_s` 2200, `brock_reset_s` 1060, neither binds).
+
+Remaining gap to Main97 after Brock (played 14:21-16:31 against 13:20): Route 3's three forced bug catchers
+and the Spearow catch (about 5 min to the Mt. Moon Center), the Center stop, Mt. Moon's three fights, the
+Cerulean Center and marts. The simulator's Liam death rate rose to 7.6 % with no wild fights (less exp
+before Pewter): the next optimisation should let Route 1-2 fights back in per level.
+
 ## Results (2026-11-27, playbook `p1-misty-opt1`, `calib.json` v1)
 
 Reproduce: `frlg-human pbsim --n 10000 --seed 21 [--set misty_reset_s=3000] --rung WR+20m`.
@@ -283,10 +326,16 @@ the old model's.
 
 ## Open (next steps)
 
-1. The simulator's death rates (above): per-fight replays of played states; then refit.
-2. A faster Brock-to-Misty line: skip Route 3 trainers where the sight lines allow (`forced-audit.md`),
-   Main97's Mt. Moon choice, no Center stop when HP and PP allow, Bite without a grind (more exp earlier).
-3. The Spearow catch on Route 3 (35 %) instead of the Route 4 hunt.
+1. Done 2026-11-28 (fidelity, above): per-fight replays agree; the arrival state was wrong. Not replayed
+   yet: Route 3 / Mt. Moon trainers and wild battles (no played checkpoint right before them; the `pbstart`
+   dumps of new played runs give them). The p3-s1 Misty group sits just outside its interval.
+2. Brock to Misty: done in part (`p2-misty`, results above). Next: the Mt. Moon Center (`center_below`
+   probes lost in the simulator, but played runs arrive with 10 Potions), Route 1-2 wild fights back for
+   Liam, a Misty Potion rule on the observed foe move (the new battle text), the Spearow after Misty.
+3. Done: Spearow caught on Route 3 or 4 when it appears, no hunt (23 % owned at Misty).
+3a. The lab rival: played `pbook-p5c-s15` "blacked out in TRAINER_RIVAL_OAKS_LAB_BULBASAUR" and the
+   controller ended the attempt, while the simulator continues (assumption 7, `battle_setup.c:905-915`).
+   One of the two is wrong; check the controller's early-rival handling.
 4. Tier-1 gaps: mGBA's TID differs from his. Done 2026-11-28: the last turn's battle text (moved first,
    crits, misses, super / not very effective) is read from RAM and filled by the simulator. No rule uses
    it yet; the simulator and tier 1 differ only on `last` right after a send-out. The Magikarp
