@@ -447,6 +447,10 @@ pub struct Params {
     /// With `enc_path`: walk the path that pays up to 50 tiles per grass tile (more tiles, fewer
     /// encounters) instead of the shortest.
     pub avoid_grass: bool,
+    /// Boot with a cartridge save that already holds Fast text, battle scene Off, style Set and
+    /// L=A (`play/optsave.rs`; journal 2026-11-27 sound-seed: New Game keeps the options), pick
+    /// NEW GAME on the main menu, and skip the bedroom Options trip (`early.rs` `options()`).
+    pub options_save: bool,
     /// Battle turn, per-mon and trainer-intro frames measured on libmgba (`calibration.md`)
     /// instead of `battle_scale` times the guessed constants.
     pub calib_battle: bool,
@@ -1386,6 +1390,7 @@ impl Default for Params {
             detour_map: false,
             detour_bike: false,
             avoid_grass: false,
+            options_save: false,
             calib_battle: false,
             calib_wr: false,
             league_transit: false,

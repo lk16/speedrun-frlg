@@ -235,44 +235,7 @@ fn read_save_arg(p: &str) -> Option<Vec<u8>> {
     (p != "-").then(|| std::fs::read(p).expect("save file"))
 }
 
-/// `CalculateChecksum` (`decompiled/src/save.c:614-628`).
-fn sector_checksum(data: &[u8]) -> u16 {
-    let mut c: u32 = 0;
-    for w in data.chunks_exact(4) {
-        c = c.wrapping_add(u32::from_le_bytes([w[0], w[1], w[2], w[3]]));
-    }
-    ((c >> 16).wrapping_add(c)) as u16
-}
-
-/// Builds a 128 KiB flash image in the game's own format (`decompiled/include/save.h:8-30,63-71`,
-/// `decompiled/src/save.c:43-72`): SaveBlock2, SaveBlock1 and PokemonStorage, each cut into
-/// 3968-byte chunks, one per sector, with id / checksum / signature 0x08012025 / counter footers.
-/// `slots` 1 fills slot 1 (counter 2) and leaves slot 2 erased; 2 fills both (counters 2, 3).
-fn build_flash(sb2: &[u8], sb1: &[u8], pc: &[u8], slots: u32) -> Vec<u8> {
-    const SDATA: usize = 3968;
-    let mut f = vec![0xFFu8; 0x20000];
-    let mut chunks: Vec<&[u8]> = vec![sb2];
-    chunks.extend(sb1.chunks(SDATA));
-    chunks.extend(pc.chunks(SDATA));
-    assert_eq!(chunks.len(), 14);
-    for slot in 0..slots as usize {
-        for (id, c) in chunks.iter().enumerate() {
-            let base = (slot * 14 + id) * 0x1000;
-            let sec = &mut f[base..base + 0x1000];
-            sec[..SDATA].fill(0);
-            sec[..c.len()].copy_from_slice(c);
-            sec[SDATA..0xFF4].fill(0);
-            sec[0xFF4..0xFF6].copy_from_slice(&(id as u16).to_le_bytes());
-            let ck = sector_checksum(&c[..c.len() / 4 * 4]);
-            sec[0xFF6..0xFF8].copy_from_slice(&ck.to_le_bytes());
-            sec[0xFF8..0xFFC].copy_from_slice(&0x0801_2025u32.to_le_bytes());
-            // The slot read is `gSaveCounter % 2` (`save.c:444`), so slot 1 needs an even
-            // counter: 2 for slot 1, 3 for slot 2 (the newer one wins, `save.c:520-534`).
-            sec[0xFFC..0x1000].copy_from_slice(&(slot as u32 + 2).to_le_bytes());
-        }
-    }
-    f
-}
+use frlg_human::play::optsave::build_flash;
 
 /// `mksave <rom> <sym> <state|-> <sound> <button> <slots> <out.sav>`: the save blocks of a
 /// savestate (or, with `-`, of a no-save boot after `Sav2_ClearSetDefault`, i.e. a fresh

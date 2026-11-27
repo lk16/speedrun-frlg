@@ -31,6 +31,7 @@ pub mod menu;
 pub mod model;
 pub mod names;
 pub mod pbook;
+pub mod optsave;
 pub mod prims;
 pub mod ram;
 pub mod session;

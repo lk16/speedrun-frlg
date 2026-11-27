@@ -251,6 +251,25 @@ fn scan_title(
 /// the same point, frame 639). A runner with a save on the cart pays a DOWN + A on the menu more
 /// (off the timer).
 fn new_game(s: &mut Session) -> PResult<u64> {
+    if s.plan.params.options_save {
+        // The cart has a save, so the main menu is shown: CONTINUE is row 0, NEW GAME row 1
+        // (`main_menu.c:38-39`, `Task_HandleMenuInput` `tCursorPos` = data[1]); input is read once
+        // the fade is done (`:410-416`).
+        let obs = s.obs.clone();
+        for _ in 0..900 {
+            if cb2(s, "CB2_NewGameScene") {
+                break;
+            }
+            if obs.task_active(s.hf.rec.emu(), "Task_HandleMenuInput")
+                && !super::prims::fade_active(s)
+            {
+                let row = task_data(s, "Task_HandleMenuInput", 1);
+                s.hf.press(if row == Some(0) { keys::DOWN } else { keys::A })?;
+            } else {
+                s.hf.step(0)?;
+            }
+        }
+    }
     wait_until(s, "New Game", 900, |s| cb2(s, "CB2_NewGameScene"))?;
     let f = s.frame();
     s.log.new_game_frame = Some(f);
@@ -354,6 +373,7 @@ fn intro_to_bedroom(s: &mut Session) -> PResult<()> {
 /// `sTextSpeedFrameDelays` 4 frames per character at MID and 1 at FAST,
 /// `new_menu_helpers.c:27-31`; scene off sets `HITMARKER_NO_ANIMATIONS`, `battle_main.c:2259`).
 fn options(s: &mut Session) -> PResult<()> {
+    let f0 = s.frame();
     super::menu::open_start(s)?;
     let r = super::items::start_row(s, 5)?;
     super::menu::start_menu_pick(s, r)?;
@@ -391,8 +411,11 @@ fn options(s: &mut Session) -> PResult<()> {
     }
     s.event(
         "decision",
-        "options: text FAST, battle scene OFF, battle style SET (first menu that offers them)",
-        json!({"text_speed": "fast", "battle_scene": "off", "battle_style": "set"}),
+        format!(
+            "options: text FAST, battle scene OFF, battle style SET (first menu that offers them; {} frames)",
+            s.frame() - f0
+        ),
+        json!({"text_speed": "fast", "battle_scene": "off", "battle_style": "set", "frames": s.frame() - f0}),
     );
     Ok(())
 }
@@ -502,7 +525,11 @@ fn bedroom_pc_potion(s: &mut Session) -> PResult<()> {
 }
 
 fn bedroom_to_ball(s: &mut Session) -> PResult<()> {
-    options(s)?;
+    // `options_save`: the cartridge's save already holds Fast / Off / Set, and New Game keeps them
+    // (`new_game.c:107-150` never calls `SetDefaultOptions`), so the bedroom trip is skipped.
+    if !s.plan.params.options_save {
+        options(s)?;
+    }
     if early_potion(s, "bedroom_pc") {
         bedroom_pc_potion(s)?;
     }
