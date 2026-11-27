@@ -1,10 +1,11 @@
 {
- "name": "p1-misty-opt1",
+ "name": "p2-misty",
  "version": "LG",
  "starter": "SPECIES_SQUIRTLE",
  "notes": [
   "Scope: power-on to Misty. After Misty the old model (`plans/2013-death-resets.md`) still runs the attempt.",
-  "Route: Main97's current LeafGreen route (`video-analysis/STRATEGY.md` 3.3-4) on the controller's walking line (`walk_grass_cost` 400). A death resets the attempt."
+  "Route: Main97's current LeafGreen route (`video-analysis/STRATEGY.md` 3.3-4) on the controller's walking line (`walk_grass_cost` 400). A death resets the attempt.",
+  "After Brock (Main97, STRATEGY.md 4): no grind, no Spearow hunt (Spearow caught on Route 3 or 4 when it appears), no wild fights; Robby fought only at Lv 15 or below; Mega Kick on Staryu. Cerulean: with cerulean_hidden_candy = 1, take the hidden Rare Candy at (18, 7) (CeruleanCity/map.json) and eat it with the Mt. Moon one after the Center: Lv 19-20 and Bite at Misty."
  ],
  "setup": {
   "options": {
@@ -43,12 +44,12 @@
   "bug_throw_below": 0.6,
   "spearow_balls": 3,
   "spearow_throw_below": 0.5,
-  "spearow_hunt_s": 30,
+  "spearow_hunt_s": 0,
   "brock_steer_hp": 11,
   "onix_withdraw_hp": 0,
-  "brock_reset_s": 1000,
+  "brock_reset_s": 1060,
   "misty_heal_below": 0.5,
-  "misty_reset_s": 2100,
+  "misty_reset_s": 2200,
   "ball_hit": 0.5,
   "title_hit": 0.5,
   "rick_if_level_le": 0,
@@ -57,14 +58,16 @@
   "brock_heal_hp": 9,
   "trainer_heal_below": 0.3,
   "battle_potion_below": 0.3,
-  "wild_fight_above": 0.5,
+  "wild_fight_above": 1.1,
   "center_below": 1,
   "gym_trainers_if_level_le": 0,
   "field_heal_below": 0.3,
-  "grind_if_level_le": 18,
+  "grind_if_level_le": 0,
   "grind_s": 60,
   "misty_potion_below": 0.5,
-  "staryu_kick_from_level": 99
+  "staryu_kick_from_level": 19,
+  "robby_if_level_le": 15,
+  "cerulean_hidden_candy": 1
  },
  "sections": [
   {
@@ -899,6 +902,12 @@
    "trainers": [
     {
      "trainer": "TRAINER_BUG_CATCHER_ROBBY",
+     "optional": true,
+     "fight_if": {
+      "level_le": {
+       "param": "robby_if_level_le"
+      }
+     },
      "level": 15,
      "mons": [
       {
@@ -944,7 +953,8 @@
         "item": "ITEM_POTION"
        }
       }
-     ]
+     ],
+     "note": "not forced: Mt. Moon forces only the B2F Rocket and Miguel (forced-audit.md, MtMoon_1F/map.json)"
     },
     {
      "trainer": "TRAINER_TEAM_ROCKET_GRUNT",

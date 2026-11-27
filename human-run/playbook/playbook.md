@@ -1,10 +1,12 @@
-# Playbook p1-misty-opt1: Squirtle (LeafGreen)
+# Playbook p2-misty: Squirtle (LeafGreen)
 
 Generated from `playbook.json` by `frlg-human playbook-render`; do not edit by hand. Damage facts: min roll, no crit, every accepted starter at the stated level with no EVs; a condition every accepted starter meets is left out. Stats are as the summary screen shows them.
 
 Scope: power-on to Misty. After Misty the old model (`plans/2013-death-resets.md`) still runs the attempt.
 
 Route: Main97's current LeafGreen route (`video-analysis/STRATEGY.md` 3.3-4) on the controller's walking line (`walk_grass_cost` 400). A death resets the attempt.
+
+After Brock (Main97, STRATEGY.md 4): no grind, no Spearow hunt (Spearow caught on Route 3 or 4 when it appears), no wild fights; Robby fought only at Lv 15 or below; Mega Kick on Staryu. Cerulean: with cerulean_hidden_candy = 1, take the hidden Rare Candy at (18, 7) (CeruleanCity/map.json) and eat it with the Mt. Moon one after the Center: Lv 19-20 and Bite at Misty.
 
 ## 0. Setup
 
@@ -29,8 +31,8 @@ Expect 1 encounter, on the third crossing (seed 51591).
 Encounters, by rate:
 
 - Route1 (rate 21):
-  - Pidgey 50 %, Lv 2-5: if not poison and HP >= 50 %: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (exp)
-  - Rattata 50 %, Lv 2-4: if not poison and HP >= 50 %: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (exp)
+  - Pidgey 50 %, Lv 2-5: if not poison and HP >= 110 %: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (exp)
+  - Rattata 50 %, Lv 2-4: if not poison and HP >= 110 %: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (exp)
 
 
 ## 3. Route 2 and Viridian Forest (to `forest-north`)
@@ -40,15 +42,15 @@ Sammy rule (Main97): poisoned by Sammy means no bug catches; otherwise catch bot
 Encounters, by rate:
 
 - Route2 (rate 21):
-  - Pidgey 45 %, Lv 2-5: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
-  - Rattata 45 %, Lv 2-5: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
-  - Caterpie 5 %, Lv 4-5: if not poison: catch: Bubble while the bar is above 60 %, then Poke Ball (up to 2); if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
-  - Weedle 5 %, Lv 4-5: if not poison: catch: Bubble while the bar is above 60 %, then Poke Ball (up to 2); if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
+  - Pidgey 45 %, Lv 2-5: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
+  - Rattata 45 %, Lv 2-5: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
+  - Caterpie 5 %, Lv 4-5: if not poison: catch: Bubble while the bar is above 60 %, then Poke Ball (up to 2); if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
+  - Weedle 5 %, Lv 4-5: if not poison: catch: Bubble while the bar is above 60 %, then Poke Ball (up to 2); if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
 - Viridian Forest (rate 14):
-  - Caterpie 40 %, Lv 3-5: if not poison: catch: Bubble while the bar is above 60 %, then Poke Ball (up to 2); if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
-  - Weedle 40 %, Lv 3-5: if not poison: catch: Bubble while the bar is above 60 %, then Poke Ball (up to 2); if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
-  - Metapod 10 %, Lv 4-6: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
-  - Kakuna 5 %, Lv 5: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
+  - Caterpie 40 %, Lv 3-5: if not poison: catch: Bubble while the bar is above 60 %, then Poke Ball (up to 2); if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
+  - Weedle 40 %, Lv 3-5: if not poison: catch: Bubble while the bar is above 60 %, then Poke Ball (up to 2); if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
+  - Metapod 10 %, Lv 4-6: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
+  - Kakuna 5 %, Lv 5: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
   - Pikachu 5 %, Lv 3-5: run (caught later (Power Plant))
 
 Trainers, in order:
@@ -83,7 +85,7 @@ Trainers, in order:
     - if in Torrent (HP <= 1/3): Water Gun (OHKO in Torrent)
     - else: Bubble (2 hits)
 
-Reset if timer >= 16:40: Brock too slow.
+Reset if timer >= 17:40: Brock too slow.
 
 
 ## 5. Pewter Mart, Route 3 to the Mt. Moon Center (to `mt-moon-pc`)
@@ -92,11 +94,11 @@ Encounters, by rate:
 
 - Route3 (rate 21):
   - Spearow 35 %, Lv 6-8: catch: Tackle while the bar is above 50 %, then Poke Ball (up to 3) (the Farfetch'd trade)
-  - Pidgey 30 %, Lv 6-7: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
-  - Nidoran F 14 %, Lv 6-7: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
+  - Pidgey 30 %, Lv 6-7: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
+  - Nidoran F 14 %, Lv 6-7: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
   - Jigglypuff 10 %, Lv 3-7: run
-  - Mankey 10 %, Lv 7: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
-  - Nidoran M 1 %, Lv 6: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
+  - Mankey 10 %, Lv 7: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
+  - Nidoran M 1 %, Lv 6: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
 
 Trainers, in order:
 
@@ -142,7 +144,7 @@ Encounters, by rate:
 
 Trainers, in order:
 
-- **Bug Catcher Robby** (Caterpie Lv 10, Metapod Lv 10, Caterpie Lv 10); facts at Lv 15
+- **Bug Catcher Robby** (Caterpie Lv 10, Metapod Lv 10, Caterpie Lv 10), optional: fight if Lv <= 15; facts at Lv 15 (not forced: Mt. Moon forces only the B2F Rocket and Miguel (forced-audit.md, MtMoon_1F/map.json))
   - before: if HP <= 30 %: Potion
   - Caterpie Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
   - Metapod Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
@@ -165,14 +167,14 @@ At the end: if poison: Antidote; if HP <= 30 %: Potion.
 Encounters, by rate:
 
 - Route4 (rate 21):
-  - Rattata 35 %, Lv 8-12: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
+  - Rattata 35 %, Lv 8-12: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
   - Spearow 35 %, Lv 8-12: catch: Tackle while the bar is above 50 %, then Poke Ball (up to 3)
-  - Sandshrew 25 %, Lv 6-12: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
-  - Mankey 5 %, Lv 10-12: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
+  - Sandshrew 25 %, Lv 6-12: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
+  - Mankey 5 %, Lv 10-12: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
 
-Hunt if HP >= 50 % (after `mega-kick`): walk the Route4 grass for Spearow until caught, at most 30 s (35 % of Route 4 encounters).
+Hunt if HP >= 110 % (after `mega-kick`): walk the Route4 grass for Spearow until caught, at most 0 s (35 % of Route 4 encounters).
 
-Grind if Lv <= 18 and HP >= 50 % (after `mega-kick`): walk the Route4 grass for 60 s, encounters as above (exp for Bite (Lv 19)).
+Grind if Lv <= 0 and HP >= 110 % (after `mega-kick`): walk the Route4 grass for 60 s, encounters as above (exp for Bite (Lv 19)).
 
 Trainers, in order:
 
@@ -187,14 +189,14 @@ Trainers, in order:
   - before: if HP <= 50 %: Potion
   - Staryu Lv 18 [slower]:
     - if HP <= 50 % and 1+ Potion: Potion (in-battle heal)
-    - if Lv >= 99: Mega Kick (2 hits, 75 % acc)
+    - if Lv >= 19: Mega Kick (2 hits, 75 % acc)
     - else: Water Gun (6 hits)
   - Starmie Lv 21 [slower]:
     - if HP <= 50 % and 1+ Potion: Potion (in-battle heal)
     - if Lv >= 19: Bite (3 hits)
     - else: Mega Kick (4 hits, 75 % acc)
 
-Reset if timer >= 35:00: Misty too slow.
+Reset if timer >= 36:40: Misty too slow.
 
 
 ## Parameters
@@ -202,27 +204,29 @@ Reset if timer >= 35:00: Misty too slow.
 - `ball_hit` = 0.5
 - `battle_potion_below` = 0.3
 - `brock_heal_hp` = 9
-- `brock_reset_s` = 1000
+- `brock_reset_s` = 1060
 - `brock_steer_hp` = 11
 - `bug_balls` = 2
 - `bug_throw_below` = 0.6
 - `center_below` = 1
+- `cerulean_hidden_candy` = 1
 - `field_heal_below` = 0.3
 - `fight_until_level` = 20
-- `grind_if_level_le` = 18
+- `grind_if_level_le` = 0
 - `grind_s` = 60
 - `gym_trainers_if_level_le` = 0
 - `liam_heal_hp` = 10
 - `misty_heal_below` = 0.5
 - `misty_potion_below` = 0.5
-- `misty_reset_s` = 2100
+- `misty_reset_s` = 2200
 - `onix_withdraw_hp` = 0
 - `rick_if_level_le` = 0
+- `robby_if_level_le` = 15
 - `sammy_heal_hp` = 14
 - `spearow_balls` = 3
-- `spearow_hunt_s` = 30
+- `spearow_hunt_s` = 0
 - `spearow_throw_below` = 0.5
-- `staryu_kick_from_level` = 99
+- `staryu_kick_from_level` = 19
 - `title_hit` = 0.5
 - `trainer_heal_below` = 0.3
-- `wild_fight_above` = 0.5
+- `wild_fight_above` = 1.1

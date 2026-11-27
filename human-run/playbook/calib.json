@@ -9,7 +9,9 @@
   "Encounter checks after Sammy (forest 5, Route 3 5, Route 4 10) are guesses set low because played runs p2-s1 and p2-s3 met no wild battle in the forest after Sammy or on Route 3; Mt. Moon is under Repel (0).",
   "wild_s = 8.5 s (p2-s1 timeline: a one-menu Route 4 battle takes 14 s from its start to its end, plus about 5 s of exp text); catch_end_s = 720 frames (old plan catch_end_new).",
   "optional_s: walk to and talk to an optional trainer, intro and outro: guesses until played.",
-  "v2 (2026-11-27, fidelity check, DESIGN.md \"Fidelity\"): cerulean eats the Mt. Moon Rare Candy after the Center (candy 1: the controller's plan `elixirs` candy after cerulean-heal; every played arrival at Misty was Lv 19+ through it); no Persim Berry (every played Misty start held ITEM_NONE) and no Potion top-up (the Cerulean mart buys Awakenings, Antidotes and at most one Super Potion; the played bags carried the Pewter Potions through)."
+  "v2 (2026-11-27, fidelity check, DESIGN.md \"Fidelity\"): cerulean eats the Mt. Moon Rare Candy after the Center (candy 1: the controller's plan `elixirs` candy after cerulean-heal; every played arrival at Misty was Lv 19+ through it); no Persim Berry (every played Misty start held ITEM_NONE) and no Potion top-up (the Cerulean mart buys Awakenings, Antidotes and at most one Super Potion; the played bags carried the Pewter Potions through).",
+  "v3 (2026-11-27, Robby optional): mt-moon-1f base 37.6 s from a played resume of pbook-p4-s4 at mt-moon-pc with Robby skipped (2753 frames, one wild flee of wild_s); Robby's walk, intro and outro 41.9 s = the v1 base 79.5 minus that (charged only when he is fought).",
+  "v3: cerulean hidden_candy 28.2 s: a played resume of pbook-p4-s4 at mega-kick with the hidden Cerulean candy (18, 7) taken reached the cerulean checkpoint 1684 frames later than the original (76 extra tiles, the pickup, the second candy)."
  ],
  "turn_s": 10.46,
  "wild_s": 8.5,
@@ -158,7 +160,7 @@
   },
   {
    "stage": "mt-moon-1f",
-   "base_s": 79.5,
+   "base_s": 37.6,
    "trainers": [
     "TRAINER_BUG_CATCHER_ROBBY"
    ]
@@ -186,7 +188,11 @@
    "stage": "cerulean",
    "base_s": 76.5,
    "heal": true,
-   "candy": 1
+   "candy": 1,
+   "hidden_candy": [
+    "cerulean_hidden_candy",
+    28.2
+   ]
   },
   {
    "stage": "misty",
@@ -201,6 +207,7 @@
  "optional_s": {
   "TRAINER_BUG_CATCHER_RICK": 20.0,
   "TRAINER_SWIMMER_MALE_LUIS": 15.0,
-  "TRAINER_PICNICKER_DIANA": 15.0
+  "TRAINER_PICNICKER_DIANA": 15.0,
+  "TRAINER_BUG_CATCHER_ROBBY": 41.9
  }
 }
