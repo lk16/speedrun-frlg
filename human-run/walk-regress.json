@@ -1302,5 +1302,15 @@
    "surf"
   ],
   "note": "R1 regression: refreshes alternated between two spinner paths around Takashi, who stands at his RAM template (10, 4), not map.json (10, 2)"
+ },
+ {
+  "name": "pbook-p4s5-route3-center",
+  "state": "states/human-play/pbook-p4-s5/0051816-pewter-mart.state",
+  "legs": [],
+  "opts": [],
+  "then": [
+   "stage:mt-moon-pc"
+  ],
+  "note": "2026-11-28 Magikarp salesman soft-lock (pbook-p4-s5): Route 3 and the Route 4 Center. Seed 2 reproduced it before the fix: settle() mashed A beside the salesman, which bought the Magikarp during the walk; the controller then waited for a yes/no box behind his 'no refunds' text."
  }
 ]

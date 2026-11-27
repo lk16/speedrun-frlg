@@ -33,6 +33,14 @@ pub fn is_free(s: &mut Session) -> bool {
     cyc && obs.player_avatar_flags(emu) != 0 && !obs.prevent_step(emu)
 }
 
+/// On the field with no script holding the controls (`sLockFieldControls` clear,
+/// `decompiled/src/script.c:197-205`): nothing to advance with A, and an A would reach the field
+/// input and talk to whoever the player faces ([`settle`]).
+pub fn field_unheld(s: &mut Session) -> bool {
+    let emu = s.hf.rec.emu();
+    s.obs.callback2_is(emu, "CB2_Overworld") && !s.obs.field_controls_locked(emu)
+}
+
 /// Is a yes/no prompt of the battle's learn-move script waiting for input? `gBattlescriptCurrInstr`
 /// points at the opcode being run: `yesnoboxlearnmove` 0x5A and `yesnoboxstoplearningmove` 0x5B
 /// (`decompiled/src/battle_script_commands.c:404-405`).
@@ -124,9 +132,22 @@ pub fn settle(s: &mut Session) -> PResult<()> {
             s.hf.idle(8)?;
             continue;
         }
+        // On the field with no script holding the controls (`sLockFieldControls` clear,
+        // `decompiled/src/script.c:197-205`), there is no text to advance: the player is only
+        // finishing a step, a turn or a field effect. An A there reaches the field input
+        // (`FieldGetPlayerInput`, `decompiled/src/field_control_avatar.c:104-117`, once the avatar
+        // stands still) and talks to whoever the player faces. 2026-11-28 (`pbook-p4-s5`): the walk
+        // to the Magikarp salesman settled beside him, the mashed A started his script and the
+        // rest of the mash bought the Magikarp; the controller then talked to him again
+        // (`AlreadyBoughtMagikarp`, `Route4_PokemonCenter_1F/scripts.inc:26,121-124`) and waited
+        // for a yes/no box that never came. Wait instead.
+        if field_unheld(s) {
+            s.hf.step(0)?;
+            continue;
+        }
         // One human press of A, then a release frame.
         s.hf.late()?;
-        if s.obs.in_battle(s.hf.rec.emu()) || is_free(s) {
+        if s.obs.in_battle(s.hf.rec.emu()) || is_free(s) || field_unheld(s) {
             continue;
         }
         s.hf.step(keys::A)?;

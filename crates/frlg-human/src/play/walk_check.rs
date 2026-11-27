@@ -37,6 +37,11 @@ pub struct Case {
     pub no_fight: Vec<String>,
     #[serde(default)]
     pub note: String,
+    /// Controller steps to play after the legs (the walker set doubles as a regression set for
+    /// short scripted stops): `route4-center` (`early::route4_center`, the Magikarp salesman and
+    /// the heal), or `stage:<name>` for a whole stage of `legs::stages()`.
+    #[serde(default)]
+    pub then: Vec<String>,
 }
 
 pub struct Outcome {
@@ -119,6 +124,27 @@ pub fn run_case(
                 PlayError::Death(m) | PlayError::Fatal(m) | PlayError::Reset(m) => m,
             });
             break;
+        }
+    }
+    for step in &c.then {
+        if error.is_some() {
+            break;
+        }
+        let r = match step.as_str() {
+            "route4-center" => super::early::route4_center(&mut s),
+            // `stage:<name>`: a whole stage of `legs::stages()` (e.g. `stage:mt-moon-pc`).
+            other => match super::legs::stages()
+                .into_iter()
+                .find(|st| other.strip_prefix("stage:") == Some(st.name))
+            {
+                Some(st) => (st.run)(&mut s),
+                None => Err(PlayError::Fatal(format!("unknown step {other}"))),
+            },
+        };
+        if let Err(e) = r {
+            error = Some(match e {
+                PlayError::Death(m) | PlayError::Fatal(m) | PlayError::Reset(m) => m,
+            });
         }
     }
     let ev = &s.log.events[ev0..];
