@@ -10,6 +10,9 @@ Old entries that feed the new approach directly:
 
 - `2026-11-27-17-00-encounter-seed.md`: the wild-encounter seed is fixed by the title press; the step gates
   depend on per-frame RNG; the 1-encounter and 2-encounter title frames.
+- `2026-11-27-20-00-main97-target-frame.md`: Main97's title press is our frame 2640, and his hardware wild seed
+  is 51591. That gives 1 encounter to Sammy. mGBA reads a TM1 value 62 cycles off there, so tier 1 cannot
+  reproduce his seed.
 - `2026-11-27-19-00-main97-frame-check.md`: how fast Main97 decides on a title press, his miss cycle, his
   press timing.
 

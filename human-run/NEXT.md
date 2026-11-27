@@ -33,9 +33,11 @@ valid, but its plans, rankings and next steps are not.
   `new_game.c:103`). Two step gates use per-frame `Random()` (`wild_encounter.c:348-353,750-754`), so the
   count is a distribution even on the right seed. Assume the human always hits the frame he resets for.
   Next: search seed plus walking line for the least gate exposure, then choose between a reset rule
-  ("2+ encounters before Sammy") and tolerating extra encounters. Start from Main97's actual press
-  (about 13-14 s after the title appears, about frame 2800, `video-analysis/main97-frame-check.md`), then
-  narrow it; a 2-encounter frame is fine.
+  ("2+ encounters before Sammy") and tolerating extra encounters. Main97's actual press is
+  **frame 2640** (817 frames after the title fade-in). On hardware it gives **wild seed 51591**, which means 1
+  encounter to Sammy on a low-grass walk; he got that in 6 of 6 hit runs (`video-analysis/main97-target-frame.md`).
+  mGBA reads TM1 62 cycles off at that frame (seed 42534), so in the simulator and controller, poke seed
+  51591 instead of pressing on frame 2640. The journal's frames 2013, 3327 and 11555 are mGBA-only.
 - Frame check (Main97 streams, `video-analysis/main97-frame-check.md`, n = 109 presses): he **does** check a
   replay of his own stream after the press, off stream (human input 2026-11-27; the stream shows only how
   long he holds the Continue/New Game menu). Model: 43 % of misses are called in about 2.5 s (obviously off);

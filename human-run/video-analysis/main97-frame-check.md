@@ -90,6 +90,10 @@ has none beyond his timer program, and a replay-of-stream check was not seen.
 
 ## 4. Target frame ("which title press does he aim for?")
 
+**Superseded by `main97-target-frame.md`.** At 60 fps, his press is our frame **2640**, not about 2800. That
+estimate counted the white fade as the press, and the fade comes 94 frames after the A. His hardware wild seed
+is 51591.
+
 - **FRAME values in the starter IV box**: 509 readings with timestamps over 11 streams, `data/main97-frame-readings.tsv`
   (from `data/starters/*.jsonl`). Range **8110-11807**, median 9065. 35 accepted-final starters: 8138, 8193, 8242, 8501,
   8519, 8551, 8567, 8669, 8700, 8712, 8753, 8760, 8778, 8839, 8855, 8876, 9057, 9268, 9370, 9499, 9599, 9688, 9728,
