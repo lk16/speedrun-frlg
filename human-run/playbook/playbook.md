@@ -67,6 +67,7 @@ Trainers, in order:
   - Geodude Lv 10 [outspeeds]: Bubble (OHKO)
   - Sandshrew Lv 11 [outspeeds]: Bubble (3 hits)
 - **Leader Brock** (Geodude Lv 12, Onix Lv 14); facts at Lv 12
+  - before: if poison: walk poisoned down to 11 HP (Torrent entry); if poison: Antidote
   - Geodude Lv 12 [outspeeds]:
     - if in Torrent (HP <= 1/3): Water Gun (OHKO in Torrent)
     - else: Bubble (2 hits)
@@ -150,7 +151,7 @@ Encounters, by rate:
   - Sandshrew 25 %, Lv 6-12: run
   - Mankey 5 %, Lv 10-12: run
 
-Hunt: walk the Route4 grass for Spearow until caught, at most 60 s (35 % of Route 4 encounters).
+Hunt (after `mega-kick`): walk the Route4 grass for Spearow until caught, at most 60 s (35 % of Route 4 encounters).
 
 Trainers, in order:
 

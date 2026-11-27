@@ -134,6 +134,7 @@ impl R<'_> {
             Act::Run => "run".into(),
             Act::Repeat => "repeat the last move".into(),
             Act::Reset(r) => format!("reset ({r})"),
+            Act::PoisonWalk(n) => format!("walk poisoned down to {} HP", self.num(n)),
         }
     }
 
@@ -360,7 +361,8 @@ impl R<'_> {
             };
             let _ = writeln!(
                 out,
-                "Hunt{when}: walk the {} grass for {} until caught, at most {} s{}.\n",
+                "Hunt{when} (after `{}`): walk the {} grass for {} until caught, at most {} s{}.\n",
+                h.after,
                 pretty(&h.site),
                 sp.join(" / "),
                 self.num(&h.max_s),

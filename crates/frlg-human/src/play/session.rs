@@ -30,6 +30,8 @@ pub enum PlayError {
     Death(String),
     /// A controller bug or an impossible state: stop.
     Fatal(String),
+    /// A playbook reset rule fired: the attempt ends here (playbook mode only).
+    Reset(String),
 }
 
 impl std::fmt::Display for PlayError {
@@ -37,6 +39,7 @@ impl std::fmt::Display for PlayError {
         match self {
             PlayError::Death(s) => write!(f, "dead branch: {s}"),
             PlayError::Fatal(s) => write!(f, "fatal: {s}"),
+            PlayError::Reset(s) => write!(f, "reset: {s}"),
         }
     }
 }
@@ -148,6 +151,9 @@ pub struct Session<'p> {
     /// Stage index up to which `key_offset` applies, and how many deep rollbacks happened.
     deep_until: usize,
     deep: u32,
+    /// The playbook this attempt follows (`--playbook`): its decisions replace the old plan's
+    /// battle, encounter and pre-fight choices (`play/pbook.rs`), and a death ends the attempt.
+    pub pb: Option<super::pbook::PbRun>,
 }
 
 pub(crate) fn read_ilog(path: &Path) -> Result<InputLog, String> {
@@ -358,6 +364,7 @@ impl<'p> Session<'p> {
             key_offset: 0,
             deep_until: 0,
             deep: 0,
+            pb: None,
         })
     }
 
@@ -488,10 +495,28 @@ impl<'p> Session<'p> {
                 Ok(()) => {
                     self.checkpoint(st.name)?;
                     self.retry = 0;
+                    if self.pb.is_some() {
+                        if let Err(e) = super::pbook::stage_done(self, st.name) {
+                            self.dump(&format!("{}-attempt-over", st.name));
+                            self.write_outputs()?;
+                            return Err(e);
+                        }
+                    }
                     if until == Some(st.name) {
                         break;
                     }
                     i += 1;
+                }
+                Err(PlayError::Death(cause)) if self.pb.is_some() => {
+                    // Playbook mode: a death resets the attempt (no rollback).
+                    self.event(
+                        "playbook",
+                        format!("attempt over in {}: {cause}", st.name),
+                        serde_json::json!({"stage": st.name, "cause": cause}),
+                    );
+                    self.dump(&format!("{}-attempt-over", st.name));
+                    self.write_outputs()?;
+                    return Err(PlayError::Death(cause));
                 }
                 Err(PlayError::Death(cause)) => {
                     self.dump(&format!("{}-r{}", st.name, self.retry));

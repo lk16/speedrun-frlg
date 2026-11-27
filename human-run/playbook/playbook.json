@@ -293,6 +293,27 @@
         }
        ]
       }
+     ],
+     "pre": [
+      {
+       "when": {
+        "status": "poison"
+       },
+       "then": {
+        "poison_walk": {
+         "param": "brock_steer_hp"
+        }
+       },
+       "note": "Torrent entry"
+      },
+      {
+       "when": {
+        "status": "poison"
+       },
+       "then": {
+        "item": "ITEM_ANTIDOTE"
+       }
+      }
      ]
     }
    ],
@@ -516,7 +537,8 @@
      "max_s": {
       "param": "spearow_hunt_s"
      },
-     "note": "35 % of Route 4 encounters"
+     "note": "35 % of Route 4 encounters",
+     "after": "mega-kick"
     }
    ],
    "trainers": [

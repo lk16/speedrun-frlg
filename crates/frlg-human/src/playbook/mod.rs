@@ -97,6 +97,7 @@ impl Check<'_> {
             match &r.then {
                 Act::Move(m) => self.mv(m),
                 Act::Item(i) | Act::Ball(i) => self.it(i),
+                Act::PoisonWalk(n) => self.num(n),
                 _ => {}
             }
         }

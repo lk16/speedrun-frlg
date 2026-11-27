@@ -176,6 +176,8 @@ pub struct MonPlan {
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 #[serde(deny_unknown_fields)]
 pub struct Hunt {
+    /// The controller stage after which the hunt runs (on the hunt's map or next to it).
+    pub after: String,
     pub site: String,
     pub species: Vec<String>,
     #[serde(default)]
@@ -231,6 +233,9 @@ pub enum Act {
     /// The last move used in this battle again (the fallback when a planned KO fails).
     Repeat,
     Reset(String),
+    /// Field only: a poisoned lead walks until its HP is at most n (1 HP per 4 steps,
+    /// `decompiled/src/field_poison.c`), the Torrent entry of a steered fight.
+    PoisonWalk(Num),
 }
 
 /// A number: a literal, or a named parameter of [`Playbook::params`].

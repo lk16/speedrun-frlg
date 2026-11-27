@@ -232,6 +232,10 @@ impl<'a> Engine<'a> {
         let r = self.first(rules, o)?;
         match &r.then {
             Act::Item(i) if o.have(i) == 0 => None,
+            Act::PoisonWalk(n) => o
+                .me()
+                .filter(|m| m.status == "poison" && m.hp as f64 > self.num(n))
+                .map(|_| r.then.clone()),
             a => Some(a.clone()),
         }
     }
