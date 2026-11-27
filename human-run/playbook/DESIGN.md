@@ -153,6 +153,62 @@ until they are).
   per-check model at the map's rate (`calib.json` checks, guesses set low by the played runs).
 - Starter: the TID procedure and the press probabilities (assumptions 2, 4, 5).
 
+### Fidelity: the simulator's fights against the emulator's (`frlg-human pbfid`, 2026-11-27)
+
+The check the phase-5 results asked for. Method:
+
+- Every battle the controller plays under the playbook now logs its starting state on stderr (`pbstart`,
+  `play::pbook::start_dump`: the lead's species, level, exp, HP, status, nature, IVs, EVs, stats, moves with
+  PP, held item; the bag, badges, timer), and `battle over` carries the lead's HP.
+- Emulator distribution: the played attempts' checkpoints before each fight (`tutorial` for Sammy,
+  `pewter-gym` for Liam and Brock, `cerulean` for Misty; runs `pbook-p2-s1..s3`, `p3-s1..s3`, `p4-s4`, `p4-s5`)
+  resumed with `--seed` 2000..2059 (30 for Sammy). The seed moves the human's input timing, and the game calls
+  `Random()` once per VBlank (`decompiled/src/main.c:411`), so every sample enters the fight on a different
+  RNG state: 1074 distinct played fights (p3-sN shares p2-sN's checkpoints up to Brock; duplicates dropped).
+- Simulator: each played starting state replayed 1000 times through `simx::play_fight`, the path an attempt
+  uses, under the same playbook (`simx::replay_fight`).
+- `human-run/playbook/tools/fidelity.py` groups the lines (state x trainer) and checks the simulator's rate
+  against the emulator's 95 % Wilson interval.
+
+Result (playbook `p1-misty-opt1`; reproduce with the scratch logs or new ones from the same commands):
+
+| fight | played fights | emulator win | 95 % CI | simulator win, same states | turns emu / sim | Potions emu / sim |
+| --- | --- | --- | --- | --- | --- | --- |
+| Sammy | 150 | 0.947 | 0.898-0.973 | 0.958 | 7.4 / 7.4 | 0.65 / 0.63 |
+| Liam | 300 | 0.987 | 0.966-0.995 | 0.981 | 6.3 / 6.1 | 0.56 / 0.47 |
+| Brock | 295 | 0.966 | 0.939-0.981 | 0.981 | 3.9 / 3.9 | 0.18 / 0.11 |
+| Misty | 329 | 0.809 | 0.763-0.847 | 0.799 | 18.8 / 18.6 | 6.27 / 6.35 |
+
+Per starting state, 19 of 20 groups hold the simulator inside the emulator's interval (the miss, p3-s1 Misty
+0.906 against 0.701-0.894, is the one in twenty a 95 % interval allows). Per-turn checks at Misty agree too:
+Water Gun on Staryu 7-9 HP (67 % at 8) in both; Staryu's one Super Potion per fight in both and no Recover
+in either (`AI_CV_Heal` scores Recover -8 when the user is faster, `decompiled/data/battle_ai_scripts.s:1395-1399`,
+and Staryu's 35 Speed beats Wartortle's 31-32); Staryu's phase 11.8 / 12.0 turns, Starmie's 8.2 / 8.1.
+
+**So the battle engine was not the fault. The mechanism is the state the simulator brought to Misty:**
+
+1. **The Rare Candy.** The controller picks up the Mt. Moon 1F ball at (42, 35)
+   (`FLAG_HIDE_MT_MOON_1F_RARE_CANDY`, `decompiled/data/maps/MtMoon_1F/map.json:170`) and eats it after the
+   Cerulean Center (`play/early2.rs`, the route plan's `elixirs` candy after `cerulean-heal`; `ITEM3_LEVEL_UP`
+   sets the exp to the next level's, `decompiled/src/pokemon.c:4164-4171`). Every played arrival was Lv 18
+   after Mt. Moon and Lv 19+ at Misty through it, with Bite. The simulator had no candy: its arrivals were
+   Lv 18 unless the 60 s Route 4 grind happened to reach 19, and fought Starmie with Mega Kick
+   (75 % accuracy, 4 hits) instead of Bite (super effective, 2-3 hits). Of 260 simulated arrivals (all Lv 17-18, no Bite) 45 % won. calib v2: `candy: 1` at `cerulean` (`StageCal::candy`, `St::candy`).
+2. **A Persim Berry the played runs never held** (calib `hold` at `cerulean`; every played Misty start held
+   `ITEM_NONE`) and **a Potion top-up to 6 at Cerulean** that the controller does not make (its Cerulean mart buys
+   Awakenings, Antidotes and at most one Super Potion; the bags carried the Pewter Potions through). Both removed.
+3. A tool bug found on the way: `play::ram::read_mon` always XORed the secure block, but the game holds a party
+   mon decrypted for a moment around `GetBoxMonData` (`battle_ram::secure_key` already handled it), so in-battle
+   reads gave garbage exp (3747468438). Fixed: the key that makes the checksum hold.
+
+The played "4 of 4 beat Misty" was partly luck: from the same five states the emulator loses Misty 19 % of the
+time (0.62 from p3-s2 with 6 Potions, 0.95 from p3-s3 at Lv 21).
+
+Not checked by replay (no played state before them): Route 3 and Mt. Moon trainers, wild battles. The
+simulator's arrival states still differ from the played ones in one visible way: its Route 4 hunt and grind
+spend Potions the played runs did not (simulated Misty arrivals carry 7.9 Potions on average, with a tail at
+2-6; played 6-9).
+
 ### Objective (a) (`playbook/compose.rs`, `pbsim --rung WR+20m`)
 
 The old model (plan 2013) without resets gives post-Misty trajectories (split clocks, end, finished);

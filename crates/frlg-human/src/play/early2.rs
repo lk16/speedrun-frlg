@@ -522,6 +522,14 @@ fn center_if_low(s: &mut Session, center: &str, why: &str) -> PResult<()> {
     center_heal(s, center)
 }
 
+/// Playbook mode: the playbook's `cerulean_hidden_candy` param (1: take the hidden Cerulean candy whatever
+/// the detour, 0: leave it) as the detour budget of [`candy_on_way`]; `None` without a playbook or param.
+fn pb_hidden_candy(s: &Session) -> Option<usize> {
+    let r = s.pb.as_ref()?;
+    let v = *r.pb.params.get("cerulean_hidden_candy")?;
+    Some(if v > 0.0 { usize::MAX } else { 0 })
+}
+
 /// A hidden Rare Candy the plan counts (`elixirs` candy), picked up when the detour from here to
 /// `next_map` is at most `max_extra` tiles (`plan_len`: here -> facing the tile -> `next_map`,
 /// minus here -> `next_map`); otherwise left, and logged as a model bug (the model counts it).
@@ -537,7 +545,12 @@ fn candy_on_way(
     if flag(s, gone) {
         return Ok(());
     }
-    let o = cut_opts();
+    // Playbook mode: no Cut before HM01 (the playbook's scope ends at Misty).
+    let o = if s.pb.is_some() {
+        Opts::default()
+    } else {
+        cut_opts()
+    };
     let mid = s.graph().id(map);
     let nmid = s.graph().id(next_map);
     let adj = move |n: &Node| n.0 == mid && (n.1 - x).abs() + (n.2 - y).abs() == 1;
@@ -1050,7 +1063,7 @@ fn cerulean(s: &mut Session) -> PResult<()> {
         7,
         "FLAG_HIDDEN_ITEM_CERULEAN_CITY_RARE_CANDY",
         "MAP_CERULEAN_CITY_GYM",
-        30,
+        pb_hidden_candy(s).unwrap_or(30),
     )?;
     eat_candies(s, "cerulean-heal")?;
     s.seg = "persim-and-potions".into();

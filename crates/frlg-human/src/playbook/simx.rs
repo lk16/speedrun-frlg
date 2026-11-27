@@ -67,6 +67,11 @@ pub struct StageCal {
     /// `decompiled/src/pokemon.c:4164-4171`) and offers that level's moves.
     #[serde(default)]
     pub candy: u32,
+    /// A further Rare Candy eaten with `candy` when the playbook param of this name is positive, at this
+    /// many seconds of detour and pickup: the hidden one at Cerulean (18, 7)
+    /// (`FLAG_HIDDEN_ITEM_CERULEAN_CITY_RARE_CANDY`, `decompiled/data/maps/CeruleanCity/map.json:389-395`).
+    #[serde(default)]
+    pub hidden_candy: Option<(String, f64)>,
     /// The lead holds this berry from here (the Persim Berry).
     #[serde(default)]
     pub hold: Option<String>,
@@ -986,7 +991,14 @@ pub fn attempt(
             st.c.mon.status = Status1::None;
             st.c.mon.set_pp(dex);
         }
-        for _ in 0..sc.candy {
+        let mut candies = sc.candy;
+        if let Some((param, secs)) = &sc.hidden_candy {
+            if pb.params.get(param).is_some_and(|&v| v > 0.0) {
+                candies += 1;
+                st.clock += secs;
+            }
+        }
+        for _ in 0..candies {
             st.candy();
         }
         // Hunts after this stage.
