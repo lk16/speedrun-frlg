@@ -12,6 +12,11 @@
 //!         Replays a played run's log from reset and writes one row per completed player step
 //!         (map or tile change) and per battle start: frame, map, x, y, land, behavior, the wild
 //!         data (`wild_encounter.c:24-32`), `gRngValue`, battle type flags.
+//!     encounter_seed boot <rom> <sym> <frames> [<press>] > timeline.tsv
+//!         Power-on with no input (optionally one A tap on frame `press`) and print one row per
+//!         frame: `frame  r g b` (mean screen colour, 0-255) and the title task's scene*16+state
+//!         (-1 if no `Task_TitleScreenMain`). Anchors a video's boot to our frame count
+//!         (`human-run/video-analysis/main97-target-frame.md`).
 //!     encounter_seed poke <rom> <sym> <state_in> <state_out> <wild_state>
 //!         Writes `sWildEncounterData.rngState` in a savestate (validation only: plays the path
 //!         from a checkpoint as if the title press had produced `wild_state`).
@@ -186,12 +191,39 @@ fn poke(a: &[String]) {
     e.save_state_file(Path::new(&a[3])).expect("save");
 }
 
+fn boot_timeline(a: &[String]) {
+    let rom = Path::new(&a[0]);
+    let syms = SymbolTable::load(Path::new(&a[1])).expect("sym");
+    let n: u32 = a[2].parse().unwrap();
+    let press: Option<u32> = a.get(3).map(|v| v.parse().unwrap());
+    let tasks = syms.get("gTasks").unwrap().addr;
+    let mut e = boot(rom);
+    let mut o = std::io::stdout().lock();
+    writeln!(o, "frame\tr\tg\tb\ttitle").unwrap();
+    for f in 0..n {
+        let k = if press == Some(f) { keys::A } else { 0 };
+        e.step(k);
+        let px = e.screen_rgba();
+        let cnt = (px.len() / 4) as u64;
+        let (mut r, mut g, mut b) = (0u64, 0u64, 0u64);
+        for c in px.chunks_exact(4) {
+            r += c[0] as u64;
+            g += c[1] as u64;
+            b += c[2] as u64;
+        }
+        let t = title_ready(&mut e, &syms, tasks).map_or(-1, |v| v as i32);
+        // Row = the screen after the frame stepped with index f (frame number f+1 shown).
+        writeln!(o, "{f}\t{}\t{}\t{}\t{t}", r / cnt, g / cnt, b / cnt).unwrap();
+    }
+}
+
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     match a.first().map(String::as_str) {
         Some("title") => title(&a[1..]),
         Some("trace") => trace(&a[1..]),
         Some("poke") => poke(&a[1..]),
+        Some("boot") => boot_timeline(&a[1..]),
         _ => {
             eprintln!("usage: encounter_seed title|trace ... (see the module doc)");
             std::process::exit(2);
