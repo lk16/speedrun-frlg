@@ -36,9 +36,12 @@ valid, but its plans, rankings and next steps are not.
   ("2+ encounters before Sammy") and tolerating extra encounters. Start from Main97's actual press
   (about 13-14 s after the title appears, about frame 2800, `video-analysis/main97-frame-check.md`), then
   narrow it; a 2-encounter frame is fine.
-- Frame check (Main97 streams, `video-analysis/main97-frame-check.md`): fast misses are called in about
-  2.5 s (43 %); slow decisions take a median 16.5 s; a New Game is taken after a median 17.5 s; reset to
-  the next press takes a median 50.5 s. No replay check was seen; he reads his timer's early/late readout.
+- Frame check (Main97 streams, `video-analysis/main97-frame-check.md`, n = 109 presses): he **does** check a
+  replay of his own stream after the press, off stream (human input 2026-11-27; the stream shows only how
+  long he holds the Continue/New Game menu). Model: 43 % of misses are called in about 2.5 s (obviously off);
+  the rest are decided after a median of 16.5 s (IQR 13.5-19.5); a hit is confirmed after a median of 17.5 s
+  (13.5-25.5). The mean time to a miss verdict is about 0.43 x 2.5 + 0.57 x 16.5 = 10.5 s. The miss cycle
+  from reset to the next press is a median 50.5 s; his press comes 13-14 s after the title appears.
 
 **First deliverable: power-on to Misty**, including the seed and starter manip and a Spearow catch
 (Spearow is traded for Farfetch'd in Vermilion, `decompiled/src/data/ingame_trades.h:66-80`). LeafGreen
