@@ -1,0 +1,102 @@
+# Playbook design (power-on to Misty, LeafGreen, Squirtle)
+
+Status: the binding decisions are in `human-run/NEXT.md` (REDESIGN). This file records how they are built
+and every assumption made on the way. The phase log is at the end.
+
+## What it is
+
+- `playbook.json`: the plan, data only. Rules of the form "if <observable> then <action>", with tunable
+  numbers written as `{"param": "<name>"}` and kept in the top-level `params` map, so the optimiser
+  mutates numbers without touching structure.
+- `playbook.md`: generated from the JSON by `frlg-human playbook-render`. Never edit it by hand: the
+  test `playbook::render::tests::md_is_current` fails when it is stale.
+- One engine (`crates/frlg-human/src/playbook/engine.rs`) evaluates the rules. Two executors call it:
+  the tier-1 emulator controller (the truth) and the fast simulator (checked against the controller).
+
+## Where the code lives, and why
+
+A module, `crates/frlg-human/src/playbook/`, not a new crate.
+
+- The simulator executor needs `frlg-human`'s battle engine (`battle.rs`: damage, trainer AI,
+  status) and its data (`data.rs`, `dex.json`). The emulator executor needs `play/` (walker, menus,
+  battle input). Both live in `frlg-human`.
+- The controller in `play/` must call the engine. A separate crate would depend on `frlg-human` for the
+  battle engine while `frlg-human` depended on it for the engine: a cycle. Moving `battle.rs` and
+  `data.rs` out first would be the old-code cleanup, which is a separate task.
+- A module keeps the boundary visible anyway: `playbook/` imports only `data::Dex` (static game data:
+  move power, species names) in the engine. The executors are the only places that see game state.
+
+## The observation layer (`playbook/obs.rs`, the honesty boundary)
+
+`Obs` is the whole human view at one decision. The engine's functions take `&Obs` and nothing else
+about the game. Contents:
+
+| field | why a human sees it |
+| --- | --- |
+| party: species, level, exact HP / max HP, status, displayed stats, moves with PP | the HP box and the summary screen |
+| foe species, level, status | the name box |
+| foe HP bar in pixels; rules read only `foe_bar()` (nearest 10 %) and `foe_color()` | the bar; colour thresholds of `GetHPBarLevel` (`decompiled/src/battle_interface.c:2165-2185`: green > 24 px, yellow > 9 px, red from 1 px of 48, `:1844`; at least 1 px while alive, `:2155-2163`) |
+| last turn: who moved first, our and the foe's move names, crit dealt/taken, miss dealt/taken | the battle text |
+| turns this foe has been out, our menus answered, balls thrown | the human counts them |
+| bag counts, money, owned species | bag, trainer card, Pokédex |
+| run timer (seconds since New Game) | the timer |
+| starter nature and IVs | known from the reset (the manip tool) |
+| trainer ID | read in the bedroom (trainer card) |
+
+Absent by construction: RNG state, damage rolls, the foe's exact HP, the AI's choice, the next
+encounter, anything about the future. There is no lookahead: a rule is a pure function of `Obs`.
+
+"Super effective" is not a field: it follows from the move and the foe's species (static data), so
+a rule that needs it names the move and species directly.
+
+## Schema (`playbook/schema.rs`)
+
+- `setup`: the options save (Fast text, scene Off, style Set, L=A, Stereo), the title press time
+  (13.68 s after the title fades in), the hardware wild seed (51591) and the starter target.
+- `sections[]`, in route order, each ending at a controller checkpoint `until`:
+  - `sites`: maps whose wild tables are rendered and answered;
+  - `encounters[]`: `{species | "*", when, act}`, `act` one of `run`, `fight {rules}`,
+    `catch {ball, max_balls, weaken, throw_below}`. A `catch` applies only while the species is not
+    owned ("catch if we don't have one"); an owned species falls through to the next rule;
+  - `trainers[]` in route order: `{trainer, optional, fight_if, level, tree, pre, mons[{species, rules}],
+    default}`;
+  - `hunts[]`: stand in a map's grass for unowned species, up to `max_s` seconds (the Spearow catch);
+  - `field[]`: item rules applied at the section end (heals);
+  - `resets[]`: `{when, reason}` checked at the section end, keyed to the timer;
+  - `target_hp`: the HP band the section should end in (rendered).
+- `Rule = {when: Cond, then: Act}`; first match wins.
+- `Cond` reads only `Obs`: HP (exact, fraction, Torrent = HP <= max/3), status, foe bar / colour /
+  status / level / turns, the foe's last move, moved first, crits, misses, bag, owned, timer, level,
+  displayed stat, starter IV / nature, PP, trainer.
+- `Act`: `move`, `item`, `ball`, `switch`, `run`, `repeat`, `reset`.
+
+## The engine (`playbook/engine.rs`)
+
+- `encounter(section, obs) -> Run | Fight(rules) | Catch(plan)`, once per wild battle.
+- `wild_action(decision, obs, mem)`: a catch weakens with its move while the eyeballed bar is above
+  `throw_below`, then throws, and runs after `max_balls`.
+- `trainer_action(section, trainer, obs, mem)`: the foe species' rules, else the trainer's `default`.
+- `fight_trainer`, `field_action`, `reset`, `hunt`.
+- `resolve`: an action must be executable from what the human sees (a known move with PP, an item in
+  the bag). Otherwise the fallback: **repeat the last move**, then the strongest damaging move with PP,
+  then run. A rule list that matches nothing also repeats.
+- `BattleMem` is the human's memory of the battle: the last move and the balls thrown.
+
+## Assumptions (labelled; check them when evidence arrives)
+
+1. **Seed 51591 is written, not pressed.** On hardware, Main97's title press at 13.68 s after the fade-in
+   gives wild seed 51591 (`video-analysis/main97-target-frame.md`). mGBA reads TM1 62 cycles off at that
+   frame (seed 42534) and no cart setting reproduces 2708. So both executors write 51591 into
+   `sWildEncounterData.rngState` at the title exit. The human is assumed to hit the press on the attempts
+   he continues (the off-timer miss cycle is a separate cost).
+2. **The starter target** is the existing starter-manip model (`manip.rs`, `docs/tricks/starter-manip.md`)
+   until the TID-check grounding (`video-analysis/main97-tid-starter.md`) lands.
+3. **The walk is the controller's** (the existing walker with `walk_grass_cost` 400, the grass-avoiding
+   line of the encounter-seed journal). The playbook has no walking paths; both executors use the same
+   route skeleton (the old plan's stage list), and the simulator's walking times are measured from
+   played runs of that walker.
+
+## Phase log
+
+- **Phase 1 (2026-11-27)**: schema, observation struct, engine, unit tests
+  (`cargo test -p frlg-human playbook`).

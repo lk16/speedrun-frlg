@@ -6,6 +6,7 @@ pub mod manip;
 pub mod optstop;
 pub mod params;
 pub mod play;
+pub mod playbook;
 pub mod rng;
 pub mod route;
 pub mod route_wr;
