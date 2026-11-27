@@ -127,6 +127,69 @@ pub struct AttemptRes {
     pub turns: u32,
 }
 
+/// Exp, level-up stats and level-up moves of the carry, mid-fight or not.
+#[derive(Clone)]
+struct Grow {
+    exp: u32,
+    ivs: [u32; 6],
+    evs: [u32; 6],
+    nature: u8,
+    badges: u8,
+}
+
+/// Exp and EVs for one knocked-out foe; each level-up recomputes the stats at the same species (an
+/// evolution waits for the battle's end, [`St::restat`]) and offers the level's moves (the controller's
+/// `replace_slot` rule when four are known).
+#[allow(clippy::too_many_arguments)]
+fn grow(
+    dex: &Dex,
+    ctx: &crate::sim::Ctx,
+    g: &mut Grow,
+    m: &mut Mon,
+    species: usize,
+    level: u32,
+    trainer: bool,
+) {
+    let sp = &dex.species[species];
+    g.exp += frlg_mon::stats::exp_gain(sp.exp_yield as u8, level as u8, trainer);
+    for (e, y) in g.evs.iter_mut().zip(sp.ev_yield) {
+        *e = (*e + y).min(255);
+    }
+    let new = frlg_mon::stats::level_from_exp(frlg_mon::stats::Growth::MediumSlow, g.exp) as u32;
+    while m.level < new {
+        m.level += 1;
+        let n = battle::make_mon(dex, m.species, m.level, g.ivs, g.evs, g.nature, g.badges);
+        m.hp = (m.hp + n.max_hp - m.max_hp).clamp(0, n.max_hp);
+        m.max_hp = n.max_hp;
+        m.stat = n.stat;
+        let l = m.level;
+        let learn: Vec<usize> = dex.species[m.species]
+            .learnset
+            .iter()
+            .filter(|(lv, _)| *lv == l)
+            .map(|x| x.1)
+            .collect();
+        for mv in learn {
+            learn_move(dex, ctx, m, mv, false);
+        }
+    }
+}
+
+fn learn_move(dex: &Dex, ctx: &crate::sim::Ctx, m: &mut Mon, mv: usize, forced: bool) {
+    if m.moves.contains(&mv) {
+        return;
+    }
+    if m.moves.len() < 4 {
+        m.moves.push(mv);
+        m.pp.push(dex.moves[mv].pp as i32);
+        return;
+    }
+    if let Some(i) = crate::sim::replace_slot(ctx, m.species, &m.moves, mv, forced) {
+        m.moves[i] = mv;
+        m.pp[i] = dex.moves[mv].pp as i32;
+    }
+}
+
 struct Carry {
     mon: Mon,
     exp: u32,
@@ -233,44 +296,18 @@ impl St<'_> {
 
     /// Exp and EVs for a knocked-out foe; level-ups learn moves (the controller's `replace_slot` rule
     /// when four are known).
-    fn gain(&mut self, species: usize, level: u32, trainer: bool) {
-        let sp = &self.dex.species[species];
-        self.c.exp += frlg_mon::stats::exp_gain(sp.exp_yield as u8, level as u8, trainer);
-        for (e, y) in self.c.evs.iter_mut().zip(sp.ev_yield) {
-            *e = (*e + y).min(255);
-        }
-        let new =
-            frlg_mon::stats::level_from_exp(frlg_mon::stats::Growth::MediumSlow, self.c.exp) as u32;
-        while self.c.mon.level < new {
-            self.c.mon.level += 1;
-            self.restat();
-            let l = self.c.mon.level;
-            let learn: Vec<usize> = self.dex.species[self.c.mon.species]
-                .learnset
-                .iter()
-                .filter(|(lv, _)| *lv == l)
-                .map(|x| x.1)
-                .collect();
-            for mv in learn {
-                self.learn(mv, false);
-            }
+    fn grow_state(&self) -> Grow {
+        Grow {
+            exp: self.c.exp,
+            ivs: self.c.ivs,
+            evs: self.c.evs,
+            nature: self.c.nature,
+            badges: self.badges,
         }
     }
 
     fn learn(&mut self, mv: usize, forced: bool) {
-        let m = &mut self.c.mon;
-        if m.moves.contains(&mv) {
-            return;
-        }
-        if m.moves.len() < 4 {
-            m.moves.push(mv);
-            m.pp.push(self.dex.moves[mv].pp as i32);
-            return;
-        }
-        if let Some(i) = crate::sim::replace_slot(self.ctx, m.species, &m.moves, mv, forced) {
-            m.moves[i] = mv;
-            m.pp[i] = self.dex.moves[mv].pp as i32;
-        }
+        learn_move(self.dex, self.ctx, &mut self.c.mon, mv, forced);
     }
 
     /// Field rules until none matches.
@@ -460,6 +497,9 @@ fn play_fight(
     let forced = resume.as_ref().map(|_| Action::Switch);
     let wild = trainer.is_none();
     let mut game = std::mem::replace(&mut st.game, GameRng::from_u32(0));
+    let mut g = st.grow_state();
+    let ctx = st.ctx;
+    let mut ko = |m: &mut Mon, sp: usize, lv: u32| grow(dex, ctx, &mut g, m, sp, lv, !wild);
     let out = {
         let st_ro: &St = st;
         let mut pol = |v: &battle::PolicyView| -> Option<Action> {
@@ -495,22 +535,40 @@ fn play_fight(
             }
         };
         battle::fight_policy(
-            dex, &mut me, &tac, foes, ai, ai_heals, wild, &mut game, resume, forced, &mut pol,
+            dex,
+            &mut me,
+            &tac,
+            foes,
+            ai,
+            ai_heals,
+            wild,
+            &mut game,
+            resume,
+            forced,
+            &mut pol,
+            Some(&mut ko),
         )
     };
     st.game = game;
     st.bag = bag;
     st.turns += out.turns;
     st.clock += out.turns as f64 * CAL_TURN.with(|c| c.get());
-    // Exp per KO (the game gives it at each faint; applied after the battle here).
-    let kos = out.kos.clone();
-    st.c.mon.hp = me.hp;
-    st.c.mon.pp = me.pp.clone();
-    st.c.mon.status = me.status;
-    st.c.mon.persim = me.persim;
-    for (sp, lv) in kos {
-        st.gain(sp, lv, trainer.is_some());
-    }
+    // Exp was given at each faint (`on_ko`); the battle's carry is the new state. Stat stages and other
+    // volatile state end with the battle.
+    st.c.exp = g.exp;
+    st.c.evs = g.evs;
+    let keep_status = me.status;
+    let mut m = st.c.mon.clone();
+    m.level = me.level;
+    m.hp = me.hp;
+    m.max_hp = me.max_hp;
+    m.stat = me.stat;
+    m.moves = me.moves.clone();
+    m.pp = me.pp.clone();
+    m.status = keep_status;
+    m.persim = me.persim;
+    st.c.mon = m;
+    st.restat();
     FightRes {
         won: out.won,
         left: out.left.map(|m| (m, exit.unwrap_or(Act::Run))),

@@ -1051,6 +1051,7 @@ pub fn fight_policy(
     resume: Option<Mon>,
     forced: Option<Action>,
     policy: &mut dyn FnMut(&PolicyView) -> Option<Action>,
+    on_ko: Option<&mut dyn FnMut(&mut Mon, usize, u32)>,
 ) -> Outcome {
     let mut fs = Fs::new(tac, ai_heals);
     let numbered: Vec<Mon> = foes
@@ -1075,6 +1076,7 @@ pub fn fight_policy(
         forced,
         0,
         Some(policy),
+        on_ko,
     )
 }
 
@@ -3108,7 +3110,7 @@ pub fn fight(
         })
         .collect();
     run(
-        dex, me, tac, &numbered, ai_flags, ai_heals, wild, rng, &mut fs, None, None, 0, None,
+        dex, me, tac, &numbered, ai_flags, ai_heals, wild, rng, &mut fs, None, None, 0, None, None,
     )
 }
 
@@ -3492,6 +3494,7 @@ fn run(
     mut forced_first: Option<Action>,
     depth: u8,
     mut policy: Option<&mut dyn FnMut(&PolicyView) -> Option<Action>>,
+    mut on_ko: Option<&mut dyn FnMut(&mut Mon, usize, u32)>,
 ) -> Outcome {
     let mut out = Outcome::default();
     let ex = Exec { dex, wild };
@@ -3986,6 +3989,10 @@ fn run(
             return out;
         }
         out.kos.push((e.species, e.level));
+        // The game gives exp at each faint, so a level-up (and its new move) lands mid-fight.
+        if let Some(h) = on_ko.as_mut() {
+            h(me, e.species, e.level);
+        }
         last_fainted = Some(e.clone());
         foe_idx += 1;
         // The next enemy mon enters fresh; the enemy side's screens persist.
@@ -4169,6 +4176,7 @@ pub fn outlook(
             None,
             1,
             None,
+            None,
         );
         wins += res.won as u32;
         turns += res.turns as u64;
@@ -4301,6 +4309,7 @@ fn choose_by_rollouts(
                 Some(e.clone()),
                 Some(*c),
                 1,
+                None,
                 None,
             );
             wins[ci] += res.won as u32;
