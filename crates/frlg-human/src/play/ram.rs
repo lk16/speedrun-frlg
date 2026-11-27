@@ -73,16 +73,27 @@ pub fn read_mon(emu: &mut Emu, addr: u32) -> Mon {
     let u32_at = |o: usize| u32::from_le_bytes([raw[o], raw[o + 1], raw[o + 2], raw[o + 3]]);
     let u16_at = |o: usize| u16::from_le_bytes([raw[o], raw[o + 1]]);
     let personality = u32_at(0);
-    let key = personality ^ u32_at(4);
-    let mut sec = [0u8; 48];
-    for w in 0..12 {
-        let v = u32_at(0x20 + w * 4) ^ key;
-        sec[w * 4..w * 4 + 4].copy_from_slice(&v.to_le_bytes());
+    let decrypt = |key: u32| {
+        let mut sec = [0u8; 48];
+        for w in 0..12 {
+            let v = u32_at(0x20 + w * 4) ^ key;
+            sec[w * 4..w * 4 + 4].copy_from_slice(&v.to_le_bytes());
+        }
+        let sum = (0..24).fold(0u16, |a, i| {
+            a.wrapping_add(u16::from_le_bytes([sec[2 * i], sec[2 * i + 1]]))
+        });
+        (sec, sum == u16_at(0x1C))
+    };
+    // The block can be held in the clear for a moment (the game decrypts it in place around
+    // `GetBoxMonData`; a battle's first menu caught it that way and read exp 3747468438): when the
+    // checksum fails with the key and holds without it, read it as is (`battle_ram::secure_key`).
+    let (mut sec, mut valid) = decrypt(personality ^ u32_at(4));
+    if !valid {
+        let (s0, v0) = decrypt(0);
+        if v0 {
+            (sec, valid) = (s0, v0);
+        }
     }
-    let sum = (0..24).fold(0u16, |a, i| {
-        a.wrapping_add(u16::from_le_bytes([sec[2 * i], sec[2 * i + 1]]))
-    });
-    let valid = sum == u16_at(0x1C);
     let ord = ORDER[(personality % 24) as usize];
     let sub = |t: usize| ord[t] as usize * 12;
     let s16 = |o: usize| u16::from_le_bytes([sec[o], sec[o + 1]]);

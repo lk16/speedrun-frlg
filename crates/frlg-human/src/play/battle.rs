@@ -932,7 +932,10 @@ pub fn fight(
     log.push(
         f.frame(),
         "battle",
-        format!("battle over: {end:?} after {} turns", c.turns),
+        format!(
+            "battle over: {end:?} after {} turns (lead {me_hp}/{me_max} HP)",
+            c.turns
+        ),
         json!({"outcome": outcome, "turns": c.turns, "throws": c.throws,
                "lead_hp": me_hp, "lead_max_hp": me_max}),
     );

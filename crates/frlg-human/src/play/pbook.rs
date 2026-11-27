@@ -149,6 +149,47 @@ pub fn field_obs(s: &mut Session) -> Obs {
     }
 }
 
+/// The battle's starting state for the fidelity check (`playbook::fidelity`, `frlg-human pbfid`): the
+/// lead's full record (exp, IVs, EVs, nature, stats, moves with PP, status), the bag, badges and the
+/// timer. Not an input to any decision: the simulator replays the same fight from it.
+fn start_dump(s: &mut Session, base: &Obs) {
+    let Ok(ram) = BattleRam::new(s.obs.symbols()) else {
+        return;
+    };
+    let emu = s.hf.rec.emu();
+    let Some(m) = ram.player_party(emu).into_iter().next() else {
+        return;
+    };
+    let exp = Ram::new(&s.obs)
+        .party(s.hf.rec.emu())
+        .first()
+        .map_or(0, |p| p.exp);
+    let badges = super::battle_ram::badges(&s.obs, s.hf.rec.emu());
+    let n = names();
+    let st = json!({
+        "species": n.species(m.species),
+        "level": m.level,
+        "exp": exp,
+        "hp": m.hp,
+        "max_hp": m.max_hp,
+        "status": m.status,
+        "nature": (m.personality % 25),
+        "ivs": m.ivs,
+        "evs": m.evs,
+        "stats": m.stats,
+        "moves": m.moves.iter().zip(m.pp).filter(|(&mv, _)| mv != 0)
+            .map(|(&mv, pp)| (n.mv(mv).to_string(), pp)).collect::<Vec<_>>(),
+        "held": n.item(m.item),
+        "bag": base.bag,
+        "owned": base.owned,
+        "badges": badges,
+        "timer": base.timer_s,
+    });
+    // The state goes into the text as well: a dead attempt's `events.jsonl` is cut back to its last
+    // checkpoint, and only the stderr log keeps the fight that killed it.
+    s.event("pbstart", format!("battle start state {st}"), st);
+}
+
 /// The playbook side of a battle about to be played in the current section.
 pub fn battle_cfg(s: &mut Session, enc: Option<EncDecision>) -> Option<PbBattle> {
     let (pb, dex, section) = {
@@ -156,6 +197,7 @@ pub fn battle_cfg(s: &mut Session, enc: Option<EncDecision>) -> Option<PbBattle>
         (r.pb, r.dex, r.section()?)
     };
     let base = field_obs(s);
+    start_dump(s, &base);
     Some(PbBattle {
         pb,
         dex,

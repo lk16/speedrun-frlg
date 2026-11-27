@@ -60,6 +60,13 @@ pub struct StageCal {
     /// A move taught (the Mega Kick tutor).
     #[serde(default)]
     pub teach: Option<String>,
+    /// Rare Candies eaten by the lead at the stage end, after its heal: the controller picks up the Mt. Moon
+    /// 1F ball (42, 35) (`FLAG_HIDE_MT_MOON_1F_RARE_CANDY`, `decompiled/data/maps/MtMoon_1F/map.json:170`)
+    /// and eats it after the Cerulean Center (`play/early2.rs`, the plan's `elixirs` candy after
+    /// `cerulean-heal`). Each sets the exp to the next level's (`ITEM3_LEVEL_UP`,
+    /// `decompiled/src/pokemon.c:4164-4171`) and offers that level's moves.
+    #[serde(default)]
+    pub candy: u32,
     /// The lead holds this berry from here (the Persim Berry).
     #[serde(default)]
     pub hold: Option<String>,
@@ -308,6 +315,31 @@ impl St<'_> {
 
     fn learn(&mut self, mv: usize, forced: bool) {
         learn_move(self.dex, self.ctx, &mut self.c.mon, mv, forced);
+    }
+
+    /// A Rare Candy on the lead ([`StageCal::candy`]): exp to the next level's, stats recomputed
+    /// (`CalculateMonStats` keeps the HP lost), the new level's moves offered.
+    fn candy(&mut self) {
+        let l = self.c.mon.level;
+        if l >= 100 {
+            return;
+        }
+        let growth = frlg_mon::stats::Growth::MediumSlow;
+        self.c.exp = self
+            .c
+            .exp
+            .max(frlg_mon::stats::exp_for_level(growth, (l + 1) as u8));
+        self.c.mon.level = l + 1;
+        self.restat();
+        let learn: Vec<usize> = self.dex.species[self.c.mon.species]
+            .learnset
+            .iter()
+            .filter(|(lv, _)| *lv == l + 1)
+            .map(|x| x.1)
+            .collect();
+        for mv in learn {
+            self.learn(mv, false);
+        }
     }
 
     /// Field rules until none matches.
@@ -881,6 +913,20 @@ pub fn attempt(
                 st.field(&pre);
             }
             let (foes, ai, heals) = trainer_party(dex, t);
+            if trace {
+                eprintln!(
+                    "  before {t}: Lv{} {}/{} HP, potions {}, moves {:?}",
+                    st.c.mon.level,
+                    st.c.mon.hp,
+                    st.c.mon.max_hp,
+                    st.have("ITEM_POTION"),
+                    st.c.mon
+                        .moves
+                        .iter()
+                        .map(|&m| dex.moves[m].name.trim_start_matches("MOVE_"))
+                        .collect::<Vec<_>>()
+                );
+            }
             let mut mem = BattleMem::default();
             let res = play_fight(
                 &mut st,
@@ -939,6 +985,9 @@ pub fn attempt(
             st.c.mon.hp = st.c.mon.max_hp;
             st.c.mon.status = Status1::None;
             st.c.mon.set_pp(dex);
+        }
+        for _ in 0..sc.candy {
+            st.candy();
         }
         // Hunts after this stage.
         for h in sec.hunts.iter().filter(|h| h.after == sc.stage) {
@@ -1124,6 +1173,172 @@ pub fn run_many(
             |ctx, k| attempt(pb, dex, ctx, cal, seed, k, false),
         )
         .collect()
+}
+
+/// A battle's starting state as the controller logged it (`play::pbook::start_dump`, event `pbstart`).
+#[derive(Deserialize, Clone, Debug)]
+pub struct StartState {
+    pub species: String,
+    pub level: u32,
+    pub exp: u32,
+    pub hp: i32,
+    pub max_hp: i32,
+    /// `STATUS1_*` bits.
+    pub status: u32,
+    pub nature: u8,
+    pub ivs: [u32; 6],
+    pub evs: [u32; 6],
+    /// Atk, Def, Spe, SpA, SpD as the game holds them.
+    pub stats: [i32; 5],
+    pub moves: Vec<(String, u32)>,
+    #[serde(default)]
+    pub held: String,
+    pub bag: Vec<(String, u32)>,
+    #[serde(default)]
+    pub owned: Vec<String>,
+    pub badges: u8,
+    pub timer: f64,
+}
+
+/// One simulated fight from a [`StartState`].
+#[derive(Clone, Debug)]
+pub struct FightOut {
+    pub won: bool,
+    pub turns: u32,
+    /// The lead's HP and max HP after the battle.
+    pub hp: i32,
+    pub max_hp: i32,
+    pub potions: u32,
+}
+
+/// `STATUS1_*` bits as the battle engine's status (`decompiled/include/constants/battle.h`).
+fn status_from_bits(b: u32) -> Status1 {
+    if b & 7 != 0 {
+        Status1::Sleep((b & 7) as u8)
+    } else if b & (1 << 7) != 0 {
+        Status1::Toxic(1)
+    } else if b & (1 << 3) != 0 {
+        Status1::Poison
+    } else if b & (1 << 4) != 0 {
+        Status1::Burn
+    } else if b & (1 << 5) != 0 {
+        Status1::Freeze
+    } else if b & (1 << 6) != 0 {
+        Status1::Paralysis
+    } else {
+        Status1::None
+    }
+}
+
+/// The fidelity check (`frlg-human pbfid`): replay `trainer`'s fight from a played starting state `n`
+/// times in the simulator's battle engine under the same playbook rules (`play_fight`, the same path an
+/// attempt uses). The second value lists stat mismatches between the rebuilt mon and the game's.
+pub fn replay_fight(
+    pb: &Playbook,
+    dex: &Dex,
+    ctx: &crate::sim::Ctx,
+    s: &StartState,
+    trainer: &str,
+    n: u64,
+    seed: u64,
+) -> (Vec<FightOut>, Vec<String>) {
+    let Some(sec) = pb
+        .sections
+        .iter()
+        .find(|sec| sec.trainers.iter().any(|t| t.trainer == trainer))
+    else {
+        return (vec![], vec![format!("{trainer} is in no section")]);
+    };
+    let sp = dex.id(&s.species);
+    let mut mon = battle::make_mon(dex, sp, s.level, s.ivs, s.evs, s.nature, s.badges);
+    let mut notes = vec![];
+    if mon.stat != s.stats || mon.max_hp != s.max_hp {
+        notes.push(format!(
+            "rebuilt stats {:?} / {} HP, game {:?} / {} HP",
+            mon.stat, mon.max_hp, s.stats, s.max_hp
+        ));
+    }
+    // An exp outside the level's band is a bad read (the logs before the `ram::read_mon` fix of
+    // 2026-11-27 read some in-battle blocks with the wrong key): the level's floor instead.
+    let growth = frlg_mon::stats::Growth::MediumSlow;
+    let lo = frlg_mon::stats::exp_for_level(growth, s.level as u8);
+    let hi = frlg_mon::stats::exp_for_level(growth, (s.level + 1).min(100) as u8);
+    let exp = if (lo..hi).contains(&s.exp) {
+        s.exp
+    } else {
+        notes.push(format!(
+            "exp {} outside Lv {} ({lo}..{hi}): {lo}",
+            s.exp, s.level
+        ));
+        lo
+    };
+    // The game's numbers win (the rebuilt ones only serve later level-ups).
+    mon.stat = s.stats;
+    mon.max_hp = s.max_hp;
+    mon.hp = s.hp;
+    mon.status = status_from_bits(s.status);
+    mon.moves = s.moves.iter().map(|(m, _)| dex.move_id(m)).collect();
+    mon.pp = s.moves.iter().map(|(_, p)| *p as i32).collect();
+    mon.persim = s.held == "ITEM_PERSIM_BERRY";
+    let (foes, ai, heals) = trainer_party(dex, trainer);
+    let pots = |b: &[(String, u32)]| {
+        b.iter()
+            .filter(|(i, _)| i == "ITEM_POTION" || i == "ITEM_SUPER_POTION")
+            .map(|x| x.1)
+            .sum::<u32>()
+    };
+    let out = (0..n)
+        .map(|k| {
+            let mut rng = Rng::new(seed, k, 0xF1D0);
+            let game = GameRng::from_u32(rng.next_u64() as u32);
+            let mut st = St {
+                dex,
+                e: Engine::new(pb, dex),
+                ctx,
+                rng,
+                game,
+                c: Carry {
+                    mon: mon.clone(),
+                    exp,
+                    ivs: s.ivs,
+                    evs: s.evs,
+                    nature: s.nature,
+                },
+                bag: s.bag.clone(),
+                owned: s.owned.clone(),
+                clock: s.timer,
+                badges: s.badges,
+                starter: StarterObs {
+                    nature: frlg_mon::stats::NATURE_NAMES[s.nature as usize].to_string(),
+                    ivs: s.ivs,
+                },
+                wild: 0,
+                turns: 0,
+                trace: false,
+            };
+            let mut mem = BattleMem::default();
+            let before = pots(&st.bag);
+            let r = play_fight(
+                &mut st,
+                sec,
+                Some(trainer),
+                &foes,
+                ai,
+                heals,
+                None,
+                &mut mem,
+                None,
+            );
+            FightOut {
+                won: r.won && st.c.mon.hp > 0,
+                turns: r.turns,
+                hp: st.c.mon.hp.max(0),
+                max_hp: st.c.mon.max_hp,
+                potions: before - pots(&st.bag),
+            }
+        })
+        .collect();
+    (out, notes)
 }
 
 /// Coordinate descent on the playbook's parameters. `spec` = `name:v1/v2/v3;name2:...` (candidate values

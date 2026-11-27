@@ -7,6 +7,7 @@
 pub mod compose;
 pub mod engine;
 pub mod facts;
+pub mod fidelity;
 pub mod obs;
 pub mod render;
 pub mod schema;
