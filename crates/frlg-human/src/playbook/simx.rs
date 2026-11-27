@@ -1249,6 +1249,12 @@ pub fn replay_fight(
     else {
         return (vec![], vec![format!("{trainer} is in no section")]);
     };
+    if !dex.has_species(&s.species) || !s.moves.iter().all(|(m, _)| dex.has_move(m)) {
+        return (
+            vec![],
+            vec![format!("unreadable lead {} {:?}", s.species, s.moves)],
+        );
+    }
     let sp = dex.id(&s.species);
     let mut mon = battle::make_mon(dex, sp, s.level, s.ivs, s.evs, s.nature, s.badges);
     let mut notes = vec![];

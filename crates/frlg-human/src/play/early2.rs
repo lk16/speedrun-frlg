@@ -934,6 +934,14 @@ fn mt_moon_1f(s: &mut Session) -> PResult<()> {
             }
         }
     }
+    // Playbook mode: Robby is optional (`forced-audit.md`: Mt. Moon forces only the B2F Rocket and Miguel).
+    let mut kept = vec![];
+    for (t, seg) in extra {
+        if !super::early::pb_skips(s, &t) {
+            kept.push((t, seg));
+        }
+    }
+    let extra = kept;
     travel(s, "MAP_MT_MOON_1F", &Opts::default(), &moon_seg, &[])?;
     travel(s, "MAP_MT_MOON_1F", &Opts::default(), &moon_seg, &extra)?;
     let has_candy = s

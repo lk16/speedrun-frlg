@@ -1342,6 +1342,31 @@ pub fn pb_optional(s: &mut Session, trainer: &str, seg: &str) -> PResult<()> {
     Ok(())
 }
 
+/// Playbook mode: the current section lists `trainer` as optional and its rule says skip. The caller
+/// drops the fight from the walk's fight list (the walker then keeps out of the trainer's sight, as it
+/// does for every trainer not on the list).
+pub fn pb_skips(s: &mut Session, trainer: &str) -> bool {
+    let Some(r) = s.pb.as_ref() else {
+        return false;
+    };
+    let (e, sec) = (r.engine(), r.section());
+    let Some(sec) = sec else { return false };
+    if !e.trainer(sec, trainer).is_some_and(|t| t.optional) {
+        return false;
+    }
+    let o = super::pbook::field_obs(s);
+    let fight = e.fight_trainer(sec, trainer, &o);
+    s.event(
+        "playbook",
+        format!(
+            "optional {trainer}: {}",
+            if fight { "fight" } else { "skip" }
+        ),
+        json!({"trainer": trainer, "fight": fight}),
+    );
+    !fight
+}
+
 /// `to-pewter`: Route 2's north half into Pewter and to the gym door (`PewterCity/map.json` warp
 /// (15, 16)); no Center on the way (review item 12).
 fn to_pewter(s: &mut Session) -> PResult<()> {
