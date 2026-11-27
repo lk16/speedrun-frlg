@@ -32,10 +32,10 @@ Branch `worktree-agent-a4d395acfca4cdfd2` (human-run merged in at the controller
   fought; mt-moon-1f base 37.6 s, measured).
 - Simulator: (b) 2 585 s per Misty, Misty beaten 82.6 %, deaths 17.4 % (Misty 4.3 %), Misty p50 30:43;
   (a) 176.6 h at WR+20m.
-- Played from power-on (`pbook-p5c-s11..16`, merged controller): Misty at **27:53, 28:50, 28:53, 29:51**
-  (s16, s14, s12, s13); Brock to Misty 14:21-16:31 (Main97 13:20; the old playbook took 16-19 min played).
-  s15 lost the lab rival and the controller ended it (open item: the simulator continues there); s11 was
-  killed mid-run by the session's process cleanup, not by the game.
+- Played from power-on (`pbook-p5c-s11..16`, merged controller): Misty at **27:53, 28:50, 28:53, 29:51,
+  33:36** (s16, s14, s12, s13, s11); Brock to Misty 14:21-16:31, and 20:13 on s11 (Main97 13:20; the old
+  playbook took 16-19 min played). s15 lost the lab rival and the controller ended it (open item: the
+  simulator continues there).
 - Earlier played variants: `pbook-p5a` (Robby skipped, no hidden candy): s4 reached Misty at Lv 18
   without Bite and died; s1, s3 soft-locked at the Magikarp salesman (fixed since on human-run).
   `pbook-p5b` (Robby skipped, hidden candy): s7 29:16, s8 33:33; s5, s6 soft-locked (old binary).

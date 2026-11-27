@@ -255,11 +255,11 @@ rows with `--playbook` / `--calib` / `--set` as listed in the journal).
 
 | | p1-misty-opt1, calib v1 (old sim) | p1-misty-opt1, calib v2 (fixed sim) | p1 structure re-optimised (v2) | **p2-misty, calib v3** | played p2-misty (`pbook-p5c-s11..16`) | Main97 |
 | --- | --- | --- | --- | --- | --- | --- |
-| P(death before Misty) | 64.0 % | 40.2 % | 26.4 % | **17.4 %** | 1 of 5 finished seeds (lab rival; s11 was killed mid-run) | |
-| of which Misty | 49.7 % | 25.8 % | 12.4 % | **4.3 %** | 0 of 4 | |
-| Misty beaten | 16.8 % | 37.0 % | 73.5 % | **82.6 %** | 4 of 4 that reached her | |
-| time at Misty p10 / p50 / p90 | 32:11 / 35:09 / 37:10 | 31:22 / 32:52 / 34:36 | 29:37 / 30:54 / 32:14 | **29:30 / 30:43 / 32:04** | 27:53, 28:50, 28:53, 29:51 | 27:43 (LG PB) |
-| Brock to Misty (section ends) | 19-21 min | 19:00 (p50) | | 17:17 (p50) | 14:21, 15:24, 15:53, 16:31 | 13:20 |
+| P(death before Misty) | 64.0 % | 40.2 % | 26.4 % | **17.4 %** | 1 of 6 seeds (the lab rival, s15) | |
+| of which Misty | 49.7 % | 25.8 % | 12.4 % | **4.3 %** | 0 of 5 | |
+| Misty beaten | 16.8 % | 37.0 % | 73.5 % | **82.6 %** | 5 of 5 that reached her | |
+| time at Misty p10 / p50 / p90 | 32:11 / 35:09 / 37:10 | 31:22 / 32:52 / 34:36 | 29:37 / 30:54 / 32:14 | **29:30 / 30:43 / 32:04** | 27:53, 28:50, 28:53, 29:51, 33:36 | 27:43 (LG PB) |
+| Brock to Misty (section ends) | 19-21 min | 19:00 (p50) | | 17:17 (p50) | 14:21, 15:24, 15:53, 16:31, 20:13 | 13:20 |
 | (b) wall s per Misty beaten | 13 664 | 6 191 | 2 908 | **2 585** | | |
 | (a) EHT at WR+20m | 1138 h | 558.7 h | 193.7 h | **176.6 h** (88 successes / 10 000) | | |
 
@@ -283,7 +283,7 @@ What changed in `p2-misty` (optimiser: `pbsim --opt`, n 4000, seed 31, two passe
 - Not changed by the optimiser: the Mt. Moon Center (`center_below` 1), the Misty Potion threshold 0.5,
   the resets (`misty_reset_s` 2200, `brock_reset_s` 1060, neither binds).
 
-Remaining gap to Main97 after Brock (played 14:21-16:31 against 13:20): Route 3's three forced bug catchers
+Remaining gap to Main97 after Brock (played 14:21-16:31 on four seeds, 20:13 on s11, against 13:20): Route 3's three forced bug catchers
 and the Spearow catch (about 5 min to the Mt. Moon Center), the Center stop, Mt. Moon's three fights, the
 Cerulean Center and marts. The simulator's Liam death rate rose to 7.6 % with no wild fights (less exp
 before Pewter): the next optimisation should let Route 1-2 fights back in per level.
