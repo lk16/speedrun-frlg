@@ -211,7 +211,10 @@ pub fn apply_field(s: &mut Session, rules: &[Rule], what: &str) -> PResult<()> {
         let (hp, max) = o.me().map_or((0, 0), |m| (m.hp, m.max_hp));
         s.event(
             "playbook",
-            format!("{what}: {a:?} (lead {hp}/{max} HP, {})", o.me().map_or("", |m| m.status.as_str())),
+            format!(
+                "{what}: {a:?} (lead {hp}/{max} HP, {})",
+                o.me().map_or("", |m| m.status.as_str())
+            ),
             json!({"what": what, "action": format!("{a:?}"), "hp": hp, "max_hp": max}),
         );
         match a {
@@ -244,7 +247,11 @@ pub fn pre_fight(s: &mut Session, trainer: &str) -> PResult<()> {
     let Some(t) = sec.trainers.iter().find(|t| t.trainer == trainer) else {
         return Ok(());
     };
-    apply_field(s, &t.pre, &format!("before {}", trainer.trim_start_matches("TRAINER_")))
+    apply_field(
+        s,
+        &t.pre,
+        &format!("before {}", trainer.trim_start_matches("TRAINER_")),
+    )
 }
 
 /// After a stage's checkpoint: the hunts that run after it, then, if the stage ends the section, the
@@ -291,7 +298,10 @@ pub fn stage_done(s: &mut Session, stage: &str) -> PResult<()> {
         };
         s.event(
             "playbook",
-            format!("hunt at {} for {:?}: up to {steps} steps", h.site, h.species),
+            format!(
+                "hunt at {} for {:?}: up to {steps} steps",
+                h.site, h.species
+            ),
             json!({"site": h.site, "steps": steps}),
         );
         let rep = super::dex::hunt(s, &hunt)?;
@@ -309,7 +319,10 @@ pub fn stage_done(s: &mut Session, stage: &str) -> PResult<()> {
     if let Some(reason) = e.reset(sec, &o) {
         s.event(
             "playbook",
-            format!("reset at the end of {} ({:.0} s): {reason}", sec.id, o.timer_s),
+            format!(
+                "reset at the end of {} ({:.0} s): {reason}",
+                sec.id, o.timer_s
+            ),
             json!({"section": sec.id, "timer": o.timer_s, "reason": reason}),
         );
         return Err(PlayError::Reset(reason));

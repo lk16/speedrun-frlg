@@ -40,6 +40,7 @@ fn load_plan(dex: &'static Dex, path: &str) -> Plan {
 
 pub fn usage() -> &'static str {
     "  play --plan <plan.md> --seed S (--power-on | --resume <dir>) [--until <stage>] [--out <dir>]\n\
+     \x20      [--playbook <playbook.json>]  the playbook decides (plan = route skeleton)\n\
      \x20      [--force-rollback <stage>[,<stage>]] [--retries n] [--model-R n]\n\
      \x20                                      continue a played attempt from its last checkpoint\n\
      \x20 play-verify --plan <plan.md> <dir>    replay <dir>/run.ilog from boot, check checkpoint RAM hashes\n\
@@ -54,7 +55,21 @@ pub fn main(cmd: &str, args: &[String], dex: &'static Dex) {
         let cur = std::fs::read_to_string("human-run/plans/CURRENT").expect("--plan");
         format!("human-run/plans/{}.md", cur.trim())
     });
-    let plan = load_plan(dex, &plan_path);
+    let mut plan = load_plan(dex, &plan_path);
+    // `--playbook <playbook.json>`: the playbook decides; the plan is only the route skeleton. Its
+    // setup is the options save and the grass-avoiding walk (DESIGN.md assumptions 1 and 3).
+    let playbook = flag(args, "--playbook").map(|p| {
+        let text = std::fs::read_to_string(&p).unwrap_or_else(|e| panic!("{p}: {e}"));
+        let pb = crate::playbook::parse(&text).unwrap_or_else(|e| panic!("{p}: {e}"));
+        let bad = crate::playbook::validate(&pb, dex);
+        assert!(bad.is_empty(), "{p}: unknown names {bad:?}");
+        pb
+    });
+    if playbook.is_some() {
+        plan.params.options_save = true;
+        plan.params.walk_grass_cost = 400;
+    }
+    let plan = plan;
     let (rom, sym) = rom_for(&plan);
     match cmd {
         "play" => {
@@ -103,6 +118,24 @@ pub fn main(cmd: &str, args: &[String], dex: &'static Dex) {
             s.fallback = args.iter().any(|a| a == "--fallback-battle");
             let until = flag(args, "--until");
             let stages = super::legs::stages();
+            if let Some(pb) = playbook {
+                let mut run = super::pbook::PbRun::new(pb, dex);
+                let order: Vec<&str> = stages.iter().map(|st| st.name).collect();
+                let at = s.last_checkpoint().to_string();
+                // The section of the first stage still to play.
+                let next = order
+                    .iter()
+                    .position(|n| *n == at)
+                    .and_then(|i| order.get(i + 1))
+                    .copied()
+                    .unwrap_or("");
+                run.sec = run
+                    .engine()
+                    .section_index_for(&order, next)
+                    .unwrap_or(run.pb.sections.len());
+                eprintln!("playbook {}: section {} from {at}", run.pb.name, run.sec);
+                s.pb = Some(run);
+            }
             let ev0 = s.log.events.len();
             let res = s.play(&stages, until.as_deref());
             // Review round 1 (R1): every bump is a controller bug; the summary reports them.

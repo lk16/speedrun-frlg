@@ -116,7 +116,7 @@ pub fn run_case(
         };
         if let Err(e) = r {
             error = Some(match e {
-                PlayError::Death(m) | PlayError::Fatal(m) => m,
+                PlayError::Death(m) | PlayError::Fatal(m) | PlayError::Reset(m) => m,
             });
             break;
         }

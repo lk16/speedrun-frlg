@@ -132,6 +132,8 @@ pub struct BattleCfg<'a> {
     pub wild: WildPlan,
     /// Frames before the battle is declared stuck.
     pub budget: usize,
+    /// Playbook mode (`play/pbook.rs`): every action menu is answered by the playbook engine.
+    pub pb: Option<super::pbook::PbBattle>,
 }
 
 impl<'a> BattleCfg<'a> {
@@ -141,6 +143,7 @@ impl<'a> BattleCfg<'a> {
             seg: seg.to_string(),
             wild: WildPlan::Flee,
             budget: 60_000,
+            pb: None,
         }
     }
 }
@@ -781,6 +784,9 @@ struct Ctl<'a, 'b> {
     last: Option<Seen>,
     /// The foe on the field at the last menu, its bench, and the fighter then (the send-out check).
     last_foe: Option<(Mon, Vec<Mon>, Mon)>,
+    /// Playbook mode: the human's memory of the battle, and (foe slot, turns it has been out).
+    pb_mem: crate::playbook::BattleMem,
+    pb_foe: (usize, u32),
 }
 
 impl Ctl<'_, '_> {
@@ -872,6 +878,8 @@ pub fn fight(
         armed: std::cell::Cell::new(false),
         last: None,
         last_foe: None,
+        pb_mem: Default::default(),
+        pb_foe: (usize::MAX, 0),
     };
     if trainer {
         let id = c.ram.trainer_id(f.emu());
@@ -1089,6 +1097,10 @@ fn turn(f: &mut HumanFeed, c: &mut Ctl, log: &mut EventLog) -> Result<(), RouteE
     let surprise = c.last.and_then(|l| l.surprise(&now));
     if surprise.is_some() {
         f.react()?;
+    }
+    if c.cfg.pb.is_some() {
+        c.last = Some(now);
+        return pb_turn(f, c, log, &sc);
     }
     if c.wild && c.cfg.wild != WildPlan::Fight {
         c.last = Some(now);
@@ -1583,7 +1595,7 @@ fn wild_turn(
 ) -> Result<(), RouteError> {
     let dex = c.dex;
     let ctx = c.cfg.ctx;
-    let obs = c.obs;
+    let _obs = c.obs;
     if c.cfg.wild == WildPlan::Master && count(&sc.balls, ITEM_MASTER_BALL) > 0 {
         c.throws += 1;
         log.push(
@@ -1695,6 +1707,13 @@ fn wild_turn(
             );
         }
     }
+    flee(f, c, log, sc)
+}
+
+/// Run from a wild battle, or attack when it cannot be fled (the tail of [`wild_turn`]).
+fn flee(f: &mut HumanFeed, c: &mut Ctl, log: &mut EventLog, sc: &Scene) -> Result<(), RouteError> {
+    let dex = c.dex;
+    let obs = c.obs;
     // Shadow Tag, or Arena Trap on a grounded mon, makes RUN fail at selection and the action menu comes
     // back without a turn passing (`IsRunningFromBattleImpossible`, `decompiled/src/battle_main.c:3017-3037`;
     // abilities `include/constants/abilities.h`): fleeing would loop (the Six Island Wobbuffet hang of
@@ -1863,4 +1882,187 @@ fn forget_choice(f: &mut HumanFeed, c: &mut Ctl, log: &mut EventLog) -> Result<(
         !obs.task_active(e, "Task_InputHandler_SelectOrForgetMove")
             || obs.callback2_is(e, "BattleMainCB2")
     })
+}
+
+// ------------------------------------------------------------------------------------------------
+// Playbook mode (`play/pbook.rs`, `human-run/playbook/DESIGN.md` phase 3).
+
+/// The human view of this action menu, from the scene: our battler (HP, PP, status, stats), the foe's
+/// species, level, status and HP bar in pixels, the turns it has been out, and the foe's last move
+/// (`gLastMoves`, shown as "Foe X used Y"). Not read yet: who moved first, crits, misses (no rule of
+/// the playbook may use them in tier 1 until they are; DESIGN.md).
+fn pb_obs(f: &mut HumanFeed, c: &mut Ctl, log: &EventLog, sc: &Scene) -> crate::playbook::Obs {
+    use crate::playbook::obs::{bar_px, status_name, BattleObs, MonObs, TurnObs};
+    let dex = c.dex;
+    let pb = c.cfg.pb.as_ref().unwrap();
+    let mut o = pb.base.clone();
+    o.timer_s = log.timer(f.frame()).unwrap_or(0.0);
+    let me = MonObs {
+        species: dex.species[sc.me.species].name.clone(),
+        level: sc.me.level,
+        hp: sc.me.hp,
+        max_hp: sc.me.max_hp,
+        status: status_name(sc.me.status).into(),
+        stats: sc.me.stat,
+        moves: sc
+            .me
+            .moves
+            .iter()
+            .enumerate()
+            .map(|(i, &mv)| {
+                (
+                    dex.moves[mv].name.clone(),
+                    sc.me.pp.get(i).copied().unwrap_or(0).max(0) as u32,
+                )
+            })
+            .collect(),
+    };
+    if o.party.len() <= sc.active {
+        o.party.resize(sc.active + 1, MonObs::default());
+    }
+    o.party[sc.active] = me;
+    let n = super::names::names();
+    o.bag = sc
+        .items
+        .iter()
+        .chain(sc.balls.iter())
+        .map(|&(it, k)| (n.item(it).to_string(), k as u32))
+        .collect();
+    if c.pb_foe.0 != sc.foe.slot {
+        c.pb_foe = (sc.foe.slot, 0);
+    }
+    let foe_last = c.ram.last_move(f.emu(), 1);
+    let last = (c.turns > 1).then(|| TurnObs {
+        foe_move: (foe_last != 0 && foe_last != u16::MAX).then(|| n.mv(foe_last).to_string()),
+        my_move: c.pb_mem.last_move.clone(),
+        ..Default::default()
+    });
+    o.battle = Some(BattleObs {
+        trainer: c.trainer.clone(),
+        foe_species: dex.species[sc.foe.species].name.clone(),
+        foe_level: sc.foe.level,
+        foe_status: status_name(sc.foe.status).into(),
+        foe_bar_px: bar_px(sc.foe.hp, sc.foe.max_hp),
+        foe_turns: c.pb_foe.1,
+        turn: c.turns.saturating_sub(1),
+        active: sc.active,
+        last,
+        balls_thrown: c.pb_mem.balls,
+    });
+    o
+}
+
+/// One action menu in playbook mode: the engine's action, executed with the controller's inputs.
+fn pb_turn(
+    f: &mut HumanFeed,
+    c: &mut Ctl,
+    log: &mut EventLog,
+    sc: &Scene,
+) -> Result<(), RouteError> {
+    use crate::playbook::schema::Act;
+    use crate::playbook::EncDecision;
+    let dex = c.dex;
+    let o = pb_obs(f, c, log, sc);
+    let pb = c.cfg.pb.clone().unwrap();
+    let e = pb.engine();
+    let act = match (&pb.enc, &c.trainer) {
+        (_, Some(t)) => e.trainer_action(pb.section, t, &o, &c.pb_mem),
+        (Some(d), None) => e.wild_action(d, &o, &c.pb_mem),
+        (None, None) => e.wild_action(&EncDecision::Run, &o, &c.pb_mem),
+    };
+    let b = o.battle.as_ref().unwrap();
+    log.push(
+        f.frame(),
+        "playbook",
+        format!(
+            "turn {}: {act:?} ({}/{} HP vs {} Lv{} bar {:.1} {})",
+            c.turns,
+            sc.me.hp,
+            sc.me.max_hp,
+            b.foe_species.trim_start_matches("SPECIES_"),
+            b.foe_level,
+            b.foe_bar(),
+            b.foe_color().name()
+        ),
+        json!({"turn": c.turns, "action": format!("{act:?}"), "my_hp": sc.me.hp, "my_max_hp": sc.me.max_hp,
+               "foe": b.foe_species, "foe_hp": sc.foe.hp, "foe_max_hp": sc.foe.max_hp,
+               "foe_bar": b.foe_bar(), "foe_turns": b.foe_turns, "timer": o.timer_s,
+               "section": pb.section.id}),
+    );
+    c.pb_mem.note(&act);
+    c.pb_foe.1 += 1;
+    let n = super::names::names();
+    let to_move = |c: &Ctl, m: &str| -> Option<usize> {
+        let mv = *dex.move_index(m)?;
+        sc.me
+            .moves
+            .iter()
+            .position(|&x| x == mv)
+            .filter(|&i| sc.me.pp.get(i).is_none_or(|&p| p > 0))
+            .map(|_| mv)
+            .or_else(|| c.trainer.as_ref().map(|_| best_move(dex, sc)))
+    };
+    match act {
+        Act::Move(m) => match to_move(c, &m) {
+            Some(mv) => use_move(f, c, sc, mv),
+            None => flee(f, c, log, sc),
+        },
+        Act::Ball(b) => {
+            c.throws += 1;
+            let id = n.id(&b);
+            let sp = &dex.species[sc.foe.species];
+            let odds = sim::catch_odds(
+                sp.catch_rate,
+                if b == "ITEM_GREAT_BALL" {
+                    15
+                } else if b == "ITEM_ULTRA_BALL" {
+                    20
+                } else {
+                    10
+                },
+                sc.foe.hp as u32,
+                sc.foe.max_hp as u32,
+                sc.foe.status,
+            );
+            log.push(
+                f.frame(),
+                "catch",
+                format!(
+                    "throw {}: {b} at {} ({}/{} HP), catch chance {:.2}",
+                    c.throws,
+                    species_name(dex, sc.foe.species),
+                    sc.foe.hp,
+                    sc.foe.max_hp,
+                    sim::catch_prob(odds)
+                ),
+                json!({"ball": b, "chance": sim::catch_prob(odds), "throw": c.throws}),
+            );
+            use_item(f, c, sc, battle_ram::POCKET_POKE_BALLS, id, false)
+        }
+        Act::Item(i) => {
+            let id = n.id(&i);
+            let x = matches!(
+                i.as_str(),
+                "ITEM_X_ATTACK"
+                    | "ITEM_X_DEFEND"
+                    | "ITEM_X_SPEED"
+                    | "ITEM_X_SPECIAL"
+                    | "ITEM_X_ACCURACY"
+                    | "ITEM_DIRE_HIT"
+                    | "ITEM_GUARD_SPEC"
+            );
+            use_item(f, c, sc, battle_ram::POCKET_ITEMS, id, !x)
+        }
+        Act::Run if c.wild => flee(f, c, log, sc),
+        other => {
+            log.push(
+                f.frame(),
+                "model-vs-actual",
+                format!("playbook action {other:?} cannot be done here: best move"),
+                json!({}),
+            );
+            let mv = best_move(dex, sc);
+            use_move(f, c, sc, mv)
+        }
+    }
 }

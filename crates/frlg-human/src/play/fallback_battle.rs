@@ -108,8 +108,10 @@ fn battle_inner(s: &mut Session) -> PResult<()> {
         return r;
     }
     let wild = s.wild_plan;
+    let pb = super::pbook::battle_cfg(s, None);
     let cfg = super::battle::BattleCfg {
         wild,
+        pb,
         ..super::battle::BattleCfg::new(&s.ctx, &s.seg)
     };
     let rep = super::battle::fight(&mut s.hf, &s.obs, &mut s.log, &cfg)?;

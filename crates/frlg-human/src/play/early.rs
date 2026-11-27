@@ -757,6 +757,70 @@ fn press_error(s: &mut Session, p: f64) -> i64 {
     }
 }
 
+/// Write the wild-encounter LCG state (`sWildEncounterData.rngState`, `decompiled/src/wild_encounter.c:
+/// 661-671`): the playbook's hardware seed, which mGBA's title timer cannot produce (DESIGN.md
+/// assumption 1; `human-run/video-analysis/main97-target-frame.md`).
+pub fn poke_wild_seed(s: &mut Session, seed: u32) {
+    let a = s.sym("sWildEncounterData");
+    for (i, b) in seed.to_le_bytes().iter().enumerate() {
+        s.hf.rec.emu().write8(a + i as u32, *b);
+    }
+    s.event(
+        "playbook",
+        format!("wild seed written: {seed} (setup; mGBA cannot reach it from the title press)"),
+        json!({"wild_seed": seed}),
+    );
+}
+
+/// Walk a poisoned lead back and forth on the spot until its HP is at most `target` (field poison,
+/// 1 HP per 4 steps, `decompiled/src/field_poison.c:93-115`; playbook `poison_walk`).
+pub fn poison_walk(s: &mut Session, target: i32) -> PResult<()> {
+    let poisoned = |s: &mut Session| {
+        super::ram::Ram::new(&s.obs)
+            .party(s.hf.rec.emu())
+            .first()
+            .is_some_and(|m| m.status & STATUS_POISON != 0)
+    };
+    let hp_now = |s: &mut Session| super::ram::Ram::new(&s.obs).party(s.hf.rec.emu())[0].hp as i32;
+    let hp0 = hp_now(s);
+    if !poisoned(s) || hp0 <= target {
+        return Ok(());
+    }
+    let f0 = s.frame();
+    let start = here(s).ok_or("no position")?;
+    let g = s.graph();
+    let m = &g.maps[&start.0];
+    let map = m.name.clone();
+    let nb = [(0, 1), (0, -1), (1, 0), (-1, 0)]
+        .iter()
+        .map(|&(dx, dy)| (start.1 + dx, start.2 + dy))
+        .find(|&(x, y)| {
+            m.tile(x, y)
+                .is_some_and(|t| t.collision == 0 && !super::walk::is_warp_tile(t.behavior))
+        })
+        .ok_or("poison_walk: no free tile to pace on")?;
+    let mut steps = 0;
+    while hp_now(s) > target && poisoned(s) && steps <= 400 {
+        let (x, y) = if steps % 2 == 0 {
+            nb
+        } else {
+            (start.1, start.2)
+        };
+        go(s, &map, x, y, &Opts::default())?;
+        steps += 1;
+    }
+    let hp1 = hp_now(s);
+    let frames = s.frame() - f0;
+    s.event(
+        "playbook",
+        format!(
+            "poison walk {hp0} -> {hp1} HP (target {target}) in {steps} steps, {frames} frames"
+        ),
+        json!({"hp_from": hp0, "hp_to": hp1, "target": target, "steps": steps, "frames": frames}),
+    );
+    Ok(())
+}
+
 /// Power-on to the starter in the party and the rival's pick (lab scene var 3): the reset loop of
 /// `manip.rs` played on the emulator. Each attempt: boot to the title; the human's title table
 /// (first quiet seed); his ball table for that title frame and the fixed naming frame (one dial,
@@ -765,8 +829,19 @@ fn press_error(s: &mut Session, p: f64) -> i64 {
 /// seed that is not quiet is reset at once; any other miss shows at the stats screen. Resets and
 /// their off-timer time are counted; only the kept attempt is in the log.
 fn starter(s: &mut Session) -> PResult<()> {
-    let mp = s.plan.params.manip.clone();
+    let mut mp = s.plan.params.manip.clone();
     let manip = s.plan.params.starter_model == "manip";
+    // Playbook mode: the setup's starter target, and the setup's wild seed written at the title exit
+    // (DESIGN.md assumption 1) instead of a quiet-seed scan.
+    let pb_seed = s.pb.as_ref().map(|r| r.pb.setup.wild_seed);
+    if let Some(r) = s.pb.as_ref() {
+        let t = &r.pb.setup.starter;
+        mp.natures = t.natures.clone();
+        [
+            mp.min_hp, mp.min_atk, mp.min_def, mp.min_spe, mp.min_spa, mp.min_spd,
+        ] = t.min_iv;
+        mp.quiet_max_hits = 0;
+    }
     let p_hit = mp.press_p();
     let rival_len = s.plan.params.rival_name_len as u64;
     let window = mp.quiet_window.min(60);
@@ -811,6 +886,9 @@ fn starter(s: &mut Session) -> PResult<()> {
             s.frame()
         );
         title_to_naming(s, &title, d_star, key)?;
+        if let Some(seed) = pb_seed {
+            poke_wild_seed(s, seed);
+        }
         let at_naming = snap(s)?;
         let n_max = if mp.dials >= 2 { 240 } else { 0 };
         let mut best: Option<(usize, usize, u64)> = None; // (naming idle, ball wait, dismiss)
@@ -857,7 +935,11 @@ fn starter(s: &mut Session) -> PResult<()> {
         let title_d = (d_star as i64 + errs[0]).max(0) as usize;
         let naming_n = ((NAMING_N0 + dn_star) as i64 + errs[1]).max(0) as usize;
         let j = (j_star as i64 + errs[2]).max(0) as usize;
-        let (wild, ng) = title_to_naming(s, &title, title_d, key)?;
+        let (mut wild, ng) = title_to_naming(s, &title, title_d, key)?;
+        if let Some(seed) = pb_seed {
+            poke_wild_seed(s, seed);
+            wild = seed;
+        }
         eprintln!(
             "starter attempt {attempt}: actual: naming_to_ball at frame {}",
             s.frame()
@@ -961,6 +1043,9 @@ fn starter_alive(s: &mut Session, what: &str) -> PResult<()> {
 /// Torrent phase or for `entry` fights, else `preheal_below` -> 0.85), applied with Potions from
 /// the bag on the starter (party slot 0).
 fn preheal(s: &mut Session, seg: &str, trainer: &str) -> PResult<()> {
+    if s.pb.is_some() {
+        return super::pbook::pre_fight(s, trainer);
+    }
     let dex = s.plan.dex;
     let fight = dex.fight(trainer);
     let foes: Vec<crate::battle::Mon> = fight
@@ -1432,7 +1517,7 @@ fn brock(s: &mut Session) -> PResult<()> {
         starter_alive(s, "Liam")?;
     }
     let et = s.plan.params.early_torrent.clone();
-    if et.fight == "brock" {
+    if et.fight == "brock" && s.pb.is_none() {
         steer_into_window(s, "brock", "TRAINER_LEADER_BROCK")?;
     }
     preheal(s, "brock", "TRAINER_LEADER_BROCK")?;

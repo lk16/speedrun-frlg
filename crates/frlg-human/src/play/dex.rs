@@ -407,6 +407,32 @@ pub fn wild_battle(s: &mut Session) -> Option<PResult<()>> {
         return None;
     }
     let (species, _) = wild_mon(s);
+    // Playbook mode: the engine decides (catch / fight / run) and plays every turn.
+    if let Some(d) = super::pbook::encounter(s) {
+        let plan = match &d {
+            crate::playbook::EncDecision::Run => WildPlan::Flee,
+            crate::playbook::EncDecision::Fight(_) => WildPlan::Fight,
+            crate::playbook::EncDecision::Catch(_) => WildPlan::Catch,
+        };
+        let pb = super::pbook::battle_cfg(s, Some(d));
+        let cfg = super::battle::BattleCfg {
+            wild: plan,
+            pb,
+            ..super::battle::BattleCfg::new(&s.ctx, &s.seg)
+        };
+        let rep = match super::battle::fight(&mut s.hf, &s.obs, &mut s.log, &cfg) {
+            Ok(r) => r,
+            Err(e) => return Some(Err(e.into())),
+        };
+        if rep.end == BattleEnd::Lost {
+            return Some(Err(PlayError::Death(format!(
+                "blacked out in a wild battle ({})",
+                s.seg
+            ))));
+        }
+        after_wild(s, rep.end, species);
+        return Some(Ok(()));
+    }
     let mut plan = wild_plan(s, s.wild_plan);
     // Not caught: fought for exp while the carry is under `fight_until_level` (`sim::fights_wild`,
     // the simulator's own rule for encounters on the way).

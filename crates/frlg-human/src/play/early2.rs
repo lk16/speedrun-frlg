@@ -1130,6 +1130,7 @@ fn misty(s: &mut Session) -> PResult<()> {
         fight_trainer(s, t, "cerulean-gym-trainer", &Opts::default())?;
     }
     s.seg = "misty".into();
+    super::pbook::pre_fight(s, "TRAINER_LEADER_MISTY")?;
     go_face(s, "MAP_CERULEAN_CITY_GYM", 8, 6, &Opts::default())?;
     s.hf.late()?;
     s.hf.press(keys::A)?;
