@@ -1,23 +1,25 @@
 {
  "source": [
-  "v0 (2026-11-27): stage seconds of the old-controller played run v5j-s41 (plan 1952 decisions, same walker), from human-run/playbook/tools/calib.py; base = stage - battle menus - wild battles - catches.",
-  "starter: -28.2 s for the options save (journal 2026-11-27-23-00-options-trip.md: 1683 frames on the timer) and -0.6 s for the ball wait the simulator draws itself.",
-  "forest-north: +13 s for the grass-avoiding walk (journal 2026-11-27-17-00-encounter-seed.md section 3).",
-  "Encounter checks after Sammy (forest 20, Route 3 30, Route 4 10) are guesses until playbook runs are traced; Mt. Moon is under Repel (0).",
-  "wild_s = 5.5 s measured intro + 2.0 s outro (guess); catch_end_s = 720 frames (old plan catch_end_new); throw_s = one menu.",
-  "optional_s: walk to and talk to an optional trainer, intro and outro; Rick 20 s is a guess until played.",
-  "branch_heal mt-moon-center: 800 frames (old plan mt_moon_heal_frames default; v4 measured 689)."
+  "v1 (2026-11-27): stage seconds of the played playbook run pbook-p2-s1 (tier 1, p1-misty, options save, seed 51591, grass-avoiding walk); base = stage - battle menus (turn_s each) - wild battles (wild_s each).",
+  "starter: 138.9 s minus the 17.7 s ball wait (the simulator adds the TID wait and the 2.5 s card check). The controller's mGBA TID has its own target; the simulator draws the TID uniformly (main97-tid-starter.md).",
+  "rival-lab: the lab battle is played without logged menus (the controller mashes it); 70.7 s minus about 4.5 menus.",
+  "tutorial: includes the old man's catching demo (a fixed battle); minus one Route 1 fight of 4 menus.",
+  "cerulean: 320.5 s minus the Route 4 hunt (244 s of steps and battles, which the simulator plays itself).",
+  "mt-moon-pc includes the Route 4 Center heal of that run: base 122.8 - 13.4 (branch_heal adds it back when taken).",
+  "Encounter checks after Sammy (forest 5, Route 3 5, Route 4 10) are guesses set low because played runs p2-s1 and p2-s3 met no wild battle in the forest after Sammy or on Route 3; Mt. Moon is under Repel (0).",
+  "wild_s = 8.5 s (p2-s1 timeline: a one-menu Route 4 battle takes 14 s from its start to its end, plus about 5 s of exp text); catch_end_s = 720 frames (old plan catch_end_new).",
+  "optional_s: walk to and talk to an optional trainer, intro and outro: guesses until played."
  ],
- "turn_s": 9.24,
- "wild_s": 7.5,
- "throw_s": 9.24,
+ "turn_s": 10.46,
+ "wild_s": 8.5,
+ "throw_s": 10.46,
  "catch_end_s": 12.0,
  "poison_s_per_hp": 1.17,
  "base_cv": 0.03,
  "stages": [
   {
    "stage": "starter",
-   "base_s": 120.4,
+   "base_s": 121.2,
    "give": [
     {
      "item": "ITEM_POTION",
@@ -27,8 +29,7 @@
   },
   {
    "stage": "rival-lab",
-   "base_s": 50.0,
-   "note_guess": "71.9 s minus about 3 menus",
+   "base_s": 25.0,
    "heal": true,
    "trainers": [
     "TRAINER_RIVAL_OAKS_LAB_BULBASAUR"
@@ -36,7 +37,7 @@
   },
   {
    "stage": "viridian",
-   "base_s": 31.3,
+   "base_s": 33.7,
    "give": [
     {
      "item": "ITEM_POTION",
@@ -56,7 +57,7 @@
   },
   {
    "stage": "deliver",
-   "base_s": 72.6,
+   "base_s": 77.0,
    "give": [
     {
      "item": "ITEM_POKE_BALL",
@@ -72,7 +73,7 @@
   },
   {
    "stage": "tutorial",
-   "base_s": 84.6,
+   "base_s": 66.8,
    "enc": [
     {
      "site": "MAP_ROUTE1",
@@ -82,7 +83,7 @@
   },
   {
    "stage": "forest-north",
-   "base_s": 112.0,
+   "base_s": 92.0,
    "give": [
     {
      "item": "ITEM_POTION",
@@ -104,7 +105,7 @@
     },
     {
      "site": "MAP_VIRIDIAN_FOREST",
-     "checks": 20,
+     "checks": 5,
      "after": true
     }
    ]
@@ -115,7 +116,7 @@
   },
   {
    "stage": "brock",
-   "base_s": 66.7,
+   "base_s": 66.3,
    "trainers": [
     "TRAINER_CAMPER_LIAM",
     "TRAINER_LEADER_BROCK"
@@ -123,7 +124,7 @@
   },
   {
    "stage": "pewter-mart",
-   "base_s": 37.6,
+   "base_s": 34.5,
    "give": [
     {
      "item": "ITEM_POTION",
@@ -137,7 +138,7 @@
   },
   {
    "stage": "mt-moon-pc",
-   "base_s": 111.1,
+   "base_s": 109.4,
    "trainers": [
     "TRAINER_BUG_CATCHER_COLTON",
     "TRAINER_BUG_CATCHER_GREG",
@@ -146,7 +147,7 @@
    "enc": [
     {
      "site": "MAP_ROUTE3",
-     "checks": 30
+     "checks": 5
     }
    ],
    "branch_heal": [
@@ -156,14 +157,14 @@
   },
   {
    "stage": "mt-moon-1f",
-   "base_s": 77.4,
+   "base_s": 79.5,
    "trainers": [
     "TRAINER_BUG_CATCHER_ROBBY"
    ]
   },
   {
    "stage": "miguel",
-   "base_s": 114.5,
+   "base_s": 113.8,
    "trainers": [
     "TRAINER_TEAM_ROCKET_GRUNT",
     "TRAINER_SUPER_NERD_MIGUEL"
@@ -171,7 +172,7 @@
   },
   {
    "stage": "mega-kick",
-   "base_s": 31.2,
+   "base_s": 31.1,
    "teach": "MOVE_MEGA_KICK",
    "enc": [
     {
@@ -182,7 +183,7 @@
   },
   {
    "stage": "cerulean",
-   "base_s": 71.0,
+   "base_s": 76.5,
    "heal": true,
    "hold": "ITEM_PERSIM_BERRY",
    "give": [
@@ -194,7 +195,7 @@
   },
   {
    "stage": "misty",
-   "base_s": 71.1,
+   "base_s": 71.3,
    "trainers": [
     "TRAINER_SWIMMER_MALE_LUIS",
     "TRAINER_PICNICKER_DIANA",

@@ -4,6 +4,7 @@
 //! - [`obs`]: the observation struct, the honesty boundary. Both executors build it.
 //! - [`engine`]: the one rule evaluator both executors call.
 //! - [`facts`], [`render`]: the generated `playbook.md` and its damage facts.
+pub mod compose;
 pub mod engine;
 pub mod facts;
 pub mod obs;

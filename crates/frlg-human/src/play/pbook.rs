@@ -170,7 +170,14 @@ pub fn encounter(s: &mut Session) -> Option<EncDecision> {
     let r = s.pb.as_ref()?;
     let (e, sec) = (r.engine(), r.section()?);
     let mut o = field_obs(s);
-    let foe = s.obs.battle_mon(s.hf.rec.emu(), 1);
+    // The wild mon from `gEnemyParty` (`gBattleMons` still holds the last battle's mons when the battle
+    // starts: the 2026-11-27 p2-s1 run read the rival's Bulbasaur for a Route 1 encounter).
+    let (species, level) = super::dex::wild_mon(s);
+    struct Foe {
+        species: u16,
+        level: u8,
+    }
+    let foe = Foe { species, level };
     let n = names();
     o.battle = Some(crate::playbook::obs::BattleObs {
         foe_species: n.species(foe.species).to_string(),
@@ -266,7 +273,7 @@ pub fn stage_done(s: &mut Session, stage: &str) -> PResult<()> {
     let e = s.pb.as_ref().unwrap().engine();
     for h in sec.hunts.iter().filter(|h| h.after == stage) {
         let o = field_obs(s);
-        if !e.cond(&h.when, &o) || h.species.iter().all(|sp| o.owns(sp)) {
+        if !e.cond(&h.when, &o) || (!h.full && h.species.iter().all(|sp| o.owns(sp))) {
             s.event(
                 "playbook",
                 format!("hunt at {}: not needed", h.site),
@@ -277,14 +284,19 @@ pub fn stage_done(s: &mut Session, stage: &str) -> PResult<()> {
         // The controller's hunt walks the grass; the engine decides every encounter in it. Steps from
         // the time budget at run speed (8 frames a tile, `event_object_movement.c`).
         let steps = (e.num(&h.max_s) * super::FPS / 8.0) as u32;
-        let skip: Vec<String> = s
-            .plan
-            .dex
-            .species
-            .iter()
-            .filter(|sp| !h.species.contains(&sp.name))
-            .map(|sp| sp.name.clone())
-            .collect();
+        // A grind (`full`) wants every species, so the hunt never counts the site as done and walks its
+        // whole budget; the engine still decides every encounter.
+        let skip: Vec<String> = if h.full {
+            vec![]
+        } else {
+            s.plan
+                .dex
+                .species
+                .iter()
+                .filter(|sp| !h.species.contains(&sp.name))
+                .map(|sp| sp.name.clone())
+                .collect()
+        };
         let hunt = crate::params::Hunt {
             after: stage.into(),
             site: h.site.clone(),
@@ -293,7 +305,7 @@ pub fn stage_done(s: &mut Session, stage: &str) -> PResult<()> {
             skip,
             detour_tiles: 0,
             on_route: true,
-            stop_after: 1,
+            stop_after: if h.full { 0 } else { 1 },
             repel_level: 0,
         };
         s.event(

@@ -178,9 +178,15 @@ impl St<'_> {
                 .iter()
                 .enumerate()
                 .map(|(i, &mv)| {
+                    // A disabled move is unusable on screen: shown as no PP.
+                    let off = m.disabled.is_some_and(|(d, t)| d == mv && t > 0);
                     (
                         self.dex.moves[mv].name.clone(),
-                        m.pp.get(i).copied().unwrap_or(0).max(0) as u32,
+                        if off {
+                            0
+                        } else {
+                            m.pp.get(i).copied().unwrap_or(0).max(0) as u32
+                        },
                     )
                 })
                 .collect(),
@@ -878,17 +884,22 @@ pub fn attempt(
         // Hunts after this stage.
         for h in sec.hunts.iter().filter(|h| h.after == sc.stage) {
             let o = st.field_obs();
-            if !e.cond(&h.when, &o) || h.species.iter().all(|s| st.owned.contains(s)) {
+            if !e.cond(&h.when, &o) || (!h.full && h.species.iter().all(|s| st.owned.contains(s))) {
                 continue;
             }
-            let t_end = st.clock + e.num(&h.max_s);
+            // `max_s` counts walking only (the controller's hunt budget is steps: max_s at 8 frames a
+            // step); the battles in the grass add their own time.
+            let steps = (e.num(&h.max_s) * FPS / 8.0) as u32;
             let enc = EncCal {
                 site: h.site.clone(),
                 checks: 1,
                 fixed: None,
                 after: false,
             };
-            while st.clock < t_end && h.species.iter().any(|s| !st.owned.contains(s)) {
+            for _ in 0..steps {
+                if !h.full && h.species.iter().all(|s| st.owned.contains(s)) {
+                    break;
+                }
                 st.clock += 8.0 / FPS;
                 if let Err(end) = encounters(&mut st, sec, &enc, cal) {
                     return fin(&st, end, splits);
@@ -938,6 +949,8 @@ pub struct Summary {
     pub spearow: u64,
     pub death_at: std::collections::BTreeMap<String, u64>,
     pub reset_at: std::collections::BTreeMap<String, u64>,
+    /// Section end times of the attempts that beat Misty, in section order.
+    pub sections: Vec<(String, Vec<f64>)>,
 }
 
 impl Summary {
@@ -972,6 +985,17 @@ impl Summary {
             self.wall_s / self.n as f64,
             self.wall_s / self.done.max(1) as f64,
         );
+        for (id, v) in &self.sections {
+            let mut v = v.clone();
+            v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+            let q = |p: f64| v[((v.len() - 1) as f64 * p).round() as usize];
+            t.push_str(&format!(
+                "  section {id:<10} end p10 {} p50 {} p90 {}\n",
+                mm(q(0.1)),
+                mm(q(0.5)),
+                mm(q(0.9))
+            ));
+        }
         for (k, v) in &self.death_at {
             t.push_str(&format!("  death {k}: {v}\n"));
         }
@@ -993,11 +1017,18 @@ pub fn summarize(results: &[AttemptRes]) -> Summary {
         spearow: 0,
         death_at: Default::default(),
         reset_at: Default::default(),
+        sections: vec![],
     };
     for r in results {
         s.wall_s += r.wall_s;
         match &r.end {
             End::Done => {
+                for (id, t) in &r.splits {
+                    match s.sections.iter_mut().find(|x| &x.0 == id) {
+                        Some(x) => x.1.push(*t),
+                        None => s.sections.push((id.clone(), vec![*t])),
+                    }
+                }
                 s.done += 1;
                 s.misty.push(r.timer_s);
                 if r.owned.iter().any(|o| o == "SPECIES_SPEAROW") {
@@ -1034,6 +1065,97 @@ pub fn run_many(
             |ctx, k| attempt(pb, dex, ctx, cal, seed, k, false),
         )
         .collect()
+}
+
+/// Coordinate descent on the playbook's parameters. `spec` = `name:v1/v2/v3;name2:...` (candidate values
+/// per parameter). Objective: (a) expected hours at `rung` when given (old model after Misty), else wall
+/// seconds per Misty beaten. Common random numbers: every candidate uses the same seed. Two passes.
+#[allow(clippy::too_many_arguments)]
+pub fn optimise(
+    pb: &mut Playbook,
+    dex: &Dex,
+    plan: &crate::eval::Plan,
+    cal: &Calib,
+    seed: u64,
+    n: u64,
+    spec: &str,
+    rung: Option<&str>,
+) {
+    let old = rung.map(|r| {
+        let (trajs, _) = super::compose::old_trajs(plan, seed ^ 0xA5A5, 20_000);
+        let (thr, target) = super::compose::thresholds(plan, r);
+        (trajs, thr, target)
+    });
+    let score = |pb: &Playbook| -> (f64, String) {
+        let res = run_many(pb, dex, plan, cal, seed, n);
+        let s = summarize(&res);
+        let per_misty = s.wall_s / s.done.max(1) as f64;
+        match &old {
+            Some((trajs, thr, target)) => {
+                let e = super::compose::eht_exact(&res, trajs, thr, *target);
+                (
+                    e.hours,
+                    format!(
+                        "EHT {:.1} h, Misty {:.1} % p50 {:.0} s, deaths {:.1} %",
+                        e.hours,
+                        100.0 * s.done as f64 / s.n as f64,
+                        s.pct(0.5),
+                        100.0 * s.deaths as f64 / s.n as f64
+                    ),
+                )
+            }
+            None => (
+                per_misty,
+                format!(
+                    "{per_misty:.0} s per Misty, Misty {:.1} % p50 {:.0} s",
+                    100.0 * s.done as f64 / s.n as f64,
+                    s.pct(0.5)
+                ),
+            ),
+        }
+    };
+    let axes: Vec<(String, Vec<f64>)> = spec
+        .split(';')
+        .filter(|a| !a.is_empty())
+        .map(|a| {
+            let (k, vs) = a.split_once(':').expect("name:v1/v2");
+            assert!(pb.params.contains_key(k), "unknown param {k}");
+            (
+                k.to_string(),
+                vs.split('/').map(|v| v.parse().unwrap()).collect(),
+            )
+        })
+        .collect();
+    let (mut best, d) = score(pb);
+    println!("start: {d}");
+    for pass in 0..2 {
+        for (k, vs) in &axes {
+            let start = pb.params[k];
+            let mut keep = start;
+            for &v in vs {
+                if v == start {
+                    continue;
+                }
+                pb.params.insert(k.clone(), v);
+                let (sc, d) = score(pb);
+                println!("pass {pass} {k}={v}: {d}");
+                if sc < best {
+                    best = sc;
+                    keep = v;
+                    println!("  -> keep {k}={v}");
+                }
+                pb.params.insert(k.clone(), keep);
+            }
+        }
+    }
+    println!(
+        "best: {}",
+        pb.params
+            .iter()
+            .map(|(k, v)| format!("{k}={v}"))
+            .collect::<Vec<_>>()
+            .join(",")
+    );
 }
 
 /// `frlg-human pbsim [--playbook p.json] [--calib c.json] [--plan plan.md] [--n N] [--seed S] [--trace k]`.
@@ -1074,8 +1196,39 @@ pub fn cli(args: &[String], dex: &'static Dex) {
         );
         return;
     }
+    if let Some(spec) = flag("--opt") {
+        optimise(
+            &mut pb,
+            dex,
+            &plan,
+            &cal,
+            seed,
+            n,
+            &spec,
+            flag("--rung").as_deref(),
+        );
+        return;
+    }
     let res = run_many(&pb, dex, &plan, &cal, seed, n);
     print!("{}", summarize(&res).text());
+    // (a): the old model after Misty, at a rung of its reset table.
+    if let Some(rung) = flag("--rung") {
+        let m: u64 = flag("--old-n").map_or(20_000, |v| v.parse().unwrap());
+        let (trajs, tried) = super::compose::old_trajs(&plan, seed ^ 0xA5A5, m);
+        let (thr, target) = super::compose::thresholds(&plan, &rung);
+        let e = super::compose::eht_exact(&res, &trajs, &thr, target);
+        let fin = trajs.iter().filter(|t| t.finished).count();
+        println!(
+            "(a) at {rung}: EHT {:.1} h ({} successes in {} paired attempts; after Misty {} resets, {} deaths); \
+             old trajectories past misty-badge {} of {tried}, {fin} finish",
+            e.hours,
+            e.successes,
+            e.attempts,
+            e.post_resets,
+            e.post_deaths,
+            trajs.len()
+        );
+    }
 }
 
 #[cfg(test)]

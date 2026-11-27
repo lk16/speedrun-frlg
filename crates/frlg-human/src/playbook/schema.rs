@@ -202,8 +202,12 @@ pub struct Hunt {
     pub species: Vec<String>,
     #[serde(default)]
     pub when: Cond,
-    /// Give up after this many seconds in the grass.
+    /// Give up after this many seconds of walking in the grass (battles not counted).
     pub max_s: Num,
+    /// Walk the whole budget even after the species are owned (an exp grind; the species list may be
+    /// empty).
+    #[serde(default)]
+    pub full: bool,
     #[serde(default)]
     pub note: String,
 }

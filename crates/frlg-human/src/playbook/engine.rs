@@ -260,7 +260,7 @@ impl<'a> Engine<'a> {
     pub fn hunt<'s>(&self, sec: &'s Section, o: &Obs) -> Option<&'s Hunt> {
         sec.hunts
             .iter()
-            .find(|h| self.cond(&h.when, o) && h.species.iter().any(|s| !o.owns(s)))
+            .find(|h| self.cond(&h.when, o) && (h.full || h.species.iter().any(|s| !o.owns(s))))
     }
 
     /// A move's base power with STAB and the type chart against the foe on the field (static data

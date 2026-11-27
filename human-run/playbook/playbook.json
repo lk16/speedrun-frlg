@@ -48,7 +48,7 @@
   "onix_withdraw_hp": 11,
   "brock_reset_s": 1000,
   "misty_heal_below": 0.5,
-  "misty_reset_s": 2000,
+  "misty_reset_s": 1950,
   "ball_hit": 0.5,
   "title_hit": 0.5,
   "rick_if_level_le": 0,
@@ -59,7 +59,10 @@
   "battle_potion_below": 0.3,
   "wild_fight_above": 0.5,
   "center_below": 0.6,
-  "gym_trainers_if_level_le": 0
+  "gym_trainers_if_level_le": 0,
+  "field_heal_below": 0.5,
+  "grind_if_level_le": 18,
+  "grind_s": 60
  },
  "sections": [
   {
@@ -851,6 +854,26 @@
      },
      "note": "the Route 4 Center at Mt. Moon's entrance: HP, PP, status"
     }
+   ],
+   "field": [
+    {
+     "when": {
+      "status": "poison"
+     },
+     "then": {
+      "item": "ITEM_ANTIDOTE"
+     }
+    },
+    {
+     "when": {
+      "hp_frac_le": {
+       "param": "field_heal_below"
+      }
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     }
+    }
    ]
   },
   {
@@ -1019,6 +1042,26 @@
       }
      ]
     }
+   ],
+   "field": [
+    {
+     "when": {
+      "status": "poison"
+     },
+     "then": {
+      "item": "ITEM_ANTIDOTE"
+     }
+    },
+    {
+     "when": {
+      "hp_frac_le": {
+       "param": "field_heal_below"
+      }
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     }
+    }
    ]
   },
   {
@@ -1114,7 +1157,36 @@
       "param": "spearow_hunt_s"
      },
      "note": "35 % of Route 4 encounters",
-     "after": "mega-kick"
+     "after": "mega-kick",
+     "when": {
+      "hp_frac_ge": {
+       "param": "wild_fight_above"
+      }
+     }
+    },
+    {
+     "after": "mega-kick",
+     "site": "MAP_ROUTE4",
+     "species": [],
+     "full": true,
+     "when": {
+      "all": [
+       {
+        "level_le": {
+         "param": "grind_if_level_le"
+        }
+       },
+       {
+        "hp_frac_ge": {
+         "param": "wild_fight_above"
+        }
+       }
+      ]
+     },
+     "max_s": {
+      "param": "grind_s"
+     },
+     "note": "exp for Bite (Lv 19)"
     }
    ],
    "trainers": [
@@ -1232,7 +1304,7 @@
     },
     {
      "trainer": "TRAINER_LEADER_MISTY",
-     "level": 20,
+     "level": 19,
      "tree": true,
      "pre": [
       {
@@ -1273,8 +1345,9 @@
         },
         {
          "then": {
-          "move": "MOVE_MEGA_KICK"
-         }
+          "move": "MOVE_WATER_GUN"
+         },
+         "note": "Mega Kick PP saved for Starmie"
         }
        ]
       },
@@ -1303,8 +1376,16 @@
          "note": "in-battle heal"
         },
         {
+         "when": {
+          "level_ge": 19
+         },
          "then": {
           "move": "MOVE_BITE"
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_MEGA_KICK"
          }
         }
        ]

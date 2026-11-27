@@ -1910,9 +1910,16 @@ fn pb_obs(f: &mut HumanFeed, c: &mut Ctl, log: &EventLog, sc: &Scene) -> crate::
             .iter()
             .enumerate()
             .map(|(i, &mv)| {
+                // A disabled move is shown as unusable ("X is disabled!", the move menu refuses it):
+                // the human sees it as no PP.
+                let off = sc.me.disabled.is_some_and(|(d, t)| d == mv && t > 0);
                 (
                     dex.moves[mv].name.clone(),
-                    sc.me.pp.get(i).copied().unwrap_or(0).max(0) as u32,
+                    if off {
+                        0
+                    } else {
+                        sc.me.pp.get(i).copied().unwrap_or(0).max(0) as u32
+                    },
                 )
             })
             .collect(),

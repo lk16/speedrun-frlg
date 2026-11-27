@@ -118,6 +118,8 @@ Trainers, in order:
 
 Route choice `mt-moon-center`: take it if (HP <= 60 % or Water Gun PP <= 10 or poison) (the Route 4 Center at Mt. Moon's entrance: HP, PP, status).
 
+At the end: if poison: Antidote; if HP <= 50 %: Potion.
+
 
 ## 6. Mt. Moon (to `miguel`)
 
@@ -155,6 +157,8 @@ Trainers, in order:
   - Voltorb Lv 12: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
   - Koffing Lv 12 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
 
+At the end: if poison: Antidote; if HP <= 50 %: Potion.
+
 
 ## 7. Route 4, Mega Kick, Cerulean, Misty (to `misty`)
 
@@ -166,7 +170,9 @@ Encounters, by rate:
   - Sandshrew 25 %, Lv 6-12: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
   - Mankey 5 %, Lv 10-12: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
 
-Hunt (after `mega-kick`): walk the Route4 grass for Spearow until caught, at most 60 s (35 % of Route 4 encounters).
+Hunt if HP >= 50 % (after `mega-kick`): walk the Route4 grass for Spearow until caught, at most 60 s (35 % of Route 4 encounters).
+
+Grind if Lv <= 18 and HP >= 50 % (after `mega-kick`): walk the Route4 grass for 60 s, encounters as above (exp for Bite (Lv 19)).
 
 Trainers, in order:
 
@@ -177,16 +183,17 @@ Trainers, in order:
 - **Picnicker Diana** (Goldeen Lv 19), optional: fight if Lv <= 0; facts at Lv 18 (exp for Bite (Lv 19))
   - before: if HP <= 45 %: Potion
   - Goldeen Lv 19 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Mega Kick (3 hits; 2 hits if Atk >= 32, 75 % acc)
-- **Leader Misty** (Staryu Lv 18, Starmie Lv 21); facts at Lv 20
+- **Leader Misty** (Staryu Lv 18, Starmie Lv 21); facts at Lv 19
   - before: if HP <= 50 %: Potion
   - Staryu Lv 18 [slower]:
     - if HP <= 30 % and 1+ Potion: Potion (in-battle heal)
-    - else: Mega Kick (2 hits; OHKO if Atk >= 35, 75 % acc)
+    - else: Water Gun (6 hits) (Mega Kick PP saved for Starmie)
   - Starmie Lv 21 [slower]:
     - if HP <= 30 % and 1+ Potion: Potion (in-battle heal)
-    - else: Bite (3 hits)
+    - if Lv >= 19: Bite (3 hits)
+    - else: Mega Kick (4 hits, 75 % acc)
 
-Reset if timer >= 33:20: Misty too slow.
+Reset if timer >= 32:30: Misty too slow.
 
 
 ## Parameters
@@ -199,11 +206,14 @@ Reset if timer >= 33:20: Misty too slow.
 - `bug_balls` = 2
 - `bug_throw_below` = 0.6
 - `center_below` = 0.6
+- `field_heal_below` = 0.5
 - `fight_until_level` = 20
+- `grind_if_level_le` = 18
+- `grind_s` = 60
 - `gym_trainers_if_level_le` = 0
 - `liam_heal_hp` = 14
 - `misty_heal_below` = 0.5
-- `misty_reset_s` = 2000
+- `misty_reset_s` = 1950
 - `onix_withdraw_hp` = 11
 - `rick_if_level_le` = 0
 - `sammy_heal_hp` = 11

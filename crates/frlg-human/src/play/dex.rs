@@ -144,7 +144,7 @@ fn dex_species(s: &Session, game_id: u16) -> Option<(usize, u32)> {
 
 /// The wild mon: `gEnemyParty[0]` (species and level; set before the battle starts,
 /// `CreateWildMon`, `decompiled/src/wild_encounter.c`).
-fn wild_mon(s: &mut Session) -> (u16, u8) {
+pub fn wild_mon(s: &mut Session) -> (u16, u8) {
     let a = s.sym("gEnemyParty");
     let m = read_mon(s.hf.rec.emu(), a);
     (m.species, m.level)

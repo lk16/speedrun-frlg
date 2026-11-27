@@ -359,15 +359,26 @@ impl R<'_> {
             } else {
                 format!(" if {}", self.cond(&h.when))
             };
-            let _ = writeln!(
-                out,
-                "Hunt{when} (after `{}`): walk the {} grass for {} until caught, at most {} s{}.\n",
-                h.after,
-                pretty(&h.site),
-                sp.join(" / "),
-                self.num(&h.max_s),
-                note(&h.note)
-            );
+            if h.full {
+                let _ = writeln!(
+                    out,
+                    "Grind{when} (after `{}`): walk the {} grass for {} s, encounters as above{}.\n",
+                    h.after,
+                    pretty(&h.site),
+                    self.num(&h.max_s),
+                    note(&h.note)
+                );
+            } else {
+                let _ = writeln!(
+                    out,
+                    "Hunt{when} (after `{}`): walk the {} grass for {} until caught, at most {} s{}.\n",
+                    h.after,
+                    pretty(&h.site),
+                    sp.join(" / "),
+                    self.num(&h.max_s),
+                    note(&h.note)
+                );
+            }
         }
         if !sec.trainers.is_empty() {
             let _ = writeln!(out, "Trainers, in order:\n");
