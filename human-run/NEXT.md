@@ -51,7 +51,7 @@ valid, but its plans, rankings and next steps are not.
   (12.2 s) from New Game to bedroom control, and makes the bedroom Options trip unnecessary
   (`play/early.rs` `options()`). Stereo moves the title timer by +32 to +46 cycles, and button mode by about
   ±19, but no setting reproduces his TM1 2708 in mGBA (best 2690). So the simulator writes seed 51591
-  directly. Open: is a pre-set save allowed by the category rules?
+  directly. Category rule (host research 2026-11-27, external claim: the FRLG community guide's "Game Options" section): a pre-set options save is standard; the run is New Game on that cartridge. The guide recommends the L=A button mode (mash A, B and L). The decomp confirms New Game keeps the options: `NewGameInitData` (`new_game.c:107+`) never calls `SetDefaultOptions` (`new_game.c:60-69`), and defaults apply only to an empty or invalid save (`title_screen.c:739-741`). Playbook setup: a save with Fast text, scene Off, style Set, L=A. The sound mode is free (Stereo is closest to his seed in mGBA).
 
 **First deliverable: power-on to Misty**, including the seed and starter manip and a Spearow catch
 (Spearow is traded for Farfetch'd in Vermilion, `decompiled/src/data/ingame_trades.h:66-80`). LeafGreen
