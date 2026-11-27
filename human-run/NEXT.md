@@ -45,6 +45,14 @@ valid, but its plans, rankings and next steps are not.
   (13.5-25.5). The mean time to a miss verdict is about 0.43 x 2.5 + 0.57 x 16.5 = 10.5 s. The miss cycle
   from reset to the next press is a median 50.5 s; his press comes 13-14 s after the title appears.
 
+- Save and options (journal `2026-11-27-22-00-sound-seed.md`): his cart holds a valid save (boot length
+  183-184 frames, against 175 with no save). The save's options apply before the title (`intro.c:1003-1009`)
+  and survive New Game (`title_screen.c:739-741`, `new_game.c:107+`). A save with Fast text saves 729 frames
+  (12.2 s) from New Game to bedroom control, and makes the bedroom Options trip unnecessary
+  (`play/early.rs` `options()`). Stereo moves the title timer by +32 to +46 cycles, and button mode by about
+  ±19, but no setting reproduces his TM1 2708 in mGBA (best 2690). So the simulator writes seed 51591
+  directly. Open: is a pre-set save allowed by the category rules?
+
 **First deliverable: power-on to Misty**, including the seed and starter manip and a Spearow catch
 (Spearow is traded for Farfetch'd in Vermilion, `decompiled/src/data/ingame_trades.h:66-80`). LeafGreen
 Spearow: Route 3 35 % Lv 6-8, Route 4 35 % Lv 8-12, Route 22 10 % Lv 3-5 (`src/data/wild_encounters.json`).
