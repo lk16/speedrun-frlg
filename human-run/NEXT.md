@@ -64,6 +64,17 @@ valid, but its plans, rankings and next steps are not.
   s). The naming-screen gap is TID_hw = TM1_mGBA - about 220 cycles (sd 25-30), which is irrelevant for the
   table.
 
+**Status 2026-11-27 (playbook agent): first deliverable built.** `human-run/playbook/`: `playbook.json`
+(`p1-misty-opt1`), generated `playbook.md`, `DESIGN.md` (architecture, assumptions, results, open list),
+`calib.json` (simulator times from played runs), `tools/calib.py`. Code: `crates/frlg-human/src/playbook/`
+(schema, obs, engine, facts, render, simx = simulator, compose = objective (a)), `play/pbook.rs` (tier-1
+executor: `frlg-human play --playbook human-run/playbook/playbook.json --power-on --until misty`),
+`frlg-human pbsim` (`--set`, `--rung`, `--opt`). Results (DESIGN.md "Results"): (b) simulator P(death before
+Misty) 64 %, Misty beaten 16.8 % under the 35:00 reset, survivors' Misty p50 35:09; played tier 1: 4 of 5
+seeds beat Misty (30:02-32:13 for the current rules), 0 game deaths; Main97 27:43. (a) EHT 1138 h at
+WR+20m. The simulator is too deadly against the played runs (mostly Misty): fix that before trusting
+its optimum. Open list in DESIGN.md.
+
 **First deliverable: power-on to Misty**, including the seed and starter manip and a Spearow catch
 (Spearow is traded for Farfetch'd in Vermilion, `decompiled/src/data/ingame_trades.h:66-80`). LeafGreen
 Spearow: Route 3 35 % Lv 6-8, Route 4 35 % Lv 8-12, Route 22 10 % Lv 3-5 (`src/data/wild_encounters.json`).

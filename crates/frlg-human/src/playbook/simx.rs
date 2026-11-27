@@ -473,6 +473,7 @@ struct FightRes {
 }
 
 /// One battle against `foes` with the engine choosing. `wild` decides the catch/run exits.
+#[allow(clippy::too_many_arguments)]
 fn play_fight(
     st: &mut St,
     sec: &Section,

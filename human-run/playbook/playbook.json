@@ -1,5 +1,5 @@
 {
- "name": "p1-misty",
+ "name": "p1-misty-opt1",
  "version": "LG",
  "starter": "SPECIES_SQUIRTLE",
  "notes": [
@@ -43,26 +43,28 @@
   "bug_throw_below": 0.6,
   "spearow_balls": 3,
   "spearow_throw_below": 0.5,
-  "spearow_hunt_s": 60,
+  "spearow_hunt_s": 30,
   "brock_steer_hp": 11,
-  "onix_withdraw_hp": 11,
+  "onix_withdraw_hp": 0,
   "brock_reset_s": 1000,
   "misty_heal_below": 0.5,
-  "misty_reset_s": 1950,
+  "misty_reset_s": 2100,
   "ball_hit": 0.5,
   "title_hit": 0.5,
   "rick_if_level_le": 0,
-  "sammy_heal_hp": 11,
-  "liam_heal_hp": 14,
+  "sammy_heal_hp": 14,
+  "liam_heal_hp": 10,
   "brock_heal_hp": 9,
-  "trainer_heal_below": 0.45,
+  "trainer_heal_below": 0.3,
   "battle_potion_below": 0.3,
   "wild_fight_above": 0.5,
-  "center_below": 0.6,
+  "center_below": 1,
   "gym_trainers_if_level_le": 0,
-  "field_heal_below": 0.5,
+  "field_heal_below": 0.3,
   "grind_if_level_le": 18,
-  "grind_s": 60
+  "grind_s": 60,
+  "misty_potion_below": 0.5,
+  "staryu_kick_from_level": 99
  },
  "sections": [
   {
@@ -1327,7 +1329,7 @@
           "all": [
            {
             "hp_frac_le": {
-             "param": "battle_potion_below"
+             "param": "misty_potion_below"
             }
            },
            {
@@ -1344,10 +1346,19 @@
          "note": "in-battle heal"
         },
         {
+         "when": {
+          "level_ge": {
+           "param": "staryu_kick_from_level"
+          }
+         },
+         "then": {
+          "move": "MOVE_MEGA_KICK"
+         }
+        },
+        {
          "then": {
           "move": "MOVE_WATER_GUN"
-         },
-         "note": "Mega Kick PP saved for Starmie"
+         }
         }
        ]
       },
@@ -1359,7 +1370,7 @@
           "all": [
            {
             "hp_frac_le": {
-             "param": "battle_potion_below"
+             "param": "misty_potion_below"
             }
            },
            {

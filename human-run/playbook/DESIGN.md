@@ -174,7 +174,57 @@ Half honest: the post-Misty part is the old full-knowledge model.
   version): s1 beat Misty at 32:13 (section end; split 31:49); s2 and s3 soft-locked at Miguel (the
   disabled-move bug, fixed). Brock at 13:28 in s1 (Main97's LG PB 14:23).
 - **Phase 4 (2026-11-27)**: the simulator executor and `calib.json` v1 (from p2-s1).
-- **Phase 5 (2026-11-27)**: `pbsim --opt` (coordinate descent with common random numbers).
+- **Phase 5 (2026-11-27)**: `pbsim --opt` (coordinate descent with common random numbers), one pass over
+  15 parameters on objective (b) (wall seconds per Misty beaten under the 35:00 reset), then hand probes
+  of the Misty rules and the grind. Result: `p1-misty-opt1` (below).
+
+## Results (2026-11-27, playbook `p1-misty-opt1`, `calib.json` v1)
+
+Reproduce: `frlg-human pbsim --n 10000 --seed 21 [--set misty_reset_s=3000] --rung WR+20m`.
+
+**(b) power-on to Misty** (simulator, 10 000 attempts; times are the run timer at the end of the Misty
+section, after the TM03 text):
+
+| | playbook (sim) | played tier 1 (`pbook-*`) | Main97 |
+| --- | --- | --- | --- |
+| P(death before Misty) | 64.0 % (Brock 6.0, Liam 2.9, Sammy 3.1, Misty 49.7 of all attempts) | 0 of 5 independent seeds (3 controller soft-locks, now 2 fixed) | Brock-split survival 75 % on a good day, 17 % on a bad one; Misty deaths common (STRATEGY 2, 7) |
+| P(reset at Misty, > 35:00) | 19.1 % | 1 of 5 (41:37, an older playbook's grind) | |
+| Misty beaten | 16.8 % of attempts | 4 of 5 seeds (30:02, 32:13, 32:13, 41:37) | |
+| time at Misty, all survivors (no reset) | p10 32:11, p50 35:09, p90 37:10 | 30:02 (s4), 32:13 (s1, s2) | 27:43 (LG PB), 28:01 (WR) |
+| Brock section end | p50 13:56 (p10 13:20) | 13:28 (s1), 13:08 (s2), 13:25 (s3), 13:56 (s4) | 14:23 (LG PB), 14:40 (WR) |
+| wall time per Misty beaten (starter resets included) | 13 664 s = 3.8 h | | |
+
+**(a) the playbook to Misty, then the old model** (plan 2013, its WR+20m reset table): **EHT 1138 h**
+at the playbook's 35:00 Misty reset (1304 h with no Misty reset, 1571 h at 33:00). The old model alone
+was 509-519 h at WR+20m (plans 1965 / 2012). Only about 7 expected successes per 10 000 paired attempts:
+the old model's post-Misty part finishes 81 of 1 422 trajectories, so this number is noisy and mostly
+the old model's.
+
+**Reading.**
+- The route is fast to Brock (13:20-13:56 against Main97's 14:23) and slow after it: Brock to Misty
+  takes the playbook 19-21 min against his 13:20. The time goes to Route 3's three bug catchers and Mt.
+  Moon's three fights (about 6 min of menus), the Spearow hunt and the exp grind on Route 4 (Bite at
+  Lv 19 before Misty), and the Center stop. His route reaches Misty without a grind.
+- **The simulator is too deadly against the played runs**: P(survive to Misty) 36 % in the simulator,
+  4 of 4 played seeds that reached Misty beat her (P = 1.7 % if the simulator were right). Most of the gap
+  is Misty herself (58 % of the simulated arrivals die; every played Misty fight was won, with Bite and
+  4-7 Potions). Not resolved: the next check is to replay the four played Misty fights' starting states
+  in `battle::fight_policy` and compare the death rate per state.
+- Simulated pace is about 3 min slower than played at Misty (the simulator grinds 60 s of walking on
+  Route 4 at Lv 18; the played s4 was Lv 19 and skipped it). Section ends before Mt. Moon agree within
+  about 30 s.
+
+## Open (next steps)
+
+1. The simulator's death rates (above): per-fight replays of played states; then refit.
+2. A faster Brock-to-Misty line: skip Route 3 trainers where the sight lines allow (`forced-audit.md`),
+   Main97's Mt. Moon choice, no Center stop when HP and PP allow, Bite without a grind (more exp earlier).
+3. The Spearow catch on Route 3 (35 %) instead of the Route 4 hunt.
+4. Tier-1 gaps: `TurnObs` who-moved-first, crits and misses are not read from RAM; the Magikarp
+   salesman's yes/no soft-lock (`pbook-p4-s5`, old controller code); mGBA's TID differs from his.
+5. Optimiser: two passes, more attempts per candidate (objective noise is about 10 %), the reset rules
+   on objective (a) once the post-Misty model is better than the old one.
+
 
 ## Damage facts (`playbook/facts.rs`)
 

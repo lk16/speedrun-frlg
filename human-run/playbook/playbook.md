@@ -1,4 +1,4 @@
-# Playbook p1-misty: Squirtle (LeafGreen)
+# Playbook p1-misty-opt1: Squirtle (LeafGreen)
 
 Generated from `playbook.json` by `frlg-human playbook-render`; do not edit by hand. Damage facts: min roll, no crit, every accepted starter at the stated level with no EVs; a condition every accepted starter meets is left out. Stats are as the summary screen shows them.
 
@@ -57,7 +57,7 @@ Trainers, in order:
   - Weedle Lv 6 [outspeeds if Spe >= 12]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (4 hits)
   - Caterpie Lv 6 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (5 hits)
 - **Bug Catcher Sammy** (Weedle Lv 9); facts at Lv 7
-  - before: if HP <= 11: Potion
+  - before: if HP <= 14: Potion
   - Weedle Lv 9 [slower]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (6 hits)
 
 
@@ -68,7 +68,7 @@ No Center, no heal in the gym (Main97). Torrent at Brock: a poisoned carry walks
 Trainers, in order:
 
 - **Camper Liam** (Geodude Lv 10, Sandshrew Lv 11); facts at Lv 11
-  - before: if HP <= 14: Potion
+  - before: if HP <= 10: Potion
   - Geodude Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (OHKO)
   - Sandshrew Lv 11 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (3 hits)
 - **Leader Brock** (Geodude Lv 12, Onix Lv 14); facts at Lv 12
@@ -79,7 +79,7 @@ Trainers, in order:
     - else: Bubble (2 hits)
   - Onix Lv 14 [slower]:
     - if HP <= 30 % and 1+ Potion: Potion (in-battle heal)
-    - if its first turn and HP <= 11: Withdraw (Rock Tomb range)
+    - if its first turn and HP <= 0: Withdraw (Rock Tomb range)
     - if in Torrent (HP <= 1/3): Water Gun (OHKO in Torrent)
     - else: Bubble (2 hits)
 
@@ -101,24 +101,24 @@ Encounters, by rate:
 Trainers, in order:
 
 - **Bug Catcher Colton** (Caterpie Lv 10, Weedle Lv 10, Caterpie Lv 10); facts at Lv 13
-  - before: if HP <= 45 %: Potion
+  - before: if HP <= 30 %: Potion
   - Caterpie Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
   - Weedle Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
   - Caterpie Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
 - **Bug Catcher Greg** (Weedle Lv 9, Kakuna Lv 9, Caterpie Lv 9, Metapod Lv 9); facts at Lv 14
-  - before: if HP <= 45 %: Potion
+  - before: if HP <= 30 %: Potion
   - Weedle Lv 9 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
   - Kakuna Lv 9 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
   - Caterpie Lv 9 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (OHKO)
   - Metapod Lv 9 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
 - **Bug Catcher James** (Caterpie Lv 11, Metapod Lv 11); facts at Lv 15
-  - before: if HP <= 45 %: Potion
+  - before: if HP <= 30 %: Potion
   - Caterpie Lv 11 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
   - Metapod Lv 11 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
 
-Route choice `mt-moon-center`: take it if (HP <= 60 % or Water Gun PP <= 10 or poison) (the Route 4 Center at Mt. Moon's entrance: HP, PP, status).
+Route choice `mt-moon-center`: take it if (HP <= 100 % or Water Gun PP <= 10 or poison) (the Route 4 Center at Mt. Moon's entrance: HP, PP, status).
 
-At the end: if poison: Antidote; if HP <= 50 %: Potion.
+At the end: if poison: Antidote; if HP <= 30 %: Potion.
 
 
 ## 6. Mt. Moon (to `miguel`)
@@ -143,21 +143,21 @@ Encounters, by rate:
 Trainers, in order:
 
 - **Bug Catcher Robby** (Caterpie Lv 10, Metapod Lv 10, Caterpie Lv 10); facts at Lv 15
-  - before: if HP <= 45 %: Potion
+  - before: if HP <= 30 %: Potion
   - Caterpie Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
   - Metapod Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
   - Caterpie Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
 - **Team Rocket Grunt** (Rattata Lv 13, Zubat Lv 13); facts at Lv 16
-  - before: if HP <= 45 %: Potion
+  - before: if HP <= 30 %: Potion
   - Rattata Lv 13 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
   - Zubat Lv 13 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
 - **Super Nerd Miguel** (Grimer Lv 12, Voltorb Lv 12, Koffing Lv 12); facts at Lv 17
-  - before: if HP <= 45 %: Potion
+  - before: if HP <= 30 %: Potion
   - Grimer Lv 12 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (3 hits)
   - Voltorb Lv 12: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
   - Koffing Lv 12 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
 
-At the end: if poison: Antidote; if HP <= 50 %: Potion.
+At the end: if poison: Antidote; if HP <= 30 %: Potion.
 
 
 ## 7. Route 4, Mega Kick, Cerulean, Misty (to `misty`)
@@ -170,30 +170,31 @@ Encounters, by rate:
   - Sandshrew 25 %, Lv 6-12: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
   - Mankey 5 %, Lv 10-12: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
 
-Hunt if HP >= 50 % (after `mega-kick`): walk the Route4 grass for Spearow until caught, at most 60 s (35 % of Route 4 encounters).
+Hunt if HP >= 50 % (after `mega-kick`): walk the Route4 grass for Spearow until caught, at most 30 s (35 % of Route 4 encounters).
 
 Grind if Lv <= 18 and HP >= 50 % (after `mega-kick`): walk the Route4 grass for 60 s, encounters as above (exp for Bite (Lv 19)).
 
 Trainers, in order:
 
 - **Swimmer Male Luis** (Horsea Lv 16, Shellder Lv 16), optional: fight if Lv <= 0; facts at Lv 18 (exp for Bite (Lv 19))
-  - before: if HP <= 45 %: Potion
+  - before: if HP <= 30 %: Potion
   - Horsea Lv 16 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Tackle (6 hits; 5 hits if Atk >= 30, 95 % acc)
   - Shellder Lv 16 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Tackle (7 hits; 6 hits if Atk >= 33, 95 % acc)
 - **Picnicker Diana** (Goldeen Lv 19), optional: fight if Lv <= 0; facts at Lv 18 (exp for Bite (Lv 19))
-  - before: if HP <= 45 %: Potion
+  - before: if HP <= 30 %: Potion
   - Goldeen Lv 19 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Mega Kick (3 hits; 2 hits if Atk >= 32, 75 % acc)
 - **Leader Misty** (Staryu Lv 18, Starmie Lv 21); facts at Lv 19
   - before: if HP <= 50 %: Potion
   - Staryu Lv 18 [slower]:
-    - if HP <= 30 % and 1+ Potion: Potion (in-battle heal)
-    - else: Water Gun (6 hits) (Mega Kick PP saved for Starmie)
+    - if HP <= 50 % and 1+ Potion: Potion (in-battle heal)
+    - if Lv >= 99: Mega Kick (2 hits, 75 % acc)
+    - else: Water Gun (6 hits)
   - Starmie Lv 21 [slower]:
-    - if HP <= 30 % and 1+ Potion: Potion (in-battle heal)
+    - if HP <= 50 % and 1+ Potion: Potion (in-battle heal)
     - if Lv >= 19: Bite (3 hits)
     - else: Mega Kick (4 hits, 75 % acc)
 
-Reset if timer >= 32:30: Misty too slow.
+Reset if timer >= 35:00: Misty too slow.
 
 
 ## Parameters
@@ -205,21 +206,23 @@ Reset if timer >= 32:30: Misty too slow.
 - `brock_steer_hp` = 11
 - `bug_balls` = 2
 - `bug_throw_below` = 0.6
-- `center_below` = 0.6
-- `field_heal_below` = 0.5
+- `center_below` = 1
+- `field_heal_below` = 0.3
 - `fight_until_level` = 20
 - `grind_if_level_le` = 18
 - `grind_s` = 60
 - `gym_trainers_if_level_le` = 0
-- `liam_heal_hp` = 14
+- `liam_heal_hp` = 10
 - `misty_heal_below` = 0.5
-- `misty_reset_s` = 1950
-- `onix_withdraw_hp` = 11
+- `misty_potion_below` = 0.5
+- `misty_reset_s` = 2100
+- `onix_withdraw_hp` = 0
 - `rick_if_level_le` = 0
-- `sammy_heal_hp` = 11
+- `sammy_heal_hp` = 14
 - `spearow_balls` = 3
-- `spearow_hunt_s` = 60
+- `spearow_hunt_s` = 30
 - `spearow_throw_below` = 0.5
+- `staryu_kick_from_level` = 99
 - `title_hit` = 0.5
-- `trainer_heal_below` = 0.45
+- `trainer_heal_below` = 0.3
 - `wild_fight_above` = 0.5
