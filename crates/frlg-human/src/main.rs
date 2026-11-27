@@ -62,7 +62,10 @@ fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let seed: u64 = arg(&args, "--seed", 1);
     match args.first().map(String::as_str) {
-        Some(c @ ("play" | "play-verify" | "play-inspect" | "play-battles" | "play-walk")) => {
+        Some(
+            c @ ("play" | "play-verify" | "play-inspect" | "play-battles" | "play-walk"
+            | "play-text-check"),
+        ) => {
             frlg_human::play::cli::main(c, &args, dex());
         }
         Some("ladder") => {

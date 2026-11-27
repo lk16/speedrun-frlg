@@ -46,6 +46,7 @@ pub fn usage() -> &'static str {
      \x20 play-verify --plan <plan.md> <dir>    replay <dir>/run.ilog from boot, check checkpoint RAM hashes\n\
      \x20 play-battles --plan <plan.md> <dir>   replay <dir>/run.ilog, one line per battle (trainer, exp)\n\
      \x20 play-inspect --plan <plan.md> <state> print map, position, party, bag of a savestate\n\
+     \x20 play-text-check <dir>...            check each turn's RAM facts (crit, miss, order) against its battle text\n\
      \x20 play-walk --plan <plan.md> [cases.json] [--case name] [--seed S] [--seeds n]\n\
      \x20                                      walker regression set (R1): bumps, waits, trainer fights"
 }
@@ -201,6 +202,7 @@ pub fn main(cmd: &str, args: &[String], dex: &'static Dex) {
             }
         }
         "play-walk" => super::walk_check::main(args, &plan, &rom, &sym),
+        "play-text-check" => super::battle_turn::main(args),
         "play-inspect" => {
             let state = args
                 .iter()

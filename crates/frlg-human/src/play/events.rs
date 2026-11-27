@@ -75,6 +75,17 @@ impl EventLog {
         });
     }
 
+    /// [`EventLog::push`] without the stderr line (high-volume events: the battle text).
+    pub fn push_quiet(&mut self, frame: u64, kind: &str, text: impl Into<String>, nums: Value) {
+        self.events.push(Event {
+            frame,
+            t: self.timer(frame),
+            kind: kind.to_string(),
+            text: text.into(),
+            nums,
+        });
+    }
+
     /// Drop every event after `frame` (a rollback discards the dead branch).
     pub fn truncate(&mut self, frame: u64) {
         self.events.retain(|e| e.frame <= frame);

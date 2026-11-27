@@ -12,6 +12,7 @@ pub mod battle;
 pub mod battle_audit;
 pub mod battle_ram;
 pub mod battle_test;
+pub mod battle_turn;
 pub mod cli;
 pub mod dex;
 pub mod dex_test;

@@ -5,7 +5,7 @@
 //! - our party: exact HP, PP, status, stats, level (the HP box and the summary screen);
 //! - the foe's species, level and status (the name box) and its HP bar as a colour plus an eyeballed
 //!   fraction in 10 % steps ([`BattleObs::foe_bar`]);
-//! - who moved first, the foe's move name, crits, misses (battle text);
+//! - who moved first, the foe's move name, crits, misses, super / not very effective (battle text);
 //! - bag counts, money, the Pokédex owned flags;
 //! - the run timer; the starter's IVs and nature (known from the reset); the trainer ID.
 //!
@@ -73,16 +73,43 @@ pub struct MonObs {
     pub moves: Vec<(String, u32)>,
 }
 
-/// What the last turn showed.
+/// What the last turn showed (the battle text). Tier 1 reads the flags from battle RAM while the turn
+/// plays (`play/battle_turn.rs`), the simulator from its own battle engine (`battle::TurnFacts`).
 #[derive(Clone, Debug, Default)]
 pub struct TurnObs {
+    /// Our move came before the foe's ("SQUIRTLE used ..." first; the foe's move after it or not at
+    /// all). False after an item, a switch or a run.
     pub moved_first: bool,
     pub my_move: Option<String>,
     pub foe_move: Option<String>,
+    /// "A critical hit!" after our move / after the foe's.
     pub crit_dealt: bool,
     pub crit_taken: bool,
+    /// "<mon>'s attack missed!" for our move / the foe's.
     pub missed: bool,
     pub foe_missed: bool,
+    /// "It's super effective!" / "It's not very effective…" after our move.
+    pub super_effective: bool,
+    pub not_very_effective: bool,
+    /// The same after the foe's move.
+    pub foe_super_effective: bool,
+    pub foe_not_very_effective: bool,
+}
+
+impl TurnObs {
+    /// The crit, miss, effectiveness and order lines of a turn (side 0 = us, 1 = the foe).
+    pub fn with_facts(mut self, f: &crate::battle::TurnFacts) -> Self {
+        self.moved_first = f.moved_first();
+        self.crit_dealt = f.crit[0];
+        self.crit_taken = f.crit[1];
+        self.missed = f.missed[0];
+        self.foe_missed = f.missed[1];
+        self.super_effective = f.super_eff[0];
+        self.not_very_effective = f.not_very[0];
+        self.foe_super_effective = f.super_eff[1];
+        self.foe_not_very_effective = f.not_very[1];
+        self
+    }
 }
 
 #[derive(Clone, Debug, Default)]

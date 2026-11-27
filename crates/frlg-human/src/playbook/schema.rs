@@ -300,13 +300,20 @@ pub enum Cond {
     FoeTurnGe(u32),
     /// The foe used this move last turn (the battle text says so).
     FoeUsed(String),
-    /// Last turn: we moved first.
+    /// Last turn: we moved first (our move came before the foe's, or the foe did not move).
     MovedFirst,
+    /// Last turn's battle text: "A critical hit!" after the foe's move / after ours.
     CritTaken,
     CritDealt,
-    /// Our last move missed / the foe's did.
+    /// Last turn: our move missed / the foe's did ("<mon>'s attack missed!").
     Missed,
     FoeMissed,
+    /// Last turn: "It's super effective!" / "It's not very effective…" after our move.
+    SuperEffective,
+    NotVeryEffective,
+    /// The same after the foe's move.
+    FoeSuperEffective,
+    FoeNotVeryEffective,
     /// Bag count of an item.
     HaveGe {
         item: String,

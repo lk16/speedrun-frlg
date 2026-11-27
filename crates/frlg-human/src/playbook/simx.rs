@@ -367,6 +367,7 @@ impl St<'_> {
         bag: &[(String, u32)],
         balls: u32,
         t0: f64,
+        last_turn: &crate::battle::TurnFacts,
     ) -> Obs {
         let mut o = self.field_obs();
         o.party = vec![self.me_obs(me)];
@@ -381,9 +382,12 @@ impl St<'_> {
             foe_turns,
             turn: turn.saturating_sub(1),
             active: 0,
-            last: (foe_turns > 0).then(|| TurnObs {
-                foe_move: foe.last_move.map(|m| self.dex.moves[m].name.clone()),
-                ..Default::default()
+            last: (foe_turns > 0).then(|| {
+                TurnObs {
+                    foe_move: foe.last_move.map(|m| self.dex.moves[m].name.clone()),
+                    ..Default::default()
+                }
+                .with_facts(last_turn)
             }),
             balls_thrown: balls,
         });
@@ -513,6 +517,7 @@ fn play_fight(
                 &bag,
                 mem.balls,
                 t0,
+                &v.last_turn,
             );
             let a = match (trainer, enc) {
                 (Some(t), _) => st_ro.e.trainer_action(sec, t, &o, mem),
