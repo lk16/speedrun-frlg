@@ -1,0 +1,615 @@
+{
+ "name": "p1-misty",
+ "version": "LG",
+ "starter": "SPECIES_SQUIRTLE",
+ "notes": [
+  "Scope: power-on to Misty. After Misty the old model (`plans/2013-death-resets.md`) still runs the attempt.",
+  "Route: Main97's current LeafGreen route (`video-analysis/STRATEGY.md` 3.3-4) on the controller's walking line (`walk_grass_cost` 400). A death resets the attempt."
+ ],
+ "setup": {
+  "options": {
+   "text": "Fast",
+   "scene": "Off",
+   "style": "Set",
+   "button_mode": "L=A",
+   "sound": "Stereo"
+  },
+  "title_press_s": 13.68,
+  "wild_seed": 51591,
+  "starter": {
+   "natures": [
+    "Rash",
+    "Mild"
+   ],
+   "min_iv": [
+    15,
+    0,
+    0,
+    25,
+    29,
+    15
+   ],
+   "source": "starter-manip model of plan 2013 until the TID check lands"
+  },
+  "notes": [
+   "Wild seed 51591 means 1 encounter to Sammy, on the third Route 1 crossing (`video-analysis/main97-target-frame.md`). The simulator and the controller write it directly: mGBA reads the title timer 62 cycles off (assumption, DESIGN.md 1).",
+   "Read the trainer ID on the trainer card in the bedroom; it picks the starter target (TID check, pending)."
+  ]
+ },
+ "params": {
+  "fight_until_level": 16,
+  "bug_balls": 2,
+  "bug_throw_below": 0.6,
+  "spearow_balls": 3,
+  "spearow_throw_below": 0.5,
+  "spearow_hunt_s": 60,
+  "brock_steer_hp": 11,
+  "onix_withdraw_hp": 11,
+  "brock_reset_s": 1000,
+  "misty_heal_below": 0.5,
+  "misty_reset_s": 1900,
+  "misty_potion_hp": 12
+ },
+ "sections": [
+  {
+   "id": "lab",
+   "title": "Starter and Rival 1",
+   "until": "rival-lab",
+   "trainers": [
+    {
+     "trainer": "TRAINER_RIVAL_OAKS_LAB_BULBASAUR",
+     "level": 5,
+     "mons": [
+      {
+       "species": "SPECIES_BULBASAUR",
+       "rules": [
+        {
+         "then": {
+          "move": "MOVE_TACKLE"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "route1",
+   "title": "Route 1, the parcel, back north",
+   "until": "tutorial",
+   "sites": [
+    "MAP_ROUTE1"
+   ],
+   "notes": [
+    "Expect 1 encounter, on the third crossing (seed 51591)."
+   ],
+   "encounters": [
+    {
+     "species": "*",
+     "act": {
+      "fight": {
+       "rules": [
+        {
+         "then": {
+          "move": "MOVE_BUBBLE"
+         }
+        }
+       ]
+      }
+     },
+     "note": "exp"
+    }
+   ]
+  },
+  {
+   "id": "forest",
+   "title": "Route 2 and Viridian Forest",
+   "until": "forest-north",
+   "sites": [
+    "MAP_ROUTE2",
+    "MAP_VIRIDIAN_FOREST"
+   ],
+   "notes": [
+    "Sammy rule (Main97): poisoned by Sammy means no bug catches; otherwise catch both bugs on the way."
+   ],
+   "encounters": [
+    {
+     "species": "SPECIES_CATERPIE",
+     "when": {
+      "not": {
+       "status": "poison"
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": {
+        "param": "bug_balls"
+       },
+       "weaken": "MOVE_BUBBLE",
+       "throw_below": {
+        "param": "bug_throw_below"
+       }
+      }
+     }
+    },
+    {
+     "species": "SPECIES_WEEDLE",
+     "when": {
+      "not": {
+       "status": "poison"
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": {
+        "param": "bug_balls"
+       },
+       "weaken": "MOVE_BUBBLE",
+       "throw_below": {
+        "param": "bug_throw_below"
+       }
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PIKACHU",
+     "act": "run",
+     "note": "caught later (Power Plant)"
+    },
+    {
+     "species": "*",
+     "when": {
+      "level_le": {
+       "param": "fight_until_level"
+      }
+     },
+     "act": {
+      "fight": {
+       "rules": [
+        {
+         "then": {
+          "move": "MOVE_BUBBLE"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "species": "*",
+     "act": "run"
+    }
+   ],
+   "trainers": [
+    {
+     "trainer": "TRAINER_BUG_CATCHER_SAMMY",
+     "level": 7,
+     "mons": [
+      {
+       "species": "SPECIES_WEEDLE",
+       "rules": [
+        {
+         "then": {
+          "move": "MOVE_BUBBLE"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pewter",
+   "title": "Pewter Gym: Liam and Brock",
+   "until": "brock",
+   "notes": [
+    "No Center, no heal in the gym (Main97). Torrent at Brock: a poisoned carry walks down before the fight."
+   ],
+   "trainers": [
+    {
+     "trainer": "TRAINER_CAMPER_LIAM",
+     "level": 11,
+     "mons": [
+      {
+       "species": "SPECIES_GEODUDE",
+       "rules": [
+        {
+         "then": {
+          "move": "MOVE_BUBBLE"
+         }
+        }
+       ]
+      },
+      {
+       "species": "SPECIES_SANDSHREW",
+       "rules": [
+        {
+         "then": {
+          "move": "MOVE_BUBBLE"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "trainer": "TRAINER_LEADER_BROCK",
+     "level": 12,
+     "tree": true,
+     "mons": [
+      {
+       "species": "SPECIES_GEODUDE",
+       "rules": [
+        {
+         "when": "torrent",
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_BUBBLE"
+         }
+        }
+       ]
+      },
+      {
+       "species": "SPECIES_ONIX",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "not": {
+             "foe_turn_ge": 1
+            }
+           },
+           {
+            "hp_le": {
+             "param": "onix_withdraw_hp"
+            }
+           }
+          ]
+         },
+         "then": {
+          "move": "MOVE_WITHDRAW"
+         },
+         "note": "Rock Tomb range"
+        },
+        {
+         "when": "torrent",
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_BUBBLE"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "resets": [
+    {
+     "when": {
+      "timer_ge": {
+       "param": "brock_reset_s"
+      }
+     },
+     "reason": "Brock too slow"
+    }
+   ]
+  },
+  {
+   "id": "route3",
+   "title": "Pewter Mart, Route 3 to the Mt. Moon Center",
+   "until": "mt-moon-pc",
+   "sites": [
+    "MAP_ROUTE3"
+   ],
+   "encounters": [
+    {
+     "species": "SPECIES_SPEAROW",
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": {
+        "param": "spearow_balls"
+       },
+       "weaken": "MOVE_TACKLE",
+       "throw_below": {
+        "param": "spearow_throw_below"
+       }
+      }
+     },
+     "note": "the Farfetch'd trade"
+    },
+    {
+     "species": "SPECIES_JIGGLYPUFF",
+     "act": "run"
+    },
+    {
+     "species": "*",
+     "when": {
+      "level_le": {
+       "param": "fight_until_level"
+      }
+     },
+     "act": {
+      "fight": {
+       "rules": [
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "species": "*",
+     "act": "run"
+    }
+   ],
+   "trainers": [
+    {
+     "trainer": "TRAINER_BUG_CATCHER_COLTON",
+     "level": 13,
+     "mons": [
+      {
+       "species": "*",
+       "rules": [
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "trainer": "TRAINER_BUG_CATCHER_GREG",
+     "level": 14,
+     "mons": [
+      {
+       "species": "*",
+       "rules": [
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "trainer": "TRAINER_BUG_CATCHER_JAMES",
+     "level": 15,
+     "mons": [
+      {
+       "species": "*",
+       "rules": [
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mtmoon",
+   "title": "Mt. Moon",
+   "until": "miguel",
+   "sites": [
+    "MAP_MT_MOON_1F",
+    "MAP_MT_MOON_B1F",
+    "MAP_MT_MOON_B2F"
+   ],
+   "notes": [
+    "Repel on (the controller's `repel_on`)."
+   ],
+   "encounters": [
+    {
+     "species": "*",
+     "act": "run"
+    }
+   ],
+   "trainers": [
+    {
+     "trainer": "TRAINER_BUG_CATCHER_ROBBY",
+     "level": 15,
+     "mons": [
+      {
+       "species": "*",
+       "rules": [
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "trainer": "TRAINER_TEAM_ROCKET_GRUNT",
+     "level": 16,
+     "mons": [
+      {
+       "species": "*",
+       "rules": [
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "trainer": "TRAINER_SUPER_NERD_MIGUEL",
+     "level": 17,
+     "mons": [
+      {
+       "species": "*",
+       "rules": [
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cerulean",
+   "title": "Route 4, Mega Kick, Cerulean, Misty",
+   "until": "misty",
+   "sites": [
+    "MAP_ROUTE4"
+   ],
+   "encounters": [
+    {
+     "species": "SPECIES_SPEAROW",
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": {
+        "param": "spearow_balls"
+       },
+       "weaken": "MOVE_TACKLE",
+       "throw_below": {
+        "param": "spearow_throw_below"
+       }
+      }
+     }
+    },
+    {
+     "species": "*",
+     "act": "run"
+    }
+   ],
+   "hunts": [
+    {
+     "site": "MAP_ROUTE4",
+     "species": [
+      "SPECIES_SPEAROW"
+     ],
+     "max_s": {
+      "param": "spearow_hunt_s"
+     },
+     "note": "35 % of Route 4 encounters"
+    }
+   ],
+   "trainers": [
+    {
+     "trainer": "TRAINER_LEADER_MISTY",
+     "level": 20,
+     "tree": true,
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "misty_heal_below"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
+      }
+     ],
+     "mons": [
+      {
+       "species": "SPECIES_STARYU",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_le": {
+             "param": "misty_potion_hp"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_MEGA_KICK"
+         }
+        }
+       ]
+      },
+      {
+       "species": "SPECIES_STARMIE",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_le": {
+             "param": "misty_potion_hp"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_BITE"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "resets": [
+    {
+     "when": {
+      "timer_ge": {
+       "param": "misty_reset_s"
+      }
+     },
+     "reason": "Misty too slow"
+    }
+   ]
+  }
+ ]
+}

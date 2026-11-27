@@ -152,6 +152,9 @@ pub struct TrainerPlan {
     /// Render the rules as a decision tree (hard fights) rather than one line per foe.
     #[serde(default)]
     pub tree: bool,
+    /// The damage facts assume Torrent (the plan enters this fight at <= 1/3 HP).
+    #[serde(default)]
+    pub torrent: bool,
     /// Field rules right before the fight (heals that set the entry HP).
     #[serde(default)]
     pub pre: Vec<Rule>,
@@ -285,8 +288,8 @@ pub enum Cond {
     /// The run timer, seconds since New Game.
     TimerGe(Num),
     TimerLe(Num),
-    LevelGe(u32),
-    LevelLe(u32),
+    LevelGe(Num),
+    LevelLe(Num),
     /// The active mon's stat (summary screen): `atk`, `def`, `spe`, `spa`, `spd`.
     StatGe {
         stat: String,

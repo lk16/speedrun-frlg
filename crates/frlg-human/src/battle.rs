@@ -311,7 +311,7 @@ pub fn effect_from(e: &str) -> Effect {
 
 /// Is the move's type physical (`IS_TYPE_PHYSICAL`, `decompiled/include/battle.h:475`:
 /// types below `TYPE_MYSTERY` = 9).
-fn is_physical(t: u8) -> bool {
+pub fn is_physical(t: u8) -> bool {
     t < 9
 }
 

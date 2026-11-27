@@ -100,8 +100,8 @@ impl<'a> Engine<'a> {
             Cond::Owned(s) => o.owns(s),
             Cond::TimerGe(n) => o.timer_s >= self.num(n),
             Cond::TimerLe(n) => o.timer_s <= self.num(n),
-            Cond::LevelGe(l) => me.is_some_and(|m| m.level >= *l),
-            Cond::LevelLe(l) => me.is_some_and(|m| m.level <= *l),
+            Cond::LevelGe(l) => me.is_some_and(|m| m.level as f64 >= self.num(l)),
+            Cond::LevelLe(l) => me.is_some_and(|m| m.level as f64 <= self.num(l)),
             Cond::StatGe { stat, v } => {
                 let i = STATS
                     .iter()
@@ -251,10 +251,32 @@ impl<'a> Engine<'a> {
             .find(|h| self.cond(&h.when, o) && h.species.iter().any(|s| !o.owns(s)))
     }
 
-    fn power(&self, mv: &str) -> u32 {
-        self.dex
-            .move_index(mv)
-            .map_or(0, |&i| self.dex.moves[i].power)
+    /// A move's base power with STAB and the type chart against the foe on the field (static data
+    /// a human knows: the foe's species is on screen), x10 to keep it an integer.
+    fn power(&self, mv: &str, o: &Obs) -> u32 {
+        let Some(&i) = self.dex.move_index(mv) else {
+            return 0;
+        };
+        let m = &self.dex.moves[i];
+        let mut p = m.power as f64;
+        if let Some(me) = o.me() {
+            if self.dex.has_species(&me.species) {
+                let t = self.dex.species[self.dex.id(&me.species)].types;
+                if t.0 == m.mtype || t.1 == m.mtype {
+                    p *= 1.5;
+                }
+            }
+        }
+        if let Some(b) = o
+            .battle
+            .as_ref()
+            .filter(|b| self.dex.has_species(&b.foe_species))
+        {
+            p *= self
+                .dex
+                .eff(m.mtype, self.dex.species[self.dex.id(&b.foe_species)].types);
+        }
+        (p * 10.0) as u32
     }
 
     /// Make an action executable with what the human sees: a move must be known and have PP, an item
@@ -276,7 +298,7 @@ impl<'a> Engine<'a> {
                 me.moves
                     .iter()
                     .filter(|(_, pp)| *pp > 0)
-                    .max_by_key(|(m, _)| self.power(m))
+                    .max_by_key(|(m, _)| self.power(m, o))
                     .map(|(m, _)| Act::Move(m.clone()))
                     .unwrap_or(Act::Run)
             }

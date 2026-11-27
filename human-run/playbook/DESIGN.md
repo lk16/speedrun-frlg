@@ -100,3 +100,22 @@ a rule that needs it names the move and species directly.
 
 - **Phase 1 (2026-11-27)**: schema, observation struct, engine, unit tests
   (`cargo test -p frlg-human playbook`).
+- **Phase 2 (2026-11-27)**: `playbook/render.rs` (the md), `playbook/facts.rs` (damage facts),
+  `playbook::validate` (every species / move / item / trainer / map / param name is checked against
+  the dex), `frlg-human playbook-render`, the staleness test `render::tests::md_is_current`, and the
+  first playbook `p1-misty`, distilled from the old plan 2013 (route skeleton, starter target,
+  `fight_until_level`) and Main97's route (`STRATEGY.md` 4: Sammy rule, Torrent Brock, Mega Kick).
+
+## Damage facts (`playbook/facts.rs`)
+
+- The population is every accepted starter: the setup's natures times every IV of the stat in question
+  from its minimum to 31, at the trainer plan's `level`, no EVs, the badges of earlier sections
+  (Boulder: Atk x1.1).
+- A fact is the number of hits that *always* knocks the foe out: min roll (85 %), no crit. "2 hits;
+  OHKO if SpA >= 27" means the OHKO is guaranteed from that displayed stat. The threshold is on the
+  displayed stat, so it already includes EVs and stays true later. When every accepted starter
+  gets the same count, the condition is left out.
+- A rule whose condition requires Torrent gets the fact in Torrent (x1.5 Water power at HP <= 1/3).
+- Speed: "outspeeds", "outspeeds if Spe >= n", "slower", or nothing on a possible tie.
+- Not yet: KO probabilities (a 2-hit fact can still OHKO on a high roll), crits, accuracy beyond a
+  note. The facts are for the human; the executors simulate the real fight.
