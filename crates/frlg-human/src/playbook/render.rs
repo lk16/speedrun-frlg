@@ -72,6 +72,7 @@ impl R<'_> {
                 Cond::Status(s) => format!("not {s}"),
                 Cond::Owned(s) => format!("no {} yet", pretty(s)),
                 Cond::FoeTurnGe(1) => "its first turn".into(),
+                Cond::MovedFirst => "it moved first last turn".into(),
                 c => format!("not ({})", self.cond(c)),
             },
             Cond::HpLe(n) => format!("HP <= {}", self.num(n)),
@@ -87,11 +88,15 @@ impl R<'_> {
             Cond::FoeLevelGe(l) => format!("foe Lv >= {l}"),
             Cond::FoeTurnGe(t) => format!("foe out {t}+ turns"),
             Cond::FoeUsed(m) => format!("it used {}", pretty(m)),
-            Cond::MovedFirst => "we moved first".into(),
-            Cond::CritTaken => "took a crit".into(),
-            Cond::CritDealt => "landed a crit".into(),
-            Cond::Missed => "our move missed".into(),
-            Cond::FoeMissed => "its move missed".into(),
+            Cond::MovedFirst => "we moved first last turn".into(),
+            Cond::CritTaken => "after its crit".into(),
+            Cond::CritDealt => "after our crit".into(),
+            Cond::Missed => "after our move missed".into(),
+            Cond::FoeMissed => "after its move missed".into(),
+            Cond::SuperEffective => "after \"super effective\" on our move".into(),
+            Cond::NotVeryEffective => "after \"not very effective\" on our move".into(),
+            Cond::FoeSuperEffective => "after \"super effective\" on its move".into(),
+            Cond::FoeNotVeryEffective => "after \"not very effective\" on its move".into(),
             Cond::HaveGe { item, n } => format!("{n}+ {}", pretty(item)),
             Cond::Owned(s) => format!("{} owned", pretty(s)),
             Cond::TimerGe(n) => format!("timer >= {}", mmss(self.e.num(n))),
@@ -559,6 +564,39 @@ mod tests {
         assert_eq!(pretty("SPECIES_NIDORAN_F"), "Nidoran F");
         assert_eq!(pretty("MOVE_WATER_GUN"), "Water Gun");
         assert_eq!(pretty("TRAINER_LEADER_BROCK"), "Leader Brock");
+    }
+
+    /// The battle-text conditions read as the human would say them.
+    #[test]
+    fn battle_text_conditions_in_human_terms() {
+        let dex = Dex::load();
+        let json = std::fs::read_to_string(root().join(super::super::PLAYBOOK_JSON)).unwrap();
+        let pb = super::super::parse(&json).unwrap();
+        let r = R {
+            e: Engine::new(&pb, &dex),
+            dex: &dex,
+            starter: dex.id(&pb.starter),
+            lg: true,
+        };
+        let c: Cond = serde_json::from_str(
+            r#"{"all": ["moved_first", "crit_taken", {"not": "missed"}, "super_effective"]}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            r.cond(&c),
+            "we moved first last turn and after its crit and not (after our move missed) \
+             and after \"super effective\" on our move"
+        );
+        assert_eq!(
+            r.cond(&Cond::Not(Box::new(Cond::MovedFirst))),
+            "it moved first last turn"
+        );
+        assert_eq!(r.cond(&Cond::CritDealt), "after our crit");
+        assert_eq!(r.cond(&Cond::FoeMissed), "after its move missed");
+        assert_eq!(
+            r.cond(&Cond::FoeNotVeryEffective),
+            "after \"not very effective\" on its move"
+        );
     }
 
     /// The committed `playbook.md` is the rendering of the committed `playbook.json`.

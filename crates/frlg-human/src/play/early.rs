@@ -1752,17 +1752,28 @@ fn magikarp_planned(s: &Session) -> bool {
         })
 }
 
-fn route4_center(s: &mut Session) -> PResult<()> {
+pub(crate) fn route4_center(s: &mut Session) -> PResult<()> {
     let center = "MAP_ROUTE4_POKEMON_CENTER_1F";
     if magikarp_planned(s) && !flag(s, "FLAG_BOUGHT_MAGIKARP") {
         let money = super::ram::Ram::new(&s.obs).money(s.hf.rec.emu());
         if money >= 500 {
+            // Driven by what is on screen, not by a fixed sequence of boxes (2026-11-28,
+            // `pbook-p4-s5`: a fixed "yes/no, YES, yes/no, NO" soft-locked when the purchase had
+            // already happened). `dex::run_npc` answers each yes/no box by whether the Magikarp is
+            // owned: YES to the sale (`scripts.inc:33-44`), NO to the nickname once `givemon` has
+            // set the caught flag (`scripts.inc:49,57`; `ScriptGiveMon`,
+            // `decompiled/src/script_pokemon_util.c:59-67`), the default name on a naming screen;
+            // it returns when the player is free, so the "no refunds" text of a salesman already
+            // paid (`scripts.inc:26,121-124`) ends it too.
             super::legs::talk_to(s, center, 2)?;
-            super::menu::text_until_yesno(s)?;
-            super::menu::answer(s, true)?;
-            super::menu::text_until_yesno(s)?;
-            super::menu::answer(s, false)?;
-            settle(s)?;
+            let karp = s
+                .plan
+                .dex
+                .species
+                .iter()
+                .find(|sp| sp.name == "SPECIES_MAGIKARP")
+                .map_or(0, |sp| sp.dex);
+            super::dex::run_npc(s, karp, None)?;
             let got = flag(s, "FLAG_BOUGHT_MAGIKARP");
             s.event(
                 "decision",

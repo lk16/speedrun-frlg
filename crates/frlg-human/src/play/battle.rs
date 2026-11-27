@@ -787,6 +787,12 @@ struct Ctl<'a, 'b> {
     /// Playbook mode: the human's memory of the battle, and (foe slot, turns it has been out).
     pb_mem: crate::playbook::BattleMem,
     pb_foe: (usize, u32),
+    /// The battle text as it plays (`play/battle_turn.rs`): the turn being watched, the last
+    /// finished turn, and the text lines not yet written to the log (frame, line).
+    turn_ram: super::battle_turn::TurnRam,
+    watch: std::cell::RefCell<sim_battle::TurnFacts>,
+    last_facts: sim_battle::TurnFacts,
+    texts: std::cell::RefCell<(String, Vec<(u64, String)>)>,
 }
 
 impl Ctl<'_, '_> {
@@ -814,6 +820,51 @@ impl Ctl<'_, '_> {
         None
     }
 
+    /// One frame of the battle text: the turn's flags and any new line in the message box.
+    fn watch_frame(&self, e: &mut frlg_emu::Emu) {
+        self.turn_ram.sample(e, &mut self.watch.borrow_mut());
+        let s = self.turn_ram.text(e);
+        let mut t = self.texts.borrow_mut();
+        if !s.is_empty() && s != t.0 {
+            let frame = e.frame() as u64;
+            t.1.push((frame, s.clone()));
+            t.0 = s;
+        }
+    }
+
+    /// Write the battle text seen so far to the log (`battle-text` events, one per line).
+    fn flush_text(&self, log: &mut EventLog) {
+        let lines = std::mem::take(&mut self.texts.borrow_mut().1);
+        for (frame, s) in lines {
+            log.push_quiet(frame, "battle-text", s, json!({"turn": self.turns}));
+        }
+    }
+
+    /// At an action menu: the turn just watched becomes the last turn; its facts are logged
+    /// (`turn-facts`, checked against the `battle-text` lines by `battle_turn::check_log`).
+    fn close_turn(&mut self, f: &mut HumanFeed, log: &mut EventLog) {
+        self.flush_text(log);
+        self.last_facts = std::mem::take(&mut *self.watch.borrow_mut());
+        if self.turns > 0 {
+            let t = &self.last_facts;
+            log.push_quiet(
+                f.frame(),
+                "turn-facts",
+                format!(
+                    "turn {}: moved first {}, crit {:?}, missed {:?}, super {:?}, not very {:?}",
+                    self.turns,
+                    t.moved_first(),
+                    t.crit,
+                    t.missed,
+                    t.super_eff,
+                    t.not_very
+                ),
+                json!({"turn": self.turns, "order": t.order, "crit": t.crit, "missed": t.missed,
+                       "super": t.super_eff, "not_very": t.not_very, "moved_first": t.moved_first()}),
+            );
+        }
+    }
+
     /// Mash through text to the next decision point: A, except B at the nickname prompt.
     fn advance(&self, f: &mut HumanFeed, what: &str) -> Result<Point, RouteError> {
         let ram = self.ram.clone();
@@ -830,6 +881,7 @@ impl Ctl<'_, '_> {
                 }
             },
             |e| {
+                self.watch_frame(e);
                 at = self.point(e);
                 at.is_some()
             },
@@ -851,6 +903,12 @@ pub fn fight(
         budget: 0,
         frames: 0,
     })?;
+    let turn_ram =
+        super::battle_turn::TurnRam::new(obs.symbols()).map_err(|e| RouteError::Timeout {
+            what: format!("battle symbols: {e}"),
+            budget: 0,
+            frames: 0,
+        })?;
     let start = f.fed();
     if !obs.in_battle(f.emu()) {
         f.human_mash_until("the battle to start", keys::A, 6000, |e| obs.in_battle(e))?;
@@ -880,6 +938,10 @@ pub fn fight(
         last_foe: None,
         pb_mem: Default::default(),
         pb_foe: (usize::MAX, 0),
+        turn_ram,
+        watch: Default::default(),
+        last_facts: Default::default(),
+        texts: Default::default(),
     };
     if trainer {
         let id = c.ram.trainer_id(f.emu());
@@ -909,6 +971,7 @@ pub fn fight(
         match point {
             Point::Over => break,
             Point::Action => {
+                c.close_turn(f, log);
                 if !started {
                     started = true;
                     on_start(f, &mut c, log)?;
@@ -920,6 +983,8 @@ pub fn fight(
         }
         point = c.advance(f, "the next battle menu or the end")?;
     }
+    // The last turn's text and facts (the battle ended inside it).
+    c.close_turn(f, log);
     let outcome = obs.battle_outcome(f.emu());
     let end = match outcome {
         B_OUTCOME_WON => BattleEnd::Won,
@@ -1892,8 +1957,9 @@ fn forget_choice(f: &mut HumanFeed, c: &mut Ctl, log: &mut EventLog) -> Result<(
 
 /// The human view of this action menu, from the scene: our battler (HP, PP, status, stats), the foe's
 /// species, level, status and HP bar in pixels, the turns it has been out, and the foe's last move
-/// (`gLastMoves`, shown as "Foe X used Y"). Not read yet: who moved first, crits, misses (no rule of
-/// the playbook may use them in tier 1 until they are; DESIGN.md).
+/// (`gLastMoves`, shown as "Foe X used Y"), and the last turn's battle text: who moved first, crits,
+/// misses, super / not very effective, read from battle RAM while the turn played
+/// (`play/battle_turn.rs`).
 fn pb_obs(f: &mut HumanFeed, c: &mut Ctl, log: &EventLog, sc: &Scene) -> crate::playbook::Obs {
     use crate::playbook::obs::{bar_px, status_name, BattleObs, MonObs, TurnObs};
     let dex = c.dex;
@@ -1942,10 +2008,13 @@ fn pb_obs(f: &mut HumanFeed, c: &mut Ctl, log: &EventLog, sc: &Scene) -> crate::
         c.pb_foe = (sc.foe.slot, 0);
     }
     let foe_last = c.ram.last_move(f.emu(), 1);
-    let last = (c.turns > 1).then(|| TurnObs {
-        foe_move: (foe_last != 0 && foe_last != u16::MAX).then(|| n.mv(foe_last).to_string()),
-        my_move: c.pb_mem.last_move.clone(),
-        ..Default::default()
+    let last = (c.turns > 1).then(|| {
+        TurnObs {
+            foe_move: (foe_last != 0 && foe_last != u16::MAX).then(|| n.mv(foe_last).to_string()),
+            my_move: c.pb_mem.last_move.clone(),
+            ..Default::default()
+        }
+        .with_facts(&c.last_facts)
     });
     o.battle = Some(BattleObs {
         trainer: c.trainer.clone(),

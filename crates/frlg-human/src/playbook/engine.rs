@@ -97,6 +97,10 @@ impl<'a> Engine<'a> {
             Cond::CritDealt => last.is_some_and(|l| l.crit_dealt),
             Cond::Missed => last.is_some_and(|l| l.missed),
             Cond::FoeMissed => last.is_some_and(|l| l.foe_missed),
+            Cond::SuperEffective => last.is_some_and(|l| l.super_effective),
+            Cond::NotVeryEffective => last.is_some_and(|l| l.not_very_effective),
+            Cond::FoeSuperEffective => last.is_some_and(|l| l.foe_super_effective),
+            Cond::FoeNotVeryEffective => last.is_some_and(|l| l.foe_not_very_effective),
             Cond::HaveGe { item, n } => o.have(item) >= *n,
             Cond::Owned(s) => o.owns(s),
             Cond::TimerGe(n) => o.timer_s >= self.num(n),
@@ -464,6 +468,48 @@ mod tests {
         assert_eq!(e.reset(sec, &o), None);
         o.timer_s = 901.0;
         assert_eq!(e.reset(sec, &o), Some("slow".into()));
+    }
+
+    /// Rules may read the last turn's battle text: who moved first, crits, misses, effectiveness.
+    #[test]
+    fn battle_text_conditions() {
+        let p = pb(BASE);
+        let e = Engine::new(&p, dex());
+        let mut o = obs(20, "SPECIES_ONIX", 48);
+        let c = |s: &str| -> Cond { serde_json::from_str(s).unwrap() };
+        // No last turn yet (the first menu): every battle-text condition is false.
+        for s in [
+            r#""moved_first""#,
+            r#""crit_taken""#,
+            r#""crit_dealt""#,
+            r#""missed""#,
+            r#""foe_missed""#,
+            r#""super_effective""#,
+            r#""not_very_effective""#,
+            r#""foe_super_effective""#,
+            r#""foe_not_very_effective""#,
+        ] {
+            assert!(!e.cond(&c(s), &o), "{s}");
+        }
+        o.battle.as_mut().unwrap().last = Some(TurnObs {
+            moved_first: true,
+            crit_taken: true,
+            foe_missed: false,
+            super_effective: true,
+            foe_not_very_effective: true,
+            ..Default::default()
+        });
+        assert!(e.cond(&c(r#""moved_first""#), &o));
+        assert!(e.cond(&c(r#""crit_taken""#), &o));
+        assert!(!e.cond(&c(r#""crit_dealt""#), &o));
+        assert!(!e.cond(&c(r#""foe_missed""#), &o));
+        assert!(e.cond(&c(r#""super_effective""#), &o));
+        assert!(!e.cond(&c(r#""not_very_effective""#), &o));
+        assert!(e.cond(&c(r#""foe_not_very_effective""#), &o));
+        assert!(e.cond(
+            &c(r#"{"all": ["moved_first", {"not": "missed"}, "crit_taken"]}"#),
+            &o
+        ));
     }
 
     #[test]

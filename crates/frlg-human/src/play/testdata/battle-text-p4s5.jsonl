@@ -1,0 +1,828 @@
+{"frame": 32486, "kind": "battle", "text": "BUG_CATCHER_SAMMY sends out WEEDLE Lv9 (1 mons)", "nums": {"ai": 1, "ai_heals": 0, "party": ["WEEDLE 9"], "trainer": "TRAINER_BUG_CATCHER_SAMMY"}}
+{"frame": 38855, "kind": "battle", "text": "CAMPER_LIAM sends out GEODUDE Lv10 (2 mons)", "nums": {"ai": 1, "ai_heals": 0, "party": ["GEODUDE 10", "SANDSHREW 11"], "trainer": "TRAINER_CAMPER_LIAM"}}
+{"frame": 43551, "kind": "battle", "text": "LEADER_BROCK sends out GEODUDE Lv12 (2 mons)", "nums": {"ai": 7, "ai_heals": 0, "party": ["GEODUDE 12", "ONIX 14"], "trainer": "TRAINER_LEADER_BROCK"}}
+{"frame": 53480, "kind": "battle-text", "text": "A got ?1400 for winning!", "nums": {"turn": 0}}
+{"frame": 53498, "kind": "battle-text", "text": "SQUIRTLE♂", "nums": {"turn": 0}}
+{"frame": 53499, "kind": "battle-text", "text": "CATERPIE♂", "nums": {"turn": 0}}
+{"frame": 53669, "kind": "battle-text", "text": "BUG CATCHER COLTON would like to battle!", "nums": {"turn": 0}}
+{"frame": 53712, "kind": "battle-text", "text": "BUG CATCHER COLTON sent out CATERPIE!", "nums": {"turn": 0}}
+{"frame": 53843, "kind": "battle-text", "text": "CATERPIE♂", "nums": {"turn": 0}}
+{"frame": 53873, "kind": "battle-text", "text": "Go! SQUIRTLE!", "nums": {"turn": 0}}
+{"frame": 53983, "kind": "battle-text", "text": "SQUIRTLE♂", "nums": {"turn": 0}}
+{"frame": 54019, "kind": "battle-text", "text": "What will SQUIRTLE do?", "nums": {"turn": 0}}
+{"frame": 54023, "kind": "battle", "text": "BUG_CATCHER_COLTON sends out CATERPIE Lv10 (3 mons)", "nums": {"ai": 1, "ai_heals": 0, "party": ["CATERPIE 10", "WEEDLE 10", "CATERPIE 10"], "trainer": "TRAINER_BUG_CATCHER_COLTON"}}
+{"frame": 54037, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 1}}
+{"frame": 54046, "kind": "battle-text", "text": "SQUIRTLE used WATER GUN!", "nums": {"turn": 1}}
+{"frame": 54206, "kind": "battle-text", "text": "Foe CATERPIE used STRING SHOT!", "nums": {"turn": 1}}
+{"frame": 54353, "kind": "battle-text", "text": "SQUIRTLE's SPEED fell!", "nums": {"turn": 1}}
+{"frame": 54451, "kind": "battle-text", "text": "What will SQUIRTLE do?", "nums": {"turn": 1}}
+{"frame": 54455, "kind": "turn-facts", "text": "turn 1: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, 1], "super": [false, false], "turn": 1}}
+{"frame": 54467, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 2}}
+{"frame": 54476, "kind": "battle-text", "text": "Foe CATERPIE used TACKLE!", "nums": {"turn": 2}}
+{"frame": 54601, "kind": "battle-text", "text": "SQUIRTLE used WATER GUN!", "nums": {"turn": 2}}
+{"frame": 54717, "kind": "battle-text", "text": "A critical hit!", "nums": {"turn": 2}}
+{"frame": 54884, "kind": "battle-text", "text": "Foe CATERPIE fainted!", "nums": {"turn": 2}}
+{"frame": 54920, "kind": "battle-text", "text": "SQUIRTLE gained 112 EXP. Points!", "nums": {"turn": 2}}
+{"frame": 55124, "kind": "battle-text", "text": "BUG CATCHER COLTON sent out WEEDLE!", "nums": {"turn": 2}}
+{"frame": 55197, "kind": "battle-text", "text": "WEEDLE♂", "nums": {"turn": 2}}
+{"frame": 55243, "kind": "battle-text", "text": "What will SQUIRTLE do?", "nums": {"turn": 2}}
+{"frame": 55246, "kind": "turn-facts", "text": "turn 2: moved first false, crit [true, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [true, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [1, 0], "super": [false, false], "turn": 2}}
+{"frame": 55260, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 3}}
+{"frame": 55271, "kind": "battle-text", "text": "Foe WEEDLE used STRING SHOT!", "nums": {"turn": 3}}
+{"frame": 55334, "kind": "battle-text", "text": "Foe WEEDLE's attack missed!", "nums": {"turn": 3}}
+{"frame": 55438, "kind": "battle-text", "text": "SQUIRTLE used WATER GUN!", "nums": {"turn": 3}}
+{"frame": 55596, "kind": "battle-text", "text": "What will SQUIRTLE do?", "nums": {"turn": 3}}
+{"frame": 55600, "kind": "turn-facts", "text": "turn 3: moved first false, crit [false, false], missed [false, true], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, true], "moved_first": false, "not_very": [false, false], "order": [1, 0], "super": [false, false], "turn": 3}}
+{"frame": 55646, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 4}}
+{"frame": 55657, "kind": "battle-text", "text": "Foe WEEDLE used POISON STING!", "nums": {"turn": 4}}
+{"frame": 55777, "kind": "battle-text", "text": "A critical hit!", "nums": {"turn": 4}}
+{"frame": 55873, "kind": "battle-text", "text": "SQUIRTLE used WATER GUN!", "nums": {"turn": 4}}
+{"frame": 56076, "kind": "battle-text", "text": "Foe WEEDLE fainted!", "nums": {"turn": 4}}
+{"frame": 56110, "kind": "battle-text", "text": "SQUIRTLE gained 111 EXP. Points!", "nums": {"turn": 4}}
+{"frame": 56313, "kind": "battle-text", "text": "BUG CATCHER COLTON sent out CATERPIE!", "nums": {"turn": 4}}
+{"frame": 56388, "kind": "battle-text", "text": "CATERPIE♂", "nums": {"turn": 4}}
+{"frame": 56426, "kind": "battle-text", "text": "What will SQUIRTLE do?", "nums": {"turn": 4}}
+{"frame": 56429, "kind": "turn-facts", "text": "turn 4: moved first false, crit [false, true], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, true], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [1, 0], "super": [false, false], "turn": 4}}
+{"frame": 56438, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 5}}
+{"frame": 56447, "kind": "battle-text", "text": "Foe CATERPIE used TACKLE!", "nums": {"turn": 5}}
+{"frame": 56572, "kind": "battle-text", "text": "SQUIRTLE used WATER GUN!", "nums": {"turn": 5}}
+{"frame": 56813, "kind": "battle-text", "text": "Foe CATERPIE fainted!", "nums": {"turn": 5}}
+{"frame": 56852, "kind": "battle-text", "text": "SQUIRTLE gained 112 EXP. Points!", "nums": {"turn": 5}}
+{"frame": 56950, "kind": "battle-text", "text": "SQUIRTLE♂", "nums": {"turn": 5}}
+{"frame": 57024, "kind": "battle-text", "text": "SQUIRTLE grew to LV. 14!", "nums": {"turn": 5}}
+{"frame": 57150, "kind": "turn-facts", "text": "turn 5: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [1, 0], "super": [false, false], "turn": 5}}
+{"frame": 57969, "kind": "battle-text", "text": "A got ?120 for winning!", "nums": {"turn": 0}}
+{"frame": 57987, "kind": "battle-text", "text": "SQUIRTLE♂", "nums": {"turn": 0}}
+{"frame": 57988, "kind": "battle-text", "text": "WEEDLE♂", "nums": {"turn": 0}}
+{"frame": 58157, "kind": "battle-text", "text": "BUG CATCHER GREG would like to battle!", "nums": {"turn": 0}}
+{"frame": 58199, "kind": "battle-text", "text": "BUG CATCHER GREG sent out WEEDLE!", "nums": {"turn": 0}}
+{"frame": 58326, "kind": "battle-text", "text": "WEEDLE♂", "nums": {"turn": 0}}
+{"frame": 58369, "kind": "battle-text", "text": "Go! SQUIRTLE!", "nums": {"turn": 0}}
+{"frame": 58479, "kind": "battle-text", "text": "SQUIRTLE♂", "nums": {"turn": 0}}
+{"frame": 58520, "kind": "battle-text", "text": "What will SQUIRTLE do?", "nums": {"turn": 0}}
+{"frame": 58524, "kind": "battle", "text": "BUG_CATCHER_GREG sends out WEEDLE Lv9 (4 mons)", "nums": {"ai": 1, "ai_heals": 0, "party": ["WEEDLE 9", "KAKUNA 9", "CATERPIE 9", "METAPOD 9"], "trainer": "TRAINER_BUG_CATCHER_GREG"}}
+{"frame": 58544, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 1}}
+{"frame": 58553, "kind": "battle-text", "text": "SQUIRTLE used WATER GUN!", "nums": {"turn": 1}}
+{"frame": 58794, "kind": "battle-text", "text": "Foe WEEDLE fainted!", "nums": {"turn": 1}}
+{"frame": 58833, "kind": "battle-text", "text": "SQUIRTLE gained 99 EXP. Points!", "nums": {"turn": 1}}
+{"frame": 59030, "kind": "battle-text", "text": "BUG CATCHER GREG sent out CATERPIE!", "nums": {"turn": 1}}
+{"frame": 59103, "kind": "battle-text", "text": "CATERPIE♂", "nums": {"turn": 1}}
+{"frame": 59142, "kind": "battle-text", "text": "What will SQUIRTLE do?", "nums": {"turn": 1}}
+{"frame": 59146, "kind": "turn-facts", "text": "turn 1: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, null], "super": [false, false], "turn": 1}}
+{"frame": 59156, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 2}}
+{"frame": 59165, "kind": "battle-text", "text": "SQUIRTLE used WATER GUN!", "nums": {"turn": 2}}
+{"frame": 59405, "kind": "battle-text", "text": "Foe CATERPIE fainted!", "nums": {"turn": 2}}
+{"frame": 59444, "kind": "battle-text", "text": "SQUIRTLE gained 102 EXP. Points!", "nums": {"turn": 2}}
+{"frame": 59641, "kind": "battle-text", "text": "BUG CATCHER GREG sent out KAKUNA!", "nums": {"turn": 2}}
+{"frame": 59712, "kind": "battle-text", "text": "KAKUNA♂", "nums": {"turn": 2}}
+{"frame": 59765, "kind": "battle-text", "text": "What will SQUIRTLE do?", "nums": {"turn": 2}}
+{"frame": 59768, "kind": "turn-facts", "text": "turn 2: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, null], "super": [false, false], "turn": 2}}
+{"frame": 59780, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 3}}
+{"frame": 59789, "kind": "battle-text", "text": "SQUIRTLE used WATER GUN!", "nums": {"turn": 3}}
+{"frame": 60031, "kind": "battle-text", "text": "Foe KAKUNA fainted!", "nums": {"turn": 3}}
+{"frame": 60067, "kind": "battle-text", "text": "SQUIRTLE gained 136 EXP. Points!", "nums": {"turn": 3}}
+{"frame": 60273, "kind": "battle-text", "text": "BUG CATCHER GREG sent out METAPOD!", "nums": {"turn": 3}}
+{"frame": 60345, "kind": "battle-text", "text": "METAPOD♂", "nums": {"turn": 3}}
+{"frame": 60412, "kind": "battle-text", "text": "What will SQUIRTLE do?", "nums": {"turn": 3}}
+{"frame": 60415, "kind": "turn-facts", "text": "turn 3: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, null], "super": [false, false], "turn": 3}}
+{"frame": 60459, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 4}}
+{"frame": 60468, "kind": "battle-text", "text": "SQUIRTLE used WATER GUN!", "nums": {"turn": 4}}
+{"frame": 60709, "kind": "battle-text", "text": "Foe METAPOD fainted!", "nums": {"turn": 4}}
+{"frame": 60749, "kind": "battle-text", "text": "SQUIRTLE gained 138 EXP. Points!", "nums": {"turn": 4}}
+{"frame": 60832, "kind": "battle-text", "text": "SQUIRTLE♂", "nums": {"turn": 4}}
+{"frame": 60906, "kind": "battle-text", "text": "SQUIRTLE grew to LV. 15!", "nums": {"turn": 4}}
+{"frame": 61037, "kind": "turn-facts", "text": "turn 4: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, null], "super": [false, false], "turn": 4}}
+{"frame": 61636, "kind": "battle-text", "text": "A got ?108 for winning!", "nums": {"turn": 0}}
+{"frame": 61653, "kind": "battle-text", "text": "SQUIRTLE♂", "nums": {"turn": 0}}
+{"frame": 61654, "kind": "battle-text", "text": "CATERPIE♂", "nums": {"turn": 0}}
+{"frame": 61824, "kind": "battle-text", "text": "BUG CATCHER JAMES would like to battle!", "nums": {"turn": 0}}
+{"frame": 61868, "kind": "battle-text", "text": "BUG CATCHER JAMES sent out CATERPIE!", "nums": {"turn": 0}}
+{"frame": 61998, "kind": "battle-text", "text": "CATERPIE♂", "nums": {"turn": 0}}
+{"frame": 62028, "kind": "battle-text", "text": "Go! SQUIRTLE!", "nums": {"turn": 0}}
+{"frame": 62138, "kind": "battle-text", "text": "SQUIRTLE♂", "nums": {"turn": 0}}
+{"frame": 62179, "kind": "battle-text", "text": "What will SQUIRTLE do?", "nums": {"turn": 0}}
+{"frame": 62182, "kind": "battle", "text": "BUG_CATCHER_JAMES sends out CATERPIE Lv11 (2 mons)", "nums": {"ai": 1, "ai_heals": 0, "party": ["CATERPIE 11", "METAPOD 11"], "trainer": "TRAINER_BUG_CATCHER_JAMES"}}
+{"frame": 62199, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 1}}
+{"frame": 62208, "kind": "battle-text", "text": "SQUIRTLE used WATER GUN!", "nums": {"turn": 1}}
+{"frame": 62448, "kind": "battle-text", "text": "Foe CATERPIE fainted!", "nums": {"turn": 1}}
+{"frame": 62485, "kind": "battle-text", "text": "SQUIRTLE gained 124 EXP. Points!", "nums": {"turn": 1}}
+{"frame": 62685, "kind": "battle-text", "text": "BUG CATCHER JAMES sent out METAPOD!", "nums": {"turn": 1}}
+{"frame": 62758, "kind": "battle-text", "text": "METAPOD♂", "nums": {"turn": 1}}
+{"frame": 62825, "kind": "battle-text", "text": "What will SQUIRTLE do?", "nums": {"turn": 1}}
+{"frame": 62828, "kind": "turn-facts", "text": "turn 1: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, null], "super": [false, false], "turn": 1}}
+{"frame": 62837, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 2}}
+{"frame": 62846, "kind": "battle-text", "text": "SQUIRTLE used WATER GUN!", "nums": {"turn": 2}}
+{"frame": 62999, "kind": "battle-text", "text": "A critical hit!", "nums": {"turn": 2}}
+{"frame": 63166, "kind": "battle-text", "text": "Foe METAPOD fainted!", "nums": {"turn": 2}}
+{"frame": 63205, "kind": "battle-text", "text": "SQUIRTLE gained 169 EXP. Points!", "nums": {"turn": 2}}
+{"frame": 63301, "kind": "turn-facts", "text": "turn 2: moved first true, crit [true, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [true, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, null], "super": [false, false], "turn": 2}}
+{"frame": 67678, "kind": "battle-text", "text": "A got ?132 for winning!", "nums": {"turn": 0}}
+{"frame": 67695, "kind": "battle-text", "text": "SQUIRTLE♂", "nums": {"turn": 0}}
+{"frame": 67697, "kind": "battle-text", "text": "CATERPIE♂", "nums": {"turn": 0}}
+{"frame": 67867, "kind": "battle-text", "text": "BUG CATCHER ROBBY would like to battle!", "nums": {"turn": 0}}
+{"frame": 67910, "kind": "battle-text", "text": "BUG CATCHER ROBBY sent out CATERPIE!", "nums": {"turn": 0}}
+{"frame": 68040, "kind": "battle-text", "text": "CATERPIE♂", "nums": {"turn": 0}}
+{"frame": 68070, "kind": "battle-text", "text": "Go! SQUIRTLE!", "nums": {"turn": 0}}
+{"frame": 68180, "kind": "battle-text", "text": "SQUIRTLE♂", "nums": {"turn": 0}}
+{"frame": 68216, "kind": "battle-text", "text": "What will SQUIRTLE do?", "nums": {"turn": 0}}
+{"frame": 68220, "kind": "battle", "text": "BUG_CATCHER_ROBBY sends out CATERPIE Lv10 (3 mons)", "nums": {"ai": 1, "ai_heals": 0, "party": ["CATERPIE 10", "METAPOD 10", "CATERPIE 10"], "trainer": "TRAINER_BUG_CATCHER_ROBBY"}}
+{"frame": 68235, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 1}}
+{"frame": 68244, "kind": "battle-text", "text": "SQUIRTLE used WATER GUN!", "nums": {"turn": 1}}
+{"frame": 68409, "kind": "battle-text", "text": "Foe CATERPIE used TACKLE!", "nums": {"turn": 1}}
+{"frame": 68533, "kind": "battle-text", "text": "What will SQUIRTLE do?", "nums": {"turn": 1}}
+{"frame": 68538, "kind": "turn-facts", "text": "turn 1: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, 1], "super": [false, false], "turn": 1}}
+{"frame": 68554, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 2}}
+{"frame": 68563, "kind": "battle-text", "text": "SQUIRTLE used WATER GUN!", "nums": {"turn": 2}}
+{"frame": 68760, "kind": "battle-text", "text": "Foe CATERPIE fainted!", "nums": {"turn": 2}}
+{"frame": 68800, "kind": "battle-text", "text": "SQUIRTLE gained 112 EXP. Points!", "nums": {"turn": 2}}
+{"frame": 68995, "kind": "battle-text", "text": "BUG CATCHER ROBBY sent out CATERPIE!", "nums": {"turn": 2}}
+{"frame": 69069, "kind": "battle-text", "text": "CATERPIE♂", "nums": {"turn": 2}}
+{"frame": 69108, "kind": "battle-text", "text": "What will SQUIRTLE do?", "nums": {"turn": 2}}
+{"frame": 69112, "kind": "turn-facts", "text": "turn 2: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, null], "super": [false, false], "turn": 2}}
+{"frame": 69127, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 3}}
+{"frame": 69136, "kind": "battle-text", "text": "SQUIRTLE used WATER GUN!", "nums": {"turn": 3}}
+{"frame": 69299, "kind": "battle-text", "text": "Foe CATERPIE used TACKLE!", "nums": {"turn": 3}}
+{"frame": 69423, "kind": "battle-text", "text": "What will SQUIRTLE do?", "nums": {"turn": 3}}
+{"frame": 69427, "kind": "turn-facts", "text": "turn 3: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, 1], "super": [false, false], "turn": 3}}
+{"frame": 69443, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 4}}
+{"frame": 69452, "kind": "battle-text", "text": "SQUIRTLE used WATER GUN!", "nums": {"turn": 4}}
+{"frame": 69651, "kind": "battle-text", "text": "Foe CATERPIE fainted!", "nums": {"turn": 4}}
+{"frame": 69687, "kind": "battle-text", "text": "SQUIRTLE gained 112 EXP. Points!", "nums": {"turn": 4}}
+{"frame": 69765, "kind": "battle-text", "text": "SQUIRTLE♂", "nums": {"turn": 4}}
+{"frame": 69840, "kind": "battle-text", "text": "SQUIRTLE grew to LV. 16!", "nums": {"turn": 4}}
+{"frame": 70086, "kind": "battle-text", "text": "BUG CATCHER ROBBY sent out METAPOD!", "nums": {"turn": 4}}
+{"frame": 70159, "kind": "battle-text", "text": "METAPOD♂", "nums": {"turn": 4}}
+{"frame": 70226, "kind": "battle-text", "text": "What will SQUIRTLE do?", "nums": {"turn": 4}}
+{"frame": 70230, "kind": "turn-facts", "text": "turn 4: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, null], "super": [false, false], "turn": 4}}
+{"frame": 70276, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 5}}
+{"frame": 70285, "kind": "battle-text", "text": "SQUIRTLE used WATER GUN!", "nums": {"turn": 5}}
+{"frame": 70448, "kind": "battle-text", "text": "Foe METAPOD used HARDEN!", "nums": {"turn": 5}}
+{"frame": 70590, "kind": "battle-text", "text": "Foe METAPOD's DEFENSE rose!", "nums": {"turn": 5}}
+{"frame": 70693, "kind": "battle-text", "text": "What will SQUIRTLE do?", "nums": {"turn": 5}}
+{"frame": 70697, "kind": "turn-facts", "text": "turn 5: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, 1], "super": [false, false], "turn": 5}}
+{"frame": 70709, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 6}}
+{"frame": 70718, "kind": "battle-text", "text": "SQUIRTLE used WATER GUN!", "nums": {"turn": 6}}
+{"frame": 70917, "kind": "battle-text", "text": "Foe METAPOD fainted!", "nums": {"turn": 6}}
+{"frame": 70953, "kind": "battle-text", "text": "SQUIRTLE gained 153 EXP. Points!", "nums": {"turn": 6}}
+{"frame": 71042, "kind": "turn-facts", "text": "turn 6: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, null], "super": [false, false], "turn": 6}}
+{"frame": 77801, "kind": "battle-text", "text": "A got ?120 for winning!", "nums": {"turn": 0}}
+{"frame": 77820, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 77822, "kind": "battle-text", "text": "RATTATA♂", "nums": {"turn": 0}}
+{"frame": 77992, "kind": "battle-text", "text": "TEAM ROCKET GRUNT would like to battle!", "nums": {"turn": 0}}
+{"frame": 78036, "kind": "battle-text", "text": "TEAM ROCKET GRUNT sent out RATTATA!", "nums": {"turn": 0}}
+{"frame": 78165, "kind": "battle-text", "text": "RATTATA♂", "nums": {"turn": 0}}
+{"frame": 78195, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 78306, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 78351, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 78356, "kind": "battle", "text": "TEAM_ROCKET_GRUNT sends out RATTATA Lv13 (2 mons)", "nums": {"ai": 1, "ai_heals": 0, "party": ["RATTATA 13", "ZUBAT 13"], "trainer": "TRAINER_TEAM_ROCKET_GRUNT"}}
+{"frame": 78372, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 1}}
+{"frame": 78381, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 1}}
+{"frame": 78547, "kind": "battle-text", "text": "Foe RATTATA used TACKLE!", "nums": {"turn": 1}}
+{"frame": 78672, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 1}}
+{"frame": 78676, "kind": "turn-facts", "text": "turn 1: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, 1], "super": [false, false], "turn": 1}}
+{"frame": 78687, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 2}}
+{"frame": 78696, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 2}}
+{"frame": 78896, "kind": "battle-text", "text": "Foe RATTATA fainted!", "nums": {"turn": 2}}
+{"frame": 78933, "kind": "battle-text", "text": "WARTORTLE gained 157 EXP. Points!", "nums": {"turn": 2}}
+{"frame": 79133, "kind": "battle-text", "text": "TEAM ROCKET GRUNT sent out ZUBAT!", "nums": {"turn": 2}}
+{"frame": 79204, "kind": "battle-text", "text": "ZUBAT♂", "nums": {"turn": 2}}
+{"frame": 79260, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 2}}
+{"frame": 79264, "kind": "turn-facts", "text": "turn 2: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, null], "super": [false, false], "turn": 2}}
+{"frame": 79279, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 3}}
+{"frame": 79288, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 3}}
+{"frame": 79446, "kind": "battle-text", "text": "Foe ZUBAT used LEECH LIFE!", "nums": {"turn": 3}}
+{"frame": 79557, "kind": "battle-text", "text": "A critical hit!", "nums": {"turn": 3}}
+{"frame": 79652, "kind": "battle-text", "text": "WARTORTLE had its energy drained!", "nums": {"turn": 3}}
+{"frame": 79763, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 3}}
+{"frame": 79767, "kind": "turn-facts", "text": "turn 3: moved first true, crit [false, true], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, true], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, 1], "super": [false, false], "turn": 3}}
+{"frame": 79782, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 4}}
+{"frame": 79791, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 4}}
+{"frame": 80001, "kind": "battle-text", "text": "Foe ZUBAT fainted!", "nums": {"turn": 4}}
+{"frame": 80036, "kind": "battle-text", "text": "WARTORTLE gained 150 EXP. Points!", "nums": {"turn": 4}}
+{"frame": 80123, "kind": "turn-facts", "text": "turn 4: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, null], "super": [false, false], "turn": 4}}
+{"frame": 80721, "kind": "battle-text", "text": "A got ?416 for winning!", "nums": {"turn": 0}}
+{"frame": 80738, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 80740, "kind": "battle-text", "text": "GRIMER♂", "nums": {"turn": 0}}
+{"frame": 80911, "kind": "battle-text", "text": "SUPER NERD MIGUEL would like to battle!", "nums": {"turn": 0}}
+{"frame": 80956, "kind": "battle-text", "text": "SUPER NERD MIGUEL sent out GRIMER!", "nums": {"turn": 0}}
+{"frame": 81084, "kind": "battle-text", "text": "GRIMER♂", "nums": {"turn": 0}}
+{"frame": 81114, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 81225, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 81270, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 81275, "kind": "battle", "text": "SUPER_NERD_MIGUEL sends out GRIMER Lv12 (3 mons)", "nums": {"ai": 1, "ai_heals": 0, "party": ["GRIMER 12", "VOLTORB 12", "KOFFING 12"], "trainer": "TRAINER_SUPER_NERD_MIGUEL"}}
+{"frame": 81295, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 1}}
+{"frame": 81304, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 1}}
+{"frame": 81448, "kind": "battle-text", "text": "Foe GRIMER used DISABLE!", "nums": {"turn": 1}}
+{"frame": 81508, "kind": "battle-text", "text": "Foe GRIMER's attack missed!", "nums": {"turn": 1}}
+{"frame": 81612, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 1}}
+{"frame": 81617, "kind": "turn-facts", "text": "turn 1: moved first true, crit [false, false], missed [false, true], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, true], "moved_first": true, "not_very": [false, false], "order": [0, 1], "super": [false, false], "turn": 1}}
+{"frame": 81630, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 2}}
+{"frame": 81639, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 2}}
+{"frame": 81781, "kind": "battle-text", "text": "Foe GRIMER used POISON GAS!", "nums": {"turn": 2}}
+{"frame": 81851, "kind": "battle-text", "text": "Foe GRIMER's attack missed!", "nums": {"turn": 2}}
+{"frame": 81954, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 2}}
+{"frame": 81959, "kind": "turn-facts", "text": "turn 2: moved first true, crit [false, false], missed [false, true], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, true], "moved_first": true, "not_very": [false, false], "order": [0, 1], "super": [false, false], "turn": 2}}
+{"frame": 81972, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 3}}
+{"frame": 81981, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 3}}
+{"frame": 82180, "kind": "battle-text", "text": "Foe GRIMER fainted!", "nums": {"turn": 3}}
+{"frame": 82216, "kind": "battle-text", "text": "WARTORTLE gained 231 EXP. Points!", "nums": {"turn": 3}}
+{"frame": 82423, "kind": "battle-text", "text": "SUPER NERD MIGUEL sent out VOLTORB!", "nums": {"turn": 3}}
+{"frame": 82496, "kind": "battle-text", "text": "VOLTORB", "nums": {"turn": 3}}
+{"frame": 82567, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 3}}
+{"frame": 82571, "kind": "turn-facts", "text": "turn 3: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, null], "super": [false, false], "turn": 3}}
+{"frame": 82619, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 4}}
+{"frame": 82628, "kind": "battle-text", "text": "Foe VOLTORB used TACKLE!", "nums": {"turn": 4}}
+{"frame": 82751, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 4}}
+{"frame": 82909, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 4}}
+{"frame": 82914, "kind": "turn-facts", "text": "turn 4: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [1, 0], "super": [false, false], "turn": 4}}
+{"frame": 82929, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 5}}
+{"frame": 82938, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 5}}
+{"frame": 83144, "kind": "battle-text", "text": "Foe VOLTORB fainted!", "nums": {"turn": 5}}
+{"frame": 83180, "kind": "battle-text", "text": "WARTORTLE gained 264 EXP. Points!", "nums": {"turn": 5}}
+{"frame": 83265, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 5}}
+{"frame": 83340, "kind": "battle-text", "text": "WARTORTLE grew to LV. 18!", "nums": {"turn": 5}}
+{"frame": 83592, "kind": "battle-text", "text": "SUPER NERD MIGUEL sent out KOFFING!", "nums": {"turn": 5}}
+{"frame": 83665, "kind": "battle-text", "text": "KOFFING♂", "nums": {"turn": 5}}
+{"frame": 83724, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 5}}
+{"frame": 83728, "kind": "turn-facts", "text": "turn 5: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, null], "super": [false, false], "turn": 5}}
+{"frame": 83743, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 6}}
+{"frame": 83752, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 6}}
+{"frame": 83915, "kind": "battle-text", "text": "Foe KOFFING used SMOG!", "nums": {"turn": 6}}
+{"frame": 84037, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 6}}
+{"frame": 84041, "kind": "turn-facts", "text": "turn 6: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, 1], "super": [false, false], "turn": 6}}
+{"frame": 84055, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 7}}
+{"frame": 84064, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 7}}
+{"frame": 84269, "kind": "battle-text", "text": "Foe KOFFING fainted!", "nums": {"turn": 7}}
+{"frame": 84306, "kind": "battle-text", "text": "WARTORTLE gained 292 EXP. Points!", "nums": {"turn": 7}}
+{"frame": 84405, "kind": "turn-facts", "text": "turn 7: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, null], "super": [false, false], "turn": 7}}
+{"frame": 87770, "kind": "battle-text", "text": "A got ?288 for winning!", "nums": {"turn": 0}}
+{"frame": 87788, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 87790, "kind": "battle-text", "text": "SANDSHREW♂", "nums": {"turn": 0}}
+{"frame": 87958, "kind": "battle-text", "text": "Wild SANDSHREW appeared!", "nums": {"turn": 0}}
+{"frame": 87986, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 88095, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 88142, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 88162, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 1}}
+{"frame": 88171, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 1}}
+{"frame": 88327, "kind": "battle-text", "text": "It's super effective!", "nums": {"turn": 1}}
+{"frame": 88500, "kind": "battle-text", "text": "Wild SANDSHREW fainted!", "nums": {"turn": 1}}
+{"frame": 88538, "kind": "battle-text", "text": "WARTORTLE gained 132 EXP. Points!", "nums": {"turn": 1}}
+{"frame": 88620, "kind": "turn-facts", "text": "turn 1: moved first true, crit [false, false], missed [false, false], super [true, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, null], "super": [true, false], "turn": 1}}
+{"frame": 88932, "kind": "battle-text", "text": "WARTORTLE gained 132 EXP. Points!", "nums": {"turn": 0}}
+{"frame": 88951, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 88953, "kind": "battle-text", "text": "SPEAROW♂", "nums": {"turn": 0}}
+{"frame": 89121, "kind": "battle-text", "text": "Wild SPEAROW appeared!", "nums": {"turn": 0}}
+{"frame": 89148, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 89257, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 89304, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 89324, "kind": "battle-text", "text": "TYPE/NORMAL", "nums": {"turn": 1}}
+{"frame": 89333, "kind": "battle-text", "text": "WARTORTLE used TACKLE!", "nums": {"turn": 1}}
+{"frame": 89485, "kind": "battle-text", "text": "Wild SPEAROW used GROWL!", "nums": {"turn": 1}}
+{"frame": 89626, "kind": "battle-text", "text": "WARTORTLE's ATTACK fell!", "nums": {"turn": 1}}
+{"frame": 89727, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 1}}
+{"frame": 89731, "kind": "turn-facts", "text": "turn 1: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, 1], "super": [false, false], "turn": 1}}
+{"frame": 89914, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 2}}
+{"frame": 89915, "kind": "battle-text", "text": "SPEAROW♂", "nums": {"turn": 2}}
+{"frame": 89947, "kind": "battle-text", "text": "A used POKé BALL!", "nums": {"turn": 2}}
+{"frame": 90416, "kind": "battle-text", "text": "Gotcha! SPEAROW was caught!", "nums": {"turn": 2}}
+{"frame": 90634, "kind": "battle-text", "text": "SPEAROW's data was added to the POKéDEX.", "nums": {"turn": 2}}
+{"frame": 90824, "kind": "battle-text", "text": "Give a nickname to the captured SPEAROW?", "nums": {"turn": 2}}
+{"frame": 90877, "kind": "turn-facts", "text": "turn 2: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 2}}
+{"frame": 91135, "kind": "battle-text", "text": "Give a nickname to the captured SPEAROW?", "nums": {"turn": 0}}
+{"frame": 91153, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 91155, "kind": "battle-text", "text": "SANDSHREW♀", "nums": {"turn": 0}}
+{"frame": 91323, "kind": "battle-text", "text": "Wild SANDSHREW appeared!", "nums": {"turn": 0}}
+{"frame": 91355, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 91464, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 91511, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 91532, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 1}}
+{"frame": 91541, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 1}}
+{"frame": 91696, "kind": "battle-text", "text": "It's super effective!", "nums": {"turn": 1}}
+{"frame": 91869, "kind": "battle-text", "text": "Wild SANDSHREW fainted!", "nums": {"turn": 1}}
+{"frame": 91908, "kind": "battle-text", "text": "WARTORTLE gained 132 EXP. Points!", "nums": {"turn": 1}}
+{"frame": 91989, "kind": "turn-facts", "text": "turn 1: moved first true, crit [false, false], missed [false, false], super [true, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, null], "super": [true, false], "turn": 1}}
+{"frame": 92343, "kind": "battle-text", "text": "WARTORTLE gained 132 EXP. Points!", "nums": {"turn": 0}}
+{"frame": 92361, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 92363, "kind": "battle-text", "text": "SPEAROW♀", "nums": {"turn": 0}}
+{"frame": 92531, "kind": "battle-text", "text": "Wild SPEAROW appeared!", "nums": {"turn": 0}}
+{"frame": 92559, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 92668, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 92715, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 92736, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 1}}
+{"frame": 92745, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 1}}
+{"frame": 92989, "kind": "battle-text", "text": "Wild SPEAROW fainted!", "nums": {"turn": 1}}
+{"frame": 93028, "kind": "battle-text", "text": "WARTORTLE gained 66 EXP. Points!", "nums": {"turn": 1}}
+{"frame": 93107, "kind": "turn-facts", "text": "turn 1: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, null], "super": [false, false], "turn": 1}}
+{"frame": 93372, "kind": "battle-text", "text": "WARTORTLE gained 66 EXP. Points!", "nums": {"turn": 0}}
+{"frame": 93390, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 93392, "kind": "battle-text", "text": "MANKEY♀", "nums": {"turn": 0}}
+{"frame": 93560, "kind": "battle-text", "text": "Wild MANKEY appeared!", "nums": {"turn": 0}}
+{"frame": 93588, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 93697, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 93744, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 93763, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 1}}
+{"frame": 93772, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 1}}
+{"frame": 93933, "kind": "battle-text", "text": "Wild MANKEY used LEER!", "nums": {"turn": 1}}
+{"frame": 94072, "kind": "battle-text", "text": "WARTORTLE's DEFENSE fell!", "nums": {"turn": 1}}
+{"frame": 94174, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 1}}
+{"frame": 94178, "kind": "turn-facts", "text": "turn 1: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, 1], "super": [false, false], "turn": 1}}
+{"frame": 94190, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 2}}
+{"frame": 94199, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 2}}
+{"frame": 94406, "kind": "battle-text", "text": "Wild MANKEY fainted!", "nums": {"turn": 2}}
+{"frame": 94444, "kind": "battle-text", "text": "WARTORTLE gained 105 EXP. Points!", "nums": {"turn": 2}}
+{"frame": 94523, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 2}}
+{"frame": 94598, "kind": "battle-text", "text": "WARTORTLE grew to LV. 19!", "nums": {"turn": 2}}
+{"frame": 94692, "kind": "battle-text", "text": "WARTORTLE is trying to learn BITE.", "nums": {"turn": 2}}
+{"frame": 94729, "kind": "battle-text", "text": "But, WARTORTLE can't learn more than four moves.", "nums": {"turn": 2}}
+{"frame": 94781, "kind": "battle-text", "text": "Delete a move to make room for BITE?", "nums": {"turn": 2}}
+{"frame": 95066, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 2}}
+{"frame": 95067, "kind": "battle-text", "text": "MANKEY♀", "nums": {"turn": 2}}
+{"frame": 95090, "kind": "battle-text", "text": "1, 2, and… … … Poof!", "nums": {"turn": 2}}
+{"frame": 95227, "kind": "battle-text", "text": "WARTORTLE forgot BUBBLE.", "nums": {"turn": 2}}
+{"frame": 95254, "kind": "battle-text", "text": "And…", "nums": {"turn": 2}}
+{"frame": 95265, "kind": "battle-text", "text": "WARTORTLE learned BITE!", "nums": {"turn": 2}}
+{"frame": 95445, "kind": "turn-facts", "text": "turn 2: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, null], "super": [false, false], "turn": 2}}
+{"frame": 95698, "kind": "battle-text", "text": "WARTORTLE learned BITE!", "nums": {"turn": 0}}
+{"frame": 95716, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 95718, "kind": "battle-text", "text": "RATTATA♀", "nums": {"turn": 0}}
+{"frame": 95886, "kind": "battle-text", "text": "Wild RATTATA appeared!", "nums": {"turn": 0}}
+{"frame": 95914, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 96023, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 96070, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 96092, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 1}}
+{"frame": 96101, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 1}}
+{"frame": 96265, "kind": "battle-text", "text": "Wild RATTATA used TAIL WHIP!", "nums": {"turn": 1}}
+{"frame": 96410, "kind": "battle-text", "text": "WARTORTLE's DEFENSE fell!", "nums": {"turn": 1}}
+{"frame": 96512, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 1}}
+{"frame": 96515, "kind": "turn-facts", "text": "turn 1: moved first true, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [false, false], "order": [0, 1], "super": [false, false], "turn": 1}}
+{"frame": 96526, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 2}}
+{"frame": 96535, "kind": "battle-text", "text": "Wild RATTATA used QUICK ATTACK!", "nums": {"turn": 2}}
+{"frame": 96669, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 2}}
+{"frame": 96872, "kind": "battle-text", "text": "Wild RATTATA fainted!", "nums": {"turn": 2}}
+{"frame": 96911, "kind": "battle-text", "text": "WARTORTLE gained 97 EXP. Points!", "nums": {"turn": 2}}
+{"frame": 96989, "kind": "turn-facts", "text": "turn 2: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [1, 0], "super": [false, false], "turn": 2}}
+{"frame": 97273, "kind": "battle-text", "text": "WARTORTLE gained 97 EXP. Points!", "nums": {"turn": 0}}
+{"frame": 97291, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 97293, "kind": "battle-text", "text": "RATTATA♂", "nums": {"turn": 0}}
+{"frame": 97461, "kind": "battle-text", "text": "Wild RATTATA appeared!", "nums": {"turn": 0}}
+{"frame": 97489, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 97598, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 97649, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 97674, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 1}}
+{"frame": 97683, "kind": "battle-text", "text": "Wild RATTATA used QUICK ATTACK!", "nums": {"turn": 1}}
+{"frame": 97814, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 1}}
+{"frame": 98057, "kind": "battle-text", "text": "Wild RATTATA fainted!", "nums": {"turn": 1}}
+{"frame": 98095, "kind": "battle-text", "text": "WARTORTLE gained 65 EXP. Points!", "nums": {"turn": 1}}
+{"frame": 98173, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [1, 0], "super": [false, false], "turn": 1}}
+{"frame": 98445, "kind": "battle-text", "text": "WARTORTLE gained 65 EXP. Points!", "nums": {"turn": 0}}
+{"frame": 98464, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 98466, "kind": "battle-text", "text": "MANKEY♂", "nums": {"turn": 0}}
+{"frame": 98634, "kind": "battle-text", "text": "Wild MANKEY appeared!", "nums": {"turn": 0}}
+{"frame": 98660, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 98769, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 98820, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 98844, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 99204, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 99220, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 99222, "kind": "battle-text", "text": "RATTATA♂", "nums": {"turn": 0}}
+{"frame": 99390, "kind": "battle-text", "text": "Wild RATTATA appeared!", "nums": {"turn": 0}}
+{"frame": 99420, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 99529, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 99580, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 99600, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 99988, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 100004, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 100006, "kind": "battle-text", "text": "RATTATA♀", "nums": {"turn": 0}}
+{"frame": 100174, "kind": "battle-text", "text": "Wild RATTATA appeared!", "nums": {"turn": 0}}
+{"frame": 100201, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 100310, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 100362, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 100386, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 100831, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 100850, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 100852, "kind": "battle-text", "text": "SPEAROW♀", "nums": {"turn": 0}}
+{"frame": 101020, "kind": "battle-text", "text": "Wild SPEAROW appeared!", "nums": {"turn": 0}}
+{"frame": 101046, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 101155, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 101206, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 101227, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 101604, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 101623, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 101625, "kind": "battle-text", "text": "SANDSHREW♀", "nums": {"turn": 0}}
+{"frame": 101793, "kind": "battle-text", "text": "Wild SANDSHREW appeared!", "nums": {"turn": 0}}
+{"frame": 101824, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 101933, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 101985, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 102005, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 102414, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 102430, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 102432, "kind": "battle-text", "text": "MANKEY♀", "nums": {"turn": 0}}
+{"frame": 102600, "kind": "battle-text", "text": "Wild MANKEY appeared!", "nums": {"turn": 0}}
+{"frame": 102625, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 102734, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 102785, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 102802, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 103284, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 103302, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 103304, "kind": "battle-text", "text": "RATTATA♀", "nums": {"turn": 0}}
+{"frame": 103472, "kind": "battle-text", "text": "Wild RATTATA appeared!", "nums": {"turn": 0}}
+{"frame": 103499, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 103608, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 103660, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 103682, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 104091, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 104109, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 104111, "kind": "battle-text", "text": "SPEAROW♀", "nums": {"turn": 0}}
+{"frame": 104279, "kind": "battle-text", "text": "Wild SPEAROW appeared!", "nums": {"turn": 0}}
+{"frame": 104308, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 104417, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 104468, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 104491, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 104822, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 104840, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 104842, "kind": "battle-text", "text": "RATTATA♀", "nums": {"turn": 0}}
+{"frame": 105010, "kind": "battle-text", "text": "Wild RATTATA appeared!", "nums": {"turn": 0}}
+{"frame": 105036, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 105145, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 105196, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 105221, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 105569, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 105587, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 105589, "kind": "battle-text", "text": "MANKEY♂", "nums": {"turn": 0}}
+{"frame": 105757, "kind": "battle-text", "text": "Wild MANKEY appeared!", "nums": {"turn": 0}}
+{"frame": 105783, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 105892, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 105943, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 105966, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 106395, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 106414, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 106416, "kind": "battle-text", "text": "SANDSHREW♀", "nums": {"turn": 0}}
+{"frame": 106584, "kind": "battle-text", "text": "Wild SANDSHREW appeared!", "nums": {"turn": 0}}
+{"frame": 106612, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 106721, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 106772, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 106793, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 107138, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 107157, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 107159, "kind": "battle-text", "text": "RATTATA♂", "nums": {"turn": 0}}
+{"frame": 107327, "kind": "battle-text", "text": "Wild RATTATA appeared!", "nums": {"turn": 0}}
+{"frame": 107357, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 107466, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 107517, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 107538, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 107877, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 107894, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 107896, "kind": "battle-text", "text": "RATTATA♀", "nums": {"turn": 0}}
+{"frame": 108064, "kind": "battle-text", "text": "Wild RATTATA appeared!", "nums": {"turn": 0}}
+{"frame": 108090, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 108199, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 108250, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 108273, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 108735, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 108754, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 108756, "kind": "battle-text", "text": "RATTATA♀", "nums": {"turn": 0}}
+{"frame": 108924, "kind": "battle-text", "text": "Wild RATTATA appeared!", "nums": {"turn": 0}}
+{"frame": 108955, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 109064, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 109116, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 109138, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 109509, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 109528, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 109530, "kind": "battle-text", "text": "SPEAROW♂", "nums": {"turn": 0}}
+{"frame": 109698, "kind": "battle-text", "text": "Wild SPEAROW appeared!", "nums": {"turn": 0}}
+{"frame": 109726, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 109835, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 109886, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 109908, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 110415, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 110434, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 110436, "kind": "battle-text", "text": "RATTATA♂", "nums": {"turn": 0}}
+{"frame": 110604, "kind": "battle-text", "text": "Wild RATTATA appeared!", "nums": {"turn": 0}}
+{"frame": 110632, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 110741, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 110792, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 110812, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 111155, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 111174, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 111176, "kind": "battle-text", "text": "RATTATA♀", "nums": {"turn": 0}}
+{"frame": 111344, "kind": "battle-text", "text": "Wild RATTATA appeared!", "nums": {"turn": 0}}
+{"frame": 111374, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 111483, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 111534, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 111554, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 112049, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 112065, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 112067, "kind": "battle-text", "text": "MANKEY♂", "nums": {"turn": 0}}
+{"frame": 112235, "kind": "battle-text", "text": "Wild MANKEY appeared!", "nums": {"turn": 0}}
+{"frame": 112260, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 112369, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 112420, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 112438, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 112787, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 112806, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 112808, "kind": "battle-text", "text": "RATTATA♀", "nums": {"turn": 0}}
+{"frame": 112976, "kind": "battle-text", "text": "Wild RATTATA appeared!", "nums": {"turn": 0}}
+{"frame": 113002, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 113111, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 113162, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 113188, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 113514, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 113533, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 113535, "kind": "battle-text", "text": "SPEAROW♀", "nums": {"turn": 0}}
+{"frame": 113703, "kind": "battle-text", "text": "Wild SPEAROW appeared!", "nums": {"turn": 0}}
+{"frame": 113730, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 113839, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 113891, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 113912, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 114300, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 114318, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 114320, "kind": "battle-text", "text": "RATTATA♂", "nums": {"turn": 0}}
+{"frame": 114488, "kind": "battle-text", "text": "Wild RATTATA appeared!", "nums": {"turn": 0}}
+{"frame": 114517, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 114626, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 114677, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 114700, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 115155, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 115174, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 115176, "kind": "battle-text", "text": "SPEAROW♂", "nums": {"turn": 0}}
+{"frame": 115344, "kind": "battle-text", "text": "Wild SPEAROW appeared!", "nums": {"turn": 0}}
+{"frame": 115373, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 115482, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 115533, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 115553, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 115898, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 115917, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 115919, "kind": "battle-text", "text": "SPEAROW♂", "nums": {"turn": 0}}
+{"frame": 116087, "kind": "battle-text", "text": "Wild SPEAROW appeared!", "nums": {"turn": 0}}
+{"frame": 116114, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 116223, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 116275, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 116300, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 116683, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 116702, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 116704, "kind": "battle-text", "text": "SPEAROW♀", "nums": {"turn": 0}}
+{"frame": 116872, "kind": "battle-text", "text": "Wild SPEAROW appeared!", "nums": {"turn": 0}}
+{"frame": 116900, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 117009, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 117060, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 117082, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 117443, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 117462, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 117464, "kind": "battle-text", "text": "RATTATA♂", "nums": {"turn": 0}}
+{"frame": 117632, "kind": "battle-text", "text": "Wild RATTATA appeared!", "nums": {"turn": 0}}
+{"frame": 117659, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 117768, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 117820, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 117839, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 118190, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 118209, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 118211, "kind": "battle-text", "text": "RATTATA♂", "nums": {"turn": 0}}
+{"frame": 118379, "kind": "battle-text", "text": "Wild RATTATA appeared!", "nums": {"turn": 0}}
+{"frame": 118408, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 118517, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 118568, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 118592, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 118960, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 118978, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 118980, "kind": "battle-text", "text": "SPEAROW♀", "nums": {"turn": 0}}
+{"frame": 119148, "kind": "battle-text", "text": "Wild SPEAROW appeared!", "nums": {"turn": 0}}
+{"frame": 119177, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 119286, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 119337, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 119354, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 119791, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 119809, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 119811, "kind": "battle-text", "text": "RATTATA♀", "nums": {"turn": 0}}
+{"frame": 119979, "kind": "battle-text", "text": "Wild RATTATA appeared!", "nums": {"turn": 0}}
+{"frame": 120006, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 120115, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 120167, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 120189, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 120531, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 120550, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 120552, "kind": "battle-text", "text": "SPEAROW♂", "nums": {"turn": 0}}
+{"frame": 120720, "kind": "battle-text", "text": "Wild SPEAROW appeared!", "nums": {"turn": 0}}
+{"frame": 120748, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 120857, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 120908, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 120927, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 121269, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 121287, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 121289, "kind": "battle-text", "text": "SANDSHREW♀", "nums": {"turn": 0}}
+{"frame": 121457, "kind": "battle-text", "text": "Wild SANDSHREW appeared!", "nums": {"turn": 0}}
+{"frame": 121488, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 121597, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 121649, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 121671, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 122027, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 122046, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 122048, "kind": "battle-text", "text": "SANDSHREW♂", "nums": {"turn": 0}}
+{"frame": 122216, "kind": "battle-text", "text": "Wild SANDSHREW appeared!", "nums": {"turn": 0}}
+{"frame": 122244, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 122353, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 122404, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 122430, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 122813, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 122832, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 122834, "kind": "battle-text", "text": "RATTATA♀", "nums": {"turn": 0}}
+{"frame": 123002, "kind": "battle-text", "text": "Wild RATTATA appeared!", "nums": {"turn": 0}}
+{"frame": 123030, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 123139, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 123190, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 123213, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 123642, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 123660, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 123662, "kind": "battle-text", "text": "SANDSHREW♀", "nums": {"turn": 0}}
+{"frame": 123830, "kind": "battle-text", "text": "Wild SANDSHREW appeared!", "nums": {"turn": 0}}
+{"frame": 123859, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 123968, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 124019, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 124039, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 124403, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 124421, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 124423, "kind": "battle-text", "text": "RATTATA♀", "nums": {"turn": 0}}
+{"frame": 124591, "kind": "battle-text", "text": "Wild RATTATA appeared!", "nums": {"turn": 0}}
+{"frame": 124619, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 124728, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 124779, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 124797, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 125197, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 125214, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 125216, "kind": "battle-text", "text": "SANDSHREW♀", "nums": {"turn": 0}}
+{"frame": 125384, "kind": "battle-text", "text": "Wild SANDSHREW appeared!", "nums": {"turn": 0}}
+{"frame": 125415, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 125524, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 125576, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 125600, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 125928, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 125944, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 125946, "kind": "battle-text", "text": "SPEAROW♂", "nums": {"turn": 0}}
+{"frame": 126114, "kind": "battle-text", "text": "Wild SPEAROW appeared!", "nums": {"turn": 0}}
+{"frame": 126142, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 126251, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 126302, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 126323, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 126633, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 126652, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 126654, "kind": "battle-text", "text": "RATTATA♂", "nums": {"turn": 0}}
+{"frame": 126822, "kind": "battle-text", "text": "Wild RATTATA appeared!", "nums": {"turn": 0}}
+{"frame": 126850, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 126959, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 127010, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 127035, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, null], "super": [false, false], "turn": 1}}
+{"frame": 131268, "kind": "battle-text", "text": "Got away safely!", "nums": {"turn": 0}}
+{"frame": 131287, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 131288, "kind": "battle-text", "text": "STARYU", "nums": {"turn": 0}}
+{"frame": 131457, "kind": "battle-text", "text": "LEADER MISTY would like to battle!", "nums": {"turn": 0}}
+{"frame": 131496, "kind": "battle-text", "text": "LEADER MISTY sent out STARYU!", "nums": {"turn": 0}}
+{"frame": 131619, "kind": "battle-text", "text": "STARYU", "nums": {"turn": 0}}
+{"frame": 131672, "kind": "battle-text", "text": "Go! WARTORTLE!", "nums": {"turn": 0}}
+{"frame": 131783, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 0}}
+{"frame": 131827, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 0}}
+{"frame": 131831, "kind": "battle", "text": "LEADER_MISTY sends out STARYU Lv18 (2 mons)", "nums": {"ai": 7, "ai_heals": 1, "party": ["STARYU 18", "STARMIE 21"], "trainer": "TRAINER_LEADER_MISTY"}}
+{"frame": 131847, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 1}}
+{"frame": 131856, "kind": "battle-text", "text": "Foe STARYU used HARDEN!", "nums": {"turn": 1}}
+{"frame": 131996, "kind": "battle-text", "text": "Foe STARYU's DEFENSE rose!", "nums": {"turn": 1}}
+{"frame": 132098, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 1}}
+{"frame": 132214, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 1}}
+{"frame": 132316, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 1}}
+{"frame": 132321, "kind": "turn-facts", "text": "turn 1: moved first false, crit [false, false], missed [false, false], super [false, false], not very [true, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [true, false], "order": [1, 0], "super": [false, false], "turn": 1}}
+{"frame": 132366, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 2}}
+{"frame": 132375, "kind": "battle-text", "text": "Foe STARYU used HARDEN!", "nums": {"turn": 2}}
+{"frame": 132515, "kind": "battle-text", "text": "Foe STARYU's DEFENSE rose!", "nums": {"turn": 2}}
+{"frame": 132617, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 2}}
+{"frame": 132735, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 2}}
+{"frame": 132837, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 2}}
+{"frame": 132842, "kind": "turn-facts", "text": "turn 2: moved first false, crit [false, false], missed [false, false], super [false, false], not very [true, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [true, false], "order": [1, 0], "super": [false, false], "turn": 2}}
+{"frame": 132854, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 3}}
+{"frame": 132865, "kind": "battle-text", "text": "Foe STARYU used WATER PULSE!", "nums": {"turn": 3}}
+{"frame": 132982, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 3}}
+{"frame": 133074, "kind": "battle-text", "text": "WARTORTLE became confused!", "nums": {"turn": 3}}
+{"frame": 133177, "kind": "battle-text", "text": "WARTORTLE is confused!", "nums": {"turn": 3}}
+{"frame": 133269, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 3}}
+{"frame": 133387, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 3}}
+{"frame": 133489, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 3}}
+{"frame": 133493, "kind": "turn-facts", "text": "turn 3: moved first false, crit [false, false], missed [false, false], super [false, false], not very [true, true]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [true, true], "order": [1, 0], "super": [false, false], "turn": 3}}
+{"frame": 133535, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 4}}
+{"frame": 133546, "kind": "battle-text", "text": "Foe STARYU used WATER PULSE!", "nums": {"turn": 4}}
+{"frame": 133662, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 4}}
+{"frame": 133764, "kind": "battle-text", "text": "WARTORTLE snapped out of confusion!", "nums": {"turn": 4}}
+{"frame": 133867, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 4}}
+{"frame": 133985, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 4}}
+{"frame": 134087, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 4}}
+{"frame": 134092, "kind": "turn-facts", "text": "turn 4: moved first false, crit [false, false], missed [false, false], super [false, false], not very [true, true]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [true, true], "order": [1, 0], "super": [false, false], "turn": 4}}
+{"frame": 134106, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 5}}
+{"frame": 134163, "kind": "battle-text", "text": "LEADER MISTY used SUPER POTION!", "nums": {"turn": 5}}
+{"frame": 134304, "kind": "battle-text", "text": "Foe STARYU's SUPER POTION restored health!", "nums": {"turn": 5}}
+{"frame": 134421, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 5}}
+{"frame": 134539, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 5}}
+{"frame": 134641, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 5}}
+{"frame": 134646, "kind": "turn-facts", "text": "turn 5: moved first true, crit [false, false], missed [false, false], super [false, false], not very [true, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": true, "not_very": [true, false], "order": [0, null], "super": [false, false], "turn": 5}}
+{"frame": 134689, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 6}}
+{"frame": 134698, "kind": "battle-text", "text": "Foe STARYU used HARDEN!", "nums": {"turn": 6}}
+{"frame": 134838, "kind": "battle-text", "text": "Foe STARYU's DEFENSE rose!", "nums": {"turn": 6}}
+{"frame": 134940, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 6}}
+{"frame": 135056, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 6}}
+{"frame": 135158, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 6}}
+{"frame": 135163, "kind": "turn-facts", "text": "turn 6: moved first false, crit [false, false], missed [false, false], super [false, false], not very [true, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [true, false], "order": [1, 0], "super": [false, false], "turn": 6}}
+{"frame": 135209, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 7}}
+{"frame": 135220, "kind": "battle-text", "text": "Foe STARYU used WATER PULSE!", "nums": {"turn": 7}}
+{"frame": 135341, "kind": "battle-text", "text": "A critical hit!", "nums": {"turn": 7}}
+{"frame": 135422, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 7}}
+{"frame": 135525, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 7}}
+{"frame": 135644, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 7}}
+{"frame": 135746, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 7}}
+{"frame": 135751, "kind": "turn-facts", "text": "turn 7: moved first false, crit [false, true], missed [false, false], super [false, false], not very [true, true]", "nums": {"crit": [false, true], "missed": [false, false], "moved_first": false, "not_very": [true, true], "order": [1, 0], "super": [false, false], "turn": 7}}
+{"frame": 135795, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 8}}
+{"frame": 135806, "kind": "battle-text", "text": "Foe STARYU used WATER PULSE!", "nums": {"turn": 8}}
+{"frame": 135923, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 8}}
+{"frame": 136026, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 8}}
+{"frame": 136144, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 8}}
+{"frame": 136246, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 8}}
+{"frame": 136251, "kind": "turn-facts", "text": "turn 8: moved first false, crit [false, false], missed [false, false], super [false, false], not very [true, true]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [true, true], "order": [1, 0], "super": [false, false], "turn": 8}}
+{"frame": 136581, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 9}}
+{"frame": 136583, "kind": "battle-text", "text": "STARYU", "nums": {"turn": 9}}
+{"frame": 136623, "kind": "battle-text", "text": "Foe STARYU used WATER PULSE!", "nums": {"turn": 9}}
+{"frame": 136740, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 9}}
+{"frame": 136842, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 9}}
+{"frame": 136845, "kind": "turn-facts", "text": "turn 9: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, true]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, true], "order": [null, 0], "super": [false, false], "turn": 9}}
+{"frame": 136861, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 10}}
+{"frame": 136872, "kind": "battle-text", "text": "Foe STARYU used WATER PULSE!", "nums": {"turn": 10}}
+{"frame": 136989, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 10}}
+{"frame": 137081, "kind": "battle-text", "text": "WARTORTLE became confused!", "nums": {"turn": 10}}
+{"frame": 137184, "kind": "battle-text", "text": "WARTORTLE is confused!", "nums": {"turn": 10}}
+{"frame": 137275, "kind": "battle-text", "text": "It hurt itself in its confusion!", "nums": {"turn": 10}}
+{"frame": 137432, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 10}}
+{"frame": 137436, "kind": "turn-facts", "text": "turn 10: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, true]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, true], "order": [null, 0], "super": [false, false], "turn": 10}}
+{"frame": 137697, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 11}}
+{"frame": 137698, "kind": "battle-text", "text": "STARYU", "nums": {"turn": 11}}
+{"frame": 137738, "kind": "battle-text", "text": "Foe STARYU used WATER PULSE!", "nums": {"turn": 11}}
+{"frame": 137856, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 11}}
+{"frame": 137958, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 11}}
+{"frame": 137962, "kind": "turn-facts", "text": "turn 11: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, true]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, true], "order": [null, 0], "super": [false, false], "turn": 11}}
+{"frame": 137984, "kind": "battle-text", "text": "TYPE/WATER", "nums": {"turn": 12}}
+{"frame": 137995, "kind": "battle-text", "text": "Foe STARYU used WATER PULSE!", "nums": {"turn": 12}}
+{"frame": 138112, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 12}}
+{"frame": 138214, "kind": "battle-text", "text": "WARTORTLE is confused!", "nums": {"turn": 12}}
+{"frame": 138306, "kind": "battle-text", "text": "WARTORTLE used WATER GUN!", "nums": {"turn": 12}}
+{"frame": 138419, "kind": "battle-text", "text": "A critical hit!", "nums": {"turn": 12}}
+{"frame": 138500, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 12}}
+{"frame": 138676, "kind": "battle-text", "text": "Foe STARYU fainted!", "nums": {"turn": 12}}
+{"frame": 138711, "kind": "battle-text", "text": "WARTORTLE gained 408 EXP. Points!", "nums": {"turn": 12}}
+{"frame": 138922, "kind": "battle-text", "text": "LEADER MISTY sent out STARMIE!", "nums": {"turn": 12}}
+{"frame": 138990, "kind": "battle-text", "text": "STARMIE", "nums": {"turn": 12}}
+{"frame": 139049, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 12}}
+{"frame": 139052, "kind": "turn-facts", "text": "turn 12: moved first false, crit [true, false], missed [false, false], super [false, false], not very [true, true]", "nums": {"crit": [true, false], "missed": [false, false], "moved_first": false, "not_very": [true, true], "order": [1, 0], "super": [false, false], "turn": 12}}
+{"frame": 139312, "kind": "battle-text", "text": "WARTORTLERTLE do?", "nums": {"turn": 13}}
+{"frame": 139313, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 13}}
+{"frame": 139314, "kind": "battle-text", "text": "STARMIE", "nums": {"turn": 13}}
+{"frame": 139354, "kind": "battle-text", "text": "Foe STARMIE used WATER PULSE!", "nums": {"turn": 13}}
+{"frame": 139477, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 13}}
+{"frame": 139579, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 13}}
+{"frame": 139582, "kind": "turn-facts", "text": "turn 13: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, true]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, true], "order": [null, 0], "super": [false, false], "turn": 13}}
+{"frame": 139623, "kind": "battle-text", "text": "TYPE/DARK", "nums": {"turn": 14}}
+{"frame": 139634, "kind": "battle-text", "text": "Foe STARMIE used WATER PULSE!", "nums": {"turn": 14}}
+{"frame": 139758, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 14}}
+{"frame": 139862, "kind": "battle-text", "text": "WARTORTLE snapped out of confusion!", "nums": {"turn": 14}}
+{"frame": 139965, "kind": "battle-text", "text": "WARTORTLE used BITE!", "nums": {"turn": 14}}
+{"frame": 140089, "kind": "battle-text", "text": "It's super effective!", "nums": {"turn": 14}}
+{"frame": 140188, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 14}}
+{"frame": 140191, "kind": "turn-facts", "text": "turn 14: moved first false, crit [false, false], missed [false, false], super [true, false], not very [false, true]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, true], "order": [1, 0], "super": [true, false], "turn": 14}}
+{"frame": 140467, "kind": "battle-text", "text": "WARTORTLERTLE do?", "nums": {"turn": 15}}
+{"frame": 140468, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 15}}
+{"frame": 140469, "kind": "battle-text", "text": "STARMIE", "nums": {"turn": 15}}
+{"frame": 140509, "kind": "battle-text", "text": "Foe STARMIE used WATER PULSE!", "nums": {"turn": 15}}
+{"frame": 140633, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 15}}
+{"frame": 140735, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 15}}
+{"frame": 140738, "kind": "turn-facts", "text": "turn 15: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, true]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, true], "order": [null, 0], "super": [false, false], "turn": 15}}
+{"frame": 140994, "kind": "battle-text", "text": "WARTORTLERTLE do?", "nums": {"turn": 16}}
+{"frame": 140995, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 16}}
+{"frame": 140996, "kind": "battle-text", "text": "STARMIE", "nums": {"turn": 16}}
+{"frame": 141034, "kind": "battle-text", "text": "Foe STARMIE used SWIFT!", "nums": {"turn": 16}}
+{"frame": 141165, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 16}}
+{"frame": 141168, "kind": "turn-facts", "text": "turn 16: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [null, 0], "super": [false, false], "turn": 16}}
+{"frame": 141201, "kind": "battle-text", "text": "TYPE/DARK", "nums": {"turn": 17}}
+{"frame": 141210, "kind": "battle-text", "text": "Foe STARMIE used SWIFT!", "nums": {"turn": 17}}
+{"frame": 141344, "kind": "battle-text", "text": "WARTORTLE used BITE!", "nums": {"turn": 17}}
+{"frame": 141471, "kind": "battle-text", "text": "It's super effective!", "nums": {"turn": 17}}
+{"frame": 141570, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 17}}
+{"frame": 141573, "kind": "turn-facts", "text": "turn 17: moved first false, crit [false, false], missed [false, false], super [true, false], not very [false, false]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, false], "order": [1, 0], "super": [true, false], "turn": 17}}
+{"frame": 141849, "kind": "battle-text", "text": "WARTORTLERTLE do?", "nums": {"turn": 18}}
+{"frame": 141850, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 18}}
+{"frame": 141851, "kind": "battle-text", "text": "STARMIE", "nums": {"turn": 18}}
+{"frame": 141891, "kind": "battle-text", "text": "Foe STARMIE used WATER PULSE!", "nums": {"turn": 18}}
+{"frame": 142014, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 18}}
+{"frame": 142106, "kind": "battle-text", "text": "WARTORTLE became confused!", "nums": {"turn": 18}}
+{"frame": 142209, "kind": "battle-text", "text": "What will WARTORTLE do?", "nums": {"turn": 18}}
+{"frame": 142212, "kind": "turn-facts", "text": "turn 18: moved first false, crit [false, false], missed [false, false], super [false, false], not very [false, true]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, true], "order": [null, 0], "super": [false, false], "turn": 18}}
+{"frame": 142244, "kind": "battle-text", "text": "TYPE/DARK", "nums": {"turn": 19}}
+{"frame": 142255, "kind": "battle-text", "text": "Foe STARMIE used WATER PULSE!", "nums": {"turn": 19}}
+{"frame": 142378, "kind": "battle-text", "text": "It's not very effective…", "nums": {"turn": 19}}
+{"frame": 142482, "kind": "battle-text", "text": "WARTORTLE is confused!", "nums": {"turn": 19}}
+{"frame": 142574, "kind": "battle-text", "text": "WARTORTLE used BITE!", "nums": {"turn": 19}}
+{"frame": 142685, "kind": "battle-text", "text": "It's super effective!", "nums": {"turn": 19}}
+{"frame": 142858, "kind": "battle-text", "text": "Foe STARMIE fainted!", "nums": {"turn": 19}}
+{"frame": 142895, "kind": "battle-text", "text": "WARTORTLE gained 931 EXP. Points!", "nums": {"turn": 19}}
+{"frame": 142978, "kind": "battle-text", "text": "WARTORTLE♂", "nums": {"turn": 19}}
+{"frame": 143052, "kind": "battle-text", "text": "WARTORTLE grew to LV. 20!", "nums": {"turn": 19}}
+{"frame": 143225, "kind": "turn-facts", "text": "turn 19: moved first false, crit [false, false], missed [false, false], super [true, false], not very [false, true]", "nums": {"crit": [false, false], "missed": [false, false], "moved_first": false, "not_very": [false, true], "order": [1, 0], "super": [true, false], "turn": 19}}

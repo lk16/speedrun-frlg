@@ -977,6 +977,43 @@ impl XItem {
     }
 }
 
+/// What the battle text showed of one turn, per side (0 = the player, 1 = the foe): the order the
+/// move actions started in, and the crit, miss and effectiveness lines of each side's move. The
+/// tier-1 controller reads the same facts from battle RAM (`play/battle_turn.rs`); the playbook's
+/// `TurnObs` is built from either.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct TurnFacts {
+    /// 0 for the side whose move ran first this turn, 1 for the second; `None`: no move (an item, a
+    /// switch, a run, a mon that fainted before its turn or could not move).
+    pub order: [Option<u8>; 2],
+    /// "A critical hit!" (`Cmd_critmessage`, `decompiled/src/battle_script_commands.c:1870-1881`).
+    pub crit: [bool; 2],
+    /// "<mon>'s attack missed!" (`MOVE_RESULT_MISSED`, `Cmd_resultmessage`, `:1937-1941`).
+    pub missed: [bool; 2],
+    /// "It's super effective!" / "It's not very effective…" (`Cmd_resultmessage`, `:1945-1952`).
+    pub super_eff: [bool; 2],
+    pub not_very: [bool; 2],
+}
+
+impl TurnFacts {
+    /// The side's move text appeared ("<mon> used <MOVE>!", `Cmd_attackstring`): a mon that sleeps,
+    /// flinches, is fully paralysed or hurts itself in confusion does not move.
+    pub fn start(&mut self, side: usize) {
+        if self.order[side].is_none() {
+            self.order[side] = Some(self.order.iter().flatten().count() as u8);
+        }
+    }
+
+    /// We moved first: our move action ran, and the foe's (if any) ran after it.
+    pub fn moved_first(&self) -> bool {
+        match self.order {
+            [Some(a), Some(b)] => a < b,
+            [Some(_), None] => true,
+            _ => false,
+        }
+    }
+}
+
 /// What happened in a fight.
 #[derive(Default, Debug)]
 pub struct Outcome {
@@ -1019,6 +1056,8 @@ pub struct Outcome {
     pub dragged: u32,
     /// [`fight_policy`]: the policy left the fight (a ball or a run) with this foe on the field.
     pub left: Option<Mon>,
+    /// The battle text of the turn being played (the last finished turn at a policy choice).
+    pub turn_facts: TurnFacts,
 }
 
 /// What an outside policy sees of the fight at one choice ([`fight_policy`]). The caller builds the
@@ -1032,6 +1071,8 @@ pub struct PolicyView<'a> {
     pub turn: u32,
     /// Foes sent out before this one.
     pub foe_index: usize,
+    /// What the battle text showed of the last turn (crits, misses, effectiveness, who moved first).
+    pub last_turn: TurnFacts,
 }
 
 /// [`fight`] with an outside policy choosing every player action (the playbook simulator). `resume`
@@ -2245,6 +2286,7 @@ fn do_move(
     rng: &mut GameRng,
 ) -> bool {
     let dex = ex.dex;
+    let side = if att_is_player { 0 } else { 1 };
 
     // --- attack cancelers (`battle_util.c`, AtkCanceller_UnableToUseMove order).
     if att.recharging {
@@ -2304,6 +2346,8 @@ fn do_move(
 
     let m = dex.moves[mv].clone();
     let fx = effect_from(&m.effect);
+    // Past the cancelers: "<mon> used <MOVE>!" (`Cmd_attackstring`).
+    out.turn_facts.start(side);
 
     // PP: one per use, charged when the move starts (`Cmd_ppreduce`).
     if att.charging != Some(mv) {
@@ -2483,6 +2527,7 @@ fn do_move(
             return false;
         }
         if !accuracy_check(att, def, m.acc, m.mtype, rng) {
+            out.turn_facts.missed[side] = true;
             if att_is_player {
                 out.events += 1;
             }
@@ -2638,6 +2683,7 @@ fn do_move(
         }
         let acc = (att.level - def.level + 30).min(100);
         if rng.modn(100) + 1 > acc {
+            out.turn_facts.missed[side] = true;
             if att_is_player {
                 out.events += 1;
             }
@@ -2663,12 +2709,24 @@ fn do_move(
         return false;
     }
     if !matches!(fx, Effect::AlwaysHit) && !accuracy_check(att, def, m.acc, m.mtype, rng) {
+        out.turn_facts.missed[side] = true;
         if att_is_player {
             out.events += 1;
         }
         return false;
     }
     def.last_landed = Some(mv);
+    // The effectiveness line: formula moves only; the fixed-damage scripts clear both bits
+    // (`bicbyte gMoveResultFlags, MOVE_RESULT_SUPER_EFFECTIVE | MOVE_RESULT_NOT_VERY_EFFECTIVE`,
+    // `decompiled/data/battle_scripts_1.s:814,824,1197,1721`).
+    if !matches!(
+        fx,
+        Effect::SonicBoom | Effect::DragonRage | Effect::LevelDamage | Effect::SuperFang
+    ) {
+        let eff = effectiveness(dex, m.mtype, def);
+        out.turn_facts.super_eff[side] |= eff > 1.0;
+        out.turn_facts.not_very[side] |= eff > 0.0 && eff < 1.0;
+    }
 
     let hits = match fx {
         // 2-5 with the real distribution (`Cmd_setmultihitcounter`).
@@ -2721,6 +2779,12 @@ fn do_move(
         if crit && att_is_player {
             out.events += 1;
         }
+        // Fixed-damage scripts have no `critcalc`: no crit line.
+        out.turn_facts.crit[side] |= crit
+            && !matches!(
+                fx,
+                Effect::SonicBoom | Effect::DragonRage | Effect::LevelDamage | Effect::SuperFang
+            );
         def.hp -= dmg;
         total += dmg;
         if matches!(fx, Effect::Twineedle) && can_status(def, SecStatus::Poison) && rng.pct(20) {
@@ -3558,6 +3622,7 @@ fn run(
                     foe_turns,
                     turn: out.turns,
                     foe_index: foe_idx,
+                    last_turn: out.turn_facts,
                 };
                 match p(&view) {
                     Some(a) => {
@@ -3654,6 +3719,8 @@ fn run(
                 && en_move.is_none()
                 && ai_wants_item(ai_items_total, fs.ai_heals, valid, &e);
 
+            // The battle text of this turn starts here (the policy has seen the last one).
+            out.turn_facts = TurnFacts::default();
             // --- order (`GetWhoStrikesFirst`): priority, then speed, ties Random() & 1.
             let my_prio = match my_action {
                 Action::Move(mv) => dex.moves[mv].prio,
@@ -4637,6 +4704,74 @@ mod tests {
         assert!(won > 300, "won {won}/400");
         let mean = turns as f64 / 400.0;
         assert!((3.5..9.0).contains(&mean), "mean turns {mean}");
+    }
+
+    /// The simulator's battle text (`TurnFacts`, handed to the playbook policy as `last_turn`): Water Gun
+    /// on Geodude is super effective, Tackle on it not very effective; the faster Squirtle moves
+    /// first; over many fights both sides land crits and Geodude's Tackle (95 %) misses.
+    #[test]
+    fn policy_sees_last_turns_battle_text() {
+        let dex = Dex::load();
+        let sq = dex.id("SPECIES_SQUIRTLE");
+        let geo = dex.id("SPECIES_GEODUDE");
+        let (wg, tackle) = (dex.move_id("MOVE_WATER_GUN"), dex.move_id("MOVE_TACKLE"));
+        let (mut se, mut nve, mut first, mut crit, mut taken, mut foe_miss, mut seen) =
+            (0, 0, 0, 0, 0, 0, 0);
+        for i in 0..60 {
+            let mut me = make_mon(&dex, sq, 14, [20; 6], [0; 6], 0, 0);
+            me.moves = vec![wg, tackle];
+            me.set_pp(&dex);
+            let mut foe = make_mon(&dex, geo, 12, [10; 6], [0; 6], 0, 0);
+            foe.moves = vec![tackle];
+            foe.set_pp(&dex);
+            // Long fights: many turns to read.
+            (me.hp, me.max_hp, foe.hp, foe.max_hp) = (999, 999, 400, 400);
+            let mut g = rng(i);
+            let mut k = 0u32;
+            let mut pol = |v: &PolicyView| -> Option<Action> {
+                k += 1;
+                if v.turn > 1 && v.foe_turns > 0 {
+                    let t = v.last_turn;
+                    seen += 1;
+                    // Odd turns used Water Gun, even turns Tackle.
+                    if (v.turn - 1) % 2 == 1 {
+                        se += t.super_eff[0] as u32;
+                    } else {
+                        nve += t.not_very[0] as u32;
+                    }
+                    first += t.moved_first() as u32;
+                    crit += t.crit[0] as u32;
+                    taken += t.crit[1] as u32;
+                    foe_miss += t.missed[1] as u32;
+                    assert!(
+                        !t.super_eff[1] && !t.not_very[1],
+                        "Tackle on Squirtle is neutral"
+                    );
+                }
+                Some(Action::Move(if k % 2 == 1 { wg } else { tackle }))
+            };
+            fight_policy(
+                &dex,
+                &mut me,
+                &Tactics::default(),
+                &[foe],
+                0,
+                0,
+                true,
+                &mut g,
+                None,
+                None,
+                &mut pol,
+                None,
+            );
+        }
+        assert!(seen > 50, "{seen} later turns");
+        assert!(se > 0 && nve > 0, "se {se} nve {nve}");
+        assert!(first * 10 >= seen * 9, "moved first {first} of {seen}");
+        assert!(
+            crit > 0 && taken > 0 && foe_miss > 0,
+            "{crit} {taken} {foe_miss}"
+        );
     }
 
     #[test]

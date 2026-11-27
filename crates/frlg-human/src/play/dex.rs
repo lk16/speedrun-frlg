@@ -1269,8 +1269,14 @@ pub(super) fn run_npc(s: &mut Session, got: u32, trade_slot: Option<usize>) -> P
             s.hf.press(keys::A)?;
             continue;
         }
+        // The script has released the player but the avatar is still settling: wait, an A here
+        // would talk to the NPC again (`prims::field_unheld`).
+        if super::prims::field_unheld(s) {
+            s.hf.step(0)?;
+            continue;
+        }
         s.hf.late()?;
-        if is_free(s) || menu::yesno_up(s) {
+        if is_free(s) || menu::yesno_up(s) || super::prims::field_unheld(s) {
             continue;
         }
         s.hf.step(keys::A)?;
