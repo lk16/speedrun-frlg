@@ -30,6 +30,7 @@ pub mod legs3;
 pub mod menu;
 pub mod model;
 pub mod names;
+pub mod optsave;
 pub mod prims;
 pub mod ram;
 pub mod session;

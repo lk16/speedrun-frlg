@@ -242,6 +242,16 @@ fn resume_checkpoints(
     }])
 }
 
+/// A recorder at power-on; with the plan's `options_save` the cartridge carries the options save.
+fn boot_recorder(plan: &Plan, cfg: &PlayCfg) -> PResult<Recorder> {
+    let mut rec = Recorder::from_reset(&cfg.rom)?;
+    if plan.params.options_save {
+        let save = super::optsave::options_save(&cfg.rom, &cfg.sym)?;
+        super::optsave::attach(&mut rec, &save)?;
+    }
+    Ok(rec)
+}
+
 impl<'p> Session<'p> {
     /// Resume from the last checkpoint of `resume` (a run directory).
     pub fn resume(plan: &'p Plan, cfg: PlayCfg, resume: &Path, model: Model) -> PResult<Self> {
@@ -281,7 +291,7 @@ impl<'p> Session<'p> {
             log.events.truncate(p + 1);
         }
 
-        let mut rec = Recorder::from_reset(&cfg.rom)?;
+        let mut rec = boot_recorder(plan, &cfg)?;
         rec.emu()
             .load_state_file(Path::new(&last.state_file))
             .map_err(|e| PlayError::Fatal(format!("{}: {e}", last.state_file)))?;
@@ -367,7 +377,7 @@ impl<'p> Session<'p> {
     pub fn power_on(plan: &'p Plan, cfg: PlayCfg, model: Model) -> PResult<Self> {
         let dir = cfg.out_dir.clone();
         std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-        let mut rec = Recorder::from_reset(&cfg.rom)?;
+        let mut rec = boot_recorder(plan, &cfg)?;
         std::fs::create_dir_all(&cfg.state_dir).map_err(|e| e.to_string())?;
         let file = cfg.state_dir.join(format!("{:07}-power-on.state", 0));
         rec.save_state_file(&file)?;
@@ -671,7 +681,7 @@ impl<'p> Session<'p> {
 
 /// Replay `dir/run.ilog` from power-on and compare the RAM hash at every checkpoint in
 /// `dir/checkpoints.jsonl`. Returns the number of checkpoints checked.
-pub fn verify(rom: &Path, dir: &Path) -> Result<usize, String> {
+pub fn verify(rom: &Path, dir: &Path, save: Option<&[u8]>) -> Result<usize, String> {
     let ilog = read_ilog(&dir.join("run.ilog"))?;
     let text = std::fs::read_to_string(dir.join("checkpoints.jsonl")).map_err(|e| e.to_string())?;
     let recs: Vec<CheckpointRec> = text
@@ -680,6 +690,9 @@ pub fn verify(rom: &Path, dir: &Path) -> Result<usize, String> {
         .map(|l| serde_json::from_str(l).map_err(|e| e.to_string()))
         .collect::<Result<_, _>>()?;
     let mut rec = Recorder::from_reset(rom).map_err(|e| e.to_string())?;
+    if let Some(save) = save {
+        super::optsave::attach(&mut rec, save)?;
+    }
     let emu = rec.emu();
     let mut at = 0usize;
     let mut checked = 0;

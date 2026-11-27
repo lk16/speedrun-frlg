@@ -143,7 +143,11 @@ pub fn main(cmd: &str, args: &[String], dex: &'static Dex) {
                 .filter(|a| !a.starts_with("--"))
                 .find(|a| Path::new(a).is_dir())
                 .expect("play-verify <dir>");
-            match verify(&rom, Path::new(dir)) {
+            let save = plan
+                .params
+                .options_save
+                .then(|| super::optsave::options_save(&rom, &sym).expect("options save"));
+            match verify(&rom, Path::new(dir), save.as_deref()) {
                 Ok(n) => println!("verified: {n} checkpoints match the replay from boot"),
                 Err(e) => {
                     println!("VERIFY FAILED: {e}");
