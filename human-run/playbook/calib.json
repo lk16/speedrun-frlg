@@ -4,7 +4,9 @@
   "starter: -28.2 s for the options save (journal 2026-11-27-23-00-options-trip.md: 1683 frames on the timer) and -0.6 s for the ball wait the simulator draws itself.",
   "forest-north: +13 s for the grass-avoiding walk (journal 2026-11-27-17-00-encounter-seed.md section 3).",
   "Encounter checks after Sammy (forest 20, Route 3 30, Route 4 10) are guesses until playbook runs are traced; Mt. Moon is under Repel (0).",
-  "wild_s = 5.5 s measured intro + 2.0 s outro (guess); catch_end_s = 720 frames (old plan catch_end_new); throw_s = one menu."
+  "wild_s = 5.5 s measured intro + 2.0 s outro (guess); catch_end_s = 720 frames (old plan catch_end_new); throw_s = one menu.",
+  "optional_s: walk to and talk to an optional trainer, intro and outro; Rick 20 s is a guess until played.",
+  "branch_heal mt-moon-center: 800 frames (old plan mt_moon_heal_frames default; v4 measured 689)."
  ],
  "turn_s": 9.24,
  "wild_s": 7.5,
@@ -13,23 +15,196 @@
  "poison_s_per_hp": 1.17,
  "base_cv": 0.03,
  "stages": [
-  {"stage": "starter", "base_s": 120.4, "give": [{"item": "ITEM_POTION", "n": 1}]},
-  {"stage": "rival-lab", "base_s": 50.0, "note_guess": "71.9 s minus about 3 menus", "heal": true, "trainers": ["TRAINER_RIVAL_OAKS_LAB_BULBASAUR"]},
-  {"stage": "viridian", "base_s": 31.3, "give": [{"item": "ITEM_POTION", "n": 1}], "enc": [{"site": "MAP_ROUTE1", "fixed": 0}]},
-  {"stage": "parcel", "base_s": 23.4},
-  {"stage": "deliver", "base_s": 72.6, "give": [{"item": "ITEM_POKE_BALL", "n": 5}], "enc": [{"site": "MAP_ROUTE1", "fixed": 0}]},
-  {"stage": "tutorial", "base_s": 84.6, "enc": [{"site": "MAP_ROUTE1", "fixed": 1}]},
-  {"stage": "forest-north", "base_s": 112.0, "give": [{"item": "ITEM_POTION", "n": 1}, {"item": "ITEM_ANTIDOTE", "n": 1}],
-   "trainers": ["TRAINER_BUG_CATCHER_SAMMY"], "enc": [{"site": "MAP_VIRIDIAN_FOREST", "fixed": 0}, {"site": "MAP_VIRIDIAN_FOREST", "checks": 20}]},
-  {"stage": "pewter-gym", "base_s": 25.9},
-  {"stage": "brock", "base_s": 66.7, "trainers": ["TRAINER_CAMPER_LIAM", "TRAINER_LEADER_BROCK"]},
-  {"stage": "pewter-mart", "base_s": 37.6, "give": [{"item": "ITEM_POTION", "to": 10}, {"item": "ITEM_POKE_BALL", "to": 2}]},
-  {"stage": "mt-moon-pc", "base_s": 111.1, "trainers": ["TRAINER_BUG_CATCHER_COLTON", "TRAINER_BUG_CATCHER_GREG", "TRAINER_BUG_CATCHER_JAMES"],
-   "enc": [{"site": "MAP_ROUTE3", "checks": 30}]},
-  {"stage": "mt-moon-1f", "base_s": 77.4, "trainers": ["TRAINER_BUG_CATCHER_ROBBY"]},
-  {"stage": "miguel", "base_s": 114.5, "trainers": ["TRAINER_TEAM_ROCKET_GRUNT", "TRAINER_SUPER_NERD_MIGUEL"]},
-  {"stage": "mega-kick", "base_s": 31.2, "teach": "MOVE_MEGA_KICK", "enc": [{"site": "MAP_ROUTE4", "checks": 10}]},
-  {"stage": "cerulean", "base_s": 71.0, "heal": true, "hold": "ITEM_PERSIM_BERRY", "give": [{"item": "ITEM_POTION", "to": 6}]},
-  {"stage": "misty", "base_s": 71.1, "trainers": ["TRAINER_LEADER_MISTY"]}
- ]
+  {
+   "stage": "starter",
+   "base_s": 120.4,
+   "give": [
+    {
+     "item": "ITEM_POTION",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "stage": "rival-lab",
+   "base_s": 50.0,
+   "note_guess": "71.9 s minus about 3 menus",
+   "heal": true,
+   "trainers": [
+    "TRAINER_RIVAL_OAKS_LAB_BULBASAUR"
+   ]
+  },
+  {
+   "stage": "viridian",
+   "base_s": 31.3,
+   "give": [
+    {
+     "item": "ITEM_POTION",
+     "n": 1
+    }
+   ],
+   "enc": [
+    {
+     "site": "MAP_ROUTE1",
+     "fixed": 0
+    }
+   ]
+  },
+  {
+   "stage": "parcel",
+   "base_s": 23.4
+  },
+  {
+   "stage": "deliver",
+   "base_s": 72.6,
+   "give": [
+    {
+     "item": "ITEM_POKE_BALL",
+     "n": 5
+    }
+   ],
+   "enc": [
+    {
+     "site": "MAP_ROUTE1",
+     "fixed": 0
+    }
+   ]
+  },
+  {
+   "stage": "tutorial",
+   "base_s": 84.6,
+   "enc": [
+    {
+     "site": "MAP_ROUTE1",
+     "fixed": 1
+    }
+   ]
+  },
+  {
+   "stage": "forest-north",
+   "base_s": 112.0,
+   "give": [
+    {
+     "item": "ITEM_POTION",
+     "n": 1
+    },
+    {
+     "item": "ITEM_ANTIDOTE",
+     "n": 1
+    }
+   ],
+   "trainers": [
+    "TRAINER_BUG_CATCHER_RICK",
+    "TRAINER_BUG_CATCHER_SAMMY"
+   ],
+   "enc": [
+    {
+     "site": "MAP_VIRIDIAN_FOREST",
+     "fixed": 0
+    },
+    {
+     "site": "MAP_VIRIDIAN_FOREST",
+     "checks": 20,
+     "after": true
+    }
+   ]
+  },
+  {
+   "stage": "pewter-gym",
+   "base_s": 25.9
+  },
+  {
+   "stage": "brock",
+   "base_s": 66.7,
+   "trainers": [
+    "TRAINER_CAMPER_LIAM",
+    "TRAINER_LEADER_BROCK"
+   ]
+  },
+  {
+   "stage": "pewter-mart",
+   "base_s": 37.6,
+   "give": [
+    {
+     "item": "ITEM_POTION",
+     "to": 10
+    },
+    {
+     "item": "ITEM_POKE_BALL",
+     "to": 2
+    }
+   ]
+  },
+  {
+   "stage": "mt-moon-pc",
+   "base_s": 111.1,
+   "trainers": [
+    "TRAINER_BUG_CATCHER_COLTON",
+    "TRAINER_BUG_CATCHER_GREG",
+    "TRAINER_BUG_CATCHER_JAMES"
+   ],
+   "enc": [
+    {
+     "site": "MAP_ROUTE3",
+     "checks": 30
+    }
+   ],
+   "branch_heal": [
+    "mt-moon-center",
+    13.4
+   ]
+  },
+  {
+   "stage": "mt-moon-1f",
+   "base_s": 77.4,
+   "trainers": [
+    "TRAINER_BUG_CATCHER_ROBBY"
+   ]
+  },
+  {
+   "stage": "miguel",
+   "base_s": 114.5,
+   "trainers": [
+    "TRAINER_TEAM_ROCKET_GRUNT",
+    "TRAINER_SUPER_NERD_MIGUEL"
+   ]
+  },
+  {
+   "stage": "mega-kick",
+   "base_s": 31.2,
+   "teach": "MOVE_MEGA_KICK",
+   "enc": [
+    {
+     "site": "MAP_ROUTE4",
+     "checks": 10
+    }
+   ]
+  },
+  {
+   "stage": "cerulean",
+   "base_s": 71.0,
+   "heal": true,
+   "hold": "ITEM_PERSIM_BERRY",
+   "give": [
+    {
+     "item": "ITEM_POTION",
+     "to": 6
+    }
+   ]
+  },
+  {
+   "stage": "misty",
+   "base_s": 71.1,
+   "trainers": [
+    "TRAINER_SWIMMER_MALE_LUIS",
+    "TRAINER_PICNICKER_DIANA",
+    "TRAINER_LEADER_MISTY"
+   ]
+  }
+ ],
+ "optional_s": {
+  "TRAINER_BUG_CATCHER_RICK": 20.0,
+  "TRAINER_SWIMMER_MALE_LUIS": 15.0,
+  "TRAINER_PICNICKER_DIANA": 15.0
+ }
 }

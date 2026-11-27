@@ -841,7 +841,19 @@ fn starter(s: &mut Session) -> PResult<()> {
             mp.min_hp, mp.min_atk, mp.min_def, mp.min_spe, mp.min_spa, mp.min_spd,
         ] = t.min_iv;
         mp.quiet_max_hits = 0;
+        // The TID procedure: no naming dial (the ID is whatever the naming screen gives), one ball
+        // table, the ball-press hit probability of the setup.
+        mp.dials = 1;
+        if let Some(&p) = r.pb.params.get("ball_hit") {
+            mp.p_hit = p;
+        }
     }
+    // The dead-ID window: (frame_hi - frame_lo) stream indices at about 1.07 per frame
+    // (`video-analysis/main97-tid-starter.md` 4).
+    let pb_window = s.pb.as_ref().and_then(|r| {
+        let t = &r.pb.setup.starter;
+        (t.frame_hi > t.frame_lo).then(|| ((t.frame_hi - t.frame_lo) as f64 / 1.07) as usize)
+    });
     let p_hit = mp.press_p();
     let rival_len = s.plan.params.rival_name_len as u64;
     let window = mp.quiet_window.min(60);
@@ -913,7 +925,7 @@ fn starter(s: &mut Session) -> PResult<()> {
                 s.frame()
             );
             let table = ball_table(s, &at_ball)?;
-            let limit = best.map_or(BALL_JMAX, |b| b.0 + b.1 - dn);
+            let limit = best.map_or(pb_window.unwrap_or(BALL_JMAX), |b| b.0 + b.1 - dn);
             eprintln!(
                 "starter attempt {attempt}: first_good_wait at frame {}",
                 s.frame()
@@ -1260,6 +1272,8 @@ fn forest(s: &mut Session) -> PResult<()> {
             json!({"got": got, "frames": frames, "pickup": "forest_antidote"}),
         );
     }
+    // Playbook: an optional trainer of the forest section (Bug Catcher Rick) when its rule says fight.
+    pb_optional(s, "TRAINER_BUG_CATCHER_RICK", "forest-trainers")?;
     let fid = s.graph().id(FOREST);
     // Up to the west column below Sammy's line; heal by the plan's rule; then talk to him.
     go_to(
@@ -1297,6 +1311,34 @@ fn forest(s: &mut Session) -> PResult<()> {
         &Opts::default(),
     )?;
     starter_alive(s, "the forest")?;
+    Ok(())
+}
+
+/// A playbook-listed optional trainer: fought (walked to and talked to) when the engine says so.
+pub fn pb_optional(s: &mut Session, trainer: &str, seg: &str) -> PResult<()> {
+    let Some(r) = s.pb.as_ref() else {
+        return Ok(());
+    };
+    let (e, sec) = (r.engine(), r.section());
+    let Some(sec) = sec else { return Ok(()) };
+    if !e.trainer(sec, trainer).is_some_and(|t| t.optional) {
+        return Ok(());
+    }
+    let o = super::pbook::field_obs(s);
+    let fight = e.fight_trainer(sec, trainer, &o);
+    s.event(
+        "playbook",
+        format!(
+            "optional {trainer}: {}",
+            if fight { "fight" } else { "skip" }
+        ),
+        json!({"trainer": trainer, "fight": fight}),
+    );
+    if fight {
+        super::pbook::pre_fight(s, trainer)?;
+        super::early2::fight_trainer(s, trainer, seg, &Opts::default())?;
+        starter_alive(s, trainer)?;
+    }
     Ok(())
 }
 
@@ -1710,7 +1752,15 @@ fn route4_center(s: &mut Session) -> PResult<()> {
             );
         }
     }
-    if s.plan.params.mt_moon_heal {
+    let heal = match s.pb.as_ref() {
+        Some(r) => {
+            let (e, sec) = (r.engine(), r.section());
+            let o = super::pbook::field_obs(s);
+            sec.is_some_and(|sec| e.branch(sec, "mt-moon-center", &o))
+        }
+        None => s.plan.params.mt_moon_heal,
+    };
+    if heal {
         super::legs::center_heal(s, center)?;
     }
     Ok(())

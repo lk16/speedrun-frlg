@@ -10,16 +10,16 @@ Route: Main97's current LeafGreen route (`video-analysis/STRATEGY.md` 3.3-4) on 
 
 - Cartridge save with the options: text Fast, battle scene Off, battle style Set, button mode L=A, sound Stereo.
 - Title screen: press A 13.68 s after the title fades in (wild seed 51591).
-- Starter: Squirtle, Rash or Mild nature, IVs HP >= 15, Spe >= 25, SpA >= 29, SpD >= 15 (starter-manip model of plan 2013 until the TID check lands).
+- Starter: Squirtle, Rash or Mild nature, IVs HP >= 5, Atk >= 8, Def >= 5, Spe >= 22, SpA >= 30 (Main97's fitted TID rule, video-analysis/main97-tid-starter.md 4).
+- Trainer card in the bedroom: read the ID No., look up its earliest target FRAME >= 8110 (the rule above). No target by FRAME 11807: reset at once (dead ID). Then wait at the ball for the target (about 64 FRAMEs a second) and check the stats screen: not the target, reset.
 - Wild seed 51591 means 1 encounter to Sammy, on the third Route 1 crossing (`video-analysis/main97-target-frame.md`). The simulator and the controller write it directly: mGBA reads the title timer 62 cycles off (assumption, DESIGN.md 1).
-- Read the trainer ID on the trainer card in the bedroom; it picks the starter target (TID check, pending).
 
 ## 1. Starter and Rival 1 (to `rival-lab`)
 
 Trainers, in order:
 
 - **Rival Oaks Lab Bulbasaur** (Bulbasaur Lv 5); facts at Lv 5
-  - Bulbasaur Lv 5 [outspeeds]: Tackle (7 hits; 5 hits if Atk >= 10, 95 % acc)
+  - Bulbasaur Lv 5 [outspeeds]: Tackle (5 hits, 95 % acc)
 
 
 ## 2. Route 1, the parcel, back north (to `tutorial`)
@@ -29,8 +29,8 @@ Expect 1 encounter, on the third crossing (seed 51591).
 Encounters, by rate:
 
 - Route1 (rate 21):
-  - Pidgey 50 %, Lv 2-5: fight: Bubble (exp)
-  - Rattata 50 %, Lv 2-4: fight: Bubble (exp)
+  - Pidgey 50 %, Lv 2-5: if not poison and HP >= 50 %: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (exp)
+  - Rattata 50 %, Lv 2-4: if not poison and HP >= 50 %: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (exp)
 
 
 ## 3. Route 2 and Viridian Forest (to `forest-north`)
@@ -40,21 +40,25 @@ Sammy rule (Main97): poisoned by Sammy means no bug catches; otherwise catch bot
 Encounters, by rate:
 
 - Route2 (rate 21):
-  - Pidgey 45 %, Lv 2-5: if Lv <= 16: fight: Bubble; else run
-  - Rattata 45 %, Lv 2-5: if Lv <= 16: fight: Bubble; else run
-  - Caterpie 5 %, Lv 4-5: if not poison: catch: Bubble while the bar is above 60 %, then Poke Ball (up to 2); if Lv <= 16: fight: Bubble; else run
-  - Weedle 5 %, Lv 4-5: if not poison: catch: Bubble while the bar is above 60 %, then Poke Ball (up to 2); if Lv <= 16: fight: Bubble; else run
+  - Pidgey 45 %, Lv 2-5: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
+  - Rattata 45 %, Lv 2-5: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
+  - Caterpie 5 %, Lv 4-5: if not poison: catch: Bubble while the bar is above 60 %, then Poke Ball (up to 2); if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
+  - Weedle 5 %, Lv 4-5: if not poison: catch: Bubble while the bar is above 60 %, then Poke Ball (up to 2); if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
 - Viridian Forest (rate 14):
-  - Caterpie 40 %, Lv 3-5: if not poison: catch: Bubble while the bar is above 60 %, then Poke Ball (up to 2); if Lv <= 16: fight: Bubble; else run
-  - Weedle 40 %, Lv 3-5: if not poison: catch: Bubble while the bar is above 60 %, then Poke Ball (up to 2); if Lv <= 16: fight: Bubble; else run
-  - Metapod 10 %, Lv 4-6: if Lv <= 16: fight: Bubble; else run
-  - Kakuna 5 %, Lv 5: if Lv <= 16: fight: Bubble; else run
+  - Caterpie 40 %, Lv 3-5: if not poison: catch: Bubble while the bar is above 60 %, then Poke Ball (up to 2); if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
+  - Weedle 40 %, Lv 3-5: if not poison: catch: Bubble while the bar is above 60 %, then Poke Ball (up to 2); if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
+  - Metapod 10 %, Lv 4-6: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
+  - Kakuna 5 %, Lv 5: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble; else run
   - Pikachu 5 %, Lv 3-5: run (caught later (Power Plant))
 
 Trainers, in order:
 
+- **Bug Catcher Rick** (Weedle Lv 6, Caterpie Lv 6), optional: fight if Lv <= 0; facts at Lv 6 (exp for Bubble (Lv 7) before Sammy: with seed 51591 there is one Route 1 encounter)
+  - Weedle Lv 6 [outspeeds if Spe >= 12]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (4 hits)
+  - Caterpie Lv 6 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (5 hits)
 - **Bug Catcher Sammy** (Weedle Lv 9); facts at Lv 7
-  - Weedle Lv 9 [slower]: Bubble (6 hits)
+  - before: if HP <= 11: Potion
+  - Weedle Lv 9 [slower]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (6 hits)
 
 
 ## 4. Pewter Gym: Liam and Brock (to `brock`)
@@ -64,14 +68,17 @@ No Center, no heal in the gym (Main97). Torrent at Brock: a poisoned carry walks
 Trainers, in order:
 
 - **Camper Liam** (Geodude Lv 10, Sandshrew Lv 11); facts at Lv 11
-  - Geodude Lv 10 [outspeeds]: Bubble (OHKO)
-  - Sandshrew Lv 11 [outspeeds]: Bubble (3 hits)
+  - before: if HP <= 14: Potion
+  - Geodude Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (OHKO)
+  - Sandshrew Lv 11 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (3 hits)
 - **Leader Brock** (Geodude Lv 12, Onix Lv 14); facts at Lv 12
-  - before: if poison: walk poisoned down to 11 HP (Torrent entry); if poison: Antidote
+  - before: if poison: walk poisoned down to 11 HP (Torrent entry); if poison: Antidote; if HP <= 9: Potion
   - Geodude Lv 12 [outspeeds]:
+    - if HP <= 30 % and 1+ Potion: Potion (in-battle heal)
     - if in Torrent (HP <= 1/3): Water Gun (OHKO in Torrent)
     - else: Bubble (2 hits)
   - Onix Lv 14 [slower]:
+    - if HP <= 30 % and 1+ Potion: Potion (in-battle heal)
     - if its first turn and HP <= 11: Withdraw (Rock Tomb range)
     - if in Torrent (HP <= 1/3): Water Gun (OHKO in Torrent)
     - else: Bubble (2 hits)
@@ -85,26 +92,31 @@ Encounters, by rate:
 
 - Route3 (rate 21):
   - Spearow 35 %, Lv 6-8: catch: Tackle while the bar is above 50 %, then Poke Ball (up to 3) (the Farfetch'd trade)
-  - Pidgey 30 %, Lv 6-7: if Lv <= 16: fight: Water Gun; else run
-  - Nidoran F 14 %, Lv 6-7: if Lv <= 16: fight: Water Gun; else run
+  - Pidgey 30 %, Lv 6-7: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
+  - Nidoran F 14 %, Lv 6-7: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
   - Jigglypuff 10 %, Lv 3-7: run
-  - Mankey 10 %, Lv 7: if Lv <= 16: fight: Water Gun; else run
-  - Nidoran M 1 %, Lv 6: if Lv <= 16: fight: Water Gun; else run
+  - Mankey 10 %, Lv 7: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
+  - Nidoran M 1 %, Lv 6: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
 
 Trainers, in order:
 
 - **Bug Catcher Colton** (Caterpie Lv 10, Weedle Lv 10, Caterpie Lv 10); facts at Lv 13
-  - Caterpie Lv 10 [outspeeds]: Water Gun (2 hits)
-  - Weedle Lv 10 [outspeeds]: Water Gun (2 hits)
-  - Caterpie Lv 10 [outspeeds]: Water Gun (2 hits)
+  - before: if HP <= 45 %: Potion
+  - Caterpie Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Weedle Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Caterpie Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
 - **Bug Catcher Greg** (Weedle Lv 9, Kakuna Lv 9, Caterpie Lv 9, Metapod Lv 9); facts at Lv 14
-  - Weedle Lv 9 [outspeeds]: Water Gun (2 hits)
-  - Kakuna Lv 9 [outspeeds]: Water Gun (2 hits)
-  - Caterpie Lv 9 [outspeeds]: Water Gun (OHKO)
-  - Metapod Lv 9 [outspeeds]: Water Gun (2 hits)
+  - before: if HP <= 45 %: Potion
+  - Weedle Lv 9 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Kakuna Lv 9 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Caterpie Lv 9 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (OHKO)
+  - Metapod Lv 9 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
 - **Bug Catcher James** (Caterpie Lv 11, Metapod Lv 11); facts at Lv 15
-  - Caterpie Lv 11 [outspeeds]: Water Gun (2 hits)
-  - Metapod Lv 11 [outspeeds]: Water Gun (2 hits)
+  - before: if HP <= 45 %: Potion
+  - Caterpie Lv 11 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Metapod Lv 11 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+
+Route choice `mt-moon-center`: take it if (HP <= 60 % or Water Gun PP <= 10 or poison) (the Route 4 Center at Mt. Moon's entrance: HP, PP, status).
 
 
 ## 6. Mt. Moon (to `miguel`)
@@ -129,16 +141,19 @@ Encounters, by rate:
 Trainers, in order:
 
 - **Bug Catcher Robby** (Caterpie Lv 10, Metapod Lv 10, Caterpie Lv 10); facts at Lv 15
-  - Caterpie Lv 10 [outspeeds]: Water Gun (2 hits)
-  - Metapod Lv 10 [outspeeds]: Water Gun (2 hits)
-  - Caterpie Lv 10 [outspeeds]: Water Gun (2 hits)
+  - before: if HP <= 45 %: Potion
+  - Caterpie Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Metapod Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Caterpie Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
 - **Team Rocket Grunt** (Rattata Lv 13, Zubat Lv 13); facts at Lv 16
-  - Rattata Lv 13 [outspeeds]: Water Gun (2 hits)
-  - Zubat Lv 13 [outspeeds]: Water Gun (2 hits)
+  - before: if HP <= 45 %: Potion
+  - Rattata Lv 13 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Zubat Lv 13 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
 - **Super Nerd Miguel** (Grimer Lv 12, Voltorb Lv 12, Koffing Lv 12); facts at Lv 17
-  - Grimer Lv 12 [outspeeds]: Water Gun (3 hits)
-  - Voltorb Lv 12: Water Gun (2 hits)
-  - Koffing Lv 12 [outspeeds]: Water Gun (2 hits)
+  - before: if HP <= 45 %: Potion
+  - Grimer Lv 12 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (3 hits)
+  - Voltorb Lv 12: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Koffing Lv 12 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
 
 
 ## 7. Route 4, Mega Kick, Cerulean, Misty (to `misty`)
@@ -146,38 +161,55 @@ Trainers, in order:
 Encounters, by rate:
 
 - Route4 (rate 21):
-  - Rattata 35 %, Lv 8-12: run
+  - Rattata 35 %, Lv 8-12: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
   - Spearow 35 %, Lv 8-12: catch: Tackle while the bar is above 50 %, then Poke Ball (up to 3)
-  - Sandshrew 25 %, Lv 6-12: run
-  - Mankey 5 %, Lv 10-12: run
+  - Sandshrew 25 %, Lv 6-12: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
+  - Mankey 5 %, Lv 10-12: if not poison and HP >= 50 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
 
 Hunt (after `mega-kick`): walk the Route4 grass for Spearow until caught, at most 60 s (35 % of Route 4 encounters).
 
 Trainers, in order:
 
+- **Swimmer Male Luis** (Horsea Lv 16, Shellder Lv 16), optional: fight if Lv <= 0; facts at Lv 18 (exp for Bite (Lv 19))
+  - before: if HP <= 45 %: Potion
+  - Horsea Lv 16 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Tackle (6 hits; 5 hits if Atk >= 30, 95 % acc)
+  - Shellder Lv 16 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Tackle (7 hits; 6 hits if Atk >= 33, 95 % acc)
+- **Picnicker Diana** (Goldeen Lv 19), optional: fight if Lv <= 0; facts at Lv 18 (exp for Bite (Lv 19))
+  - before: if HP <= 45 %: Potion
+  - Goldeen Lv 19 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Mega Kick (3 hits; 2 hits if Atk >= 32, 75 % acc)
 - **Leader Misty** (Staryu Lv 18, Starmie Lv 21); facts at Lv 20
   - before: if HP <= 50 %: Potion
   - Staryu Lv 18 [slower]:
-    - if HP <= 12 and 1+ Potion: Potion
+    - if HP <= 30 % and 1+ Potion: Potion (in-battle heal)
     - else: Mega Kick (2 hits; OHKO if Atk >= 35, 75 % acc)
   - Starmie Lv 21 [slower]:
-    - if HP <= 12 and 1+ Potion: Potion
+    - if HP <= 30 % and 1+ Potion: Potion (in-battle heal)
     - else: Bite (3 hits)
 
-Reset if timer >= 31:40: Misty too slow.
+Reset if timer >= 33:20: Misty too slow.
 
 
 ## Parameters
 
+- `ball_hit` = 0.5
+- `battle_potion_below` = 0.3
+- `brock_heal_hp` = 9
 - `brock_reset_s` = 1000
 - `brock_steer_hp` = 11
 - `bug_balls` = 2
 - `bug_throw_below` = 0.6
-- `fight_until_level` = 16
+- `center_below` = 0.6
+- `fight_until_level` = 20
+- `gym_trainers_if_level_le` = 0
+- `liam_heal_hp` = 14
 - `misty_heal_below` = 0.5
-- `misty_potion_hp` = 12
-- `misty_reset_s` = 1900
+- `misty_reset_s` = 2000
 - `onix_withdraw_hp` = 11
+- `rick_if_level_le` = 0
+- `sammy_heal_hp` = 11
 - `spearow_balls` = 3
 - `spearow_hunt_s` = 60
 - `spearow_throw_below` = 0.5
+- `title_hit` = 0.5
+- `trainer_heal_below` = 0.45
+- `wild_fight_above` = 0.5

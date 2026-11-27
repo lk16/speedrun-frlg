@@ -1125,9 +1125,16 @@ fn cerulean(s: &mut Session) -> PResult<()> {
 fn misty(s: &mut Session) -> PResult<()> {
     s.seg = "misty-walk".into();
     go_map(s, "MAP_CERULEAN_CITY_GYM", &Opts::default())?;
-    let fights = plan_fights(s, "cerulean-gym-trainer", &["TRAINER_PICNICKER_DIANA"]);
-    for t in &fights {
-        fight_trainer(s, t, "cerulean-gym-trainer", &Opts::default())?;
+    if s.pb.is_some() {
+        // Playbook: the gym trainers are optional exp (Bite at Lv 19 before Misty).
+        for t in ["TRAINER_SWIMMER_MALE_LUIS", "TRAINER_PICNICKER_DIANA"] {
+            super::early::pb_optional(s, t, "cerulean-gym-trainer")?;
+        }
+    } else {
+        let fights = plan_fights(s, "cerulean-gym-trainer", &["TRAINER_PICNICKER_DIANA"]);
+        for t in &fights {
+            fight_trainer(s, t, "cerulean-gym-trainer", &Opts::default())?;
+        }
     }
     s.seg = "misty".into();
     super::pbook::pre_fight(s, "TRAINER_LEADER_MISTY")?;

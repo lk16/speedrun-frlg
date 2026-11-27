@@ -59,6 +59,13 @@ pub struct StarterTarget {
     pub min_iv: [u32; 6],
     /// Where the target comes from (the TID check, or the starter-manip model meanwhile).
     pub source: String,
+    /// The TID check (`video-analysis/main97-tid-starter.md`): take the earliest FRAME (the n-th
+    /// `Random()` after the ID seeds `gRngValue`) at or after `frame_lo` meeting the target; reset at the
+    /// trainer card when there is none by `frame_hi` (a dead ID). 0/0 = no window (the old model).
+    #[serde(default)]
+    pub frame_lo: u32,
+    #[serde(default)]
+    pub frame_hi: u32,
 }
 
 /// One stretch of the route, from the previous section's end to `until`.
@@ -90,8 +97,21 @@ pub struct Section {
     pub resets: Vec<ResetRule>,
     #[serde(default)]
     pub target_hp: Option<HpTarget>,
+    /// Route choices of the section, taken when their condition holds (e.g. a Pokémon Center visit).
+    #[serde(default)]
+    pub branches: Vec<Branch>,
     #[serde(default)]
     pub notes: Vec<String>,
+}
+
+/// A named route choice the executors know (`mt-moon-center`: heal at the Route 4 Center).
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub struct Branch {
+    pub name: String,
+    pub when: Cond,
+    #[serde(default)]
+    pub note: String,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]

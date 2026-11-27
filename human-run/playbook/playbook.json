@@ -22,22 +22,23 @@
     "Mild"
    ],
    "min_iv": [
-    15,
-    0,
-    0,
-    25,
-    29,
-    15
+    5,
+    8,
+    5,
+    22,
+    30,
+    0
    ],
-   "source": "starter-manip model of plan 2013 until the TID check lands"
+   "source": "Main97's fitted TID rule, video-analysis/main97-tid-starter.md 4",
+   "frame_lo": 8110,
+   "frame_hi": 11807
   },
   "notes": [
-   "Wild seed 51591 means 1 encounter to Sammy, on the third Route 1 crossing (`video-analysis/main97-target-frame.md`). The simulator and the controller write it directly: mGBA reads the title timer 62 cycles off (assumption, DESIGN.md 1).",
-   "Read the trainer ID on the trainer card in the bedroom; it picks the starter target (TID check, pending)."
+   "Wild seed 51591 means 1 encounter to Sammy, on the third Route 1 crossing (`video-analysis/main97-target-frame.md`). The simulator and the controller write it directly: mGBA reads the title timer 62 cycles off (assumption, DESIGN.md 1)."
   ]
  },
  "params": {
-  "fight_until_level": 16,
+  "fight_until_level": 20,
   "bug_balls": 2,
   "bug_throw_below": 0.6,
   "spearow_balls": 3,
@@ -47,8 +48,18 @@
   "onix_withdraw_hp": 11,
   "brock_reset_s": 1000,
   "misty_heal_below": 0.5,
-  "misty_reset_s": 1900,
-  "misty_potion_hp": 12
+  "misty_reset_s": 2000,
+  "ball_hit": 0.5,
+  "title_hit": 0.5,
+  "rick_if_level_le": 0,
+  "sammy_heal_hp": 11,
+  "liam_heal_hp": 14,
+  "brock_heal_hp": 9,
+  "trainer_heal_below": 0.45,
+  "battle_potion_below": 0.3,
+  "wild_fight_above": 0.5,
+  "center_below": 0.6,
+  "gym_trainers_if_level_le": 0
  },
  "sections": [
   {
@@ -91,6 +102,27 @@
       "fight": {
        "rules": [
         {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
          "then": {
           "move": "MOVE_BUBBLE"
          }
@@ -98,7 +130,21 @@
        ]
       }
      },
-     "note": "exp"
+     "note": "exp",
+     "when": {
+      "all": [
+       {
+        "not": {
+         "status": "poison"
+        }
+       },
+       {
+        "hp_frac_ge": {
+         "param": "wild_fight_above"
+        }
+       }
+      ]
+     }
     }
    ]
   },
@@ -162,13 +208,48 @@
     {
      "species": "*",
      "when": {
-      "level_le": {
-       "param": "fight_until_level"
-      }
+      "all": [
+       {
+        "not": {
+         "status": "poison"
+        }
+       },
+       {
+        "hp_frac_ge": {
+         "param": "wild_fight_above"
+        }
+       },
+       {
+        "level_le": {
+         "param": "fight_until_level"
+        }
+       }
+      ]
      },
      "act": {
       "fight": {
        "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
         {
          "then": {
           "move": "MOVE_BUBBLE"
@@ -185,6 +266,50 @@
    ],
    "trainers": [
     {
+     "trainer": "TRAINER_BUG_CATCHER_RICK",
+     "optional": true,
+     "fight_if": {
+      "level_le": {
+       "param": "rick_if_level_le"
+      }
+     },
+     "level": 6,
+     "note": "exp for Bubble (Lv 7) before Sammy: with seed 51591 there is one Route 1 encounter",
+     "mons": [
+      {
+       "species": "*",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "then": {
+          "move": "MOVE_BUBBLE"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
      "trainer": "TRAINER_BUG_CATCHER_SAMMY",
      "level": 7,
      "mons": [
@@ -192,11 +317,44 @@
        "species": "SPECIES_WEEDLE",
        "rules": [
         {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
          "then": {
           "move": "MOVE_BUBBLE"
          }
         }
        ]
+      }
+     ],
+     "pre": [
+      {
+       "when": {
+        "hp_le": {
+         "param": "sammy_heal_hp"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
       }
      ]
     }
@@ -218,6 +376,27 @@
        "species": "SPECIES_GEODUDE",
        "rules": [
         {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
          "then": {
           "move": "MOVE_BUBBLE"
          }
@@ -228,11 +407,44 @@
        "species": "SPECIES_SANDSHREW",
        "rules": [
         {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
          "then": {
           "move": "MOVE_BUBBLE"
          }
         }
        ]
+      }
+     ],
+     "pre": [
+      {
+       "when": {
+        "hp_le": {
+         "param": "liam_heal_hp"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
       }
      ]
     },
@@ -244,6 +456,27 @@
       {
        "species": "SPECIES_GEODUDE",
        "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
         {
          "when": "torrent",
          "then": {
@@ -260,6 +493,27 @@
       {
        "species": "SPECIES_ONIX",
        "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
         {
          "when": {
           "all": [
@@ -313,6 +567,16 @@
        "then": {
         "item": "ITEM_ANTIDOTE"
        }
+      },
+      {
+       "when": {
+        "hp_le": {
+         "param": "brock_heal_hp"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
       }
      ]
     }
@@ -359,13 +623,48 @@
     {
      "species": "*",
      "when": {
-      "level_le": {
-       "param": "fight_until_level"
-      }
+      "all": [
+       {
+        "not": {
+         "status": "poison"
+        }
+       },
+       {
+        "hp_frac_ge": {
+         "param": "wild_fight_above"
+        }
+       },
+       {
+        "level_le": {
+         "param": "fight_until_level"
+        }
+       }
+      ]
      },
      "act": {
       "fight": {
        "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
         {
          "then": {
           "move": "MOVE_WATER_GUN"
@@ -389,11 +688,44 @@
        "species": "*",
        "rules": [
         {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
          "then": {
           "move": "MOVE_WATER_GUN"
          }
         }
        ]
+      }
+     ],
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "trainer_heal_below"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
       }
      ]
     },
@@ -405,11 +737,44 @@
        "species": "*",
        "rules": [
         {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
          "then": {
           "move": "MOVE_WATER_GUN"
          }
         }
        ]
+      }
+     ],
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "trainer_heal_below"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
       }
      ]
     },
@@ -421,13 +786,70 @@
        "species": "*",
        "rules": [
         {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
          "then": {
           "move": "MOVE_WATER_GUN"
          }
         }
        ]
       }
+     ],
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "trainer_heal_below"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
+      }
      ]
+    }
+   ],
+   "branches": [
+    {
+     "name": "mt-moon-center",
+     "when": {
+      "any": [
+       {
+        "hp_frac_le": {
+         "param": "center_below"
+        }
+       },
+       {
+        "pp_le": {
+         "mv": "MOVE_WATER_GUN",
+         "n": 10
+        }
+       },
+       {
+        "status": "poison"
+       }
+      ]
+     },
+     "note": "the Route 4 Center at Mt. Moon's entrance: HP, PP, status"
     }
    ]
   },
@@ -458,11 +880,44 @@
        "species": "*",
        "rules": [
         {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
          "then": {
           "move": "MOVE_WATER_GUN"
          }
         }
        ]
+      }
+     ],
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "trainer_heal_below"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
       }
      ]
     },
@@ -474,11 +929,44 @@
        "species": "*",
        "rules": [
         {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
          "then": {
           "move": "MOVE_WATER_GUN"
          }
         }
        ]
+      }
+     ],
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "trainer_heal_below"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
       }
      ]
     },
@@ -490,11 +978,44 @@
        "species": "*",
        "rules": [
         {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
          "then": {
           "move": "MOVE_WATER_GUN"
          }
         }
        ]
+      }
+     ],
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "trainer_heal_below"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
       }
      ]
     }
@@ -525,6 +1046,61 @@
     },
     {
      "species": "*",
+     "when": {
+      "all": [
+       {
+        "not": {
+         "status": "poison"
+        }
+       },
+       {
+        "hp_frac_ge": {
+         "param": "wild_fight_above"
+        }
+       },
+       {
+        "level_le": {
+         "param": "fight_until_level"
+        }
+       }
+      ]
+     },
+     "act": {
+      "fight": {
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      }
+     },
+     "note": "exp"
+    },
+    {
+     "species": "*",
      "act": "run"
     }
    ],
@@ -542,6 +1118,118 @@
     }
    ],
    "trainers": [
+    {
+     "trainer": "TRAINER_SWIMMER_MALE_LUIS",
+     "optional": true,
+     "level": 18,
+     "fight_if": {
+      "level_le": {
+       "param": "gym_trainers_if_level_le"
+      }
+     },
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "trainer_heal_below"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
+      }
+     ],
+     "note": "exp for Bite (Lv 19)",
+     "mons": [
+      {
+       "species": "*",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "then": {
+          "move": "MOVE_TACKLE"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "trainer": "TRAINER_PICNICKER_DIANA",
+     "optional": true,
+     "level": 18,
+     "fight_if": {
+      "level_le": {
+       "param": "gym_trainers_if_level_le"
+      }
+     },
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "trainer_heal_below"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
+      }
+     ],
+     "note": "exp for Bite (Lv 19)",
+     "mons": [
+      {
+       "species": "*",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "then": {
+          "move": "MOVE_MEGA_KICK"
+         }
+        }
+       ]
+      }
+     ]
+    },
     {
      "trainer": "TRAINER_LEADER_MISTY",
      "level": 20,
@@ -566,8 +1254,8 @@
          "when": {
           "all": [
            {
-            "hp_le": {
-             "param": "misty_potion_hp"
+            "hp_frac_le": {
+             "param": "battle_potion_below"
             }
            },
            {
@@ -580,7 +1268,8 @@
          },
          "then": {
           "item": "ITEM_POTION"
-         }
+         },
+         "note": "in-battle heal"
         },
         {
          "then": {
@@ -596,8 +1285,8 @@
          "when": {
           "all": [
            {
-            "hp_le": {
-             "param": "misty_potion_hp"
+            "hp_frac_le": {
+             "param": "battle_potion_below"
             }
            },
            {
@@ -610,7 +1299,8 @@
          },
          "then": {
           "item": "ITEM_POTION"
-         }
+         },
+         "note": "in-battle heal"
         },
         {
          "then": {

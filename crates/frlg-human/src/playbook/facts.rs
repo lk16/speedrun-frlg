@@ -172,6 +172,8 @@ mod tests {
             natures: vec!["Rash".into(), "Mild".into()],
             min_iv: [15, 0, 0, 25, 29, 15],
             source: "test".into(),
+            frame_lo: 0,
+            frame_hi: 0,
         };
         let sq = dex.id("SPECIES_SQUIRTLE");
         assert_eq!(species_at(&dex, sq, 15), sq);

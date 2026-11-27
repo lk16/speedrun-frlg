@@ -3944,6 +3944,12 @@ fn run(
 
             end_of_turn(me, &mut e, &mut fs.my_side, &mut out, true, rng);
             end_of_turn(&mut e, me, &mut fs.en_side, &mut out, false, rng);
+            if depth == 0 && std::env::var_os("FRLG_BATTLE_TRACE").is_some() {
+                eprintln!(
+                    "   end of turn: me {}/{} {:?}, foe {}/{}",
+                    me.hp, me.max_hp, me.status, e.hp, e.max_hp
+                );
+            }
             {
                 let healed = out.hp_up - up_turn0;
                 let lost = (hp_turn0 + healed - me.hp.max(0)).max(0);

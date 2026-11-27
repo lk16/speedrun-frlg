@@ -35,6 +35,9 @@ pub struct EncCal {
     /// The seed fixes the count here (overrides `checks`).
     #[serde(default)]
     pub fixed: Option<u32>,
+    /// These checks come after the stage's trainers (the forest's north half, after Sammy).
+    #[serde(default)]
+    pub after: bool,
 }
 
 /// One controller stage, as measured.
@@ -60,6 +63,9 @@ pub struct StageCal {
     /// The lead holds this berry from here (the Persim Berry).
     #[serde(default)]
     pub hold: Option<String>,
+    /// A Center heal at the stage end when the playbook's route choice of this name is taken.
+    #[serde(default)]
+    pub branch_heal: Option<(String, f64)>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
@@ -89,6 +95,9 @@ pub struct Calib {
     /// Spread of the base seconds of a stage (human variance), as a fraction.
     #[serde(default)]
     pub base_cv: f64,
+    /// Extra seconds of an optional trainer when it is fought (walk, intro, outro).
+    #[serde(default)]
+    pub optional_s: std::collections::BTreeMap<String, f64>,
 }
 
 pub const CALIB_JSON: &str = "human-run/playbook/calib.json";
@@ -145,10 +154,7 @@ struct St<'a> {
 
 impl St<'_> {
     fn have(&self, item: &str) -> u32 {
-        self.bag
-            .iter()
-            .find(|(n, _)| n == item)
-            .map_or(0, |b| b.1)
+        self.bag.iter().find(|(n, _)| n == item).map_or(0, |b| b.1)
     }
 
     fn add(&mut self, item: &str, n: i64) {
@@ -227,8 +233,8 @@ impl St<'_> {
         for (e, y) in self.c.evs.iter_mut().zip(sp.ev_yield) {
             *e = (*e + y).min(255);
         }
-        let new = frlg_mon::stats::level_from_exp(frlg_mon::stats::Growth::MediumSlow, self.c.exp)
-            as u32;
+        let new =
+            frlg_mon::stats::level_from_exp(frlg_mon::stats::Growth::MediumSlow, self.c.exp) as u32;
         while self.c.mon.level < new {
             self.c.mon.level += 1;
             self.restat();
@@ -342,6 +348,58 @@ impl St<'_> {
     }
 }
 
+/// The starter procedure's wall-clock constants (external claims from Main97's streams):
+/// reset to the next title press, median 50.5 s; a miss verdict, mean 10.5 s; the menu hold on a hit,
+/// median 17.5 s (`video-analysis/main97-frame-check.md`); New Game to the bedroom card 26.8 + 19.3 s
+/// and the card check about 2.5 s, the stream at about 64 indices a second at the ball
+/// (`main97-tid-starter.md` 4-5). The stats-screen check, 8 s, is a guess.
+const RESET_TO_PRESS_S: f64 = 50.5;
+const MISS_VERDICT_S: f64 = 10.5;
+const HIT_HOLD_S: f64 = 17.5;
+const NEW_GAME_TO_CARD_S: f64 = 46.1;
+const CARD_S: f64 = 2.5;
+const INDICES_PER_S: f64 = 64.0;
+const STATS_CHECK_S: f64 = 8.0;
+
+/// The earliest target of a trainer ID: `gRngValue` = TID (`naming_screen.c:716-723`), FRAME n = the n-th
+/// `Random()` after it gives the PID low half, then PID high and the two IV words
+/// (`decompiled/src/pokemon.c:1778,1836-1852`; LCG `random.c:9-13`). `None`: a dead ID.
+pub fn tid_target(tid: u32, t: &super::schema::StarterTarget) -> Option<(u32, [u32; 6], u8)> {
+    let step = |x: u32| x.wrapping_mul(1_103_515_245).wrapping_add(24_691);
+    let mut x = tid;
+    for _ in 0..t.frame_lo.saturating_sub(1) {
+        x = step(x);
+    }
+    let natures: Vec<u8> = t
+        .natures
+        .iter()
+        .filter_map(|n| crate::manip::nature_index(n))
+        .collect();
+    for f in t.frame_lo..=t.frame_hi {
+        let s1 = step(x);
+        let s2 = step(s1);
+        let s3 = step(s2);
+        let s4 = step(s3);
+        let pid = ((s2 >> 16) << 16) | (s1 >> 16);
+        let (w1, w2) = (s3 >> 16, s4 >> 16);
+        // HP, Atk, Def, Spe, SpA, SpD.
+        let ivs = [
+            w1 & 31,
+            (w1 >> 5) & 31,
+            (w1 >> 10) & 31,
+            w2 & 31,
+            (w2 >> 5) & 31,
+            (w2 >> 10) & 31,
+        ];
+        let nat = (pid % 25) as u8;
+        if natures.contains(&nat) && ivs.iter().zip(t.min_iv).all(|(&v, m)| v >= m) {
+            return Some((f, ivs, nat));
+        }
+        x = s1;
+    }
+    None
+}
+
 /// Seconds for a field item from the bag (menu in and out). Guess, labelled in DESIGN.md.
 const ITEM_FIELD_S: f64 = 4.0;
 
@@ -400,7 +458,14 @@ fn play_fight(
         let st_ro: &St = st;
         let mut pol = |v: &battle::PolicyView| -> Option<Action> {
             let o = st_ro.battle_obs(
-                v.me, v.foe, v.foe_turns, v.turn, trainer, &bag, mem.balls, t0,
+                v.me,
+                v.foe,
+                v.foe_turns,
+                v.turn,
+                trainer,
+                &bag,
+                mem.balls,
+                t0,
             );
             let a = match (trainer, enc) {
                 (Some(t), _) => st_ro.e.trainer_action(sec, t, &o, mem),
@@ -474,7 +539,15 @@ fn wild_battle(st: &mut St, sec: &Section, site: &str, cal: &Calib) -> Result<()
     }
     let slot = &slots[k];
     let level = st.rng.range(slot.min, slot.max + 1);
-    let mut foe = battle::make_mon(dex, slot.species, level, [st.rng.below(32); 6], [0; 6], 0, 0);
+    let mut foe = battle::make_mon(
+        dex,
+        slot.species,
+        level,
+        [st.rng.below(32); 6],
+        [0; 6],
+        0,
+        0,
+    );
     foe.moves = dex.default_moves(slot.species, level);
     foe.set_pp(dex);
     st.wild += 1;
@@ -504,7 +577,17 @@ fn wild_battle(st: &mut St, sec: &Section, site: &str, cal: &Calib) -> Result<()
     let mut resume: Option<Mon> = None;
     for _ in 0..30 {
         let foes = [foe.clone()];
-        let res = play_fight(st, sec, None, &foes, 0, 0, Some(&d), &mut mem, resume.take());
+        let res = play_fight(
+            st,
+            sec,
+            None,
+            &foes,
+            0,
+            0,
+            Some(&d),
+            &mut mem,
+            resume.take(),
+        );
         if st.c.mon.hp <= 0 {
             return Err(End::Death(format!(
                 "wild {} in {}",
@@ -601,32 +684,35 @@ pub fn attempt(
     CAL_TURN.with(|c| c.set(cal.turn_s));
     let e = Engine::new(pb, dex);
     let mut rng = Rng::new(seed, k, 0x9B00);
-    // Off the timer: starter-manip resets until a planned starter (the plan's press model, the
-    // playbook's target).
-    let mut mp = ctx.p.manip.clone();
-    let t = &pb.setup.starter;
-    mp.natures = t.natures.clone();
-    [
-        mp.min_hp,
-        mp.min_atk,
-        mp.min_def,
-        mp.min_spe,
-        mp.min_spa,
-        mp.min_spd,
-    ] = t.min_iv;
-    mp.quiet_max_hits = 0;
+    // Off the timer: the title press and the TID procedure (`video-analysis/main97-tid-starter.md` 5,
+    // `main97-frame-check.md`), until a kept starter.
+    let p_title = pb.params.get("title_hit").copied().unwrap_or(0.5);
+    let p_ball = pb.params.get("ball_hit").copied().unwrap_or(0.5);
+    let starter_base = cal
+        .stages
+        .iter()
+        .find(|s| s.stage == "starter")
+        .map_or(120.0, |s| s.base_s);
     let mut off = 0.0;
-    let idle;
-    loop {
-        let d = crate::manip::draw(&mp, &mut rng);
-        off += d.pre_s;
-        if d.planned {
-            idle = d.idle_frames / FPS;
-            break;
+    let (idle, ivs, nature) = loop {
+        off += RESET_TO_PRESS_S;
+        if !rng.chance(p_title) {
+            off += MISS_VERDICT_S;
+            continue;
         }
-        off += mp.s_reset;
-    }
-    let (ivs, nature) = crate::manip::sample_good(&mp, &mut rng);
+        off += HIT_HOLD_S;
+        let tid = rng.below(65536);
+        match tid_target(tid, &pb.setup.starter) {
+            None => off += NEW_GAME_TO_CARD_S + CARD_S,
+            Some((f, ivs, nat)) => {
+                let wait = (f - pb.setup.starter.frame_lo) as f64 / INDICES_PER_S;
+                if rng.chance(p_ball) {
+                    break (wait + CARD_S, ivs, nat);
+                }
+                off += starter_base + CARD_S + wait + STATS_CHECK_S;
+            }
+        }
+    };
     let sq = dex.id(&pb.starter);
     let mut mon = battle::make_mon(dex, sq, 5, ivs, [0; 6], nature, 0);
     mon.moves = dex.default_moves(sq, 5);
@@ -702,13 +788,17 @@ pub fn attempt(
                     st.c.mon.hp = (st.c.mon.hp - lost).max(6).min(st.c.mon.hp);
                     st.use_item("ITEM_POTION");
                 } else {
-                    return fin(&st, End::Death(format!("field poison in {}", sc.stage)), splits);
+                    return fin(
+                        &st,
+                        End::Death(format!("field poison in {}", sc.stage)),
+                        splits,
+                    );
                 }
             } else {
                 st.c.mon.hp -= lost;
             }
         }
-        for enc in &sc.enc {
+        for enc in sc.enc.iter().filter(|e| !e.after) {
             if let Err(end) = encounters(&mut st, sec, enc, cal) {
                 return fin(&st, end, splits);
             }
@@ -718,13 +808,26 @@ pub fn attempt(
             if !e.fight_trainer(sec, t, &o) {
                 continue;
             }
+            if e.trainer(sec, t).is_some_and(|p| p.optional) {
+                st.clock += cal.optional_s.get(t).copied().unwrap_or(0.0);
+            }
             if let Some(tp) = e.trainer(sec, t) {
                 let pre = tp.pre.clone();
                 st.field(&pre);
             }
             let (foes, ai, heals) = trainer_party(dex, t);
             let mut mem = BattleMem::default();
-            let res = play_fight(&mut st, sec, Some(t), &foes, ai, heals, None, &mut mem, None);
+            let res = play_fight(
+                &mut st,
+                sec,
+                Some(t),
+                &foes,
+                ai,
+                heals,
+                None,
+                &mut mem,
+                None,
+            );
             if trace {
                 eprintln!(
                     "  {t}: won {} in {} turns at {:.0}s, Lv{} {}/{} HP",
@@ -746,12 +849,26 @@ pub fn attempt(
             }
             st.restat();
         }
+        for enc in sc.enc.iter().filter(|e| e.after) {
+            if let Err(end) = encounters(&mut st, sec, enc, cal) {
+                return fin(&st, end, splits);
+            }
+        }
         if let Some(mv) = &sc.teach {
             let i = dex.move_id(mv);
             st.learn(i, true);
         }
         if sc.hold.as_deref() == Some("ITEM_PERSIM_BERRY") {
             st.c.mon.persim = true;
+        }
+        if let Some((name, secs)) = &sc.branch_heal {
+            let o = st.field_obs();
+            if e.branch(sec, name, &o) {
+                st.clock += secs;
+                st.c.mon.hp = st.c.mon.max_hp;
+                st.c.mon.status = Status1::None;
+                st.c.mon.set_pp(dex);
+            }
         }
         if sc.heal {
             st.c.mon.hp = st.c.mon.max_hp;
@@ -769,6 +886,7 @@ pub fn attempt(
                 site: h.site.clone(),
                 checks: 1,
                 fixed: None,
+                after: false,
             };
             while st.clock < t_end && h.species.iter().any(|s| !st.owned.contains(s)) {
                 st.clock += 8.0 / FPS;
@@ -784,8 +902,20 @@ pub fn attempt(
             splits.push((sec.id.clone(), st.clock));
             if trace {
                 eprintln!(
-                    "section {} at {:.0}s: Lv{} {}/{} HP, owned {:?}",
-                    sec.id, st.clock, st.c.mon.level, st.c.mon.hp, st.c.mon.max_hp, st.owned
+                    "section {} at {:.0}s: Lv{} {}/{} HP {:?}, moves {:?}, bag {:?}, owned {:?}",
+                    sec.id,
+                    st.clock,
+                    st.c.mon.level,
+                    st.c.mon.hp,
+                    st.c.mon.max_hp,
+                    st.c.mon.status,
+                    st.c.mon
+                        .moves
+                        .iter()
+                        .map(|&m| dex.moves[m].name.as_str())
+                        .collect::<Vec<_>>(),
+                    st.bag,
+                    st.owned
                 );
             }
             if let Some(r) = e.reset(sec, &o) {
@@ -899,7 +1029,10 @@ pub fn run_many(
     use rayon::prelude::*;
     (0..n)
         .into_par_iter()
-        .map_init(|| plan.ctx(), |ctx, k| attempt(pb, dex, ctx, cal, seed, k, false))
+        .map_init(
+            || plan.ctx(),
+            |ctx, k| attempt(pb, dex, ctx, cal, seed, k, false),
+        )
         .collect()
 }
 
@@ -916,7 +1049,16 @@ pub fn cli(args: &[String], dex: &'static Dex) {
     let plan_path = flag("--plan").unwrap_or("human-run/plans/2013-death-resets.md".into());
     let n: u64 = flag("--n").map_or(10_000, |v| v.parse().unwrap());
     let seed: u64 = flag("--seed").map_or(1, |v| v.parse().unwrap());
-    let pb = super::parse(&std::fs::read_to_string(&pb_path).expect("playbook")).expect("playbook");
+    let mut pb =
+        super::parse(&std::fs::read_to_string(&pb_path).expect("playbook")).expect("playbook");
+    // `--set name=value[,name=value]`: parameter overrides (the optimiser's probes).
+    if let Some(sets) = flag("--set") {
+        for kv in sets.split(',') {
+            let (k, v) = kv.split_once('=').expect("--set name=value");
+            assert!(pb.params.contains_key(k), "unknown param {k}");
+            pb.params.insert(k.to_string(), v.parse().expect("number"));
+        }
+    }
     let bad = super::validate(&pb, dex);
     assert!(bad.is_empty(), "unknown names {bad:?}");
     let cal: Calib =
@@ -926,9 +1068,43 @@ pub fn cli(args: &[String], dex: &'static Dex) {
     if let Some(k) = flag("--trace") {
         let ctx = plan.ctx();
         let r = attempt(&pb, dex, &ctx, &cal, seed, k.parse().unwrap(), true);
-        println!("{:?} at {:.0}s (off {:.0}s), wild {}, turns {}", r.end, r.timer_s, r.off_s, r.wild, r.turns);
+        println!(
+            "{:?} at {:.0}s (off {:.0}s), wild {}, turns {}",
+            r.end, r.timer_s, r.off_s, r.wild, r.turns
+        );
         return;
     }
     let res = run_many(&pb, dex, &plan, &cal, seed, n);
     print!("{}", summarize(&res).text());
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The fitted rule's dead-ID rate and earliest-target offset (`main97-tid-starter.md` 4: 4.6 %,
+    /// median offset 783) on every 16th TID.
+    #[test]
+    fn tid_targets_match_the_doc() {
+        let t = super::super::schema::StarterTarget {
+            natures: vec!["Rash".into(), "Mild".into()],
+            min_iv: [5, 8, 5, 22, 30, 0],
+            source: String::new(),
+            frame_lo: 8110,
+            frame_hi: 11807,
+        };
+        let mut dead = 0;
+        let mut offs = vec![];
+        for tid in (0..65536u32).step_by(16) {
+            match tid_target(tid, &t) {
+                None => dead += 1,
+                Some((f, _, _)) => offs.push(f - 8110),
+            }
+        }
+        offs.sort();
+        let dead_p = dead as f64 / 4096.0;
+        let med = offs[offs.len() / 2];
+        assert!((0.03..0.065).contains(&dead_p), "dead {dead_p}");
+        assert!((700..870).contains(&med), "median {med}");
+    }
 }

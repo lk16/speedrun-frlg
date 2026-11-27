@@ -158,6 +158,9 @@ pub fn validate(pb: &Playbook, dex: &Dex) -> Vec<String> {
             }
         }
         c.rules(&sec.field);
+        for b in &sec.branches {
+            c.cond(&b.when);
+        }
         for r in &sec.resets {
             c.cond(&r.when);
         }

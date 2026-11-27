@@ -376,6 +376,19 @@ impl R<'_> {
             }
             out.push('\n');
         }
+        for b in &sec.branches {
+            let when = if b.when == Cond::Always {
+                "always".to_string()
+            } else {
+                self.cond(&b.when)
+            };
+            let _ = writeln!(
+                out,
+                "Route choice `{}`: take it if {when}{}.\n",
+                b.name,
+                note(&b.note)
+            );
+        }
         if !sec.field.is_empty() {
             let _ = writeln!(out, "At the end: {}.\n", self.rules_line(&sec.field, None));
         }
@@ -498,6 +511,15 @@ pub fn render(pb: &Playbook, dex: &Dex) -> String {
         iv.join(", "),
         s.starter.source
     );
+    if s.starter.frame_hi > 0 {
+        let _ = writeln!(
+            out,
+            "- Trainer card in the bedroom: read the ID No., look up its earliest target FRAME >= {} \
+             (the rule above). No target by FRAME {}: reset at once (dead ID). Then wait at the ball \
+             for the target (about 64 FRAMEs a second) and check the stats screen: not the target, reset.",
+            s.starter.frame_lo, s.starter.frame_hi
+        );
+    }
     for n in &s.notes {
         let _ = writeln!(out, "- {n}");
     }

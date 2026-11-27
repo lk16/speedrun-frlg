@@ -249,6 +249,13 @@ impl<'a> Engine<'a> {
             .map(|r| r.reason.clone())
     }
 
+    /// Take the route choice `name` of the section now? (No such branch: no.)
+    pub fn branch(&self, sec: &Section, name: &str, o: &Obs) -> bool {
+        sec.branches
+            .iter()
+            .any(|b| b.name == name && self.cond(&b.when, o))
+    }
+
     /// The hunt to do now, if any: its condition holds and a target is not owned yet.
     pub fn hunt<'s>(&self, sec: &'s Section, o: &Obs) -> Option<&'s Hunt> {
         sec.hunts
