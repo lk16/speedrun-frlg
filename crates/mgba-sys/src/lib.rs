@@ -54,6 +54,12 @@ extern "C" {
         offset_out: *mut u32,
     ) -> *mut c_void;
 
+    /// Attaches an in-memory copy of `size` bytes at `data` as the cartridge save.
+    pub fn frlg_core_load_save_mem(core: *mut FrlgCore, data: *const c_void, size: usize) -> c_int;
+    /// Writes a malloc'd copy of the savedata to `*out`; returns its size (0: none).
+    pub fn frlg_core_savedata_clone(core: *mut FrlgCore, out: *mut *mut c_void) -> usize;
+    pub fn frlg_free(p: *mut c_void);
+
     pub fn frlg_state_size(core: *mut FrlgCore) -> usize;
     /// `buf` must be valid for [`frlg_state_size`] bytes.
     pub fn frlg_state_save(core: *mut FrlgCore, buf: *mut c_void) -> c_int;

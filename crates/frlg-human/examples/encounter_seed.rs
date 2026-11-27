@@ -12,7 +12,7 @@
 //!         Replays a played run's log from reset and writes one row per completed player step
 //!         (map or tile change) and per battle start: frame, map, x, y, land, behavior, the wild
 //!         data (`wild_encounter.c:24-32`), `gRngValue`, battle type flags.
-//!     encounter_seed boot <rom> <sym> <frames> [<press>] > timeline.tsv
+//!     encounter_seed boot <rom> <sym> <frames> [<press>|- [<save.sav>]] > timeline.tsv
 //!         Power-on with no input (optionally one A tap on frame `press`) and print one row per
 //!         frame: `frame  r g b` (mean screen colour, 0-255) and the title task's scene*16+state
 //!         (-1 if no `Task_TitleScreenMain`). Anchors a video's boot to our frame count
@@ -195,9 +195,13 @@ fn boot_timeline(a: &[String]) {
     let rom = Path::new(&a[0]);
     let syms = SymbolTable::load(Path::new(&a[1])).expect("sym");
     let n: u32 = a[2].parse().unwrap();
-    let press: Option<u32> = a.get(3).map(|v| v.parse().unwrap());
+    let press: Option<u32> = a
+        .get(3)
+        .filter(|v| v.as_str() != "-")
+        .map(|v| v.parse().unwrap());
+    let save = a.get(4).and_then(|p| read_save_arg(p));
     let tasks = syms.get("gTasks").unwrap().addr;
-    let mut e = boot(rom);
+    let mut e = boot_save(rom, save.as_deref());
     let mut o = std::io::stdout().lock();
     writeln!(o, "frame\tr\tg\tb\ttitle").unwrap();
     for f in 0..n {
@@ -217,6 +221,274 @@ fn boot_timeline(a: &[String]) {
     }
 }
 
+/// Boot with an optional cartridge save attached (`-` = none, as `boot`).
+fn boot_save(rom: &Path, save: Option<&[u8]>) -> Emu {
+    let mut e = boot(rom);
+    if let Some(s) = save {
+        e.load_save_bytes(s).expect("attach save");
+        e.reset();
+    }
+    e
+}
+
+fn read_save_arg(p: &str) -> Option<Vec<u8>> {
+    (p != "-").then(|| std::fs::read(p).expect("save file"))
+}
+
+/// `CalculateChecksum` (`decompiled/src/save.c:614-628`).
+fn sector_checksum(data: &[u8]) -> u16 {
+    let mut c: u32 = 0;
+    for w in data.chunks_exact(4) {
+        c = c.wrapping_add(u32::from_le_bytes([w[0], w[1], w[2], w[3]]));
+    }
+    ((c >> 16).wrapping_add(c)) as u16
+}
+
+/// Builds a 128 KiB flash image in the game's own format (`decompiled/include/save.h:8-30,63-71`,
+/// `decompiled/src/save.c:43-72`): SaveBlock2, SaveBlock1 and PokemonStorage, each cut into
+/// 3968-byte chunks, one per sector, with id / checksum / signature 0x08012025 / counter footers.
+/// `slots` 1 fills slot 1 (counter 2) and leaves slot 2 erased; 2 fills both (counters 2, 3).
+fn build_flash(sb2: &[u8], sb1: &[u8], pc: &[u8], slots: u32) -> Vec<u8> {
+    const SDATA: usize = 3968;
+    let mut f = vec![0xFFu8; 0x20000];
+    let mut chunks: Vec<&[u8]> = vec![sb2];
+    chunks.extend(sb1.chunks(SDATA));
+    chunks.extend(pc.chunks(SDATA));
+    assert_eq!(chunks.len(), 14);
+    for slot in 0..slots as usize {
+        for (id, c) in chunks.iter().enumerate() {
+            let base = (slot * 14 + id) * 0x1000;
+            let sec = &mut f[base..base + 0x1000];
+            sec[..SDATA].fill(0);
+            sec[..c.len()].copy_from_slice(c);
+            sec[SDATA..0xFF4].fill(0);
+            sec[0xFF4..0xFF6].copy_from_slice(&(id as u16).to_le_bytes());
+            let ck = sector_checksum(&c[..c.len() / 4 * 4]);
+            sec[0xFF6..0xFF8].copy_from_slice(&ck.to_le_bytes());
+            sec[0xFF8..0xFFC].copy_from_slice(&0x0801_2025u32.to_le_bytes());
+            // The slot read is `gSaveCounter % 2` (`save.c:444`), so slot 1 needs an even
+            // counter: 2 for slot 1, 3 for slot 2 (the newer one wins, `save.c:520-534`).
+            sec[0xFFC..0x1000].copy_from_slice(&(slot as u32 + 2).to_le_bytes());
+        }
+    }
+    f
+}
+
+/// `mksave <rom> <sym> <state|-> <sound> <button> <slots> <out.sav>`: the save blocks of a
+/// savestate (or, with `-`, of a no-save boot after `Sav2_ClearSetDefault`, i.e. a fresh
+/// default save) with `optionsSound` (`global.h:340`, 0 mono / 1 stereo) and
+/// `optionsButtonMode` (`global.h:337`, 0 Help / 1 LR / 2 L=A) overridden.
+fn mksave(a: &[String]) {
+    let rom = Path::new(&a[0]);
+    let syms = SymbolTable::load(Path::new(&a[1])).expect("sym");
+    let sound: u8 = a[3].parse().unwrap();
+    let button: u8 = a[4].parse().unwrap();
+    let slots: u32 = a[5].parse().unwrap();
+    let mut e = boot(rom);
+    if a[2] == "-" {
+        e.idle(1000);
+    } else {
+        e.load_state_file(Path::new(&a[2])).expect("state");
+    }
+    let p2 = e.read32(syms.get("gSaveBlock2Ptr").unwrap().addr);
+    let p1 = e.read32(syms.get("gSaveBlock1Ptr").unwrap().addr);
+    let pp = e.read32(syms.get("gPokemonStoragePtr").unwrap().addr);
+    let mut sb2 = e.read_bytes(p2, syms.get("gSaveBlock2").unwrap().size);
+    let sb1 = e.read_bytes(p1, syms.get("gSaveBlock1").unwrap().size);
+    let pc = e.read_bytes(pp, syms.get("gPokemonStorage").unwrap().size);
+    sb2[0x13] = button;
+    sb2[0x15] = (sb2[0x15] & !1) | (sound & 1);
+    // Optional: text speed (0 slow / 1 mid / 2 fast, bits 0-2 of the u16 at 0x14), battle
+    // scene off (bit 10) and battle style set (bit 9) (`global.h:338-341`).
+    if a.len() >= 10 {
+        let mut o = u16::from_le_bytes([sb2[0x14], sb2[0x15]]);
+        o = (o & !7) | a[7].parse::<u16>().unwrap();
+        o = (o & !(1 << 10)) | (a[8].parse::<u16>().unwrap() << 10);
+        o = (o & !(1 << 9)) | (a[9].parse::<u16>().unwrap() << 9);
+        sb2[0x14..0x16].copy_from_slice(&o.to_le_bytes());
+    }
+    std::fs::write(&a[6], build_flash(&sb2, &sb1, &pc, slots)).expect("write");
+}
+
+/// Facts about a boot: flash present, save status, the loaded options, the m4a mode bit and
+/// the frames at which the title task appears and first reads A.
+fn boot_facts(e: &mut Emu, syms: &SymbolTable) -> String {
+    let tasks = syms.get("gTasks").unwrap().addr;
+    let (mut first, mut ready) = (0u32, 0u32);
+    for f in 1..4000u32 {
+        e.step(0);
+        if let Some(v) = title_ready(e, syms, tasks) {
+            if first == 0 {
+                first = f;
+            }
+            if v == 3 * 16 + 1 {
+                ready = f;
+                break;
+            }
+        }
+    }
+    let p2 = e.read32(syms.get("gSaveBlock2Ptr").unwrap().addr);
+    let snd = e.read32(0x0300_7FF0);
+    format!(
+        "flash={} status={} button={} sound={} m4a_mode={:#x} soundcnt_h={:#06x} title_task_frame={first} ready_frame={ready}",
+        e.read8(syms.get("gFlashMemoryPresent").unwrap().addr),
+        e.read16(syms.get("gSaveFileStatus").unwrap().addr),
+        e.read8(p2 + 0x13),
+        e.read8(p2 + 0x15) & 1,
+        // struct SoundInfo (`gba/m4a_internal.h:185-201`): ident u32, then five u8s, then mode.
+        e.read8(snd + 9),
+        e.read16(0x0400_0082),
+    )
+}
+
+/// `cfg <rom> <sym> <save|-> <key> <lo> <hi>`: boot facts on stderr, then for each press frame
+/// d in lo..hi (one tap of `key`, A / START / L) `d ready tm1 wild_state` as in `title`.
+fn cfg(a: &[String]) {
+    let rom = Path::new(&a[0]);
+    let syms = SymbolTable::load(Path::new(&a[1])).expect("sym");
+    let save = read_save_arg(&a[2]);
+    let key = keys::parse(&a[3]).expect("key");
+    let (lo, hi): (usize, usize) = (a[4].parse().unwrap(), a[5].parse().unwrap());
+    let tasks = syms.get("gTasks").unwrap().addr;
+    let tid = syms.get("gTrainerId").unwrap().addr;
+    let wild = syms.get("sWildEncounterData").unwrap().addr;
+    let cb2 = syms.get("gMain").unwrap().addr + 4;
+    let mut e = boot_save(rom, save.as_deref());
+    eprintln!("{} {}", a[2], boot_facts(&mut e, &syms));
+    let mut e = boot_save(rom, save.as_deref());
+    e.idle(lo as u32);
+    let mut o = std::io::stdout().lock();
+    for d in lo..hi {
+        let st = e.save_state().unwrap();
+        let ready = title_ready(&mut e, &syms, tasks) == Some(3 * 16 + 1);
+        e.step(key);
+        let (mut wst, mut tv) = (0u32, 0u16);
+        if ready {
+            for _ in 0..600 {
+                let f = e.read32(cb2);
+                if !matches!(syms.covering(f), Some((n, _)) if n == "CB2_TitleScreenRun") {
+                    break;
+                }
+                e.step(0);
+            }
+            wst = e.read32(wild);
+            tv = e.read16(tid);
+        }
+        writeln!(o, "{d}\t{}\t{tv}\t{wst}", ready as u8).unwrap();
+        e.load_state(&st).unwrap();
+        e.step(0);
+    }
+}
+
+/// `newgame <rom> <sym> <save|->`: title A 30 frames after the title reads input, New Game on
+/// the main menu (DOWN + A when a save shows CONTINUE first; with no save the menu starts New
+/// Game at once, `main_menu.c:306-318`), then one fixed policy to the bedroom: A every other
+/// frame, the player name as one letter + START + A, the rival as the first preset (DOWN + A).
+/// Prints the frames of each stage and SaveBlock2's text speed / battle scene off / style set
+/// on the naming screen (mid Oak speech) and in the bedroom.
+fn newgame(a: &[String]) {
+    let rom = Path::new(&a[0]);
+    let syms = SymbolTable::load(Path::new(&a[1])).expect("sym");
+    let save = read_save_arg(&a[2]);
+    let obs = Observer::new(syms.clone()).expect("obs");
+    let tasks = syms.get("gTasks").unwrap().addr;
+    let mut e = boot_save(rom, save.as_deref());
+    let mut f = 0u32;
+    let step = |e: &mut Emu, f: &mut u32, k: u16| {
+        e.step(k);
+        *f += 1;
+    };
+    while title_ready(&mut e, &syms, tasks) != Some(3 * 16 + 1) {
+        step(&mut e, &mut f, 0);
+    }
+    for _ in 0..30 {
+        step(&mut e, &mut f, 0);
+    }
+    step(&mut e, &mut f, keys::A);
+    let title_a = f;
+    let opts = |e: &mut Emu| {
+        let p2 = e.read32(syms.get("gSaveBlock2Ptr").unwrap().addr);
+        let o = e.read16(p2 + 0x14);
+        format!(
+            "text={} scene_off={} style_set={}",
+            o & 7,
+            (o >> 10) & 1,
+            (o >> 9) & 1
+        )
+    };
+    // The main menu.
+    let mut ng = 0u32;
+    for _ in 0..3000 {
+        if obs.callback2_is(&mut e, "CB2_NewGameScene") {
+            ng = f;
+            break;
+        }
+        // `Task_HandleMenuInput` reads input once the fade is done (`main_menu.c:410-416`);
+        // CONTINUE is row 0 with a save, NEW GAME row 1 (`tCursorPos` = data[1], `:38-39`).
+        let fading = e.read8(syms.get("gPaletteFade").unwrap().addr + 7) & 0x80 != 0;
+        let menu = (0..16u32).map(|i| tasks + i * 40).find(|&b| {
+            e.read8(b + 4) != 0
+                && matches!(syms.covering(e.read32(b)), Some((n, _)) if n == "Task_HandleMenuInput")
+        });
+        match menu {
+            Some(b) if !fading => {
+                let k = if e.read16(b + 10) == 0 {
+                    keys::DOWN
+                } else {
+                    keys::A
+                };
+                step(&mut e, &mut f, k);
+            }
+            _ => step(&mut e, &mut f, 0),
+        }
+    }
+    assert!(ng > 0, "no New Game");
+    let mash_until = |e: &mut Emu, f: &mut u32, what: &str, until: &dyn Fn(&mut Emu) -> bool| {
+        for i in 0..20000 {
+            if until(e) {
+                return;
+            }
+            step(e, f, if i % 2 == 0 { keys::A } else { 0 });
+        }
+        panic!("timeout: {what}");
+    };
+    mash_until(&mut e, &mut f, "naming", &|e| {
+        obs.callback2_is(e, "CB2_NamingScreen") && obs.naming_screen_accepting_input(e)
+    });
+    let naming = f;
+    let o_naming = opts(&mut e);
+    step(&mut e, &mut f, keys::A);
+    step(&mut e, &mut f, 0);
+    step(&mut e, &mut f, keys::START);
+    step(&mut e, &mut f, 0);
+    mash_until(&mut e, &mut f, "naming done", &|e| {
+        !obs.callback2_is(e, "CB2_NamingScreen")
+    });
+    mash_until(&mut e, &mut f, "rival menu", &|e| {
+        obs.task_active(e, "Task_OakSpeech_HandleRivalNameInput")
+    });
+    let rival = f;
+    for _ in 0..4 {
+        step(&mut e, &mut f, 0);
+    }
+    step(&mut e, &mut f, keys::DOWN);
+    step(&mut e, &mut f, 0);
+    step(&mut e, &mut f, 0);
+    mash_until(&mut e, &mut f, "rival done", &|e| {
+        !obs.task_active(e, "Task_OakSpeech_HandleRivalNameInput")
+    });
+    mash_until(&mut e, &mut f, "bedroom", &|e| {
+        obs.callback2_is(e, "CB2_Overworld") && obs.player_can_step(e)
+    });
+    let bed = f;
+    let o_bed = opts(&mut e);
+    println!(
+        "{}\ttitle_a={title_a}\tnew_game={ng}\tnaming={naming} ({o_naming})\trival_menu={rival}\tbedroom={bed} ({o_bed})\tnew_game_to_bedroom={}",
+        a[2].rsplit('/').next().unwrap(),
+        bed - ng
+    );
+}
+
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     match a.first().map(String::as_str) {
@@ -224,6 +496,9 @@ fn main() {
         Some("trace") => trace(&a[1..]),
         Some("poke") => poke(&a[1..]),
         Some("boot") => boot_timeline(&a[1..]),
+        Some("mksave") => mksave(&a[1..]),
+        Some("cfg") => cfg(&a[1..]),
+        Some("newgame") => newgame(&a[1..]),
         _ => {
             eprintln!("usage: encounter_seed title|trace ... (see the module doc)");
             std::process::exit(2);

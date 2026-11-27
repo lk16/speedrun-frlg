@@ -231,6 +231,30 @@ impl Emu {
         Ok(())
     }
 
+    /// Attaches `data` (a copy) as the cartridge save. Reset afterwards: the game
+    /// reads the flash at boot.
+    pub fn load_save_bytes(&mut self, data: &[u8]) -> Result<(), EmuError> {
+        let ok = unsafe {
+            mgba_sys::frlg_core_load_save_mem(self.raw, data.as_ptr() as *const c_void, data.len())
+        };
+        if ok == 0 {
+            return Err(EmuError::State { op: "attach save" });
+        }
+        Ok(())
+    }
+
+    /// A copy of the current cartridge savedata (empty if there is none).
+    pub fn savedata(&mut self) -> Vec<u8> {
+        let mut p: *mut c_void = std::ptr::null_mut();
+        let n = unsafe { mgba_sys::frlg_core_savedata_clone(self.raw, &mut p) };
+        if p.is_null() {
+            return vec![];
+        }
+        let v = unsafe { std::slice::from_raw_parts(p as *const u8, n) }.to_vec();
+        unsafe { mgba_sys::frlg_free(p) };
+        v
+    }
+
     /// A full serialized state on disk, savedata included. This is what a route
     /// checkpoint should be; [`Emu::save_state`] is for the inner search loop.
     pub fn save_state_file(&mut self, path: &Path) -> Result<(), EmuError> {

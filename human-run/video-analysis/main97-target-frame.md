@@ -184,3 +184,166 @@ Do not reproduce it through a frame-2640 press, because mGBA gives 42534 there.
   interval.
 - `human-run/tools/seed_match.py`: the segment likelihood.
 - `crates/frlg-human/examples/encounter_seed.rs boot`: the emulator timeline.
+
+## 4. Save file and options: do they explain the 62 cycles? (2026-11-27, journal `2026-11-27-22-00-sound-seed.md`)
+
+**Short answer: no setting reproduces TM1 = 2708.** Stereo sound is the largest factor. It closes about
+two thirds of the gap: TM1 2680-2690 against the target 2708. The best combination still falls 18 cycles
+short. The video also shows that **his cart holds a valid save**, and that shifts our absolute press frame
+from 2640 to 2648 or 2649 (same N = 817 after the fade-in).
+
+**Method (tier 1, real BIOS boot as in `encounter_seed boot`).** We wrote a real flash image in the
+game's own format, so `LoadGameSave` reads it at boot (`decompiled/src/intro.c:1000-1010`). The image is
+built by `encounter_seed mksave`:
+
+- sectors 0-13 hold SaveBlock2, SaveBlock1 and PokemonStorage, cut into 3968-byte chunks
+  (`decompiled/include/save.h:8-30,63-71`, `decompiled/src/save.c:43-72`);
+- each sector has a `CalculateChecksum` footer (`save.c:614-628`) and signature 0x08012025;
+- the counter is even, because the slot read is `gSaveCounter % 2` (`save.c:444`).
+
+`mgba-sys` gained `frlg_core_load_save_mem` (an in-memory `VFileMemChunk` passed to `core->loadSave`).
+`encounter_seed cfg` reports what the boot loaded, then presses on each frame. For every save:
+`gSaveFileStatus` = 1 (OK) and the options read back as written. Two kinds of block content were tested:
+
+- **default**: a no-save boot's blocks after `Sav2_ClearSetDefault`;
+- **late**: blocks from a Hall-of-Fame-era LeafGreen state (`1122-lgdescent-s11-v4-final/0573484-two-island.state`).
+
+They give **identical** TM1 values. Block content does not matter. Only the options and the slot count do.
+
+**(1) The sound option is applied before the title.** These values were read on the first frame the
+title accepts input (`Task_TitleScreenMain` scene 3 / state 1):
+
+| save | `REG_SOUNDCNT_H` (0x04000082) | `SoundInfo.mode` (`*0x03007FF0` + 9, `gba/m4a_internal.h:185-201`) |
+| --- | --- | --- |
+| none, or Mono (`optionsSound` 0) | 0x3302 | 0x01 |
+| Stereo (`optionsSound` 1) | 0x210E | 0x00 |
+
+These are the two branches of `SetPokemonCryStereo` (`m4a.c:1758-1775`), which
+`CB2_InitCopyrightScreenAfterBootup` calls right after `LoadGameSave` (`intro.c:1003-1009`). The mode bit
+is what `CgbModVol` tests on every CGB-channel volume update (`m4a.c:903-923`). Mono skips `CgbPan`, and
+Stereo runs it. So the VBlank mixer's CPU time depends on the option.
+
+**(2) A valid save delays the boot by 8-9 frames, and his video shows that delay.** `LoadGameSave` runs
+before the copyright screen lights. We measured the gap from the BIOS logo's last bright frame
+(luma ≥ 20) to the copyright's first lit frame:
+
+| case | gap (frames) |
+| --- | --- |
+| emulator, no save | 175 |
+| emulator, 1-slot save | 183 |
+| emulator, 2-slot save | 184 |
+| Main97 11-07 video, 5 boots (0:22:48 - 0:33:14, 60 fps, game crop) | 183, 184, 183, 184, 183 |
+
+**So his cart has a valid save.** The copyright-to-title stretch is the same with and without a save,
+which is why section 1's anchors (all taken after the copyright) did not see this. His title A, 817
+frames after the fade-in, is title-ready + 640: frame 2640 with no save, **2648** with a 1-slot save, and
+**2649** with a 2-slot save. This is the same moment on the title, so N and the timing in section 1 still
+hold.
+
+**(3) TM1 at title-ready + 640** (his press). A = one A tap. Start = one Start tap. "L" is an L tap,
+which acts as A only in L=A mode (`main.c:327-333`). In Help mode L opens the help system, and in LR mode
+it does nothing on the title, so neither exits.
+
+| save | sound | button mode | A | Start | L |
+| --- | --- | --- | --- | --- | --- |
+| none (d 2640) | Mono (default) | Help (default) | 2646 | 2654 | no exit |
+| 1 slot (d 2648) | Mono | Help | 2648 | 2640 | no exit |
+| 1 slot | Mono | LR | 2644 | 2636 | no exit |
+| 1 slot | Mono | L=A | 2648 | 2640 | 2640 |
+| 1 slot | Stereo | Help | 2680 | 2672 | no exit |
+| 1 slot | Stereo | LR | **2690** | 2682 | no exit |
+| 1 slot | Stereo | L=A | 2682 | 2674 | 2674 |
+| 2 slots (d 2649) | Mono | Help | 2659 | 2651 | |
+| 2 slots | Mono | LR | 2640 | 2648 | |
+| 2 slots | Mono | L=A | 2641 | 2633 | |
+| 2 slots | Stereo | Help | 2675 | 2683 | |
+| 2 slots | Stereo | LR | 2681 | 2673 | |
+| 2 slots | Stereo | L=A | 2675 | 2683 | |
+
+The hardware target is 2708 (seed 51591). No row reaches it. The closest are 2690 (seed 6680) and 2683
+(seed 51110). The neighbouring press frames sit 12 000-20 000 cycles away, as before (raw rows are in the
+journal).
+
+Size of each factor, in CPU cycles:
+
+| factor | shift | why |
+| --- | --- | --- |
+| Stereo vs Mono | **+32 to +46** (+16 to +43 with 2 slots) | `CgbPan` runs in the VBlank mixer, `m4a.c:907` |
+| LR vs Help | -4 to +10 (1 slot), -19 to +6 (2 slots) | `RunHelpSystemCallback` returns at once outside Help, `help_system_util.c:46-49`; it runs every frame before the callbacks, `main.c:240-250` |
+| L=A vs Help | 0 (1 slot), -18 to +0 (2 slots) | `ReadKeys` remap, `main.c:327-333` |
+| Start vs A | ±8 (sign depends on the configuration) | measured; same `JOY_NEW(A_BUTTON \| START_BUTTON)` branch, `title_screen.c:647` |
+| a save vs none, title-relative | +2 (1 slot) / +13 (2 slots) with Mono Help A | the boot is 8-9 frames later, which moves the per-frame phase |
+
+The factors do not add. Each one shifts where inside a frame the TM1 start (`title_screen.c:351`) and the
+TM1 read (`title_screen.c:735`) execute. That position also depends on the boot's absolute frame
+alignment: the 1-slot and 2-slot saves reorder the same settings differently. This alignment dependence is
+measured. Its cause is not identified (the m4a frame counters are a guess).
+
+**What remains for the last 18 or more cycles** (none tested here):
+
+- **mGBA timing accuracy.** Possible sources are:
+  - ROM prefetch-buffer modelling (`WAITCNT` is set by the game; mGBA approximates the prefetcher);
+  - flash, EWRAM and ROM wait states;
+  - IRQ entry latency, where the BIOS IRQ handler plus `IntrMain` runs at least twice per frame (VBlank, and VCount 150,
+    enabled at boot, `main.c:147,277-282`);
+  - DMA-sound FIFO DMA cycle stealing.
+
+  An 18-40 cycle error over the two partial frames is plausible for any of these. This is a guess: the
+  sandbox has no hardware to measure against.
+- **Game Boy Player or GBA SP/Micro differences.** The CPU and bus timing are the same in design, but a
+  Game Boy Player boots its own disc first. Not distinguishable here (external claim, unverified).
+- **A wrong seed or frame.** Section 2's match is sharp (0.998), but it rests on our grass400 path. The
+  frame comes from 60 fps timing (N = 817, two-value reading). A press at N = 816 or 818 is 12 000+ cycles
+  away and cannot be "62 cycles off".
+- **Settings not modelled.** Text speed, frame type, battle style and scene are not read between the
+  title init and the exit; we found no code path that reads them there. The save's block content was
+  tested (default vs late) and has no effect.
+
+External claim (public RNG guides, not checked against anything mounted): the FRLG title seed depends on
+Mono/Stereo, button mode, and A vs Start. Tier 1 agrees that all three move TM1: Stereo by tens of
+cycles, the others by single to low double digits.
+
+**For the plan:** nothing changes. Keep poking seed 51591 in the simulator (section 3). Tier 1 cannot
+reach 2708 at his frame under any cart setting, so the hardware gap stays a tier-1 limitation. If his
+settings must be modelled, prefer a save with **Stereo**, since it is the only factor large enough to
+matter at this scale. His actual settings are not visible in the videos checked.
+
+## 5. Options carried into a new game (2026-11-27, same journal)
+
+A save holding Fast text, battle scene Off and style Set keeps those options through New Game. The
+reasons, in the decomp:
+
+- The title exit resets defaults only when the save is empty or invalid (`title_screen.c:740-741`).
+- `NewGameInitData` (`new_game.c:107-150`) clears SaveBlock1 and selected SaveBlock2 fields, but never the
+  options and never calls `SetDefaultOptions` (whose only callers are `Sav2_ClearSetDefault`,
+  `new_game.c:88-92`, and through it `intro.c:1008`, `title_screen.c:741`, `reset_save_heap.c:23`).
+- The Oak speech takes its text delay from `GetTextSpeedSetting()` (`oak_speech.c:761`,
+  `new_menu_helpers.c:658-663`).
+
+Tier 1 (`encounter_seed newgame`) uses one fixed input policy for every save:
+
+1. title A 30 frames after the title is ready;
+2. on the main menu, DOWN to NEW GAME then A;
+3. A on every other frame;
+4. player name: one letter, START, A;
+5. rival: the first preset.
+
+SaveBlock2 options were read at the player naming screen (mid speech) and on the first bedroom frame with
+control:
+
+| save | at naming | in bedroom | New Game -> bedroom control |
+| --- | --- | --- | --- |
+| none | text Mid, scene on, style Shift | same | 3085 frames |
+| Mid / on / Shift | text Mid, scene on, style Shift | same | 3083 |
+| Slow / on / Shift | text Slow | text Slow | 3083 |
+| **Fast / Off / Set** | **text Fast, scene Off, style Set** | **same** | **2354** |
+
+- **Fast saves 729 frames (12.2 s)** on the timed stretch from New Game (`CB2_NewGameScene`) to bedroom
+  control. This is measured with the A-every-other-frame policy, and a slower human mash would likely save
+  more.
+- Slow equals Mid under this policy (measured, not explained).
+- The main-menu DOWN + A happens before `CB2_NewGameScene`, so it is off the timer.
+- The bedroom control also comes with all three options already set. The controller's bedroom Options
+  detour (`crates/frlg-human/src/play/early.rs` `options()`, START -> OPTION, about lines 350-397) would
+  then be unnecessary. Its frame cost was not measured here, and the controller was not changed.
+- Whether a save on the cart is allowed is a category-rule question that is not settled here.

@@ -256,6 +256,32 @@ void* frlg_memory_block(struct FrlgCore* h, uint32_t addr, size_t* size_out,
 	return best_base;
 }
 
+/* --- savedata ----------------------------------------------------------- */
+
+/* Attaches an in-memory copy of a cartridge save (VFileMemChunk copies `data`,
+ * so the caller keeps ownership and nothing is written back to disk). Call
+ * before the reset that boots the game: the game reads the flash at boot. */
+int frlg_core_load_save_mem(struct FrlgCore* h, const void* data, size_t size) {
+	struct VFile* vf = VFileMemChunk(data, size);
+	if (!vf) {
+		return 0;
+	}
+	if (!h->core->loadSave(h->core, vf)) {
+		vf->close(vf);
+		return 0;
+	}
+	return 1;
+}
+
+/* A copy of the current savedata; free it with frlg_free. 0 if none. */
+size_t frlg_core_savedata_clone(struct FrlgCore* h, void** out) {
+	return h->core->savedataClone(h->core, out);
+}
+
+void frlg_free(void* p) {
+	free(p);
+}
+
 /* --- savestates --------------------------------------------------------- */
 
 /* The raw core state: fixed size, no extdata, no savedata. This is the one for
