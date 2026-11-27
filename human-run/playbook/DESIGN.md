@@ -36,7 +36,7 @@ about the game. Contents:
 | party: species, level, exact HP / max HP, status, displayed stats, moves with PP | the HP box and the summary screen |
 | foe species, level, status | the name box |
 | foe HP bar in pixels; rules read only `foe_bar()` (nearest 10 %) and `foe_color()` | the bar; colour thresholds of `GetHPBarLevel` (`decompiled/src/battle_interface.c:2165-2185`: green > 24 px, yellow > 9 px, red from 1 px of 48, `:1844`; at least 1 px while alive, `:2155-2163`) |
-| last turn: who moved first, our and the foe's move names, crit dealt/taken, miss dealt/taken | the battle text |
+| last turn: who moved first, our and the foe's move names, crit dealt/taken, miss dealt/taken, super / not very effective (ours and the foe's) | the battle text |
 | turns this foe has been out, our menus answered, balls thrown | the human counts them |
 | bag counts, money, owned species | bag, trainer card, Pokédex |
 | run timer (seconds since New Game) | the timer |
@@ -46,8 +46,10 @@ about the game. Contents:
 Absent by construction: RNG state, damage rolls, the foe's exact HP, the AI's choice, the next
 encounter, anything about the future. There is no lookahead: a rule is a pure function of `Obs`.
 
-"Super effective" is not a field: it follows from the move and the foe's species (static data), so
-a rule that needs it names the move and species directly.
+"Super effective" is also a field now (2026-11-28): it does follow from the move and the species, but the
+line on screen is what the human reacts to ("after "super effective" on its move"). Tier 1 reads all
+last-turn fields from battle RAM while the turn plays (`play/battle_turn.rs`); the simulator records them in
+its battle engine (`battle::TurnFacts`). Journal `2026-11-28-12-00-playbook-controller-battle-text.md`.
 
 ## Schema (`playbook/schema.rs`)
 
@@ -66,7 +68,8 @@ a rule that needs it names the move and species directly.
   - `target_hp`: the HP band the section should end in (rendered).
 - `Rule = {when: Cond, then: Act}`; first match wins.
 - `Cond` reads only `Obs`: HP (exact, fraction, Torrent = HP <= max/3), status, foe bar / colour /
-  status / level / turns, the foe's last move, moved first, crits, misses, bag, owned, timer, level,
+  status / level / turns, the foe's last move, moved first, crits, misses, super / not very effective
+  (ours and the foe's), bag, owned, timer, level,
   displayed stat, starter IV / nature, PP, trainer.
 - `Act`: `move`, `item`, `ball`, `switch`, `run`, `repeat`, `reset`.
 
@@ -109,7 +112,8 @@ a rule that needs it names the move and species directly.
 6. **Decisions still taken by the old controller code** (not by the playbook): purchases (Pewter and
    Cerulean marts), item pickups (`early_potions`), move learning (`sim::replace_slot` with the plan's
    `keep_moves`), Repel use (`repel_on`), the Magikarp buy, the forest's Antidote pickup, the field
-   guard against poison faints, which trainers the walk cannot avoid. The simulator mirrors them
+   guard against poison faints, which trainers the walk cannot avoid. The Magikarp buy follows the human's
+   review (item 19 of `video-analysis/1122-lgdescent-human-review.md`, "buy it"). The simulator mirrors them
    (`calib.json` `give`, `simx::St::learn`, Mt. Moon under Repel).
 7. **Lab rival**: an early-rival battle; losing it continues the game and the script heals the party
    after it (`battle_setup.c:905-915`, `PalletTown_ProfessorOaksLab/scripts.inc:467-468`).
@@ -136,14 +140,18 @@ The `Obs` is built from RAM in `pbook::field_obs` and `battle::pb_obs`. A death 
 the attempt (no rollback). Fixed on the way: the wild species is read from `gEnemyParty` (at battle
 start `gBattleMons` still holds the last battle: the first run read the rival's Bulbasaur), and a
 disabled move shows as unusable (Miguel's Grimer disabled Water Gun and the menu looped for 19 minutes).
-Not read from RAM yet: who moved first, crits, misses (`TurnObs` fields stay false; no rule may use them
-until they are).
+The last turn's battle text (who moved first, crits, misses, super / not very effective) is read from battle
+RAM on every frame of the turn (`play/battle_turn.rs`). The message box is logged as `battle-text` events,
+and each turn gets a `turn-facts` event; `frlg-human play-text-check <dir>` checks one against the other (94
+of 94 turns agree on the seed-5 replay, a committed fixture test). One difference is left: the simulator
+fills `last` only while the same foe mon is out, tier 1 from the battle's second menu on.
 
 ### Simulator (`playbook/simx.rs`, `frlg-human pbsim`)
 
 - Battles: `battle::fight_policy`, a hook added to the battle engine's turn loop: the engine (trainer AI,
   damage, status) plays the foe; every player action comes from the playbook engine through an `Obs`
-  built from the simulator's state (the foe's exact HP only becomes the bar). A ball or a run leaves the
+  built from the simulator's state (the foe's exact HP only becomes the bar; the last turn's crits,
+  misses, effectiveness and order come from `battle::TurnFacts`, recorded in `do_move`). A ball or a run leaves the
   fight; a failed throw resumes it with a turn in which only the foe acts.
 - Exp after the battle (approximation: the game levels up at each faint, so a level-up move learned
   mid-fight, Bite at 19, comes one fight late in the simulator).
@@ -174,6 +182,9 @@ Half honest: the post-Misty part is the old full-knowledge model.
   version): s1 beat Misty at 32:13 (section end; split 31:49); s2 and s3 soft-locked at Miguel (the
   disabled-move bug, fixed). Brock at 13:28 in s1 (Main97's LG PB 14:23).
 - **Phase 4 (2026-11-27)**: the simulator executor and `calib.json` v1 (from p2-s1).
+- **Controller fixes (2026-11-28)**: the Magikarp salesman soft-lock and the last turn's battle text in
+  the `Obs` (journal `2026-11-28-12-00-playbook-controller-battle-text.md`). The seed-5 replay of
+  `pbook-p4-s5` now passes the Center and beats Misty (then resets on the 35:00 rule at 40:22).
 - **Phase 5 (2026-11-27)**: `pbsim --opt` (coordinate descent with common random numbers), one pass over
   15 parameters on objective (b) (wall seconds per Misty beaten under the 35:00 reset), then hand probes
   of the Misty rules and the grind. Result: `p1-misty-opt1` (below).
@@ -220,8 +231,11 @@ the old model's.
 2. A faster Brock-to-Misty line: skip Route 3 trainers where the sight lines allow (`forced-audit.md`),
    Main97's Mt. Moon choice, no Center stop when HP and PP allow, Bite without a grind (more exp earlier).
 3. The Spearow catch on Route 3 (35 %) instead of the Route 4 hunt.
-4. Tier-1 gaps: `TurnObs` who-moved-first, crits and misses are not read from RAM; the Magikarp
-   salesman's yes/no soft-lock (`pbook-p4-s5`, old controller code); mGBA's TID differs from his.
+4. Tier-1 gaps: mGBA's TID differs from his. Done 2026-11-28: the last turn's battle text (moved first,
+   crits, misses, super / not very effective) is read from RAM and filled by the simulator. No rule uses
+   it yet; the simulator and tier 1 differ only on `last` right after a send-out. The Magikarp
+   salesman soft-lock is fixed (`settle` mashed A on an unheld field beside him; regression case
+   `pbook-p4s5-route3-center`).
 5. Optimiser: two passes, more attempts per candidate (objective noise is about 10 %), the reset rules
    on objective (a) once the post-Misty model is better than the old one.
 
