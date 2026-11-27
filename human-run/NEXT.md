@@ -1,5 +1,72 @@
 # Handoff for the next session
 
+## 2026-11-27 REDESIGN: observable-rule playbook (decided with the human, not built yet)
+
+Everything below the "OLD APPROACH" line is the previous approach: a hidden, full-knowledge policy
+with lookahead, scored on parameter plans. Its facts (decomp, calibration, video evidence) are still
+valid, but its plans, rankings and next steps are not.
+
+**The plan is a playbook**: a list of "if <observable> then <action>" rules.
+- `playbook.json` is data, not code, so the optimiser can mutate its parameters. One Rust engine runs it
+  in both the emulator controller (the truth) and the fast simulator, which is validated against the
+  emulator. The engine gets only the human's view: our exact HP, PP and status; foe species, level, HP-bar
+  colour and an eyeballed fraction (about 10 % resolution while the bar drains; red is <= 20 %,
+  `decompiled/src/battle_interface.c:2173-2179`); the timer; bag and party state; starter stats (known
+  from the reset). No full-knowledge policy, no lookahead.
+- `playbook.md` is generated from the JSON (never edited by hand; a test fails if it is stale): concise
+  bullets, encounter tables sorted by rate with an action per species, which trainers to fight and in
+  which order, reset rules, the target HP at the end of each section. No walking paths. Line pattern:
+  `Geodude: Water Gun (guaranteed if SpA >= 30)`, with damage facts computed by the engine, and IV
+  conditions left out when every accepted starter meets them.
+- Rules: one move per foe mon by default (a first-turn KO, ideally outspeeding); decision trees only for
+  hard fights (Brock, Misty, Rival 2, ...); fallback "repeat the move". Conditions on run state are
+  allowed. Reset rules live in the document and are keyed to the observable timer: the run need not be
+  ahead of the WR, but must not be far behind unless justified (higher catch count, things done earlier).
+  The reset thresholds are found by optimisation.
+- Where rules come from: distil the old policy into rules, then optimise the rule parameters.
+- Objective (unchanged): expected hours of play until a sub-WR time, from power-on until a reset or the
+  end of the run; a death resets the attempt.
+- Version and starter: LeafGreen with Squirtle. Phase 1 matches Main97's current route; be creative
+  later, if the numbers support it.
+- Mewtwo: start from IVs of about 15; the SpA IV becomes known at Lv 71.
+- Encounter seed: the title A press fixes the wild-encounter LCG (`wild_encounter.c:661-671`,
+  `new_game.c:103`). Two step gates use per-frame `Random()` (`wild_encounter.c:348-353,750-754`), so the
+  count is a distribution even on the right seed. Assume the human always hits the frame he resets for.
+  Next: search seed plus walking line for the least gate exposure, then choose between a reset rule
+  ("2+ encounters before Sammy") and tolerating extra encounters. Start from Main97's actual press
+  (about 13-14 s after the title appears, about frame 2800, `video-analysis/main97-frame-check.md`), then
+  narrow it; a 2-encounter frame is fine.
+- Frame check (Main97 streams, `video-analysis/main97-frame-check.md`): fast misses are called in about
+  2.5 s (43 %); slow decisions take a median 16.5 s; a New Game is taken after a median 17.5 s; reset to
+  the next press takes a median 50.5 s. No replay check was seen; he reads his timer's early/late readout.
+
+**First deliverable: power-on to Misty**, including the seed and starter manip and a Spearow catch
+(Spearow is traded for Farfetch'd in Vermilion, `decompiled/src/data/ingame_trades.h:66-80`). LeafGreen
+Spearow: Route 3 35 % Lv 6-8, Route 4 35 % Lv 8-12, Route 22 10 % Lv 3-5 (`src/data/wild_encounters.json`).
+The catch method and ball budget are for the optimiser: start from good guesses, vary smaller and bigger.
+Score it both ways: (a) the playbook to Misty plus the old model after it (hours to WR, half honest), and
+(b) only up to Misty (time distribution at Misty, plus P(reset or death) before Misty, against Main97's
+Misty splits). (b) is the real check.
+
+**Later list**
+- Per-fight brute force: isolate each fight; many starter stat combos x RNG rolls x the real trainer AI;
+  faster or safer strategies; then combine them into the route (the hard part).
+- PP management.
+- Mewtwo branches on its SpA IV after Lv 71.
+- Main97 video research: when he aims for Torrent; his Mt Moon choice between the hiker, the Rocket and
+  Josh; other conditions for optional battles (mainly starter IVs).
+- The Farfetch'd trade (Cut/Fly carrier) after Misty.
+- Further cleanup: `crates/frlg-human` code built for the old approach (`sim.rs` policy and lookahead,
+  `params.rs` plan knobs, `optstop.rs`, `eval.rs`, `route_wr.rs`, the `play/` policy parts), the four
+  legacy `plans/` files once code and tests no longer load them, `scores.jsonl` / `scores-archive/` /
+  `tools/scores.py` once the new optimiser has its own ledger, `bin/frlg-sweep`, the
+  `descend.py`/`try.py` references in `bin/frlg-tick`, `bin/frlg-watchdog` and `CLAUDE.md`, and a rewrite
+  of `PROMPT.md` and of this file.
+
+---
+
+# OLD APPROACH (before 2026-11-27): kept for facts and history
+
 ## 2026-11-27 R3g: WR+20m reset-table refit (journal `journal/2026-11-27-15-00-r3g-refit.md`)
 
 **CURRENT unchanged.** Plans `1965-r3g-refit` (1964 + table) and `2012-r3g-refit` (2011 + table): a fitted `WR+20m` table

@@ -1,3 +1,7 @@
+> **SUPERSEDED (2026-11-27).** human-run switched from the full-knowledge policy and parameter-plan search below to an
+> observable-rule **playbook** (`README.md`). The new plan is in `NEXT.md`. Until this file is rewritten, read it for
+> scoring rules and history only, and follow `NEXT.md` where they differ.
+
 # human-run: a human-executable Round 2 plan, optimised by simulation
 
 > **Open-ended run:** start the 10-minute watchdog cron from `CLAUDE.md` ("Open-ended tasks: the watchdog cron") in your first turn, use `bin/frlg-watchdog` for status, and read `human-run/NEXT.md` for the ranked search queue.

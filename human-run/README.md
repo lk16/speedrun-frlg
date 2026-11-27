@@ -1,63 +1,41 @@
 # human-run: what is here and how to read it
 
-The task (`PROMPT.md`): find, by simulating a human, the plan that minimises the Expected Hours to
-Target (EHT) for the FireRed/LeafGreen Elite Four Round 2 category (WR 3:25:25). Everything is a score
-of **a model**; nothing here has been played.
+The task is the plan a *human* follows to beat the FireRed/LeafGreen Elite Four Round 2 world record
+(WR 3:25:25). The objective is the expected hours of play until a sub-WR time, counted from power-on
+until a reset or the end of the run. A death resets the attempt.
 
-## Results at a glance (see `journal/2026-11-10-15-00-conclusions.md`)
+## Approach since 2026-11-27: an observable-rule playbook
 
-| Plan pointer | Objective | EHT |
-| --- | --- | --- |
-| `plans/CURRENT` | the PROMPT's rule (tighter rung wins) | EHT(WR+40m) about 83 h; WR+80m 5.6 h |
-| `plans/CHAIN-WR80` | EHT at WR+80m only | **EHT(WR+80m) 4.5 h**; WR+40m 539 h |
+The plan is a list of "if this, then that" rules whose conditions a human can observe. Examples: which
+wild Pokémon appeared; our exact HP; the foe's HP bar colour and rough fraction; the timer; the
+starter's stats. The actions are things a human can do: a move, an item, run, an optional trainer, a
+route choice, a reset.
 
-No plan reaches the WR rung (or WR+1m ... WR+20m). The no-reset finishing time of the bulk plan is about
-4:23 (p10 4:14), against a WR of 3:25. Both plans are written out in `plans/CURRENT-SUMMARY.md`.
+- `playbook.json` (machine-readable, to be built) is the plan. One Rust engine runs it in both the
+  emulator controller (the truth) and the fast simulator (checked against the controller). The engine
+  sees only what the human sees: no full-knowledge policy, no lookahead.
+- `playbook.md` is generated from `playbook.json` and is the published route document.
 
-## Files
+The decisions, open work and the first deliverable (power-on to Misty, LeafGreen, Squirtle) are in
+`NEXT.md`.
+
+## Still-valid material
 
 | Path | What |
 | --- | --- |
-| `PROMPT.md` | the brief and the scoring rules |
-| `plans/NNN-*.md` | every accepted plan or model change with its parameter block; `CURRENT`, `CHAIN-*` name the best of each search chain |
-| `plans/CURRENT-SUMMARY.md` | the two best plans in words (`tools/summary.py`) |
-| `scores.jsonl` | one line per evaluation (accepted, refuted, model change, sensitivity): the live tail; writers append here |
-| `scores-archive/*.jsonl.gz` | older `scores.jsonl` rows, gzipped (GitHub warns above 50 MB and refuses files above 100 MB). Read the whole ledger, oldest first, with `tools/scores.py` `lines()` or `zcat scores-archive/*.jsonl.gz; cat scores.jsonl`. Archive with `tools/scores.py archive` once the live file passes ~30 MB, at wrap-up, with no agent branches still to merge |
-| `journal/` | session notebooks: what was found when (`...-starters-audit-safari.md`), conclusions and next ideas (`...-conclusions.md`) |
+| `PROMPT.md` | the original brief (pending a rewrite for the playbook approach; see its banner) |
+| `NEXT.md` | the handoff: current state and next steps |
+| `journal/` | session notebooks (see `journal/README.md` for which entries describe the old approach) |
+| `video-analysis/` | Main97's WR video and streams, analysed (method, findings, timestamps) |
+| `calibration.md` | tier-1 (libmgba) measurements of encounters and fights |
 | `forced-audit.md` | which trainers the route cannot walk around (sight-cone audit) |
-| `calibration.md` | tier-1 (libmgba) measurements of encounters and fights (`crates/frlg-calib`) |
-| `battle-analysis.md` | win probability of a lone carry against every gym, rival and Elite Four fight (turn-level simulation, `crates/frlg-human/src/battle.rs`) and what it implies |
-| `data/` | `dex.json` (species, wild tables, trainers, prize money, type chart; `tools/gen_dex.py`), `pathenc.json` (encounter tiles along the route's paths), `flydist.json` (walk from the nearest Fly point to each hunting site) |
-| `tools/` | `try.py` (one idea vs the incumbent, PROMPT statistics, `--rung` fixes the objective), `descend.py` (coordinate descent that promotes and commits; `--pointer`, `--rung`), `promote.py`, `batch.py`, `summary.py`, `final_table.py` (EHT at every rung), `robust.py` (holds at other jitter/reaction/mistake/text/path values?), `sitescan.py` (seconds per new species of every site), `forced.py` / `mansion.py` / `audit_all.py` (sight-cone audit), `pathenc.py`, `flydist.py` (map-derived counts), `gen_dex.py` |
+| `battle-analysis.md` | win probability of a lone carry in every big fight (old battle model; facts, not a plan) |
+| `VIDEO.md` | how a played attempt is rendered as a review video |
+| `data/` | `dex.json` (species, wild tables, trainers; `tools/gen_dex.py`), `pathenc.json`, `flydist.json`, `encounter-seed/`, starter-manip tables (`docs/tricks/starter-manip.md`) |
+| `tools/` | decomp-derived data and audits (`gen_dex.py`, `add_natures.py`, `pathenc.py`, `flydist.py`, `forced.py`, `mansion.py`, `silph_audit.py`, `audit_all.py`), RNG scans (`wild_seed_scan.py`, `encounter_seed_scan.py`, `starter_scan.c`, `analyze_sweep.py`), played-run calibration (`cal_battles.py`, `cal_decompose.py`, `cal_windows.py`, `cal_hits.py`, `c1_turns.py`, `fit_starters.py`), `scores.py` (the scores ledger) |
+| `walk-regress.json` | walker regression cases (`crates/frlg-human/src/play/walk_check.rs`) |
+| `plans/` | legacy: only the old plans that code and tests still load (`plans/README.md`) |
+| `scores.jsonl`, `scores-archive/` | the old approach's evaluation ledger, kept as history |
 
-## How to reproduce a number
-
-    cargo build --release
-    ./target/release/frlg-human ladder human-run/plans/<plan>.md                       # tightest rung with >= 50 finishes
-    ./target/release/frlg-human eval   human-run/plans/<plan>.md --rung 7 --R 100000  # EHT at WR+80m
-    ./target/release/frlg-human report human-run/plans/<plan>.md --rung 7              # per segment: time, resets, money, balls
-    python3 human-run/tools/final_table.py <plan>                                       # all rungs
-    ./target/release/frlg-human splits human-run/plans/373-wr-order.md --R 20000       # no-reset clock at each WR split vs the real run's, levels, species, fight lengths
-    python3 human-run/tools/try.py <parent.md> "idea" '{"param": value}' [--rung WR+80m]
-
-## Reading the numbers
-
-* **Rung.** The ladder is WR, +1, +2, +5, +10, +20, +40, +80, +160 minutes; a plan's rung is the tightest with at
-  least 50 finishes. The rung rule favours lucky tails (a plan can win a tighter rung with a handful of finishes
-  in hundreds of thousands of attempts while its bulk gets worse), so two chains are kept.
-* **Model-change lines.** `scores.jsonl` lines whose idea starts "MODEL CHANGE" re-baseline the model (rival ids,
-  type matchups, audited trainers, Safari rules, money, measured encounter and battle costs, fishing rods, grass
-  steps and fill-site walks from the map). Numbers before and after one are not comparable.
-* **Route orders.** `route_style: "wr"` (plan 373 on, `plans/CURRENT-WR`) builds the WR's order with all 60 species before
-  the League; `old` is the original order. `calib_wr`, `carry_power` and `mewtwo_power` are the WR-video calibration
-  (`calibration.md`, journal 2026-11-13-22-00); 373's MODEL CHANGE line re-baselines the model again.
-* **Sensitivity lines** (idea starts SENSITIVITY / RULES ASSUMPTION / VOID) are never accepted plans.
-* **Guess share.** `frlg-human report` prints the time by source (ledger, tile count, guess); about 70% of the run
-  is still guess.
-
-## Not established
-
-Party exp split and HM slaves, healing items and PP, move choices and the second fighter (the type floor, team
-bonus and loss curve are guesses and move the result by up to +70%), walking with turns, level-up and
-evolution screens, mart access en route (buying is on demand), the 1.2 human factor on measured floors, and every
-segment still marked Guess. RNG manipulation is not feasible for a human here (journal).
+Code: `crates/frlg-human` (simulator `sim.rs`, battle engine `battle.rs`, emulator controller `src/play/`).
+Most of it was written for the old approach. Its cleanup is on the list in `NEXT.md`.
