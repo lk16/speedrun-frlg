@@ -1,0 +1,934 @@
+//! The fast simulator executor (`human-run/playbook/DESIGN.md`, phase 4): the same engine as the
+//! controller, on an [`Obs`] built from the simulator's state, over the controller's route skeleton.
+//!
+//! - Battles: `battle::fight_policy` (the decomp's damage pipeline and trainer AI); every player action
+//!   comes from the engine. The policy closure sees the foe's exact HP only to draw the bar
+//!   (`obs::bar_px`); the engine reads the eyeballed fraction.
+//! - Time: per stage a measured base (walking, text, fixed trainer intros and outros: `calib.json`, from
+//!   played tier-1 runs of the controller), plus per battle turn, per wild battle, per throw / catch /
+//!   flee constants measured the same way.
+//! - Encounters: per stage the encounter-tile checks of the controller's walk at the map's rate
+//!   (`rate * 16 / 1600` per check, `decompiled/src/wild_encounter.c:309-332`; the 5 % cooldown gate,
+//!   `:707-755`), or a fixed count where the setup's seed fixes it (seed 51591: one encounter on the third
+//!   Route 1 crossing, none to Sammy). Slots by `encounter_rates` (`wild_encounters.json`).
+//! - Off the timer: the starter-manip model (`manip.rs` `draw`, the plan's press probability), with the
+//!   playbook's starter target.
+use serde::{Deserialize, Serialize};
+
+use crate::battle::{self, Action, Mon, Status1, Tactics};
+use crate::data::{Area, Dex};
+use crate::rng::{GameRng, Rng};
+
+use super::engine::{BattleMem, EncDecision, Engine};
+use super::obs::{bar_px, status_name, BattleObs, MonObs, Obs, StarterObs, TurnObs};
+use super::schema::{Act, Playbook, Rule, Section};
+
+const FPS: f64 = 59.7275;
+
+/// Encounter checks of one stage on one map.
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct EncCal {
+    pub site: String,
+    /// Encounter-tile checks (steps on grass) of the controller's walk.
+    #[serde(default)]
+    pub checks: u32,
+    /// The seed fixes the count here (overrides `checks`).
+    #[serde(default)]
+    pub fixed: Option<u32>,
+}
+
+/// One controller stage, as measured.
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct StageCal {
+    pub stage: String,
+    /// Seconds of the stage not spent in battle turns (walking, text, trainer intros and outros).
+    pub base_s: f64,
+    #[serde(default)]
+    pub enc: Vec<EncCal>,
+    /// Trainers fought in the stage, in order.
+    #[serde(default)]
+    pub trainers: Vec<String>,
+    /// Items the stage adds (pickups, Oak's balls, marts): (item, count), or a top-up with `to`.
+    #[serde(default)]
+    pub give: Vec<Give>,
+    /// A Pokémon Center heal at the stage end.
+    #[serde(default)]
+    pub heal: bool,
+    /// A move taught (the Mega Kick tutor).
+    #[serde(default)]
+    pub teach: Option<String>,
+    /// The lead holds this berry from here (the Persim Berry).
+    #[serde(default)]
+    pub hold: Option<String>,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct Give {
+    pub item: String,
+    #[serde(default)]
+    pub n: u32,
+    /// Top up to this count instead of adding `n`.
+    #[serde(default)]
+    pub to: Option<u32>,
+}
+
+/// `human-run/playbook/calib.json`.
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct Calib {
+    pub source: Vec<String>,
+    pub stages: Vec<StageCal>,
+    /// Seconds per player action menu in a battle (text, animations off, the turn itself).
+    pub turn_s: f64,
+    /// A wild battle's fixed cost: the intro to the first menu and the outro.
+    pub wild_s: f64,
+    /// One ball thrown, and the extra text of a catch (Pokédex page, nickname prompt).
+    pub throw_s: f64,
+    pub catch_end_s: f64,
+    /// Seconds per HP of a poisoned walk (1 HP per 4 steps, `field_poison.c`).
+    pub poison_s_per_hp: f64,
+    /// Spread of the base seconds of a stage (human variance), as a fraction.
+    #[serde(default)]
+    pub base_cv: f64,
+}
+
+pub const CALIB_JSON: &str = "human-run/playbook/calib.json";
+
+/// How an attempt ended.
+#[derive(Clone, Debug, PartialEq)]
+pub enum End {
+    /// Reached the end of the playbook (Misty beaten).
+    Done,
+    Death(String),
+    Reset(String),
+}
+
+#[derive(Clone, Debug)]
+pub struct AttemptRes {
+    pub end: End,
+    /// Run timer at the end (seconds since New Game).
+    pub timer_s: f64,
+    /// Wall seconds of the attempt: off-timer starter phase plus the timer.
+    pub wall_s: f64,
+    pub off_s: f64,
+    /// Section ends reached: (section id, timer).
+    pub splits: Vec<(String, f64)>,
+    pub level: u32,
+    pub owned: Vec<String>,
+    pub wild: u32,
+    pub turns: u32,
+}
+
+struct Carry {
+    mon: Mon,
+    exp: u32,
+    ivs: [u32; 6],
+    evs: [u32; 6],
+    nature: u8,
+}
+
+struct St<'a> {
+    dex: &'a Dex,
+    e: Engine<'a>,
+    ctx: &'a crate::sim::Ctx<'a>,
+    rng: Rng,
+    game: GameRng,
+    c: Carry,
+    bag: Vec<(String, u32)>,
+    owned: Vec<String>,
+    clock: f64,
+    badges: u8,
+    starter: StarterObs,
+    wild: u32,
+    turns: u32,
+    trace: bool,
+}
+
+impl St<'_> {
+    fn have(&self, item: &str) -> u32 {
+        self.bag
+            .iter()
+            .find(|(n, _)| n == item)
+            .map_or(0, |b| b.1)
+    }
+
+    fn add(&mut self, item: &str, n: i64) {
+        match self.bag.iter_mut().find(|(x, _)| x == item) {
+            Some(b) => b.1 = (b.1 as i64 + n).max(0) as u32,
+            None if n > 0 => self.bag.push((item.to_string(), n as u32)),
+            None => {}
+        }
+    }
+
+    fn me_obs(&self, m: &Mon) -> MonObs {
+        MonObs {
+            species: self.dex.species[m.species].name.clone(),
+            level: m.level,
+            hp: m.hp,
+            max_hp: m.max_hp,
+            status: status_name(m.status).into(),
+            stats: m.stat,
+            moves: m
+                .moves
+                .iter()
+                .enumerate()
+                .map(|(i, &mv)| {
+                    (
+                        self.dex.moves[mv].name.clone(),
+                        m.pp.get(i).copied().unwrap_or(0).max(0) as u32,
+                    )
+                })
+                .collect(),
+        }
+    }
+
+    fn field_obs(&self) -> Obs {
+        Obs {
+            timer_s: self.clock,
+            tid: None,
+            starter: self.starter.clone(),
+            party: vec![self.me_obs(&self.c.mon)],
+            bag: self.bag.clone(),
+            money: 0,
+            owned: self.owned.clone(),
+            battle: None,
+        }
+    }
+
+    /// Recompute the carry's stats at its level (`CalculateMonStats`), keeping the HP lost, its moves,
+    /// PP and status; level evolutions (Squirtle at 16).
+    fn restat(&mut self) {
+        let sp = super::facts::species_at(self.dex, self.c.mon.species, self.c.mon.level);
+        let old = &self.c.mon;
+        let mut m = battle::make_mon(
+            self.dex,
+            sp,
+            old.level,
+            self.c.ivs,
+            self.c.evs,
+            self.c.nature,
+            self.badges,
+        );
+        m.hp = (old.hp + m.max_hp - old.max_hp).clamp(0, m.max_hp);
+        m.moves = old.moves.clone();
+        m.pp = old.pp.clone();
+        m.status = old.status;
+        m.persim = old.persim;
+        if sp != old.species && !self.owned.contains(&self.dex.species[sp].name) {
+            self.owned.push(self.dex.species[sp].name.clone());
+        }
+        self.c.mon = m;
+    }
+
+    /// Exp and EVs for a knocked-out foe; level-ups learn moves (the controller's `replace_slot` rule
+    /// when four are known).
+    fn gain(&mut self, species: usize, level: u32, trainer: bool) {
+        let sp = &self.dex.species[species];
+        self.c.exp += frlg_mon::stats::exp_gain(sp.exp_yield as u8, level as u8, trainer);
+        for (e, y) in self.c.evs.iter_mut().zip(sp.ev_yield) {
+            *e = (*e + y).min(255);
+        }
+        let new = frlg_mon::stats::level_from_exp(frlg_mon::stats::Growth::MediumSlow, self.c.exp)
+            as u32;
+        while self.c.mon.level < new {
+            self.c.mon.level += 1;
+            self.restat();
+            let l = self.c.mon.level;
+            let learn: Vec<usize> = self.dex.species[self.c.mon.species]
+                .learnset
+                .iter()
+                .filter(|(lv, _)| *lv == l)
+                .map(|x| x.1)
+                .collect();
+            for mv in learn {
+                self.learn(mv, false);
+            }
+        }
+    }
+
+    fn learn(&mut self, mv: usize, forced: bool) {
+        let m = &mut self.c.mon;
+        if m.moves.contains(&mv) {
+            return;
+        }
+        if m.moves.len() < 4 {
+            m.moves.push(mv);
+            m.pp.push(self.dex.moves[mv].pp as i32);
+            return;
+        }
+        if let Some(i) = crate::sim::replace_slot(self.ctx, m.species, &m.moves, mv, forced) {
+            m.moves[i] = mv;
+            m.pp[i] = self.dex.moves[mv].pp as i32;
+        }
+    }
+
+    /// Field rules until none matches.
+    fn field(&mut self, rules: &[Rule]) {
+        for _ in 0..8 {
+            let o = self.field_obs();
+            let Some(a) = self.e.field_action(rules, &o) else {
+                return;
+            };
+            match a {
+                Act::Item(i) => self.use_item(&i),
+                Act::PoisonWalk(n) => {
+                    let target = self.e.num(&n) as i32;
+                    let lost = (self.c.mon.hp - target).max(0);
+                    self.c.mon.hp -= lost;
+                    self.clock += lost as f64 * self.ctx_poison();
+                }
+                _ => return,
+            }
+        }
+    }
+
+    fn ctx_poison(&self) -> f64 {
+        POISON_S.with(|p| p.get())
+    }
+
+    fn use_item(&mut self, i: &str) {
+        if self.have(i) == 0 {
+            return;
+        }
+        self.add(i, -1);
+        let m = &mut self.c.mon;
+        match i {
+            "ITEM_POTION" => m.hp = (m.hp + 20).min(m.max_hp),
+            "ITEM_SUPER_POTION" => m.hp = (m.hp + 50).min(m.max_hp),
+            "ITEM_ANTIDOTE" => {
+                if matches!(m.status, Status1::Poison | Status1::Toxic(_)) {
+                    m.status = Status1::None
+                }
+            }
+            "ITEM_PARLYZ_HEAL" if m.status == Status1::Paralysis => m.status = Status1::None,
+            "ITEM_AWAKENING" if matches!(m.status, Status1::Sleep(_)) => m.status = Status1::None,
+            _ => {}
+        }
+        self.clock += ITEM_FIELD_S;
+    }
+
+    /// The policy closure's observation.
+    #[allow(clippy::too_many_arguments)]
+    fn battle_obs(
+        &self,
+        me: &Mon,
+        foe: &Mon,
+        foe_turns: u32,
+        turn: u32,
+        trainer: Option<&str>,
+        bag: &[(String, u32)],
+        balls: u32,
+        t0: f64,
+    ) -> Obs {
+        let mut o = self.field_obs();
+        o.party = vec![self.me_obs(me)];
+        o.bag = bag.to_vec();
+        o.timer_s = t0 + turn as f64 * CAL_TURN.with(|c| c.get());
+        o.battle = Some(BattleObs {
+            trainer: trainer.map(str::to_string),
+            foe_species: self.dex.species[foe.species].name.clone(),
+            foe_level: foe.level,
+            foe_status: status_name(foe.status).into(),
+            foe_bar_px: bar_px(foe.hp, foe.max_hp),
+            foe_turns,
+            turn: turn.saturating_sub(1),
+            active: 0,
+            last: (foe_turns > 0).then(|| TurnObs {
+                foe_move: foe.last_move.map(|m| self.dex.moves[m].name.clone()),
+                ..Default::default()
+            }),
+            balls_thrown: balls,
+        });
+        o
+    }
+}
+
+/// Seconds for a field item from the bag (menu in and out). Guess, labelled in DESIGN.md.
+const ITEM_FIELD_S: f64 = 4.0;
+
+thread_local! {
+    static POISON_S: std::cell::Cell<f64> = const { std::cell::Cell::new(1.2) };
+    static CAL_TURN: std::cell::Cell<f64> = const { std::cell::Cell::new(6.0) };
+}
+
+/// Map a playbook action to the battle engine's (`None`: leave the fight: ball or run).
+fn to_action(dex: &Dex, a: &Act) -> Option<Action> {
+    match a {
+        Act::Move(m) => dex.move_index(m).map(|&i| Action::Move(i)),
+        Act::Item(i) => match i.as_str() {
+            "ITEM_POTION" | "ITEM_SUPER_POTION" => Some(Action::Heal),
+            "ITEM_ANTIDOTE" | "ITEM_PARLYZ_HEAL" | "ITEM_FULL_HEAL" => Some(Action::Cure),
+            "ITEM_AWAKENING" => Some(Action::Awaken),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+struct FightRes {
+    won: bool,
+    /// Left the fight with this foe (ball or run).
+    left: Option<(Mon, Act)>,
+    turns: u32,
+}
+
+/// One battle against `foes` with the engine choosing. `wild` decides the catch/run exits.
+fn play_fight(
+    st: &mut St,
+    sec: &Section,
+    trainer: Option<&str>,
+    foes: &[Mon],
+    ai: u32,
+    ai_heals: u32,
+    enc: Option<&EncDecision>,
+    mem: &mut BattleMem,
+    resume: Option<Mon>,
+) -> FightRes {
+    let dex = st.dex;
+    let tac = Tactics {
+        heal: 20,
+        rollouts: 0,
+        ..Tactics::default()
+    };
+    let t0 = st.clock;
+    let mut me = st.c.mon.clone();
+    let mut bag = st.bag.clone();
+    let mut exit: Option<Act> = None;
+    let forced = resume.as_ref().map(|_| Action::Switch);
+    let wild = trainer.is_none();
+    let mut game = std::mem::replace(&mut st.game, GameRng::from_u32(0));
+    let out = {
+        let st_ro: &St = st;
+        let mut pol = |v: &battle::PolicyView| -> Option<Action> {
+            let o = st_ro.battle_obs(
+                v.me, v.foe, v.foe_turns, v.turn, trainer, &bag, mem.balls, t0,
+            );
+            let a = match (trainer, enc) {
+                (Some(t), _) => st_ro.e.trainer_action(sec, t, &o, mem),
+                (None, Some(d)) => st_ro.e.wild_action(d, &o, mem),
+                (None, None) => Act::Run,
+            };
+            mem.note(&a);
+            if let Act::Item(i) = &a {
+                if let Some(b) = bag.iter_mut().find(|(n, _)| n == i) {
+                    b.1 = b.1.saturating_sub(1);
+                }
+            }
+            match to_action(dex, &a) {
+                Some(x) => Some(x),
+                None if wild => {
+                    exit = Some(a);
+                    None
+                }
+                // A trainer battle: the best damaging move (the controller's fallback).
+                None => me_best(dex, v.me, v.foe).map(Action::Move),
+            }
+        };
+        battle::fight_policy(
+            dex, &mut me, &tac, foes, ai, ai_heals, wild, &mut game, resume, forced, &mut pol,
+        )
+    };
+    st.game = game;
+    st.bag = bag;
+    st.turns += out.turns;
+    st.clock += out.turns as f64 * CAL_TURN.with(|c| c.get());
+    // Exp per KO (the game gives it at each faint; applied after the battle here).
+    let kos = out.kos.clone();
+    st.c.mon.hp = me.hp;
+    st.c.mon.pp = me.pp.clone();
+    st.c.mon.status = me.status;
+    st.c.mon.persim = me.persim;
+    for (sp, lv) in kos {
+        st.gain(sp, lv, trainer.is_some());
+    }
+    FightRes {
+        won: out.won,
+        left: out.left.map(|m| (m, exit.unwrap_or(Act::Run))),
+        turns: out.turns,
+    }
+}
+
+fn me_best(dex: &Dex, me: &Mon, foe: &Mon) -> Option<usize> {
+    me.moves
+        .iter()
+        .enumerate()
+        .filter(|&(i, &mv)| me.pp.get(i).is_none_or(|&p| p > 0) && dex.moves[mv].power > 0)
+        .max_by_key(|&(_, &mv)| battle::damage_range(dex, me, foe, mv).1)
+        .map(|(_, &mv)| mv)
+}
+
+/// A wild encounter: species and level from the table, the engine's decision, the fight.
+fn wild_battle(st: &mut St, sec: &Section, site: &str, cal: &Calib) -> Result<(), End> {
+    let dex = st.dex;
+    let Some((_, slots, weights)) = dex.area(site, Area::Land, true, "none") else {
+        return Ok(());
+    };
+    let total: u32 = weights.iter().sum();
+    let mut r = st.rng.below(total);
+    let mut k = 0;
+    for (i, w) in weights.iter().enumerate() {
+        if r < *w {
+            k = i;
+            break;
+        }
+        r -= w;
+    }
+    let slot = &slots[k];
+    let level = st.rng.range(slot.min, slot.max + 1);
+    let mut foe = battle::make_mon(dex, slot.species, level, [st.rng.below(32); 6], [0; 6], 0, 0);
+    foe.moves = dex.default_moves(slot.species, level);
+    foe.set_pp(dex);
+    st.wild += 1;
+    st.clock += cal.wild_s;
+    let mut o = st.field_obs();
+    o.battle = Some(BattleObs {
+        foe_species: dex.species[slot.species].name.clone(),
+        foe_level: level,
+        foe_status: "none".into(),
+        foe_bar_px: super::obs::BAR_PX,
+        ..Default::default()
+    });
+    let d = st.e.encounter(sec, &o);
+    if st.trace {
+        eprintln!(
+            "  wild {} Lv{level} at {:.0}s: {:?}",
+            dex.species[slot.species].name, st.clock, d
+        );
+    }
+    if d == EncDecision::Run {
+        // RUN on the first menu: one menu's time (the escape always succeeds against these early
+        // wild mons, which the carry outspeeds: `TryRunFromBattle`, an approximation).
+        st.clock += cal.turn_s;
+        return Ok(());
+    }
+    let mut mem = BattleMem::default();
+    let mut resume: Option<Mon> = None;
+    for _ in 0..30 {
+        let foes = [foe.clone()];
+        let res = play_fight(st, sec, None, &foes, 0, 0, Some(&d), &mut mem, resume.take());
+        if st.c.mon.hp <= 0 {
+            return Err(End::Death(format!(
+                "wild {} in {}",
+                dex.species[slot.species].name, sec.id
+            )));
+        }
+        let Some((left, act)) = res.left else {
+            return Ok(()); // knocked out
+        };
+        match act {
+            Act::Ball(b) => {
+                st.add(&b, -1);
+                st.clock += cal.throw_s;
+                let mult = match b.as_str() {
+                    "ITEM_GREAT_BALL" => 15,
+                    "ITEM_ULTRA_BALL" => 20,
+                    _ => 10,
+                };
+                let odds = crate::sim::catch_odds(
+                    dex.species[left.species].catch_rate,
+                    mult,
+                    left.hp.max(0) as u32,
+                    left.max_hp as u32,
+                    left.status,
+                );
+                if st.rng.chance(crate::sim::catch_prob(odds)) {
+                    st.clock += cal.catch_end_s;
+                    let name = dex.species[left.species].name.clone();
+                    if st.trace {
+                        eprintln!("  caught {name} after {} ball(s)", mem.balls);
+                    }
+                    if !st.owned.contains(&name) {
+                        st.owned.push(name);
+                    }
+                    return Ok(());
+                }
+                // The foe acts on the throw's turn.
+                resume = Some(left.clone());
+                foe = left;
+            }
+            _ => {
+                st.clock += cal.turn_s;
+                return Ok(());
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Encounter checks on one map: the 5 % cooldown gate for the first `8 - rate/10` checks after a map
+/// load or a battle, then `rate * 16 / 1600` per check (`wild_encounter.c:309-332,673-755`).
+fn encounters(st: &mut St, sec: &Section, enc: &EncCal, cal: &Calib) -> Result<(), End> {
+    if let Some(n) = enc.fixed {
+        for _ in 0..n {
+            wild_battle(st, sec, &enc.site, cal)?;
+        }
+        return Ok(());
+    }
+    let Some((rate, _, _)) = st.dex.area(&enc.site, Area::Land, true, "none") else {
+        return Ok(());
+    };
+    let p = rate as f64 * 16.0 / 1600.0;
+    let cd = if rate < 10 { 8 } else { 8 - rate / 10 };
+    let mut since = 0u32;
+    for _ in 0..enc.checks {
+        let gate = since >= cd || st.rng.chance(0.05);
+        since += 1;
+        if gate && st.rng.chance(p) {
+            wild_battle(st, sec, &enc.site, cal)?;
+            since = 0;
+        }
+    }
+    Ok(())
+}
+
+/// The trainer's party as the battle engine builds it.
+fn trainer_party(dex: &Dex, t: &str) -> (Vec<Mon>, u32, u32) {
+    let f = dex.fight(t);
+    let foes = f.full.iter().map(|m| battle::enemy_mon(dex, m)).collect();
+    (foes, f.ai, f.heals.saturating_sub(f.cures))
+}
+
+/// One attempt from power-on to the end of the playbook (or a death or reset).
+pub fn attempt(
+    pb: &Playbook,
+    dex: &Dex,
+    ctx: &crate::sim::Ctx,
+    cal: &Calib,
+    seed: u64,
+    k: u64,
+    trace: bool,
+) -> AttemptRes {
+    POISON_S.with(|p| p.set(cal.poison_s_per_hp));
+    CAL_TURN.with(|c| c.set(cal.turn_s));
+    let e = Engine::new(pb, dex);
+    let mut rng = Rng::new(seed, k, 0x9B00);
+    // Off the timer: starter-manip resets until a planned starter (the plan's press model, the
+    // playbook's target).
+    let mut mp = ctx.p.manip.clone();
+    let t = &pb.setup.starter;
+    mp.natures = t.natures.clone();
+    [
+        mp.min_hp,
+        mp.min_atk,
+        mp.min_def,
+        mp.min_spe,
+        mp.min_spa,
+        mp.min_spd,
+    ] = t.min_iv;
+    mp.quiet_max_hits = 0;
+    let mut off = 0.0;
+    let idle;
+    loop {
+        let d = crate::manip::draw(&mp, &mut rng);
+        off += d.pre_s;
+        if d.planned {
+            idle = d.idle_frames / FPS;
+            break;
+        }
+        off += mp.s_reset;
+    }
+    let (ivs, nature) = crate::manip::sample_good(&mp, &mut rng);
+    let sq = dex.id(&pb.starter);
+    let mut mon = battle::make_mon(dex, sq, 5, ivs, [0; 6], nature, 0);
+    mon.moves = dex.default_moves(sq, 5);
+    mon.set_pp(dex);
+    let game = GameRng::from_u32(rng.next_u64() as u32);
+    let mut st = St {
+        dex,
+        e,
+        ctx,
+        rng,
+        game,
+        c: Carry {
+            mon,
+            exp: frlg_mon::stats::exp_for_level(frlg_mon::stats::Growth::MediumSlow, 5),
+            ivs,
+            evs: [0; 6],
+            nature,
+        },
+        bag: vec![],
+        owned: vec![pb.starter.clone()],
+        clock: idle,
+        badges: 0,
+        starter: StarterObs {
+            nature: frlg_mon::stats::NATURE_NAMES[nature as usize].to_string(),
+            ivs,
+        },
+        wild: 0,
+        turns: 0,
+        trace,
+    };
+    let order: Vec<&str> = cal.stages.iter().map(|s| s.stage.as_str()).collect();
+    let mut splits = vec![];
+    let fin = |st: &St, end: End, splits: Vec<(String, f64)>| AttemptRes {
+        end,
+        timer_s: st.clock,
+        wall_s: off + st.clock,
+        off_s: off,
+        splits,
+        level: st.c.mon.level,
+        owned: st.owned.clone(),
+        wild: st.wild,
+        turns: st.turns,
+    };
+    let mut sec_i = 0usize;
+    for sc in &cal.stages {
+        let Some(sec) = pb.sections.get(sec_i) else {
+            break;
+        };
+        if e.section_index_for(&order, &sc.stage) != Some(sec_i) {
+            continue;
+        }
+        let noise = 1.0 + cal.base_cv * (st.rng.f64() * 2.0 - 1.0) * 3f64.sqrt();
+        st.clock += sc.base_s * noise;
+        for g in &sc.give {
+            match g.to {
+                Some(to) => {
+                    let have = st.have(&g.item);
+                    if have < to {
+                        st.add(&g.item, to as i64 - have as i64);
+                    }
+                }
+                None => st.add(&g.item, g.n as i64),
+            }
+        }
+        // Field poison during the stage's walk (the controller's guard cures at 3 HP).
+        if matches!(st.c.mon.status, Status1::Poison | Status1::Toxic(_)) && sc.stage != "brock" {
+            let lost = (sc.base_s / cal.poison_s_per_hp) as i32;
+            if st.c.mon.hp - lost <= 3 {
+                if st.have("ITEM_ANTIDOTE") > 0 {
+                    st.c.mon.hp = (st.c.mon.hp - lost).max(3).min(st.c.mon.hp);
+                    st.use_item("ITEM_ANTIDOTE");
+                } else if st.have("ITEM_POTION") > 0 {
+                    st.c.mon.hp = (st.c.mon.hp - lost).max(6).min(st.c.mon.hp);
+                    st.use_item("ITEM_POTION");
+                } else {
+                    return fin(&st, End::Death(format!("field poison in {}", sc.stage)), splits);
+                }
+            } else {
+                st.c.mon.hp -= lost;
+            }
+        }
+        for enc in &sc.enc {
+            if let Err(end) = encounters(&mut st, sec, enc, cal) {
+                return fin(&st, end, splits);
+            }
+        }
+        for t in &sc.trainers {
+            let o = st.field_obs();
+            if !e.fight_trainer(sec, t, &o) {
+                continue;
+            }
+            if let Some(tp) = e.trainer(sec, t) {
+                let pre = tp.pre.clone();
+                st.field(&pre);
+            }
+            let (foes, ai, heals) = trainer_party(dex, t);
+            let mut mem = BattleMem::default();
+            let res = play_fight(&mut st, sec, Some(t), &foes, ai, heals, None, &mut mem, None);
+            if trace {
+                eprintln!(
+                    "  {t}: won {} in {} turns at {:.0}s, Lv{} {}/{} HP",
+                    res.won, res.turns, st.clock, st.c.mon.level, st.c.mon.hp, st.c.mon.max_hp
+                );
+            }
+            // The lab rival is an early-rival battle: losing it continues the game
+            // (`decompiled/src/battle_setup.c:905-915`, `CB2_EndTrainerBattle`), and the script heals
+            // the party after it either way (`PalletTown_ProfessorOaksLab/scripts.inc:467-468`).
+            let early_rival = t.starts_with("TRAINER_RIVAL_OAKS_LAB");
+            if (!res.won || st.c.mon.hp <= 0) && !early_rival {
+                return fin(&st, End::Death(format!("{t} in {}", sec.id)), splits);
+            }
+            st.c.mon.hp = st.c.mon.hp.max(0);
+            match t.as_str() {
+                "TRAINER_LEADER_BROCK" => st.badges |= 1,
+                "TRAINER_LEADER_MISTY" => st.badges |= 2,
+                _ => {}
+            }
+            st.restat();
+        }
+        if let Some(mv) = &sc.teach {
+            let i = dex.move_id(mv);
+            st.learn(i, true);
+        }
+        if sc.hold.as_deref() == Some("ITEM_PERSIM_BERRY") {
+            st.c.mon.persim = true;
+        }
+        if sc.heal {
+            st.c.mon.hp = st.c.mon.max_hp;
+            st.c.mon.status = Status1::None;
+            st.c.mon.set_pp(dex);
+        }
+        // Hunts after this stage.
+        for h in sec.hunts.iter().filter(|h| h.after == sc.stage) {
+            let o = st.field_obs();
+            if !e.cond(&h.when, &o) || h.species.iter().all(|s| st.owned.contains(s)) {
+                continue;
+            }
+            let t_end = st.clock + e.num(&h.max_s);
+            let enc = EncCal {
+                site: h.site.clone(),
+                checks: 1,
+                fixed: None,
+            };
+            while st.clock < t_end && h.species.iter().any(|s| !st.owned.contains(s)) {
+                st.clock += 8.0 / FPS;
+                if let Err(end) = encounters(&mut st, sec, &enc, cal) {
+                    return fin(&st, end, splits);
+                }
+            }
+        }
+        if sc.stage == sec.until {
+            let fr = sec.field.clone();
+            st.field(&fr);
+            let o = st.field_obs();
+            splits.push((sec.id.clone(), st.clock));
+            if trace {
+                eprintln!(
+                    "section {} at {:.0}s: Lv{} {}/{} HP, owned {:?}",
+                    sec.id, st.clock, st.c.mon.level, st.c.mon.hp, st.c.mon.max_hp, st.owned
+                );
+            }
+            if let Some(r) = e.reset(sec, &o) {
+                return fin(&st, End::Reset(r), splits);
+            }
+            sec_i += 1;
+        }
+    }
+    fin(&st, End::Done, splits)
+}
+
+/// Many attempts: the (b) numbers.
+pub struct Summary {
+    pub n: u64,
+    pub done: u64,
+    pub deaths: u64,
+    pub resets: u64,
+    pub misty: Vec<f64>,
+    pub wall_s: f64,
+    pub spearow: u64,
+    pub death_at: std::collections::BTreeMap<String, u64>,
+    pub reset_at: std::collections::BTreeMap<String, u64>,
+}
+
+impl Summary {
+    pub fn pct(&self, q: f64) -> f64 {
+        if self.misty.is_empty() {
+            return f64::NAN;
+        }
+        let mut v = self.misty.clone();
+        v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+        v[((v.len() - 1) as f64 * q).round() as usize]
+    }
+
+    pub fn text(&self) -> String {
+        let mm = |s: f64| format!("{}:{:04.1}", (s / 60.0) as u32, s % 60.0);
+        let mut t = format!(
+            "attempts {}: Misty beaten {} ({:.1} %), deaths {} ({:.1} %), resets {} ({:.1} %)\n\
+             time at Misty: p10 {} p50 {} p90 {} (mean {})\n\
+             Spearow owned at Misty: {:.1} %\n\
+             wall seconds per attempt {:.0}, per Misty beaten {:.0}\n",
+            self.n,
+            self.done,
+            100.0 * self.done as f64 / self.n as f64,
+            self.deaths,
+            100.0 * self.deaths as f64 / self.n as f64,
+            self.resets,
+            100.0 * self.resets as f64 / self.n as f64,
+            mm(self.pct(0.1)),
+            mm(self.pct(0.5)),
+            mm(self.pct(0.9)),
+            mm(self.misty.iter().sum::<f64>() / self.misty.len().max(1) as f64),
+            100.0 * self.spearow as f64 / self.done.max(1) as f64,
+            self.wall_s / self.n as f64,
+            self.wall_s / self.done.max(1) as f64,
+        );
+        for (k, v) in &self.death_at {
+            t.push_str(&format!("  death {k}: {v}\n"));
+        }
+        for (k, v) in &self.reset_at {
+            t.push_str(&format!("  reset {k}: {v}\n"));
+        }
+        t
+    }
+}
+
+pub fn summarize(results: &[AttemptRes]) -> Summary {
+    let mut s = Summary {
+        n: results.len() as u64,
+        done: 0,
+        deaths: 0,
+        resets: 0,
+        misty: vec![],
+        wall_s: 0.0,
+        spearow: 0,
+        death_at: Default::default(),
+        reset_at: Default::default(),
+    };
+    for r in results {
+        s.wall_s += r.wall_s;
+        match &r.end {
+            End::Done => {
+                s.done += 1;
+                s.misty.push(r.timer_s);
+                if r.owned.iter().any(|o| o == "SPECIES_SPEAROW") {
+                    s.spearow += 1;
+                }
+            }
+            End::Death(w) => {
+                s.deaths += 1;
+                *s.death_at.entry(w.clone()).or_default() += 1;
+            }
+            End::Reset(w) => {
+                s.resets += 1;
+                *s.reset_at.entry(w.clone()).or_default() += 1;
+            }
+        }
+    }
+    s
+}
+
+/// Run `n` attempts in parallel.
+pub fn run_many(
+    pb: &Playbook,
+    dex: &Dex,
+    plan: &crate::eval::Plan,
+    cal: &Calib,
+    seed: u64,
+    n: u64,
+) -> Vec<AttemptRes> {
+    use rayon::prelude::*;
+    (0..n)
+        .into_par_iter()
+        .map_init(|| plan.ctx(), |ctx, k| attempt(pb, dex, ctx, cal, seed, k, false))
+        .collect()
+}
+
+/// `frlg-human pbsim [--playbook p.json] [--calib c.json] [--plan plan.md] [--n N] [--seed S] [--trace k]`.
+pub fn cli(args: &[String], dex: &'static Dex) {
+    let flag = |n: &str| {
+        args.iter()
+            .position(|a| a == n)
+            .and_then(|i| args.get(i + 1))
+            .cloned()
+    };
+    let pb_path = flag("--playbook").unwrap_or(super::PLAYBOOK_JSON.into());
+    let cal_path = flag("--calib").unwrap_or(CALIB_JSON.into());
+    let plan_path = flag("--plan").unwrap_or("human-run/plans/2013-death-resets.md".into());
+    let n: u64 = flag("--n").map_or(10_000, |v| v.parse().unwrap());
+    let seed: u64 = flag("--seed").map_or(1, |v| v.parse().unwrap());
+    let pb = super::parse(&std::fs::read_to_string(&pb_path).expect("playbook")).expect("playbook");
+    let bad = super::validate(&pb, dex);
+    assert!(bad.is_empty(), "unknown names {bad:?}");
+    let cal: Calib =
+        serde_json::from_str(&std::fs::read_to_string(&cal_path).expect("calib")).expect("calib");
+    let plan = crate::eval::Plan::load(dex, &std::fs::read_to_string(&plan_path).expect("plan"))
+        .expect("plan");
+    if let Some(k) = flag("--trace") {
+        let ctx = plan.ctx();
+        let r = attempt(&pb, dex, &ctx, &cal, seed, k.parse().unwrap(), true);
+        println!("{:?} at {:.0}s (off {:.0}s), wild {}, turns {}", r.end, r.timer_s, r.off_s, r.wild, r.turns);
+        return;
+    }
+    let res = run_many(&pb, dex, &plan, &cal, seed, n);
+    print!("{}", summarize(&res).text());
+}

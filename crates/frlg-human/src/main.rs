@@ -539,6 +539,7 @@ fn main() {
                 }
             }
         }
+        Some("pbsim") => frlg_human::playbook::simx::cli(&args, dex()),
         Some("playbook-render") => frlg_human::playbook::cli_render(&args, dex()),
         Some("dist") => {
             let plan = load(&args[1]);

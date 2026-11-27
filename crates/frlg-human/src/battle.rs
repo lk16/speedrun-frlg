@@ -1017,6 +1017,65 @@ pub struct Outcome {
     pub forced_out: bool,
     /// Times the fighter was dragged out.
     pub dragged: u32,
+    /// [`fight_policy`]: the policy left the fight (a ball or a run) with this foe on the field.
+    pub left: Option<Mon>,
+}
+
+/// What an outside policy sees of the fight at one choice ([`fight_policy`]). The caller builds the
+/// human's observation from it; it must not read the foe's exact HP for decisions.
+pub struct PolicyView<'a> {
+    pub me: &'a Mon,
+    pub foe: &'a Mon,
+    /// Turns this foe has been on the field before this choice.
+    pub foe_turns: u32,
+    /// Player turns of this fight so far, this one included.
+    pub turn: u32,
+    /// Foes sent out before this one.
+    pub foe_index: usize,
+}
+
+/// [`fight`] with an outside policy choosing every player action (the playbook simulator). `resume`
+/// continues with that foe on the field (after a failed throw, with `forced` = `Action::Switch`: a
+/// turn in which only the foe acts). The policy returning `None` ends the call with
+/// `Outcome::left` set.
+#[allow(clippy::too_many_arguments)]
+pub fn fight_policy(
+    dex: &Dex,
+    me: &mut Mon,
+    tac: &Tactics,
+    foes: &[Mon],
+    ai_flags: u32,
+    ai_heals: u32,
+    wild: bool,
+    rng: &mut GameRng,
+    resume: Option<Mon>,
+    forced: Option<Action>,
+    policy: &mut dyn FnMut(&PolicyView) -> Option<Action>,
+) -> Outcome {
+    let mut fs = Fs::new(tac, ai_heals);
+    let numbered: Vec<Mon> = foes
+        .iter()
+        .enumerate()
+        .map(|(i, m)| Mon {
+            slot: i,
+            ..m.clone()
+        })
+        .collect();
+    run(
+        dex,
+        me,
+        tac,
+        &numbered,
+        ai_flags,
+        ai_heals,
+        wild,
+        rng,
+        &mut fs,
+        resume,
+        forced,
+        0,
+        Some(policy),
+    )
 }
 
 /// One player turn as the policy chooses it (`decide` hands it to the playing controller).
@@ -3049,7 +3108,7 @@ pub fn fight(
         })
         .collect();
     run(
-        dex, me, tac, &numbered, ai_flags, ai_heals, wild, rng, &mut fs, None, None, 0,
+        dex, me, tac, &numbered, ai_flags, ai_heals, wild, rng, &mut fs, None, None, 0, None,
     )
 }
 
@@ -3432,6 +3491,7 @@ fn run(
     mut resume: Option<Mon>,
     mut forced_first: Option<Action>,
     depth: u8,
+    mut policy: Option<&mut dyn FnMut(&PolicyView) -> Option<Action>>,
 ) -> Outcome {
     let mut out = Outcome::default();
     let ex = Exec { dex, wild };
@@ -3454,6 +3514,7 @@ fn run(
             _ => foe.clone(),
         };
         let mut guard = 0;
+        let mut foe_turns = 0u32;
         // Entry abilities (`battle_util.c` `ABILITYEFFECT_ON_SWITCHIN`): Intimidate lowers
         // the fighter's Attack, Sand Stream raises a permanent sandstorm.
         if !resumed {
@@ -3465,6 +3526,8 @@ fn run(
             let (hp_turn0, up_turn0) = (me.hp, out.hp_up);
 
             // --- player action. The human knows the lineup, hence the next mon the trainer will pick.
+            let forced = forced_first.take();
+            let was_forced = forced.is_some();
             let (mut my_action, read, _) = choose(
                 dex,
                 me,
@@ -3477,12 +3540,38 @@ fn run(
                 wild,
                 rng,
                 depth,
-                forced_first.take(),
+                forced,
                 &mut out,
             );
             let danger = read.danger;
             let sure_kill = read.sure_kill;
             let mut stalled = read.stalled;
+            // An outside policy (the playbook simulator) replaces the choice; `None` leaves the fight
+            // with the foe on the field (a ball or a run: the caller plays it).
+            if let (Some(p), false) = (policy.as_mut(), was_forced) {
+                let view = PolicyView {
+                    me,
+                    foe: &e,
+                    foe_turns,
+                    turn: out.turns,
+                    foe_index: foe_idx,
+                };
+                match p(&view) {
+                    Some(a) => {
+                        my_action = a;
+                        stalled = false;
+                    }
+                    None => {
+                        out.turns -= 1;
+                        out.won = false;
+                        out.left = Some(e.clone());
+                        out.hp_frac = me.hp.max(0) as f64 / me.max_hp as f64;
+                        out.end_status = me.status;
+                        return out;
+                    }
+                }
+            }
+            foe_turns += 1;
             if tac.menu_slip > 0.0
                 && depth == 0
                 && me.moves.len() > 1
@@ -4073,6 +4162,7 @@ pub fn outlook(
             Some(e.clone()),
             None,
             1,
+            None,
         );
         wins += res.won as u32;
         turns += res.turns as u64;
@@ -4205,6 +4295,7 @@ fn choose_by_rollouts(
                 Some(e.clone()),
                 Some(*c),
                 1,
+                None,
             );
             wins[ci] += res.won as u32;
         }

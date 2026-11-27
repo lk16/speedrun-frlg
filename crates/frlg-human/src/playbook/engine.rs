@@ -9,6 +9,7 @@ use super::schema::{
     Act, CatchPlan, Cond, EncAct, Hunt, Num, Playbook, Rule, Section, TrainerPlan,
 };
 
+#[derive(Clone, Copy)]
 pub struct Engine<'a> {
     pub pb: &'a Playbook,
     pub dex: &'a Dex,

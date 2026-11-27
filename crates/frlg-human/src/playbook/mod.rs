@@ -9,6 +9,7 @@ pub mod facts;
 pub mod obs;
 pub mod render;
 pub mod schema;
+pub mod simx;
 
 pub use engine::{BattleMem, EncDecision, Engine};
 pub use obs::Obs;
