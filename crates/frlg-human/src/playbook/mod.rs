@@ -89,7 +89,7 @@ impl Check<'_> {
                 Cond::StatGe { v, .. } | Cond::IvGe { v, .. } => self.num(v),
                 Cond::FoeUsed(m) | Cond::PpLe { mv: m, .. } => self.mv(m),
                 Cond::HaveGe { item, .. } => self.it(item),
-                Cond::Owned(s) => self.sp(s),
+                Cond::Owned(s) | Cond::PartyAlive(s) => self.sp(s),
                 Cond::Trainer(t) | Cond::Lost(t) if !self.dex.has_trainer(t) => {
                     self.bad.push(format!("trainer {t}"));
                 }
@@ -104,6 +104,7 @@ impl Check<'_> {
                 Act::Move(m) => self.mv(m),
                 Act::Item(i) | Act::Ball(i) => self.it(i),
                 Act::PoisonWalk(n) => self.num(n),
+                Act::SwitchTo(s) => self.sp(s),
                 _ => {}
             }
         }

@@ -113,6 +113,13 @@ impl<'a> Engine<'a> {
             Cond::FoeSuperEffective => last.is_some_and(|l| l.foe_super_effective),
             Cond::FoeNotVeryEffective => last.is_some_and(|l| l.foe_not_very_effective),
             Cond::HaveGe { item, n } => o.have(item) >= *n,
+            Cond::PartyAlive(sp) => {
+                let act = b.map_or(0, |b| b.active);
+                o.party
+                    .iter()
+                    .enumerate()
+                    .any(|(i, m)| i != act && &m.species == sp && m.hp > 0)
+            }
             Cond::Owned(s) => o.owns(s),
             Cond::TimerGe(n) => o.timer_s >= self.num(n),
             Cond::TimerLe(n) => o.timer_s <= self.num(n),
@@ -144,6 +151,9 @@ impl<'a> Engine<'a> {
             }
             Cond::StageLe { stat, n } => {
                 b.is_some_and(|b| b.stages[stage_index(stat)] as i32 <= *n)
+            }
+            Cond::FoeStageGe { stat, n } => {
+                b.is_some_and(|b| b.foe_stages[stage_index(stat)] as i32 >= *n)
             }
             Cond::Trainer(t) => b.is_some_and(|b| b.trainer.as_deref() == Some(t)),
             Cond::Lost(t) => o.lost.iter().any(|x| x == t),
@@ -338,6 +348,7 @@ impl<'a> Engine<'a> {
             Act::Move(ref m) if usable(m) => a,
             Act::Item(ref i) | Act::Ball(ref i) if o.have(i) > 0 => a,
             Act::Run | Act::Switch(_) | Act::Reset(_) => a,
+            Act::SwitchTo(ref sp) if self.cond(&Cond::PartyAlive(sp.clone()), o) => a,
             _ => {
                 if let Some(m) = mem.last_move.as_ref().filter(|m| usable(m)) {
                     return Act::Move(m.clone());

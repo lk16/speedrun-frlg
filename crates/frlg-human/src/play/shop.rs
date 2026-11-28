@@ -519,6 +519,17 @@ pub fn sell(s: &mut Session, map: &str, clerk: Option<(i16, i16)>, items: &[&str
                 s.hf.idle(2)?;
                 continue;
             }
+            // After this sale's YES, a quantity box or a second question is a leaked A on the next row
+            // (ext-E2-f-s3087: one step sold the Big Pearl, the Pearl and the Max Elixir): back out of it.
+            if confirmed && menu::task(s, "Task_SelectQuantityToSell") {
+                s.hf.press(keys::B)?;
+                s.hf.idle(2)?;
+                continue;
+            }
+            if confirmed && menu::task(s, "Task_CallYesOrNoCallback") {
+                menu::answer(s, false)?;
+                continue;
+            }
             if menu::task(s, "Task_SelectQuantityToSell") {
                 if !adjusted {
                     s.hf.idle(4)?;

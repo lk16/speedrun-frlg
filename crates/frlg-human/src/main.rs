@@ -743,6 +743,19 @@ fn main() {
                     );
                 }
                 println!();
+                if args.iter().any(|a| a == "--incoming") {
+                    // Its moves on us: the max roll without and with a crit (`damage_max`).
+                    print!("      on us:");
+                    for &mv in &e.moves {
+                        let hi = frlg_human::battle::damage_max(dexr, &e, &me, mv, false);
+                        let crit = frlg_human::battle::damage_max(dexr, &e, &me, mv, true);
+                        print!(
+                            "  {} {hi}/{crit}",
+                            dexr.moves[mv].name.trim_start_matches("MOVE_")
+                        );
+                    }
+                    println!();
+                }
             }
         }
         Some("battle") => {
