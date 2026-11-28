@@ -42,7 +42,7 @@
   "fight_until_level": 20,
   "bug_balls": 2,
   "bug_throw_below": 0.6,
-  "spearow_balls": 3,
+  "spearow_balls": 5,
   "spearow_throw_below": 0.5,
   "spearow_hunt_s": 600,
   "brock_steer_hp": 11,
@@ -71,11 +71,11 @@
   "lab_loss_reset_s": 0,
   "route1_fight_above": 1.1,
   "forest_fight_above": 1.1,
-  "liam_potion_below": 0.3,
+  "liam_potion_below": 0.45,
   "spearow_catch_hp": 0.0,
   "spearow_hunt3_s": 0,
-  "spearow_hunt_heal": 0.5,
-  "spearow_potion_below": 0.4
+  "spearow_hunt_heal": 0.3,
+  "spearow_potion_below": 0.25
  },
  "sections": [
   {
