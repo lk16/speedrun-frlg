@@ -1850,6 +1850,7 @@ pub fn optimise(
     n: u64,
     spec: &str,
     rung: Option<&str>,
+    by_b: bool,
 ) {
     let old = rung.map(|r| {
         let (trajs, _) = super::compose::old_trajs(plan, seed ^ 0xA5A5, 20_000);
@@ -1864,9 +1865,9 @@ pub fn optimise(
             Some((trajs, thr, target)) => {
                 let e = super::compose::eht_exact(&res, trajs, thr, *target);
                 (
-                    e.hours,
+                    if by_b { per_misty } else { e.hours },
                     format!(
-                        "EHT {:.1} h, Misty {:.1} % p50 {:.0} s, deaths {:.1} %",
+                        "EHT {:.1} h, {per_misty:.0} s per Misty, Misty {:.1} % p50 {:.0} s, deaths {:.1} %",
                         e.hours,
                         100.0 * s.done as f64 / s.n as f64,
                         s.pct(0.5),
@@ -1977,6 +1978,8 @@ pub fn cli(args: &[String], dex: &'static Dex) {
             n,
             &spec,
             flag("--rung").as_deref(),
+            // `--by-b`: descend on (b) while printing (a) too (needs `--rung`).
+            args.iter().any(|a| a == "--by-b"),
         );
         return;
     }
