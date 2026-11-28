@@ -1,0 +1,450 @@
+{
+ "sites": [
+  "MAP_POWER_PLANT",
+  "MAP_ROUTE21_NORTH",
+  "MAP_ROUTE21_SOUTH",
+  "MAP_POKEMON_MANSION_1F",
+  "MAP_POKEMON_MANSION_2F",
+  "MAP_POKEMON_MANSION_3F",
+  "MAP_POKEMON_MANSION_B1F"
+ ],
+ "encounters": [
+  {
+   "species": "SPECIES_TANGELA",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Tangela L17-28, catch rate 45 (Route21 North 90 %, Route21 South 90 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_TANGELA",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_TANGELA",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_GRIMER",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Grimer L28-30, catch rate 190 (Pokémon Mansion 1F 30 %, Pokémon Mansion 2F 30 %, Pokémon Mansion 3F 30 %, Pokémon Mansion B1F 30 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_GRIMER",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_RATICATE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Raticate L32-38, catch rate 127 (Pokémon Mansion 1F 20 %, Pokémon Mansion 2F 20 %, Pokémon Mansion 3F 20 %, Pokémon Mansion B1F 20 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_RATICATE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_VULPIX",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Vulpix L30-32, catch rate 190 (Pokémon Mansion 1F 15 %, Pokémon Mansion 2F 15 %, Pokémon Mansion 3F 15 %, Pokémon Mansion B1F 15 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_VULPIX",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_RATTATA",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Rattata L26-28, catch rate 255 (Pokémon Mansion 1F 15 %, Pokémon Mansion 2F 15 %, Pokémon Mansion 3F 15 %, Pokémon Mansion B1F 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_RATTATA",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_VOLTORB",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Voltorb L22-25, catch rate 190 (Power Plant 30 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_VOLTORB",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_PIKACHU",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Pikachu L22-26, catch rate 190 (Power Plant 25 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_PIKACHU",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_MAGNEMITE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Magnemite L22-25, catch rate 190 (Power Plant 20 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_MAGNEMITE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_KOFFING",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Koffing L28-28, catch rate 190 (Pokémon Mansion 1F 5 %, Pokémon Mansion 2F 5 %, Pokémon Mansion 3F 5 %, Pokémon Mansion B1F 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_KOFFING",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_MUK",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Muk L32-34, catch rate 75 (Pokémon Mansion 1F 5 %, Pokémon Mansion 2F 5 %, Pokémon Mansion 3F 5 %, Pokémon Mansion B1F 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_MUK",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_MUK",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_MAGNETON",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Magneton L31-34, catch rate 60 (Power Plant 15 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_MAGNETON",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_MAGNETON",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_DITTO",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 5
+    }
+   },
+   "note": "Ditto L30-30, catch rate 35 (Pokémon Mansion B1F 10 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_DITTO",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 5
+    }
+   }
+  },
+  {
+   "species": "SPECIES_DITTO",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 5
+    }
+   }
+  },
+  {
+   "species": "*",
+   "act": "run",
+   "note": "everything else: run"
+  }
+ ]
+}

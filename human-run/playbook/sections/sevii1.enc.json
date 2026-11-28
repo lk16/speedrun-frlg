@@ -1,0 +1,569 @@
+{
+ "sites": [
+  "MAP_TWO_ISLAND_CAPE_BRINK",
+  "MAP_THREE_ISLAND_BOND_BRIDGE",
+  "MAP_THREE_ISLAND_BERRY_FOREST"
+ ],
+ "encounters": [
+  {
+   "species": "SPECIES_BELLSPROUT",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Bellsprout L30-32, catch rate 255 (Two Island Cape Brink 20 %, Three Island Bond Bridge 10 %, Three Island Berry Forest 10 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_BELLSPROUT",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_PIDGEY",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Pidgey L29-32, catch rate 255 (Three Island Bond Bridge 30 %, Three Island Berry Forest 10 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_PIDGEY",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_WEEPINBELL",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Weepinbell L35-38, catch rate 120 (Two Island Cape Brink 15 %, Three Island Bond Bridge 10 %, Three Island Berry Forest 10 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_WEEPINBELL",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_PIDGEOTTO",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Pidgeotto L34-40, catch rate 120 (Three Island Berry Forest 20 %, Three Island Bond Bridge 15 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_PIDGEOTTO",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_SPEAROW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Spearow L31-31, catch rate 255 (Two Island Cape Brink 20 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_SPEAROW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_MEOWTH",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Meowth L31-31, catch rate 255 (Two Island Cape Brink 10 %, Three Island Bond Bridge 10 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_MEOWTH",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_SLOWPOKE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Slowpoke L31-31, catch rate 190 (Two Island Cape Brink 5 %, Three Island Bond Bridge 5 %, Three Island Berry Forest 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_SLOWPOKE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_VENONAT",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Venonat L34-34, catch rate 190 (Three Island Berry Forest 10 %, Three Island Bond Bridge 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_VENONAT",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_FEAROW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Fearow L36-36, catch rate 90 (Two Island Cape Brink 10 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_FEAROW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_FEAROW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_PERSIAN",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Persian L37-40, catch rate 90 (Two Island Cape Brink 5 %, Three Island Bond Bridge 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_PERSIAN",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_PERSIAN",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_DROWZEE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Drowzee L34-34, catch rate 190 (Three Island Berry Forest 10 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_DROWZEE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_SLOWBRO",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Slowbro L37-40, catch rate 75 (Two Island Cape Brink 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_SLOWBRO",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_SLOWBRO",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_EXEGGCUTE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Exeggcute L35-35, catch rate 90 (Three Island Berry Forest 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_EXEGGCUTE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_EXEGGCUTE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_VENOMOTH",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Venomoth L37-40, catch rate 75 (Three Island Berry Forest 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_VENOMOTH",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_VENOMOTH",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_HYPNO",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Hypno L37-40, catch rate 75 (Three Island Berry Forest 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_HYPNO",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_HYPNO",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "*",
+   "act": "run",
+   "note": "everything else: run"
+  }
+ ]
+}

@@ -398,7 +398,9 @@ fn fill_round(s: &mut Session) -> PResult<()> {
     }
     let balls = have(s, "ITEM_GREAT_BALL") + have(s, "ITEM_POKE_BALL") + have(s, "ITEM_ULTRA_BALL");
     if balls < 8 {
-        let want = (2 * (60 - n) as u16).clamp(12, 50);
+        // 2026-11-28 (ext-D): 1.5 balls a missing species (was 2, up to 50 = 3 000+ yen each fill:
+        // the League's Full Restores were the price, EXTEND.md workstream E).
+        let want = (60 - n as u16).clamp(8, 14);
         let money = Ram::new(&s.obs).money(s.hf.rec.emu());
         // The 60 are mandatory, the League's Full Restores are not: every yen goes to balls (the
         // Sevii trainers pay some of it back before the League).

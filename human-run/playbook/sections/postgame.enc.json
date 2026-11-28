@@ -1,0 +1,551 @@
+{
+ "sites": [
+  "MAP_ONE_ISLAND_KINDLE_ROAD",
+  "MAP_MT_EMBER_EXTERIOR",
+  "MAP_FOUR_ISLAND_ICEFALL_CAVE_1F",
+  "MAP_FOUR_ISLAND_ICEFALL_CAVE_B1F",
+  "MAP_FIVE_ISLAND_MEADOW"
+ ],
+ "encounters": [
+  {
+   "species": "SPECIES_PONYTA",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Ponyta L30-36, catch rate 190 (Mt Ember Exterior 35 %, One Island Kindle Road 20 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_PONYTA",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_SPEAROW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Spearow L30-32, catch rate 255 (One Island Kindle Road 25 %, Mt Ember Exterior 10 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_SPEAROW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_GOLBAT",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Golbat L45-48, catch rate 90 (Four Island Icefall Cave 1F 15 %, Four Island Icefall Cave B1F 15 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_GOLBAT",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_GOLBAT",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_FEAROW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Fearow L36-40, catch rate 90 (Mt Ember Exterior 15 %, One Island Kindle Road 10 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_FEAROW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_FEAROW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_GEODUDE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Geodude L31-33, catch rate 255 (One Island Kindle Road 10 %, Mt Ember Exterior 10 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_GEODUDE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_MEOWTH",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Meowth L31-41, catch rate 255 (One Island Kindle Road 10 %, Five Island Meadow 10 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_MEOWTH",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_SEEL",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Seel L45-45, catch rate 190 (Four Island Icefall Cave 1F 10 %, Four Island Icefall Cave B1F 10 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_SEEL",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_ZUBAT",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Zubat L40-40, catch rate 255 (Four Island Icefall Cave 1F 10 %, Four Island Icefall Cave B1F 10 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_ZUBAT",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_PIDGEY",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Pidgey L44-44, catch rate 255 (Five Island Meadow 20 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_PIDGEY",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_PIDGEOTTO",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Pidgeotto L48-50, catch rate 120 (Five Island Meadow 15 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_PIDGEOTTO",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_SLOWPOKE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Slowpoke L34-41, catch rate 190 (One Island Kindle Road 5 %, Five Island Meadow 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_SLOWPOKE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_RAPIDASH",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Rapidash L37-42, catch rate 60 (One Island Kindle Road 5 %, Mt Ember Exterior 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_RAPIDASH",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_RAPIDASH",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_PERSIAN",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Persian L37-50, catch rate 90 (One Island Kindle Road 5 %, Five Island Meadow 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_PERSIAN",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_PERSIAN",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_MACHOP",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Machop L35-35, catch rate 180 (Mt Ember Exterior 10 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_MACHOP",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_MAGMAR",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Magmar L38-40, catch rate 45 (Mt Ember Exterior 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_MAGMAR",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_MAGMAR",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "sites": [],
+ "encounters": [
+  {
+   "species": "*",
+   "act": "run",
+   "note": "everything else: run"
+  }
+ ]
+}
