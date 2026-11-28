@@ -1046,6 +1046,40 @@ pub fn hunt(s: &mut Session, h: &Hunt) -> PResult<HuntReport> {
 }
 
 #[allow(clippy::too_many_arguments)]
+/// Workstream C (2026-11-28): between the hunt's wild battles the human keeps the lead alive. A
+/// playbook run has no rollback, and the Power Plant hunt walked a fainted carry through five more
+/// fights to a blackout (ext-C-d-s90). Slot 0 under 60 % HP: Hyper, Super, then a plain Potion; a
+/// fainted slot 0: a Revive when the bag has one. Outside playbook runs nothing changes.
+fn hunt_heal(s: &mut Session) -> PResult<()> {
+    if s.pb.is_none() {
+        return Ok(());
+    }
+    let party = Ram::new(&s.obs).party(s.hf.rec.emu());
+    let Some(lead) = party.first() else {
+        return Ok(());
+    };
+    let item = if lead.hp == 0 {
+        ["ITEM_REVIVE"]
+            .into_iter()
+            .find(|i| super::legs2::have(s, i) > 0)
+    } else if (lead.hp as f64) < 0.6 * lead.max_hp as f64 {
+        ["ITEM_HYPER_POTION", "ITEM_SUPER_POTION", "ITEM_POTION"]
+            .into_iter()
+            .find(|i| super::legs2::have(s, i) > 0)
+    } else {
+        None
+    };
+    if let Some(i) = item {
+        s.event(
+            "playbook",
+            format!("hunt: {i} on the lead ({}/{} HP)", lead.hp, lead.max_hp),
+            json!({"item": i, "hp": lead.hp, "max_hp": lead.max_hp}),
+        );
+        super::shop::use_item_on(s, i, 0)?;
+    }
+    Ok(())
+}
+
 fn hunt_loop(
     s: &mut Session,
     h: &Hunt,
@@ -1086,6 +1120,7 @@ fn hunt_loop(
     rep.walk_frames = s.frame() - t0;
     let caught0 = s.dex.hunt.as_ref().map_or(0, |r| r.caught.len()) as u32;
     loop {
+        hunt_heal(s)?;
         let own = owned_set(s);
         if sim::site_done(&s.ctx, slots, &|d| own[d as usize], skip) {
             rep.why = "complete".into();

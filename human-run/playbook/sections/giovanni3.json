@@ -3,7 +3,1548 @@
  "title": "Erika and Giovanni",
  "until": "giovanni",
  "controller_fallback": true,
- "trainers": [],
+ "trainers": [
+  {
+   "trainer": "TRAINER_BEAUTY_BRIDGET",
+   "mons": [],
+   "default": [
+    {
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.2
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "in-battle Full Restore"
+    },
+    {
+     "then": {
+      "item": "ITEM_HYPER_POTION"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.35
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_HYPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+    },
+    {
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.35
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_SUPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "in-battle Super Potion"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "poison"
+       },
+       {
+        "hp_frac_le": 0.6
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "cure poison once HP matters"
+    },
+    {
+     "then": {
+      "item": "ITEM_ANTIDOTE"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "poison"
+       },
+       {
+        "hp_frac_le": 0.6
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_ANTIDOTE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "cure poison once HP matters"
+    },
+    {
+     "then": {
+      "move": "MOVE_SURF"
+     }
+    }
+   ]
+  },
+  {
+   "trainer": "TRAINER_COOLTRAINER_MARY",
+   "mons": [],
+   "default": [
+    {
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.2
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "in-battle Full Restore"
+    },
+    {
+     "then": {
+      "item": "ITEM_HYPER_POTION"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.35
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_HYPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+    },
+    {
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.35
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_SUPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "in-battle Super Potion"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "poison"
+       },
+       {
+        "hp_frac_le": 0.6
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "cure poison once HP matters"
+    },
+    {
+     "then": {
+      "item": "ITEM_ANTIDOTE"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "poison"
+       },
+       {
+        "hp_frac_le": 0.6
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_ANTIDOTE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "cure poison once HP matters"
+    },
+    {
+     "then": {
+      "move": "MOVE_BITE"
+     }
+    }
+   ],
+   "note": "grass line: Bite is the base case"
+  },
+  {
+   "trainer": "TRAINER_LEADER_ERIKA",
+   "mons": [
+    {
+     "species": "SPECIES_VICTREEBEL",
+     "rules": [
+      {
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.2
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Full Restore"
+      },
+      {
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.35
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+      },
+      {
+       "then": {
+        "item": "ITEM_SUPER_POTION"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.35
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_SUPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Super Potion"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "poison"
+         },
+         {
+          "hp_frac_le": 0.6
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "cure poison once HP matters"
+      },
+      {
+       "then": {
+        "item": "ITEM_ANTIDOTE"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "poison"
+         },
+         {
+          "hp_frac_le": 0.6
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_ANTIDOTE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "cure poison once HP matters"
+      },
+      {
+       "then": {
+        "move": "MOVE_BLIZZARD"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_TANGELA",
+     "rules": [
+      {
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.2
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Full Restore"
+      },
+      {
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.35
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+      },
+      {
+       "then": {
+        "item": "ITEM_SUPER_POTION"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.35
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_SUPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Super Potion"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "poison"
+         },
+         {
+          "hp_frac_le": 0.6
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "cure poison once HP matters"
+      },
+      {
+       "then": {
+        "item": "ITEM_ANTIDOTE"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "poison"
+         },
+         {
+          "hp_frac_le": 0.6
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_ANTIDOTE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "cure poison once HP matters"
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_VILEPLUME",
+     "rules": [
+      {
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.2
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Full Restore"
+      },
+      {
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.35
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+      },
+      {
+       "then": {
+        "item": "ITEM_SUPER_POTION"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.35
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_SUPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Super Potion"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "poison"
+         },
+         {
+          "hp_frac_le": 0.6
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "cure poison once HP matters"
+      },
+      {
+       "then": {
+        "item": "ITEM_ANTIDOTE"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "poison"
+         },
+         {
+          "hp_frac_le": 0.6
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_ANTIDOTE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "cure poison once HP matters"
+      },
+      {
+       "then": {
+        "move": "MOVE_BLIZZARD"
+       }
+      }
+     ]
+    }
+   ],
+   "default": [
+    {
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.2
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "in-battle Full Restore"
+    },
+    {
+     "then": {
+      "item": "ITEM_HYPER_POTION"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.35
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_HYPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+    },
+    {
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.35
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_SUPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "in-battle Super Potion"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "poison"
+       },
+       {
+        "hp_frac_le": 0.6
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "cure poison once HP matters"
+    },
+    {
+     "then": {
+      "item": "ITEM_ANTIDOTE"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "poison"
+       },
+       {
+        "hp_frac_le": 0.6
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_ANTIDOTE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "cure poison once HP matters"
+    },
+    {
+     "then": {
+      "move": "MOVE_BLIZZARD"
+     }
+    }
+   ],
+   "level": 48,
+   "tree": true,
+   "pre": [
+    {
+     "then": {
+      "item": "ITEM_HYPER_POTION"
+     },
+     "when": {
+      "hp_frac_le": 0.9
+     },
+     "note": "Hyper Potion first: one use, one turn of the walk"
+    },
+    {
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     },
+     "when": {
+      "hp_frac_le": 0.9
+     }
+    },
+    {
+     "then": {
+      "item": "ITEM_POTION"
+     },
+     "when": {
+      "hp_frac_le": 0.9
+     },
+     "note": "plain Potions top it up (the field list repeats up to 8 times)"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.9
+       }
+      ]
+     },
+     "note": "last resort"
+    }
+   ],
+   "note": "Victreebel 29, Tangela 24, Vileplume 29 (sParty_LeaderErika). The carry is far above their level, so the fight is a handful of Blizzards (Main97 'Blizzard x2', main97-route.md section 8). Tangela dies to Water Pulse."
+  },
+  {
+   "trainer": "TRAINER_COOLTRAINER_WARREN",
+   "mons": [],
+   "default": [
+    {
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.2
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "in-battle Full Restore"
+    },
+    {
+     "then": {
+      "item": "ITEM_HYPER_POTION"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.35
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_HYPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+    },
+    {
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.35
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_SUPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "in-battle Super Potion"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "poison"
+       },
+       {
+        "hp_frac_le": 0.6
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "cure poison once HP matters"
+    },
+    {
+     "then": {
+      "item": "ITEM_ANTIDOTE"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "poison"
+       },
+       {
+        "hp_frac_le": 0.6
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_ANTIDOTE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "cure poison once HP matters"
+    },
+    {
+     "then": {
+      "move": "MOVE_SURF"
+     }
+    }
+   ]
+  },
+  {
+   "trainer": "TRAINER_BLACK_BELT_TAKASHI",
+   "mons": [],
+   "default": [
+    {
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.2
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "in-battle Full Restore"
+    },
+    {
+     "then": {
+      "item": "ITEM_HYPER_POTION"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.35
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_HYPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+    },
+    {
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.35
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_SUPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "in-battle Super Potion"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "poison"
+       },
+       {
+        "hp_frac_le": 0.6
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "cure poison once HP matters"
+    },
+    {
+     "then": {
+      "item": "ITEM_ANTIDOTE"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "poison"
+       },
+       {
+        "hp_frac_le": 0.6
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_ANTIDOTE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "cure poison once HP matters"
+    },
+    {
+     "then": {
+      "move": "MOVE_SURF"
+     }
+    }
+   ]
+  },
+  {
+   "trainer": "TRAINER_LEADER_GIOVANNI",
+   "mons": [
+    {
+     "species": "SPECIES_RHYHORN",
+     "rules": [
+      {
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.2
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Full Restore"
+      },
+      {
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.35
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+      },
+      {
+       "then": {
+        "item": "ITEM_SUPER_POTION"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.35
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_SUPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Super Potion"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "poison"
+         },
+         {
+          "hp_frac_le": 0.6
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "cure poison once HP matters"
+      },
+      {
+       "then": {
+        "item": "ITEM_ANTIDOTE"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "poison"
+         },
+         {
+          "hp_frac_le": 0.6
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_ANTIDOTE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "cure poison once HP matters"
+      },
+      {
+       "then": {
+        "move": "MOVE_SURF"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_DUGTRIO",
+     "rules": [
+      {
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.2
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Full Restore"
+      },
+      {
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.35
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+      },
+      {
+       "then": {
+        "item": "ITEM_SUPER_POTION"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.35
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_SUPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Super Potion"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "poison"
+         },
+         {
+          "hp_frac_le": 0.6
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "cure poison once HP matters"
+      },
+      {
+       "then": {
+        "item": "ITEM_ANTIDOTE"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "poison"
+         },
+         {
+          "hp_frac_le": 0.6
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_ANTIDOTE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "cure poison once HP matters"
+      },
+      {
+       "then": {
+        "move": "MOVE_SURF"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_NIDOQUEEN",
+     "rules": [
+      {
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.2
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Full Restore"
+      },
+      {
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.35
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+      },
+      {
+       "then": {
+        "item": "ITEM_SUPER_POTION"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.35
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_SUPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Super Potion"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "poison"
+         },
+         {
+          "hp_frac_le": 0.6
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "cure poison once HP matters"
+      },
+      {
+       "then": {
+        "item": "ITEM_ANTIDOTE"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "poison"
+         },
+         {
+          "hp_frac_le": 0.6
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_ANTIDOTE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "cure poison once HP matters"
+      },
+      {
+       "then": {
+        "move": "MOVE_SURF"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_NIDOKING",
+     "rules": [
+      {
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.2
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Full Restore"
+      },
+      {
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.35
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+      },
+      {
+       "then": {
+        "item": "ITEM_SUPER_POTION"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.35
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_SUPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "in-battle Super Potion"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "poison"
+         },
+         {
+          "hp_frac_le": 0.6
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "cure poison once HP matters"
+      },
+      {
+       "then": {
+        "item": "ITEM_ANTIDOTE"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "poison"
+         },
+         {
+          "hp_frac_le": 0.6
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_ANTIDOTE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "cure poison once HP matters"
+      },
+      {
+       "then": {
+        "move": "MOVE_SURF"
+       }
+      }
+     ]
+    }
+   ],
+   "default": [
+    {
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.2
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "in-battle Full Restore"
+    },
+    {
+     "then": {
+      "item": "ITEM_HYPER_POTION"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.35
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_HYPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+    },
+    {
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.35
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_SUPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "in-battle Super Potion"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "poison"
+       },
+       {
+        "hp_frac_le": 0.6
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "cure poison once HP matters"
+    },
+    {
+     "then": {
+      "item": "ITEM_ANTIDOTE"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "poison"
+       },
+       {
+        "hp_frac_le": 0.6
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_ANTIDOTE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "cure poison once HP matters"
+    },
+    {
+     "then": {
+      "move": "MOVE_SURF"
+     }
+    }
+   ],
+   "level": 49,
+   "tree": true,
+   "pre": [
+    {
+     "then": {
+      "item": "ITEM_HYPER_POTION"
+     },
+     "when": {
+      "hp_frac_le": 0.9
+     },
+     "note": "Hyper Potion first: one use, one turn of the walk"
+    },
+    {
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     },
+     "when": {
+      "hp_frac_le": 0.9
+     }
+    },
+    {
+     "then": {
+      "item": "ITEM_POTION"
+     },
+     "when": {
+      "hp_frac_le": 0.9
+     },
+     "note": "plain Potions top it up (the field list repeats up to 8 times)"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.9
+       }
+      ]
+     },
+     "note": "last resort"
+    }
+   ],
+   "note": "Rhyhorn 45, Dugtrio 42, Nidoqueen 44, Nidoking 45, Rhyhorn 50 (sParty_LeaderGiovanni, Earthquake / Rock Blast on Rhyhorn). Surf is super effective on all five; Main97 Water Pulse x5 at Lv48 (main97-route.md section 9). Heal at 30 %."
+  }
+ ],
  "shops": [],
  "logistics": [
   "As played in ext-A-post-s83 (the controller, seed-specific):",
@@ -13,6 +1554,8 @@
  ],
  "notes": [
   "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages erika, giovanni. Main97's split: Erika 2:14:50, Giovanni 3 2:23:53 (video-analysis/wr-3.25.25-main97.md).",
-  "Erika (decompiled/data/maps/CeladonCity_Gym/scripts.inc:6), any two of the ring trainers (forced-audit.md); Giovanni at Viridian (decompiled/data/maps/ViridianCity_Gym/scripts.inc:6)."
+  "Erika (decompiled/data/maps/CeladonCity_Gym/scripts.inc:6), any two of the ring trainers (forced-audit.md); Giovanni at Viridian (decompiled/data/maps/ViridianCity_Gym/scripts.inc:6).",
+  "Base case: Erika, Giovanni 3 and the Viridian gym trainers by the rules above; Giovanni 3 gives TM26 Earthquake. The Warden / Strength order is the controller's (HM04 goes to Lapras at the Viridian Center, legs2.rs strength_carrier), not Main97's (Warden after Erika).",
+  "Levels: Main97 carry Lv47 at Erika and Lv49 at Giovanni 3 (main97-route.md table). Rare Candies are the controller's pickups; the run's measured levels are in the journal entry for workstream C."
  ]
 }

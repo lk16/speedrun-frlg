@@ -124,11 +124,72 @@ fn power_plant_out(s: &mut Session) -> PResult<()> {
     Ok(())
 }
 
+/// Heal the lead (the carry) with bag items when it is fainted, statused or under 60 % HP: a Revive,
+/// a Full Heal for a status, then Hyper / Super / plain Potions (the field rules of a human, no
+/// walk to a Center: the Center walk from Cinnabar's door broke the Mansion path of ext-C-e-s83).
+/// With nothing in the bag that helps and the lead fainted or poisoned, `center` is the fallback.
+fn heal_carry_if_low(s: &mut Session, center: &str) -> PResult<()> {
+    for _ in 0..8 {
+        let lead = Ram::new(&s.obs).party(s.hf.rec.emu())[0].clone();
+        let low = (lead.hp as f64) < 0.6 * lead.max_hp as f64;
+        let pick = |s: &mut Session, names: &[&'static str]| -> Option<&'static str> {
+            names.iter().copied().find(|i| have(s, i) > 0)
+        };
+        let item = if lead.hp == 0 {
+            pick(s, &["ITEM_REVIVE"])
+        } else if lead.status != 0 {
+            pick(
+                s,
+                &[
+                    "ITEM_FULL_HEAL",
+                    "ITEM_ANTIDOTE",
+                    "ITEM_PARLYZ_HEAL",
+                    "ITEM_AWAKENING",
+                ],
+            )
+        } else if low {
+            pick(
+                s,
+                &["ITEM_HYPER_POTION", "ITEM_SUPER_POTION", "ITEM_POTION"],
+            )
+        } else {
+            return Ok(());
+        };
+        let Some(item) = item else {
+            // Nothing in the bag helps. The Center is no fallback: the walk from its door to the
+            // Mansion never arrives (ext-C-h-s84, s85: 61 re-plans at Cinnabar (20, 6)).
+            s.event(
+                "model-vs-actual",
+                format!(
+                    "no item for the carry ({}/{}, status {})",
+                    lead.hp, lead.max_hp, lead.status
+                ),
+                json!({"hp": lead.hp, "max_hp": lead.max_hp, "center": center}),
+            );
+            return Ok(());
+        };
+        s.event(
+            "playbook",
+            format!(
+                "carry {}/{} (status {}): {item}",
+                lead.hp, lead.max_hp, lead.status
+            ),
+            json!({"item": item, "hp": lead.hp, "max_hp": lead.max_hp}),
+        );
+        super::shop::use_item_on(s, item, 0)?;
+    }
+    Ok(())
+}
+
 /// `leg_mansion_blaine` "fly-pallet" + "surf-cinnabar": Pallet, Route 21 by Surf, Cinnabar.
 fn to_cinnabar(s: &mut Session) -> PResult<()> {
     super::items::fly(s, "MAPSEC_PALLET_TOWN")?;
     s.seg = "surf-cinnabar".into();
     go_map(s, "MAP_CINNABAR_ISLAND", &hm_opts())?;
+    // Workstream C: the Power Plant hunt's wild fights (Zapdos, Electrode) can leave the carry
+    // fainted or poisoned, and a playbook run has no rollback to absorb the Mansion blackout that
+    // follows (ext-C-a-s87, s90). A human uses a Full Heal or a Potion on the shore.
+    heal_carry_if_low(s, "MAP_CINNABAR_ISLAND_POKEMON_CENTER_1F")?;
     Ok(())
 }
 
@@ -482,13 +543,22 @@ fn blaine(s: &mut Session) -> PResult<()> {
         );
     }
     s.seg = "blaine".into();
+    super::pbook::pre_fight(s, "TRAINER_LEADER_BLAINE")?;
     go_face(s, gym, 5, 4, &Opts::default())?;
     s.hf.press(keys::A)?;
     settle(s)?;
     if !flag(s, "FLAG_BADGE07_GET") {
         return Err(PlayError::Fatal("no Volcano Badge after Blaine".into()));
     }
-    split(s, "Blaine", "blaine-badge")
+    split(s, "Blaine", "blaine-badge")?;
+    // Workstream C: the Sevii islands' fights (Three Island bikers, Paxton, the Berry Forest wilds)
+    // follow with no heal, and a playbook run cannot roll back: ext-C-i-s83 left Blaine at 64/128
+    // and blacked out in the Berry Forest. Blaine's scene ends on One Island, so its Center.
+    let lead = Ram::new(&s.obs).party(s.hf.rec.emu())[0].clone();
+    if lead.hp == 0 || lead.status != 0 || (lead.hp as f64) < 0.7 * lead.max_hp as f64 {
+        center_heal(s, "MAP_ONE_ISLAND_POKEMON_CENTER_1F")?;
+    }
+    Ok(())
 }
 
 pub fn var(s: &mut Session, name: &str) -> u16 {
@@ -997,6 +1067,7 @@ fn silph_card_key(s: &mut Session) -> PResult<()> {
 /// (`SilphCo_7F/map.json`), met only if the path crosses it.
 fn silph_giovanni(s: &mut Session) -> PResult<()> {
     s.seg = "silph-grunts".into();
+    super::pbook::pre_fight(s, "TRAINER_RIVAL_SILPH_BULBASAUR")?;
     let f11 = s.graph().id("MAP_SILPH_CO_11F");
     silph_to(s, "Giovanni's trigger", &move |n: &Node| {
         n.0 == f11 && n.2 == 15 && (5..=6).contains(&n.1)
@@ -1043,6 +1114,7 @@ fn sabrina(s: &mut Session) -> PResult<()> {
     s.seg = "sabrina-walk".into();
     go_face(s, "MAP_SAFFRON_CITY_GYM", 14, 11, &Opts::default())?;
     s.seg = "sabrina".into();
+    super::pbook::pre_fight(s, "TRAINER_LEADER_SABRINA")?;
     s.hf.press(keys::A)?;
     settle(s)?;
     if !flag(s, "FLAG_BADGE06_GET") {
@@ -1076,6 +1148,7 @@ fn erika(s: &mut Session) -> PResult<()> {
     let _ = super::items::mount_bike(s)?;
     go_face(s, "MAP_CELADON_CITY_GYM", 6, 4, &hm_opts())?;
     s.seg = "erika".into();
+    super::pbook::pre_fight(s, "TRAINER_LEADER_ERIKA")?;
     s.hf.press(keys::A)?;
     settle(s)?;
     if !flag(s, "FLAG_BADGE04_GET") {
@@ -1172,6 +1245,7 @@ fn giovanni(s: &mut Session) -> PResult<()> {
         }
     }
     s.seg = "giovanni".into();
+    super::pbook::pre_fight(s, "TRAINER_LEADER_GIOVANNI")?;
     s.hf.press(keys::A)?;
     settle(s)?;
     if !flag(s, "FLAG_BADGE08_GET") {
@@ -1529,6 +1603,7 @@ fn strength_to(s: &mut Session, what: &str, goal: &dyn Fn(&Node) -> bool) -> PRe
 /// x 33 of Route 22 (`Route22/map.json`, `LateRivalTrigger*`, `VAR_MAP_SCENE_ROUTE22` 3).
 fn route22(s: &mut Session) -> PResult<()> {
     s.seg = "route22".into();
+    super::pbook::pre_fight(s, "TRAINER_RIVAL_ROUTE22_LATE_BULBASAUR")?;
     let _ = super::items::mount_bike(s)?;
     let r22 = s.graph().id("MAP_ROUTE22");
     go_to(
@@ -1546,6 +1621,9 @@ fn route22(s: &mut Session) -> PResult<()> {
 /// `Route23/map.json`), the plan's Route 23 hunt, "victory-road" with its boulder puzzles, out on
 /// Route 23's north part, Indigo Plateau -> "indigo-heal" and the split.
 fn victory_road(s: &mut Session) -> PResult<()> {
+    // Workstream C: the Route 22 rival and the walk leave the carry low, and Victory Road's hunt
+    // fights are wild (ext-C-i-s84: 94/159 to a blackout in the cave, no rollback to absorb it).
+    heal_carry_if_low(s, "MAP_VIRIDIAN_CITY_POKEMON_CENTER_1F")?;
     s.seg = "route23".into();
     go_map(s, "MAP_ROUTE23", &hm_opts())?;
     dex_hook(s, "route23")?;

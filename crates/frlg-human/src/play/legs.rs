@@ -678,6 +678,21 @@ fn koga(s: &mut Session) -> PResult<()> {
             "plan full_heals: Full Heals for Koga's poison",
         )?;
     }
+    // Workstream C: Koga's Muk Minimizes and poisons (Toxic / Sludge) and Koga carries two Hyper
+    // Potions (`decompiled/src/data/trainers.h` TRAINER_LEADER_KOGA); three of eight resumed seeds
+    // died to the stall with 4-5 Super Potions and one Antidote. The Fuchsia mart sells Super
+    // Potion, Revive and Full Heal (`FuchsiaCity_Mart/scripts.inc:25-30`), two screens away.
+    super::shop::mart_topup(
+        s,
+        "MAP_FUCHSIA_CITY_MART",
+        None,
+        &[
+            ("ITEM_FULL_HEAL", 3),
+            ("ITEM_REVIVE", 1),
+            ("ITEM_SUPER_POTION", 8),
+        ],
+        "workstream C: Koga's poison stall",
+    )?;
     // v3: the Safari's catches evolve here with the stones in the bag (Moon Stone: Nidorina /
     // Nidorino), at the PC of the center the human is standing in.
     super::dexfin::errands(s, "MAP_FUCHSIA_CITY_POKEMON_CENTER_1F", None, 0)?;
@@ -686,6 +701,7 @@ fn koga(s: &mut Session) -> PResult<()> {
     go_map(s, "MAP_FUCHSIA_CITY_GYM", &Opts::default())?;
     go_face(s, "MAP_FUCHSIA_CITY_GYM", 7, 13, &Opts::default())?;
     s.seg = "koga".into();
+    super::pbook::pre_fight(s, "TRAINER_LEADER_KOGA")?;
     s.hf.press(keys::A)?;
     settle(s)?;
     let badge = super::names::id("FLAG_BADGE05_GET");
@@ -701,7 +717,10 @@ fn koga(s: &mut Session) -> PResult<()> {
     // the lead fainted (v3 dev: Blastoise fainted to Koga and the Power Plant was walked with
     // Nidoqueen in front); the in-battle potions keep it in the window.
     let lead = super::ram::Ram::new(&s.obs).party(s.hf.rec.emu())[0].clone();
-    if lead.hp == 0 {
+    // Workstream C (2026-11-28): a poisoned or low carry is also healed here. Koga's Toxic / Sludge
+    // leave it poisoned at ~40 % HP; the playbook has no rollback, and the field poison walked it
+    // to 0 HP in the Mansion (ext-C-a-s85: a wild fight with a fainted lead, a blackout).
+    if lead.hp == 0 || lead.status != 0 || (lead.hp as f64) < 0.5 * lead.max_hp as f64 {
         center_heal(s, "MAP_FUCHSIA_CITY_POKEMON_CENTER_1F")?;
     }
     // v4: the Power Plant hunt (4 species) is next and the Route 10 center the human flies to has
