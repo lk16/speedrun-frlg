@@ -79,7 +79,8 @@ pub struct StageCal {
     #[serde(default)]
     pub branch_heal: Option<(String, f64)>,
     /// Seconds a playbook switch adds: `(param, seconds when it is on (> 0), seconds when it is off)`
-    /// (the Cerulean mart, `cerulean_mart`: its visit at Cerulean, or two more rows at the Pewter mart).
+    /// (the Cerulean mart, `cerulean_mart`: its visit at Cerulean, or two more rows at the Pewter mart). A
+    /// playbook without the param counts as on, as in the controller (`early2::pb_cerulean_mart`).
     #[serde(default)]
     pub param_s: Vec<(String, f64, f64)>,
     /// Seconds per action menu in this stage's trainer fights, when they differ from `Calib::turn_s`
@@ -938,12 +939,12 @@ pub fn attempt(
         st.clock += sc.base_s * noise;
         CAL_TURN.with(|c| c.set(sc.turn_s.unwrap_or(cal.turn_s)));
         for (param, on_s, off_s) in &sc.param_s {
-            let on = pb.params.get(param).is_some_and(|&v| v > 0.0);
+            let on = pb.params.get(param).is_none_or(|&v| v > 0.0);
             st.clock += if on { *on_s } else { *off_s };
         }
         for g in &sc.give {
             if let Some(p) = &g.if_off {
-                if pb.params.get(p).is_some_and(|&v| v > 0.0) {
+                if pb.params.get(p).is_none_or(|&v| v > 0.0) {
                     continue;
                 }
             }
