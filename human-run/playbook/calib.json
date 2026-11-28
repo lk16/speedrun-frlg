@@ -20,7 +20,8 @@
   "v8 (2026-11-29, exp phase): wild_turn_s 5.2 s, an action menu of a wild battle. Twelve played resumes of pbtor-p5-s81..92 from deliver, fighting the seed's one Route 1 encounter (pbexp-r1) against running from it (pbexp-c0): the tutorial stage is +18.6 s median (+13.9 to +35.6) for 3-7 Tackle menus; (difference + run_battle_s - wild_s) / menus through the origin = 5.18 s (free fit 6.7 s + 5.6 s a menu). The trainer fights keep turn_s 10.46 (send-outs, trainer text). The simulator charged 10.46 a wild menu: +40 s for the fight against +19 s played.",
   "v8: tutorial branch_heal viridian-center 15 s: the Viridian Center heal after the Route 1 fight (door (26, 26) beside the road north); a guess until played.",
   "v9 (2026-11-30, Spearow hunt phase): the wild LCG. The rate test draws from a private LCG seeded once at the title exit (wild_encounter.c:302-307,661-671), so a hunt's encounters fall on fixed tests once its start index is known. Indices read with play-inspect at the checkpoints of 48 played attempts (pbexp-p6, pbtor-p5, pbgap-p4, pbsp-p3, pbsp-h4): forest-north wild_idx 69-75 (the Route 3 walk makes no test: mt-moon-pc equals forest-north in all 48); rolls mt-moon-1f 65-73, miguel 194-205 (Mt. Moon under Repel), mega-kick 9-14. hunt_check_s 0.30 s an encounter check while pacing (least squares over 47 played Route 4 hunts: 47.9 s + 0.304 s a check + 9.55 s an extra encounter, residual sd 9.7 s); the model's checks to the played encounter count from the played index put 46 of 47 hunts inside its 90 % band (the controller counts 2 fewer: the grass of the walk there).",
-  "v9: Route 3 (mt-moon-pc) and the Miguel -> tutor walk (mega-kick) checks 5 and 10 -> 0: no played attempt of pbexp-p6, pbtor-p5 or pbgap-p4 (34) met a wild battle there (every route4-section battle was in the hunt), and the LCG index does not move on Route 3 (forest-north = mt-moon-pc in all 48 read); the mega-kick stage's 9-14 tests are Mt. Moon B2F under Repel (wild_rolls)."
+  "v9: Route 3 (mt-moon-pc) and the Miguel -> tutor walk (mega-kick) checks 5 and 10 -> 0: no played attempt of pbexp-p6, pbtor-p5 or pbgap-p4 (34) met a wild battle there (every route4-section battle was in the hunt), and the LCG index does not move on Route 3 (forest-north = mt-moon-pc in all 48 read); the mega-kick stage's 9-14 tests are Mt. Moon B2F under Repel (wild_rolls).",
+  "v10 (2026-12-01, Potion phase): the forest's hidden Potion (3, 22) is given after Sammy, not before (`give` `after`): the controller picks it up after his fight (`play/early.rs` `forest`, \"Forest hidden Potion at (3, 22): found (241 frames after Sammy)\"), so the simulator's Sammy had one Potion more than every played Sammy (2 against the played 1-2)."
  ],
  "turn_s": 10.46,
  "wild_s": 8.5,
@@ -104,7 +105,8 @@
    "give": [
     {
      "item": "ITEM_POTION",
-     "n": 1
+     "n": 1,
+     "after": true
     },
     {
      "item": "ITEM_ANTIDOTE",

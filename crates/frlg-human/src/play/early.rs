@@ -1278,6 +1278,17 @@ fn forest(s: &mut Session) -> PResult<()> {
     // PLAN `early_torrent.cure`: the Antidote for the steered carry is the forest's hidden one at
     // (28, 57) (`ViridianForest/map.json` bg_events, `FLAG_HIDDEN_ITEM_VIRIDIAN_FOREST_ANTIDOTE`), a
     // few tiles from the south entrance; picked up on the way in (poison is not known yet).
+    // Playbook `forest_potion_ball2`: the item ball at (49, 60), 20 tiles east of the south entrance
+    // (`ViridianForest/map.json` object 11, `ViridianForest_EventScript_ItemPotion2`,
+    // `FLAG_HIDE_VIRIDIAN_FOREST_POTION_2`): a Potion before Sammy, where no mart can sell one.
+    pb_pickup(
+        s,
+        "forest_potion_ball2",
+        FOREST,
+        (49, 60),
+        "FLAG_HIDE_VIRIDIAN_FOREST_POTION_2",
+        "ITEM_POTION",
+    )?;
     let et = s.plan.params.early_torrent.clone();
     if et.cure && !et.fight.is_empty() && !flag(s, "FLAG_HIDDEN_ITEM_VIRIDIAN_FOREST_ANTIDOTE") {
         let f0 = s.frame();
@@ -1297,6 +1308,16 @@ fn forest(s: &mut Session) -> PResult<()> {
     }
     // Playbook: an optional trainer of the forest section (Bug Catcher Rick) when its rule says fight.
     pb_optional(s, "TRAINER_BUG_CATCHER_RICK", "forest-trainers")?;
+    // Playbook `forest_potion_ball`: the item ball at (21, 34) (`ViridianForest/map.json` object 8,
+    // `ViridianForest_EventScript_ItemPotion`, `FLAG_HIDE_VIRIDIAN_FOREST_POTION`) on the way to Sammy.
+    pb_pickup(
+        s,
+        "forest_potion_ball",
+        FOREST,
+        (21, 34),
+        "FLAG_HIDE_VIRIDIAN_FOREST_POTION",
+        "ITEM_POTION",
+    )?;
     let fid = s.graph().id(FOREST);
     // Up to the west column below Sammy's line; heal by the plan's rule; then talk to him.
     go_to(
@@ -1361,6 +1382,27 @@ pub fn pb_optional(s: &mut Session, trainer: &str, seg: &str) -> PResult<()> {
         super::pbook::pre_fight(s, trainer)?;
         super::early2::fight_trainer(s, trainer, seg, &Opts::default())?;
         starter_alive(s, trainer)?;
+    }
+    Ok(())
+}
+
+/// Playbook mode: a controller switch or count in the playbook's `params` (the Potion budget: pickups,
+/// the TM39 sale, the Pewter mart list). `None` outside playbook mode or when the playbook has no such param.
+pub fn pb_param(s: &Session, name: &str) -> Option<f64> {
+    s.pb.as_ref().and_then(|r| r.pb.params.get(name)).copied()
+}
+
+/// Playbook mode: an optional item ball picked up when the playbook's switch `param` is on.
+fn pb_pickup(
+    s: &mut Session,
+    param: &str,
+    map: &str,
+    at: (i16, i16),
+    gone_flag: &str,
+    item: &str,
+) -> PResult<()> {
+    if pb_param(s, param).is_some_and(|v| v > 0.0) {
+        super::legs3::pickup(s, map, at.0, at.1, gone_flag, item)?;
     }
     Ok(())
 }
@@ -1674,7 +1716,9 @@ fn pewter_mart(s: &mut Session) -> PResult<()> {
     s.carry_faint_dead = true;
     s.seg = "route3".into();
     let mart = "MAP_PEWTER_CITY_MART";
-    let sell = s.plan.params.tm39_sell;
+    // Playbook `tm39_sell` overrides the plan key: Brock's TM39 (price 3000, `decompiled/src/data/items.json`)
+    // sells for half (`decompiled/src/item_menu.c:1933`), 1500, at the mart the route enters anyway.
+    let sell = pb_param(s, "tm39_sell").map_or(s.plan.params.tm39_sell, |v| v > 0.0);
     if sell && have(s, "ITEM_TM39") > 0 {
         let got = super::shop::sell(s, mart, None, &["ITEM_TM39"])?;
         s.event(
@@ -1721,12 +1765,17 @@ fn pewter_mart(s: &mut Session) -> PResult<()> {
         .map(|m| m.potions as u16)
         .max()
         .unwrap_or(0);
-    want.push(("ITEM_POTION", stock.max(mart_potions)));
+    // Playbook `pewter_potions`: the Potion top-up target (else the plan's stock, 10).
+    let potions =
+        pb_param(s, "pewter_potions").map_or(stock.max(mart_potions), |v| v.max(0.0) as u16);
+    want.push(("ITEM_POTION", potions));
     if !super::early2::pb_cerulean_mart(s) {
         // The Cerulean mart's list moved here (playbook `cerulean_mart` 0; Main97 buys Awakenings at
         // Pewter, video-analysis/main97-torrent.md): both are Pewter mart rows
         // (`decompiled/data/maps/PewterCity_Mart/scripts.inc:27,29`). Top-up targets, after the Potions.
-        let awak = s.plan.params.awakenings as u16;
+        // Playbook `pewter_awakenings` overrides the plan's `awakenings` (3).
+        let awak = pb_param(s, "pewter_awakenings")
+            .map_or(s.plan.params.awakenings as u16, |v| v.max(0.0) as u16);
         if awak > 0 {
             want.push(("ITEM_AWAKENING", awak));
         }

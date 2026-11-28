@@ -110,6 +110,18 @@ pub struct Give {
     /// Only when this playbook param is off (0): a purchase moved here from a later mart.
     #[serde(default)]
     pub if_off: Option<String>,
+    /// Only when this playbook param is on (> 0): an optional pickup or purchase.
+    #[serde(default)]
+    pub if_on: Option<String>,
+    /// Count from this playbook param instead of `n` / `to` (with `to_param`: a top-up target).
+    #[serde(default)]
+    pub n_param: Option<String>,
+    #[serde(default)]
+    pub to_param: Option<String>,
+    /// Given after the stage's trainers instead of before them: a pickup the controller makes after a
+    /// fight (the forest's hidden Potion at (3, 22), taken after Sammy, `play/early.rs` `forest`).
+    #[serde(default)]
+    pub after: bool,
 }
 
 /// `human-run/playbook/calib.json`.
@@ -888,6 +900,33 @@ fn wild_fight_inner(
     })
 }
 
+/// One `calib.json` give: an item added, or topped up to a count, unless its playbook switch is off.
+fn give(st: &mut St, pb: &Playbook, g: &Give) {
+    let on = |p: &String| pb.params.get(p).is_some_and(|&v| v > 0.0);
+    if let Some(p) = &g.if_off {
+        if pb.params.get(p).is_none_or(|&v| v > 0.0) {
+            return;
+        }
+    }
+    if g.if_on.as_ref().is_some_and(|p| !on(p)) {
+        return;
+    }
+    let param = |p: &Option<String>| {
+        p.as_ref()
+            .and_then(|p| pb.params.get(p))
+            .map(|&v| v.max(0.0).round() as u32)
+    };
+    match param(&g.to_param).or(g.to) {
+        Some(to) => {
+            let have = st.have(&g.item);
+            if have < to {
+                st.add(&g.item, to as i64 - have as i64);
+            }
+        }
+        None => st.add(&g.item, param(&g.n_param).unwrap_or(g.n) as i64),
+    }
+}
+
 /// Encounter checks on one map: the 5 % cooldown gate for the first `8 - rate/10` checks after a map
 /// load or a battle, then `rate * 16 / 1600` per check (`wild_encounter.c:309-332,673-755`).
 fn encounters(st: &mut St, sec: &Section, enc: &EncCal, cal: &Calib) -> Result<(), End> {
@@ -1111,21 +1150,8 @@ pub fn attempt(
             let on = pb.params.get(param).is_none_or(|&v| v > 0.0);
             st.clock += if on { *on_s } else { *off_s };
         }
-        for g in &sc.give {
-            if let Some(p) = &g.if_off {
-                if pb.params.get(p).is_none_or(|&v| v > 0.0) {
-                    continue;
-                }
-            }
-            match g.to {
-                Some(to) => {
-                    let have = st.have(&g.item);
-                    if have < to {
-                        st.add(&g.item, to as i64 - have as i64);
-                    }
-                }
-                None => st.add(&g.item, g.n as i64),
-            }
+        for g in sc.give.iter().filter(|g| !g.after) {
+            give(&mut st, pb, g);
         }
         // Field poison during the stage's walk (the controller's guard cures at 3 HP).
         if matches!(st.c.mon.status, Status1::Poison | Status1::Toxic(_)) && sc.stage != "brock" {
@@ -1237,6 +1263,9 @@ pub fn attempt(
             if let Err(end) = run_hunts(&mut st, sec, t, cal) {
                 return fin(&st, end, splits);
             }
+        }
+        for g in sc.give.iter().filter(|g| g.after) {
+            give(&mut st, pb, g);
         }
         for enc in sc.enc.iter().filter(|e| e.after) {
             if let Err(end) = encounters(&mut st, sec, enc, cal) {

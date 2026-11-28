@@ -361,7 +361,12 @@ pub struct Mon {
     pub underground: bool,
     pub airborne: bool,
     pub recharging: bool,
+    /// Wrapped by Bind / Wrap / Fire Spin / Clamp / Whirlpool / Sand Tomb: the `STATUS2_WRAPPED` counter
+    /// (3-6, `battle_script_commands.c:2490`); it ticks max HP / 16 at the end of each turn on which it is
+    /// still set after the decrement (`battle_util.c:872-889`), so 2-5 ticks.
     pub trap: u8,
+    /// Mean Look / Block / Spider Web (`STATUS2_ESCAPE_PREVENTION`): no damage, no switching.
+    pub no_escape: bool,
     pub seeded: bool,
     pub focus_energy: bool,
     pub disabled: Option<(usize, u8)>,
@@ -474,6 +479,7 @@ pub fn make_mon(
         airborne: false,
         recharging: false,
         trap: 0,
+        no_escape: false,
         seeded: false,
         focus_energy: false,
         disabled: None,
@@ -1991,8 +1997,11 @@ fn ai_choose(
                     score[i] -= 10;
                 }
             }
-            Effect::Trap => {
-                if target.trap > 0 {
+            // `AI_CBM_CantEscape` (`data/battle_ai_scripts.s:161,434-436`) is Mean Look's only: the binding
+            // moves (`EFFECT_TRAP`) have no bad-move check, so Onix's Bind stays a candidate while the target
+            // is already wrapped.
+            Effect::Trap if m.power == 0 => {
+                if target.no_escape {
                     score[i] -= 10;
                 }
             }
@@ -2214,7 +2223,7 @@ fn ai_should_switch(
     bench: &[Mon],
     rng: &mut GameRng,
 ) -> Option<usize> {
-    if bench.is_empty() || e.trap > 0 {
+    if bench.is_empty() || e.trap > 0 || e.no_escape {
         return None;
     }
     let has_se = |rng: &mut GameRng, no_rng: bool| -> bool {
@@ -2543,9 +2552,8 @@ fn do_move(
             | Effect::LeechSeed
             | Effect::Attract
             | Effect::Disable
-            | Effect::Trap
             | Effect::StatChange(_, _, false)
-    );
+    ) || (fx == Effect::Trap && m.power == 0);
     if status_only {
         // Thunder Wave respects type immunity (`Cmd_typecalc` runs for it).
         if m.name == "MOVE_THUNDER_WAVE" && effectiveness(dex, m.mtype, def) == 0.0 {
@@ -2657,11 +2665,10 @@ fn do_move(
                     }
                 }
             }
+            // Mean Look (`EFFECT_MEAN_LOOK`, `BattleScript_EffectMeanLook`, `data/battle_scripts_1.s:1440-1450`):
+            // escape prevention only. The binding moves are hits (below).
             Effect::Trap => {
-                if def.trap == 0 {
-                    // 3-6 turns (`battle_script_commands.c:2490`).
-                    def.trap = ((rng.roll() & 3) + 3) as u8;
-                }
+                def.no_escape = true;
             }
             // Trainer battle: the target is replaced by a random healthy party mon
             // (`Cmd_forcerandomswitch`, `battle_script_commands.c:6905`); it fails when
@@ -2860,6 +2867,13 @@ fn do_move(
         Effect::StatDownHit(stat) if sec_ok && rng.pct(m.chance) => {
             apply_stat_change(def, stat, -1, def_side.mist > 0);
         }
+        // Bind, Wrap, Fire Spin, Clamp, Whirlpool, Sand Tomb: a normal hit plus `MOVE_EFFECT_WRAP`
+        // (`BattleScript_EffectTrap` -> `setmoveeffect MOVE_EFFECT_WRAP` -> `BattleScript_EffectHit`,
+        // `data/battle_scripts_1.s:829-836`); a wrapped target is not re-wrapped
+        // (`battle_script_commands.c:2483-2490`).
+        Effect::Trap if def.hp > 0 && def.trap == 0 => {
+            def.trap = ((rng.roll() & 3) + 3) as u8;
+        }
         Effect::AllStatsUpHit if rng.pct(m.chance) => {
             for s in 0..5 {
                 apply_stat_change(att, s, 1, false);
@@ -3010,9 +3024,12 @@ fn end_of_turn(
         m.hp -= d;
         other.hp = (other.hp + d).min(other.max_hp);
     }
+    // `ENDTURN_WRAP` (`battle_util.c:872-889`): decrement first; damage only while still wrapped.
     if m.trap > 0 {
         m.trap -= 1;
-        m.hp -= (m.max_hp / 16).max(1);
+        if m.trap > 0 {
+            m.hp -= (m.max_hp / 16).max(1);
+        }
     }
     if m.yawned && !m.status.any() {
         m.yawned = false;
@@ -3601,6 +3618,13 @@ fn run(
         };
         let foe = bench.remove(pick);
         let resumed = foe_idx == 0 && resume.is_some();
+        // A wrap ends when its user leaves the field (`FaintClearSetData` / `SwitchInClearSetData`,
+        // `decompiled/src/battle_main.c:2375-2376,2450-2451`), and nothing volatile follows the carry into
+        // the next battle.
+        if !resumed {
+            me.trap = 0;
+            me.no_escape = false;
+        }
         let mut e = match resume.take() {
             Some(m) if foe_idx == 0 => m,
             _ => foe.clone(),
@@ -3697,6 +3721,10 @@ fn run(
                     // `SwitchInClearSetData`: the volatile state does not follow the mon to the bench.
                     old.stages = [0; 7];
                     old.confusion = 0;
+                    old.trap = 0;
+                    old.no_escape = false;
+                    me.trap = 0;
+                    me.no_escape = false;
                     old.seeded = false;
                     old.focus_energy = false;
                     old.flinch = false;
@@ -4564,6 +4592,64 @@ mod tests {
 
     /// A sacrifice is a hit absorbed, not a free action: at 10/32 HP and no potions, two helpers lift Brock to
     /// ~100% only when the fighter may also act from behind them (the older model); honest, they buy little.
+    /// Brock's Onix: Bind is a 15-power hit plus `MOVE_EFFECT_WRAP` (`data/battle_scripts_1.s:829-836`), and the
+    /// wrap ticks max HP / 16 only while its counter (3-6) is still set after the decrement
+    /// (`battle_util.c:872-889`): 2-5 ticks. The engine used to play Bind as a status move (no damage).
+    #[test]
+    fn bind_hits_and_wraps_two_to_five_ticks() {
+        let dex = Dex::load();
+        let f = dex.fight("TRAINER_LEADER_BROCK");
+        let onix = f
+            .full
+            .iter()
+            .find(|m| dex.species[m.species].name == "SPECIES_ONIX")
+            .unwrap();
+        let rash = crate::manip::nature_index("Rash").unwrap();
+        let bind = dex.move_id("MOVE_BIND");
+        let ex = Exec {
+            dex: &dex,
+            wild: false,
+        };
+        let (mut hit_dmg, mut ticks) = (vec![], vec![]);
+        for i in 0..400 {
+            let mut e = enemy_mon(&dex, onix);
+            let mut me = make_mon(
+                &dex,
+                dex.id("SPECIES_SQUIRTLE"),
+                11,
+                [9, 18, 10, 29, 31, 9],
+                [0; 6],
+                rash,
+                0,
+            );
+            me.hp = me.max_hp;
+            let (mut s1, mut s2) = (Side::default(), Side::default());
+            let mut out = Outcome::default();
+            let mut g = rng(i + 52000);
+            do_move(
+                &ex, &mut e, &mut me, bind, &mut s1, &mut s2, false, true, &mut out, &mut g,
+            );
+            if me.hp == me.max_hp {
+                continue; // missed (75 % accuracy)
+            }
+            hit_dmg.push(me.max_hp - me.hp);
+            assert!(me.trap >= 3 && me.trap <= 6);
+            let mut n = 0;
+            for _ in 0..8 {
+                let before = me.hp;
+                end_of_turn(&mut me, &mut e, &mut s2, &mut out, true, &mut g);
+                if me.hp < before {
+                    n += 1;
+                }
+            }
+            ticks.push(n);
+        }
+        assert!(hit_dmg.len() > 250);
+        // Lv 14 Onix (Atk 17) on a Lv 11 Squirtle (Def 20): 2-3 a hit, crits more.
+        assert!(hit_dmg.iter().all(|&d| d >= 2));
+        assert!(*ticks.iter().min().unwrap() == 2 && *ticks.iter().max().unwrap() == 5);
+    }
+
     #[test]
     fn honest_sacrifices_give_no_free_action() {
         let dex = Dex::load();

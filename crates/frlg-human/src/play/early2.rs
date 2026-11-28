@@ -977,6 +977,18 @@ fn mt_moon_1f(s: &mut Session) -> PResult<()> {
     }
     let extra = kept;
     travel(s, "MAP_MT_MOON_1F", &Opts::default(), &moon_seg, &[])?;
+    // Playbook `mtmoon_potion`: the 1F item ball at (26, 32) (`MtMoon_1F/map.json` object 10,
+    // `MtMoon_1F_EventScript_ItemPotion`, `FLAG_HIDE_MT_MOON_1F_POTION`), between the entrance and Robby.
+    if super::early::pb_param(s, "mtmoon_potion").is_some_and(|v| v > 0.0) {
+        pick(
+            s,
+            "MAP_MT_MOON_1F",
+            26,
+            32,
+            "FLAG_HIDE_MT_MOON_1F_POTION",
+            "ITEM_POTION",
+        )?;
+    }
     travel(s, "MAP_MT_MOON_1F", &Opts::default(), &moon_seg, &extra)?;
     let has_candy = s
         .plan
