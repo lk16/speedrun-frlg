@@ -1699,6 +1699,16 @@ fn pewter_mart(s: &mut Session) -> PResult<()> {
         .max()
         .unwrap_or(0);
     want.push(("ITEM_POTION", stock.max(mart_potions)));
+    if !super::early2::pb_cerulean_mart(s) {
+        // The Cerulean mart's list moved here (playbook `cerulean_mart` 0; Main97 buys Awakenings at
+        // Pewter, video-analysis/main97-torrent.md): both are Pewter mart rows
+        // (`decompiled/data/maps/PewterCity_Mart/scripts.inc:27,29`). Top-up targets, after the Potions.
+        let awak = s.plan.params.awakenings as u16;
+        if awak > 0 {
+            want.push(("ITEM_AWAKENING", awak));
+        }
+        want.push(("ITEM_ANTIDOTE", 2));
+    }
     super::shop::mart_topup(
         s,
         mart,

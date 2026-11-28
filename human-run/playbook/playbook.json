@@ -85,7 +85,9 @@
   "miguel_potion_below": 0.3,
   "miguel_heal_below": 0.3,
   "brock_potion_below": 0.3,
-  "miguel_poison_hp": 0
+  "miguel_poison_hp": 0,
+  "liam_steer_hp": 99,
+  "cerulean_mart": 1
  },
  "sections": [
   {
@@ -493,6 +495,25 @@
       }
      ],
      "pre": [
+      {
+       "when": {
+        "status": "poison"
+       },
+       "then": {
+        "poison_walk": {
+         "param": "liam_steer_hp"
+        }
+       },
+       "note": "Torrent entry (Main97 WR: 17/26 poisoned after Sammy, Antidote at 4/26, video-analysis/main97-torrent.md)"
+      },
+      {
+       "when": {
+        "status": "poison"
+       },
+       "then": {
+        "item": "ITEM_ANTIDOTE"
+       }
+      },
       {
        "when": {
         "hp_le": {
@@ -1618,6 +1639,9 @@
      },
      "reason": "Misty too slow"
     }
+   ],
+   "notes": [
+    "With cerulean_mart = 0: no Cerulean mart before Misty (Main97 walks from the Center to the gym, video-analysis/main97-torrent.md); the Awakenings and 2 Antidotes are bought at the Pewter mart (PewterCity_Mart/scripts.inc:27,29)."
    ]
   }
  ]

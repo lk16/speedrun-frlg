@@ -78,6 +78,10 @@ pub struct StageCal {
     /// A Center heal at the stage end when the playbook's route choice of this name is taken.
     #[serde(default)]
     pub branch_heal: Option<(String, f64)>,
+    /// Seconds a playbook switch adds: `(param, seconds when it is on (> 0), seconds when it is off)`
+    /// (the Cerulean mart, `cerulean_mart`: its visit at Cerulean, or two more rows at the Pewter mart).
+    #[serde(default)]
+    pub param_s: Vec<(String, f64, f64)>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
@@ -88,6 +92,9 @@ pub struct Give {
     /// Top up to this count instead of adding `n`.
     #[serde(default)]
     pub to: Option<u32>,
+    /// Only when this playbook param is off (0): a purchase moved here from a later mart.
+    #[serde(default)]
+    pub if_off: Option<String>,
 }
 
 /// `human-run/playbook/calib.json`.
@@ -925,7 +932,16 @@ pub fn attempt(
         }
         let noise = 1.0 + cal.base_cv * (st.rng.f64() * 2.0 - 1.0) * 3f64.sqrt();
         st.clock += sc.base_s * noise;
+        for (param, on_s, off_s) in &sc.param_s {
+            let on = pb.params.get(param).is_some_and(|&v| v > 0.0);
+            st.clock += if on { *on_s } else { *off_s };
+        }
         for g in &sc.give {
+            if let Some(p) = &g.if_off {
+                if pb.params.get(p).is_some_and(|&v| v > 0.0) {
+                    continue;
+                }
+            }
             match g.to {
                 Some(to) => {
                     let have = st.have(&g.item);

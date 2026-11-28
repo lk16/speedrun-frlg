@@ -524,6 +524,14 @@ fn center_if_low(s: &mut Session, center: &str, why: &str) -> PResult<()> {
 
 /// Playbook mode: the playbook's `cerulean_hidden_candy` param (1: take the hidden Cerulean candy whatever
 /// the detour, 0: leave it) as the detour budget of [`candy_on_way`]; `None` without a playbook or param.
+/// Playbook param `cerulean_mart`: false (0) skips the Cerulean mart before Misty and buys its
+/// Awakenings and Antidotes at the Pewter mart. No playbook, or no such param: the mart is visited.
+pub fn pb_cerulean_mart(s: &Session) -> bool {
+    s.pb.as_ref()
+        .and_then(|r| r.pb.params.get("cerulean_mart"))
+        .is_none_or(|&v| v > 0.0)
+}
+
 fn pb_hidden_candy(s: &Session) -> Option<usize> {
     let r = s.pb.as_ref()?;
     let v = *r.pb.params.get("cerulean_hidden_candy")?;
@@ -1067,6 +1075,17 @@ fn cerulean(s: &mut Session) -> PResult<()> {
     )?;
     eat_candies(s, "cerulean-heal")?;
     s.seg = "persim-and-potions".into();
+    if !pb_cerulean_mart(s) {
+        // Playbook `cerulean_mart` 0: Main97 goes from the Center to the gym (video-analysis/
+        // main97-torrent.md, stream run 18417); the Awakenings and Antidotes were bought at the Pewter
+        // mart (`early::pewter_mart`), the Super Potions are not bought before Misty.
+        s.event(
+            "decision",
+            "Cerulean mart skipped (playbook cerulean_mart 0; bought at Pewter)".to_string(),
+            json!({"param": "cerulean_mart"}),
+        );
+        return Ok(());
+    }
     let p = &s.plan.params;
     let awak = p.awakenings as u16;
     let persim = p.persim_held;

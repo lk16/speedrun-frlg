@@ -74,7 +74,7 @@ No Center, no heal in the gym (Main97). Torrent at Brock: a poisoned carry walks
 Trainers, in order:
 
 - **Camper Liam** (Geodude Lv 10, Sandshrew Lv 11); facts at Lv 11
-  - before: if HP <= 10: Potion
+  - before: if poison: walk poisoned down to 99 HP (Torrent entry (Main97 WR: 17/26 poisoned after Sammy, Antidote at 4/26, video-analysis/main97-torrent.md)); if poison: Antidote; if HP <= 10: Potion
   - Geodude Lv 10 [outspeeds; Tackle hits up to 7, crit 14]: if HP <= 45 % and 1+ Potion: Potion (in-battle heal); else Bubble (OHKO)
   - Sandshrew Lv 11 [outspeeds; Scratch hits up to 7, crit 14]: if HP <= 45 % and 1+ Potion: Potion (in-battle heal); else Bubble (3 hits; 2 hits in Torrent)
 - **Leader Brock** (Geodude Lv 12, Onix Lv 14); facts at Lv 12
@@ -191,6 +191,8 @@ Reset if no Spearow yet: no Spearow.
 
 ## 8. Cerulean, Misty (to `misty`)
 
+With cerulean_mart = 0: no Cerulean mart before Misty (Main97 walks from the Center to the gym, video-analysis/main97-torrent.md); the Awakenings and 2 Antidotes are bought at the Pewter mart (PewterCity_Mart/scripts.inc:27,29).
+
 Trainers, in order:
 
 - **Swimmer Male Luis** (Horsea Lv 16, Shellder Lv 16), optional: fight if Lv <= 0; facts at Lv 18 (exp for Bite (Lv 19))
@@ -226,6 +228,7 @@ Reset if timer >= 36:40: Misty too slow.
 - `bug_throw_below` = 0.6
 - `center_below` = 1
 - `cerulean_hidden_candy` = 1
+- `cerulean_mart` = 1
 - `field_heal_below` = 0.3
 - `fight_until_level` = 20
 - `forest_fight_above` = 1.1
@@ -236,6 +239,7 @@ Reset if timer >= 36:40: Misty too slow.
 - `lab_tail_whips` = 2
 - `liam_heal_hp` = 10
 - `liam_potion_below` = 0.45
+- `liam_steer_hp` = 99
 - `miguel_heal_below` = 0.3
 - `miguel_poison_hp` = 0
 - `miguel_potion_below` = 0.3
