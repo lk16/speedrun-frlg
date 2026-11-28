@@ -126,7 +126,7 @@ Trainers, in order:
 
 Route choice `mt-moon-center`: take it if (HP <= 100 % or Water Gun PP <= 10 or poison and not (1+ Antidote)) (the Route 4 Center at Mt. Moon's entrance: HP, PP, status).
 
-At the end: if poison: Antidote; if HP <= 30 %: Potion.
+At the end: if poison: Antidote; if HP <= 15 %: Potion.
 
 
 ## 6. Mt. Moon (to `miguel`)
@@ -151,16 +151,16 @@ Encounters, by rate:
 Trainers, in order:
 
 - **Bug Catcher Robby** (Caterpie Lv 10, Metapod Lv 10, Caterpie Lv 10), optional: fight if Lv <= 15; facts at Lv 15 (not forced: Mt. Moon forces only the B2F Rocket and Miguel (forced-audit.md, MtMoon_1F/map.json))
-  - before: if HP <= 30 %: Potion
+  - before: if HP <= 0 %: Potion
   - Caterpie Lv 10 [outspeeds; Tackle hits up to 4, crit 8]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); if not in Torrent and HP <= 0 % and HP >= 10: Tackle (3 hits, 95 % acc) (stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)); else Water Gun (2 hits; OHKO in Torrent)
   - Metapod Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
   - Caterpie Lv 10 [outspeeds; Tackle hits up to 4, crit 8]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); if not in Torrent and HP <= 0 % and HP >= 10: Tackle (3 hits, 95 % acc) (stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)); else Water Gun (2 hits; OHKO in Torrent)
 - **Team Rocket Grunt** (Rattata Lv 13, Zubat Lv 13); facts at Lv 16
-  - before: if HP <= 30 %: Potion
+  - before: if HP <= 60 %: Potion
   - Rattata Lv 13 [outspeeds; Hyper Fang hits up to 13, crit 27]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
   - Zubat Lv 13 [outspeeds; Astonish hits up to 4, crit 8]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
 - **Super Nerd Miguel** (Grimer Lv 12, Voltorb Lv 12, Koffing Lv 12); facts at Lv 17
-  - before: if HP <= 30 %: Potion
+  - before: if HP <= 90 %: Potion
   - Grimer Lv 12 [outspeeds; Pound hits up to 5, crit 10]: if poison and HP <= 0 and 1+ Potion: Potion (Poison Gas / Smog: max HP / 8 a turn, battle_util.c:805-813); if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (3 hits; 2 hits in Torrent)
   - Voltorb Lv 12 [Tackle hits up to 3, crit 6]: if poison and HP <= 0 and 1+ Potion: Potion (Poison Gas / Smog: max HP / 8 a turn, battle_util.c:805-813); if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
   - Koffing Lv 12 [outspeeds; Tackle hits up to 5, crit 10]: if poison and HP <= 0 and 1+ Potion: Potion (Poison Gas / Smog: max HP / 8 a turn, battle_util.c:805-813); if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
@@ -240,21 +240,21 @@ Reset if timer >= 36:40: Misty too slow.
 - `liam_heal_hp` = 10
 - `liam_potion_below` = 0.45
 - `liam_steer_hp` = 99
-- `miguel_heal_below` = 0.3
+- `miguel_heal_below` = 0.9
 - `miguel_poison_hp` = 0
 - `miguel_potion_below` = 0.3
 - `misty_heal_below` = 0.5
 - `misty_potion_below` = 0.5
 - `misty_reset_s` = 2200
 - `mtmoon_end_heal_below` = 0.3
-- `mtmoon_heal_below` = 0.3
+- `mtmoon_heal_below` = 0
 - `mtmoon_potion_below` = 0.3
 - `onix_withdraw_hp` = 0
 - `rick_if_level_le` = 0
 - `robby_if_level_le` = 15
-- `rocket_heal_below` = 0.3
+- `rocket_heal_below` = 0.6
 - `route1_fight_above` = 1.1
-- `route3_end_heal_below` = 0.3
+- `route3_end_heal_below` = 0.15
 - `route3_heal_below` = 0.15
 - `route3_potion_below` = 0.2
 - `sammy_heal_hp` = 14
