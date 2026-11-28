@@ -15,7 +15,8 @@
   "v4 (2026-11-28, Spearow constraint): hunt_detour_s, the walk from the stage end to the hunt's grass and back: guesses (Route 4 10 s, Route 3 30 s) until a played hunt measures them.",
   "v4 measured (pbsp-h4-s31/s33, pbsp-h3-s36/s37): Route 4 after the Mega Kick tutor, 396-405 frames to the grass (6.7 s) plus about 1 s back, so 8 s; those hunts took 58 s and 95 s. Route 3 after the Pewter mart: the controller's hunt walks most of Route 3 (17 067-17 101 frames 'walking there', the three bug catchers fought on the way) and the route3 section took 527 s against a typical 354 s: about 120 s of detour beyond the Spearow battle.",
   "v5 (2026-11-28): run_battle_s 8.7 s, a wild battle run from on the first menu, start to field: least squares over the 13 played Route 4 hunts of pbsp-p3-s41..50 and pbsp-h4-s31/33/34 (frames in the grass against steps, runs and catch menus; one direct reading, pbsp-h4-s33's Sandshrew, gives 6.3 s to the menu and about 8 s in all). The simulator charged wild_s + turn_s = 19 s, so its hunts took 90 s against 62 s played.",
-  "v6 (2026-11-29, Torrent phase): param_s cerulean_mart: the Cerulean mart stop takes 24.5-27.5 s from the decision to leaving in pbgap-p4-s62/s63 (3 Awakenings, 2 Antidotes, a Super Potion), of which about 22 s is the visit (cerulean base 76.5 -> 54.5, plus 22 when visited); with cerulean_mart 0 the Pewter mart buys the Awakenings and Antidotes, two rows at about 2.5 s each (+5 s, a guess from the same logs). Re-measured on the played p5 runs."
+  "v6 (2026-11-29, Torrent phase): param_s cerulean_mart: the Cerulean mart stop takes 24.5-27.5 s from the decision to leaving in pbgap-p4-s62/s63 (3 Awakenings, 2 Antidotes, a Super Potion), of which about 22 s is the visit (cerulean base 76.5 -> 54.5, plus 22 when visited); with cerulean_mart 0 the Pewter mart buys the Awakenings and Antidotes, two rows at about 2.5 s each (+5 s, a guess from the same logs). Re-measured on the played p5 runs.",
+  "v7 (2026-11-29): rival-lab from the 12 played p4 attempts (pbgap-p4-s61..72, the lab playbook-driven with 2 Tail Whips): stage seconds against action menus, least squares: 51.3 s + 5.67 s a menu (4-7 menus, 74-90 s); the Oak tutorial controller's turns are short (7.6 s of battle a menu against turn_s 10.46). Was base 25.0 + 10.46 a menu: right at 5 menus, but every Tail Whip cost twice its played price."
  ],
  "turn_s": 10.46,
  "wild_s": 8.5,
@@ -36,11 +37,12 @@
   },
   {
    "stage": "rival-lab",
-   "base_s": 25.0,
+   "base_s": 51.3,
    "heal": true,
    "trainers": [
     "TRAINER_RIVAL_OAKS_LAB_BULBASAUR"
-   ]
+   ],
+   "turn_s": 5.67
   },
   {
    "stage": "viridian",

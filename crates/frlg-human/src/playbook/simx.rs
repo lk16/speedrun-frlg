@@ -82,6 +82,10 @@ pub struct StageCal {
     /// (the Cerulean mart, `cerulean_mart`: its visit at Cerulean, or two more rows at the Pewter mart).
     #[serde(default)]
     pub param_s: Vec<(String, f64, f64)>,
+    /// Seconds per action menu in this stage's trainer fights, when they differ from `Calib::turn_s`
+    /// (the lab: the Oak tutorial controller's short turns, about 5.7 s a menu played).
+    #[serde(default)]
+    pub turn_s: Option<f64>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
@@ -932,6 +936,7 @@ pub fn attempt(
         }
         let noise = 1.0 + cal.base_cv * (st.rng.f64() * 2.0 - 1.0) * 3f64.sqrt();
         st.clock += sc.base_s * noise;
+        CAL_TURN.with(|c| c.set(sc.turn_s.unwrap_or(cal.turn_s)));
         for (param, on_s, off_s) in &sc.param_s {
             let on = pb.params.get(param).is_some_and(|&v| v > 0.0);
             st.clock += if on { *on_s } else { *off_s };
