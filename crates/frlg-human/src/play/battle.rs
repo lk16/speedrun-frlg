@@ -2092,11 +2092,12 @@ fn pb_turn(
         f.frame(),
         "playbook",
         format!(
-            "turn {}: {act:?} ({}/{} HP vs {} Lv{} bar {:.1} {})",
+            "turn {}: {} ({}/{} HP vs {} Lv{} bar {:.1} {})",
             c.turns,
+            crate::playbook::render::act_label(&e, &act),
             sc.me.hp,
             sc.me.max_hp,
-            b.foe_species.trim_start_matches("SPECIES_"),
+            crate::playbook::render::game_name(&b.foe_species),
             b.foe_level,
             b.foe_bar(),
             b.foe_color().name()

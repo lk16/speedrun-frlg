@@ -11,6 +11,8 @@ pub mod fidelity;
 pub mod obs;
 pub mod render;
 pub mod schema;
+pub mod sim_sections;
+pub mod simplify;
 pub mod simx;
 
 pub use engine::{BattleMem, EncDecision, Engine};
@@ -178,7 +180,7 @@ pub fn validate(pb: &Playbook, dex: &Dex) -> Vec<String> {
     c.bad
 }
 
-/// `frlg-human playbook-render [playbook.json] [out.md]`.
+/// `frlg-human playbook-render [playbook.json] [out.md] [notes.md]`.
 pub fn cli_render(args: &[String], dex: &Dex) {
     let src = args.get(1).map_or(PLAYBOOK_JSON, String::as_str);
     let dst = args.get(2).map_or(PLAYBOOK_MD, String::as_str);
@@ -189,8 +191,11 @@ pub fn cli_render(args: &[String], dex: &Dex) {
         eprintln!("{src}: unknown names: {}", bad.join(", "));
         std::process::exit(1);
     }
-    std::fs::write(dst, render::render(&pb, dex)).unwrap_or_else(|e| panic!("{dst}: {e}"));
-    eprintln!("wrote {dst}");
+    let notes = args.get(3).map_or(render::NOTES_MD, String::as_str);
+    let (md, nt) = render::render_both(&pb, dex);
+    std::fs::write(dst, md).unwrap_or_else(|e| panic!("{dst}: {e}"));
+    std::fs::write(notes, nt).unwrap_or_else(|e| panic!("{notes}: {e}"));
+    eprintln!("wrote {dst} and {notes}");
 }
 
 #[cfg(test)]

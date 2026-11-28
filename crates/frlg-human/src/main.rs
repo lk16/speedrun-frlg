@@ -50,7 +50,7 @@ fn usage() -> ! {
          \x20 starter-phase <plan> [--R n]                     manip starter phase: attempts and wall time to a good starter\n\
          \x20 dist    <plan> [--R n]                            run-time distribution with no resets\n\
          \x20 battle-test --state X --seg S [--wild flee|catch|fight] [--seed n]   play one battle (S4)\n\
-         \x20 playbook-render [playbook.json] [out.md]       regenerate human-run/playbook/playbook.md
+         \x20 playbook-render [playbook.json] [out.md] [notes.md]  regenerate playbook.md and playbook-notes.md
          \x20 starter [--min n]                              level-5 stat-total distribution of a Squirtle\n\
          \x20{}",
         frlg_human::play::cli::usage()

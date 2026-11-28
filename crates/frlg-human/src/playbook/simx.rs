@@ -1981,7 +1981,12 @@ pub fn cli(args: &[String], dex: &'static Dex) {
         return;
     }
     let res = run_many(&pb, dex, &plan, &cal, seed, n);
-    print!("{}", summarize(&res).text());
+    let sum = summarize(&res);
+    print!("{}", sum.text());
+    // `--sections-out <file>`: the section medians for the review video's splits.
+    if let Some(path) = flag("--sections-out") {
+        super::sim_sections::write(&path, &pb, &sum);
+    }
     if args.iter().any(|a| a == "--fights") {
         print!("{}", fights_text(&res));
     }
