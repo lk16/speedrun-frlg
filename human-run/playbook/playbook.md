@@ -1526,12 +1526,12 @@ The rematch trainers. Workstream E: Mewtwo leads every rematch room.
     - if Lv >= 65 and not paralysis and (not (its Spe stage >= +1) or Spe >= 205) and its bar <= 80 % and not (Shock Wave PP <= 0): Shock Wave
     - if Lv >= 65 and it used Hyper Beam and not (after its move missed) and HP <= 93 and not (Recover PP <= 0): Recover
     - if Lv >= 65 and it used Hyper Beam and not (after its move missed) and not (Shock Wave PP <= 0): Shock Wave
-    - if Lv >= 65 and its Atk stage >= +3 and HP <= 232: Max Potion
-    - if Lv >= 65 and its Atk stage >= +3 and HP <= 232: Full Restore
-    - if Lv >= 65 and its Atk stage >= +2 and HP <= 186: Max Potion
-    - if Lv >= 65 and its Atk stage >= +2 and HP <= 186: Full Restore
-    - if Lv >= 65 and its Atk stage >= +1 and HP <= 139: Max Potion
-    - if Lv >= 65 and its Atk stage >= +1 and HP <= 139: Full Restore
+    - if Lv >= 65 and its Atk stage >= +3 and HP <= 232 and not (HP >= 95 %): Max Potion
+    - if Lv >= 65 and its Atk stage >= +3 and HP <= 232 and not (HP >= 95 %): Full Restore
+    - if Lv >= 65 and its Atk stage >= +2 and HP <= 186 and not (HP >= 95 %): Max Potion
+    - if Lv >= 65 and its Atk stage >= +2 and HP <= 186 and not (HP >= 95 %): Full Restore
+    - if Lv >= 65 and its Atk stage >= +1 and HP <= 139 and not (HP >= 95 %): Max Potion
+    - if Lv >= 65 and its Atk stage >= +1 and HP <= 139 and not (HP >= 95 %): Full Restore
     - if Lv >= 65 and (HP <= 71 or not (not paralysis and (not (its Spe stage >= +1) or Spe >= 205)) or Recover PP <= 0) and HP <= 93: Max Potion
     - if Lv >= 65 and (HP <= 71 or not (not paralysis and (not (its Spe stage >= +1) or Spe >= 205)) or Recover PP <= 0) and HP <= 93: Full Restore
     - if Lv >= 65 and HP <= 93 and not (Recover PP <= 0): Recover
@@ -1563,12 +1563,12 @@ The rematch trainers. Workstream E: Mewtwo leads every rematch room.
     - if Lv >= 65 and not paralysis and not (its Spe stage >= +2) and its bar <= 40 % and not (Psychic PP <= 0): Psychic
     - if Lv >= 65 and it used Hyper Beam and not (after its move missed) and HP <= 86 and not (Recover PP <= 0): Recover
     - if Lv >= 65 and it used Hyper Beam and not (after its move missed) and not (Psychic PP <= 0): Psychic
-    - if Lv >= 65 and its Atk stage >= +3 and HP <= 215: Max Potion
-    - if Lv >= 65 and its Atk stage >= +3 and HP <= 215: Full Restore
-    - if Lv >= 65 and its Atk stage >= +2 and HP <= 172: Max Potion
-    - if Lv >= 65 and its Atk stage >= +2 and HP <= 172: Full Restore
-    - if Lv >= 65 and its Atk stage >= +1 and HP <= 129: Max Potion
-    - if Lv >= 65 and its Atk stage >= +1 and HP <= 129: Full Restore
+    - if Lv >= 65 and its Atk stage >= +3 and HP <= 215 and not (HP >= 95 %): Max Potion
+    - if Lv >= 65 and its Atk stage >= +3 and HP <= 215 and not (HP >= 95 %): Full Restore
+    - if Lv >= 65 and its Atk stage >= +2 and HP <= 172 and not (HP >= 95 %): Max Potion
+    - if Lv >= 65 and its Atk stage >= +2 and HP <= 172 and not (HP >= 95 %): Full Restore
+    - if Lv >= 65 and its Atk stage >= +1 and HP <= 129 and not (HP >= 95 %): Max Potion
+    - if Lv >= 65 and its Atk stage >= +1 and HP <= 129 and not (HP >= 95 %): Full Restore
     - if Lv >= 65 and (HP <= 57 or not (not paralysis and not (its Spe stage >= +2)) or Recover PP <= 0) and HP <= 86: Max Potion
     - if Lv >= 65 and (HP <= 57 or not (not paralysis and not (its Spe stage >= +2)) or Recover PP <= 0) and HP <= 86: Full Restore
     - if Lv >= 65 and HP <= 86 and not (Recover PP <= 0): Recover
@@ -1606,7 +1606,7 @@ The rematch trainers. Workstream E: Mewtwo leads every rematch room.
     - if Lv >= 65 and SpA stage <= +0 and (it used Hyper Beam and not (after its move missed) or HP >= 90 %): X Special
     - if not (Psychic PP <= 0): Psychic
     - else: Shock Wave
-- **Champion Rematch Bulbasaur**. Before: if not none and not (HP <= 90 %): Full Heal; if not none: Full Restore; if HP <= 90 %: Hyper Potion; if HP <= 90 %: Max Potion; if HP <= 90 %: Full Restore; if Lv >= 65 and (Psychic PP <= 3 or Shock Wave PP <= 3 or Earthquake PP <= 5): Max Elixir; if Lv >= 65 and (Psychic PP <= 3 or Shock Wave PP <= 3 or Earthquake PP <= 5): Elixir; if Lv >= 65 and Psychic PP <= 2: Max Elixir. In battle, first: if Lv >= 65 and sleep: Awakening.
+- **Champion Rematch Bulbasaur**. Before: if Lv <= 64 and Lv >= 50 and HP <= 140: Max Potion; if Lv <= 64 and Lv >= 50 and HP <= 140: Full Restore; if Lv >= 65 and not none and not (HP <= 90 %): Full Heal; if Lv >= 65 and not none: Full Restore; if Lv >= 65 and HP <= 90 %: Hyper Potion; if Lv >= 65 and HP <= 90 %: Max Potion; if Lv >= 65 and HP <= 90 %: Full Restore; if Lv >= 65 and (Psychic PP <= 3 or Shock Wave PP <= 3 or Earthquake PP <= 5): Max Elixir; if Lv >= 65 and (Psychic PP <= 3 or Shock Wave PP <= 3 or Earthquake PP <= 5): Elixir; if Lv >= 65 and Psychic PP <= 2: Max Elixir. In battle, first: if Lv >= 65 and sleep: Awakening.
   - Heracross Lv 72:
     - if Lv >= 65 and sleep: Full Heal
     - if Lv >= 65 and sleep: Full Restore
@@ -1629,16 +1629,16 @@ The rematch trainers. Workstream E: Mewtwo leads every rematch room.
     - if Lv >= 65 and not paralysis and its bar <= 40 % and not (Earthquake PP <= 0): Earthquake
     - if Lv >= 65 and it used Hyper Beam and not (after its move missed) and HP <= 82 and not (Recover PP <= 0): Recover
     - if Lv >= 65 and it used Hyper Beam and not (after its move missed) and not (Earthquake PP <= 0): Earthquake
-    - if Lv >= 65 and its SpA stage >= +3 and HP <= 205: Max Potion
-    - if Lv >= 65 and its SpA stage >= +3 and HP <= 205: Full Restore
-    - if Lv >= 65 and its SpA stage >= +2 and HP <= 164: Max Potion
-    - if Lv >= 65 and its SpA stage >= +2 and HP <= 164: Full Restore
-    - if Lv >= 65 and its SpA stage >= +1 and HP <= 123: Max Potion
-    - if Lv >= 65 and its SpA stage >= +1 and HP <= 123: Full Restore
+    - if Lv >= 65 and its SpA stage >= +3 and HP <= 205 and not (HP >= 95 %): Max Potion
+    - if Lv >= 65 and its SpA stage >= +3 and HP <= 205 and not (HP >= 95 %): Full Restore
+    - if Lv >= 65 and its SpA stage >= +2 and HP <= 164 and not (HP >= 95 %): Max Potion
+    - if Lv >= 65 and its SpA stage >= +2 and HP <= 164 and not (HP >= 95 %): Full Restore
+    - if Lv >= 65 and its SpA stage >= +1 and HP <= 123 and not (HP >= 95 %): Max Potion
+    - if Lv >= 65 and its SpA stage >= +1 and HP <= 123 and not (HP >= 95 %): Full Restore
     - if Lv >= 65 and (HP <= 49 or paralysis or Recover PP <= 0) and HP <= 82: Max Potion
     - if Lv >= 65 and (HP <= 49 or paralysis or Recover PP <= 0) and HP <= 82: Full Restore
     - if Lv >= 65 and HP <= 82 and not (Recover PP <= 0): Recover
-    - if Lv >= 65 and Atk stage <= +2 and HP >= 40 % and not (its SpA stage >= +2): X Attack
+    - if Lv >= 65 and Atk stage <= +2 and HP >= 90 and (not (its SpA stage >= +1) or HP >= 124) and (not (its SpA stage >= +2) or HP >= 165) and (not (its SpA stage >= +3) or HP >= 206): X Attack
     - if not (Earthquake PP <= 0): Earthquake
     - else: Shock Wave
   - Tyranitar Lv 72:
@@ -1669,12 +1669,12 @@ The rematch trainers. Workstream E: Mewtwo leads every rematch room.
     - if Lv >= 65 and not paralysis and its bar <= 60 % and not (Shock Wave PP <= 0): Shock Wave
     - if Lv >= 65 and it used Hyper Beam and not (after its move missed) and HP <= 106 and not (Recover PP <= 0): Recover
     - if Lv >= 65 and it used Hyper Beam and not (after its move missed) and not (Shock Wave PP <= 0): Shock Wave
-    - if Lv >= 65 and its Atk stage >= +3: Max Potion
-    - if Lv >= 65 and its Atk stage >= +3: Full Restore
-    - if Lv >= 65 and its Atk stage >= +2 and HP <= 212: Max Potion
-    - if Lv >= 65 and its Atk stage >= +2 and HP <= 212: Full Restore
-    - if Lv >= 65 and its Atk stage >= +1 and HP <= 159: Max Potion
-    - if Lv >= 65 and its Atk stage >= +1 and HP <= 159: Full Restore
+    - if Lv >= 65 and its Atk stage >= +3 and not (HP >= 95 %): Max Potion
+    - if Lv >= 65 and its Atk stage >= +3 and not (HP >= 95 %): Full Restore
+    - if Lv >= 65 and its Atk stage >= +2 and HP <= 212 and not (HP >= 95 %): Max Potion
+    - if Lv >= 65 and its Atk stage >= +2 and HP <= 212 and not (HP >= 95 %): Full Restore
+    - if Lv >= 65 and its Atk stage >= +1 and HP <= 159 and not (HP >= 95 %): Max Potion
+    - if Lv >= 65 and its Atk stage >= +1 and HP <= 159 and not (HP >= 95 %): Full Restore
     - if Lv >= 65 and (HP <= 97 or paralysis or Recover PP <= 0) and HP <= 106: Max Potion
     - if Lv >= 65 and (HP <= 97 or paralysis or Recover PP <= 0) and HP <= 106: Full Restore
     - if Lv >= 65 and HP <= 106 and not (Recover PP <= 0): Recover

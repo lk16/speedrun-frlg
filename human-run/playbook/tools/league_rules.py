@@ -283,6 +283,16 @@ def pre2(th=0.75, extra=()):
             + pre(th, list(extra) + pp))
 
 
+def champ_pre(th, extra):
+    """The Champion's prep runs on Mewtwo, then on Blastoise (legs3::round2_lead): Mewtwo's heals as pre2;
+    Blastoise is revived and healed only below 140 HP (it has to outlast one Megahorn, 136 at most), so the bag's
+    heals stay Mewtwo's (ext-E2-h: three Champion fights began with Mewtwo unhealed, the bag empty)."""
+    m = [dict(r, when=all_(carry(65), r['when'])) if 'when' in r else dict(r, when=carry(65)) for r in pre2(th, extra)[1:]]
+    b = [rule(all_({'level_le': 64}, {'level_ge': 50}, {'hp_le': 140}, have(h)), item(h), 'Blastoise below one Megahorn')
+         for h in (MAXP, FR)]
+    return [rule(all_({'hp_le': 0}, have(REVIVE)), item(REVIVE), 'lead fainted: Revive')] + b + m
+
+
 def xsetup2(spa=2, spe=1):
     """X Speed, then X Special to `spa`, on a foe that cannot hurt Mewtwo much (Main97's X items in round 2)."""
     return [xitem(XSPE, 'spe', spe, keep=0, min_hp=0.6), xitem(XSPA, 'spa', spa, keep=0, min_hp=0.6)]
@@ -340,8 +350,10 @@ def m2(W, kmv, kb, faster=FAST, rec=None, sleep_fr=True, xs=(), boost=None, kill
     if boost:
         for k in (3, 2, 1):
             wk = W * (2 + k) // 2
-            out += [rule(all_(c, foe_stage(boost, k), hp_at(wk), have(h)), item(h), f'its {boost} at +{k}: HP <= {wk}')
-                    for h in (MAXP, FR)]
+            # Never at full HP (a Max Potion there does nothing and the turn repeats: ext-E2-c-s1087 spent 55 min
+            # on it against a +3 Kingdra).
+            out += [rule(all_(c, foe_stage(boost, k), hp_at(wk), not_({'hp_frac_ge': 0.95}), have(h)), item(h),
+                         f'its {boost} at +{k}: HP <= {wk}') for h in (MAXP, FR)]
     low = hp_at(W)
     if rec:
         bag = all_(c, any_(hp_at(2 * W - HALF), not_(faster), pp_le('MOVE_RECOVER', 0)), low)
@@ -451,7 +463,7 @@ league2 = [
     },
     {
         'trainer': 'TRAINER_CHAMPION_REMATCH_BULBASAUR', 'tree': True,
-        'pre': pre2(0.9, [
+        'pre': champ_pre(0.9, [
             rule(all_(carry(65), any_(pp_le('MOVE_PSYCHIC', 3), pp_le('MOVE_SHOCK_WAVE', 3), pp_le('MOVE_EARTHQUAKE', 5))), item(MAXEL),
                  'Psychic or Shock Wave <= 3, Earthquake <= 5 PP'),
             rule(all_(carry(65), any_(pp_le('MOVE_PSYCHIC', 3), pp_le('MOVE_SHOCK_WAVE', 3), pp_le('MOVE_EARTHQUAKE', 5))), item(ELIXIR),
@@ -475,7 +487,7 @@ league2 = [
             # 1.05 of Tyranitar's and 1.37 of Arcanine's; Alakazam's own hits are 60-74 (Calm Mind raises them).
             mon('ALAKAZAM',
                 m2(82, 'EARTHQUAKE', 0.4, boost='spa', kills=[(stage_ge('atk', 3), 'EARTHQUAKE')],
-                     xs=[x2('ITEM_X_ATTACK', 'atk', 3, all_(hp_ge(0.4), not_(foe_stage('spa', 2))))])
+                     xs=[x2('ITEM_X_ATTACK', 'atk', 3, all_({'hp_ge': 90}, *[any_(not_(foe_stage('spa', k)), {'hp_ge': 82 * (2 + k) // 2 + 1}) for k in (1, 2, 3)]))])
                 + attack('EARTHQUAKE', 'SHOCK_WAVE')),
             mon('TYRANITAR', m2(166, 'EARTHQUAKE', 0.3, rec_last=False, kills=[(stage_ge('atk', 3), 'EARTHQUAKE'),
                                                               (all_(stage_ge('atk', 2), {'foe_bar_le': 0.7}), 'EARTHQUAKE')])

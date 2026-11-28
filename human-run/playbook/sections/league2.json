@@ -7042,6 +7042,11 @@
           "hp_le": 232
          },
          {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_MAX_POTION",
            "n": 1
@@ -7070,6 +7075,11 @@
           "hp_le": 232
          },
          {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_FULL_RESTORE",
            "n": 1
@@ -7098,6 +7108,11 @@
           "hp_le": 186
          },
          {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_MAX_POTION",
            "n": 1
@@ -7124,6 +7139,11 @@
          },
          {
           "hp_le": 186
+         },
+         {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
          },
          {
           "have_ge": {
@@ -7154,6 +7174,11 @@
           "hp_le": 139
          },
          {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_MAX_POTION",
            "n": 1
@@ -7180,6 +7205,11 @@
          },
          {
           "hp_le": 139
+         },
+         {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
          },
          {
           "have_ge": {
@@ -8082,6 +8112,11 @@
           "hp_le": 215
          },
          {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_MAX_POTION",
            "n": 1
@@ -8110,6 +8145,11 @@
           "hp_le": 215
          },
          {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_FULL_RESTORE",
            "n": 1
@@ -8138,6 +8178,11 @@
           "hp_le": 172
          },
          {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_MAX_POTION",
            "n": 1
@@ -8164,6 +8209,11 @@
          },
          {
           "hp_le": 172
+         },
+         {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
          },
          {
           "have_ge": {
@@ -8194,6 +8244,11 @@
           "hp_le": 129
          },
          {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_MAX_POTION",
            "n": 1
@@ -8220,6 +8275,11 @@
          },
          {
           "hp_le": 129
+         },
+         {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
          },
          {
           "have_ge": {
@@ -9282,35 +9342,38 @@
      "when": {
       "all": [
        {
-        "not": {
-         "status": "none"
-        }
+        "level_le": 64
        },
        {
-        "not": {
-         "hp_frac_le": 0.9
-        }
+        "level_ge": 50
+       },
+       {
+        "hp_le": 140
        },
        {
         "have_ge": {
-         "item": "ITEM_FULL_HEAL",
+         "item": "ITEM_MAX_POTION",
          "n": 1
         }
        }
       ]
      },
      "then": {
-      "item": "ITEM_FULL_HEAL"
+      "item": "ITEM_MAX_POTION"
      },
-     "note": "any status: Full Heal"
+     "note": "Blastoise below one Megahorn"
     },
     {
      "when": {
       "all": [
        {
-        "not": {
-         "status": "none"
-        }
+        "level_le": 64
+       },
+       {
+        "level_ge": 50
+       },
+       {
+        "hp_le": 140
        },
        {
         "have_ge": {
@@ -9323,11 +9386,79 @@
      "then": {
       "item": "ITEM_FULL_RESTORE"
      },
+     "note": "Blastoise below one Megahorn"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 65
+       },
+       {
+        "all": [
+         {
+          "not": {
+           "status": "none"
+          }
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.9
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "note": "any status: Full Heal"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 65
+       },
+       {
+        "all": [
+         {
+          "not": {
+           "status": "none"
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
      "note": "any status: Full Restore"
     },
     {
      "when": {
-      "hp_frac_le": 0.9
+      "all": [
+       {
+        "level_ge": 65
+       },
+       {
+        "hp_frac_le": 0.9
+       }
+      ]
      },
      "then": {
       "item": "ITEM_HYPER_POTION"
@@ -9336,7 +9467,14 @@
     },
     {
      "when": {
-      "hp_frac_le": 0.9
+      "all": [
+       {
+        "level_ge": 65
+       },
+       {
+        "hp_frac_le": 0.9
+       }
+      ]
      },
      "then": {
       "item": "ITEM_MAX_POTION"
@@ -9345,7 +9483,14 @@
     },
     {
      "when": {
-      "hp_frac_le": 0.9
+      "all": [
+       {
+        "level_ge": 65
+       },
+       {
+        "hp_frac_le": 0.9
+       }
+      ]
      },
      "then": {
       "item": "ITEM_FULL_RESTORE"
@@ -9359,24 +9504,31 @@
         "level_ge": 65
        },
        {
-        "any": [
+        "all": [
          {
-          "pp_le": {
-           "mv": "MOVE_PSYCHIC",
-           "n": 3
-          }
+          "level_ge": 65
          },
          {
-          "pp_le": {
-           "mv": "MOVE_SHOCK_WAVE",
-           "n": 3
-          }
-         },
-         {
-          "pp_le": {
-           "mv": "MOVE_EARTHQUAKE",
-           "n": 5
-          }
+          "any": [
+           {
+            "pp_le": {
+             "mv": "MOVE_PSYCHIC",
+             "n": 3
+            }
+           },
+           {
+            "pp_le": {
+             "mv": "MOVE_SHOCK_WAVE",
+             "n": 3
+            }
+           },
+           {
+            "pp_le": {
+             "mv": "MOVE_EARTHQUAKE",
+             "n": 5
+            }
+           }
+          ]
          }
         ]
        }
@@ -9394,24 +9546,31 @@
         "level_ge": 65
        },
        {
-        "any": [
+        "all": [
          {
-          "pp_le": {
-           "mv": "MOVE_PSYCHIC",
-           "n": 3
-          }
+          "level_ge": 65
          },
          {
-          "pp_le": {
-           "mv": "MOVE_SHOCK_WAVE",
-           "n": 3
-          }
-         },
-         {
-          "pp_le": {
-           "mv": "MOVE_EARTHQUAKE",
-           "n": 5
-          }
+          "any": [
+           {
+            "pp_le": {
+             "mv": "MOVE_PSYCHIC",
+             "n": 3
+            }
+           },
+           {
+            "pp_le": {
+             "mv": "MOVE_SHOCK_WAVE",
+             "n": 3
+            }
+           },
+           {
+            "pp_le": {
+             "mv": "MOVE_EARTHQUAKE",
+             "n": 5
+            }
+           }
+          ]
          }
         ]
        }
@@ -9429,10 +9588,17 @@
         "level_ge": 65
        },
        {
-        "pp_le": {
-         "mv": "MOVE_PSYCHIC",
-         "n": 2
-        }
+        "all": [
+         {
+          "level_ge": 65
+         },
+         {
+          "pp_le": {
+           "mv": "MOVE_PSYCHIC",
+           "n": 2
+          }
+         }
+        ]
        }
       ]
      },
@@ -10087,6 +10253,11 @@
           "hp_le": 205
          },
          {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_MAX_POTION",
            "n": 1
@@ -10115,6 +10286,11 @@
           "hp_le": 205
          },
          {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_FULL_RESTORE",
            "n": 1
@@ -10143,6 +10319,11 @@
           "hp_le": 164
          },
          {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_MAX_POTION",
            "n": 1
@@ -10169,6 +10350,11 @@
          },
          {
           "hp_le": 164
+         },
+         {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
          },
          {
           "have_ge": {
@@ -10199,6 +10385,11 @@
           "hp_le": 123
          },
          {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_MAX_POTION",
            "n": 1
@@ -10225,6 +10416,11 @@
          },
          {
           "hp_le": 123
+         },
+         {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
          },
          {
           "have_ge": {
@@ -10376,15 +10572,52 @@
          {
           "all": [
            {
-            "hp_frac_ge": 0.4
+            "hp_ge": 90
            },
            {
-            "not": {
-             "foe_stage_ge": {
-              "stat": "spa",
-              "n": 2
+            "any": [
+             {
+              "not": {
+               "foe_stage_ge": {
+                "stat": "spa",
+                "n": 1
+               }
+              }
+             },
+             {
+              "hp_ge": 124
              }
-            }
+            ]
+           },
+           {
+            "any": [
+             {
+              "not": {
+               "foe_stage_ge": {
+                "stat": "spa",
+                "n": 2
+               }
+              }
+             },
+             {
+              "hp_ge": 165
+             }
+            ]
+           },
+           {
+            "any": [
+             {
+              "not": {
+               "foe_stage_ge": {
+                "stat": "spa",
+                "n": 3
+               }
+              }
+             },
+             {
+              "hp_ge": 206
+             }
+            ]
            }
           ]
          }
@@ -11121,6 +11354,11 @@
           "hp_le": 265
          },
          {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_MAX_POTION",
            "n": 1
@@ -11149,6 +11387,11 @@
           "hp_le": 265
          },
          {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_FULL_RESTORE",
            "n": 1
@@ -11177,6 +11420,11 @@
           "hp_le": 212
          },
          {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_MAX_POTION",
            "n": 1
@@ -11203,6 +11451,11 @@
          },
          {
           "hp_le": 212
+         },
+         {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
          },
          {
           "have_ge": {
@@ -11233,6 +11486,11 @@
           "hp_le": 159
          },
          {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_MAX_POTION",
            "n": 1
@@ -11259,6 +11517,11 @@
          },
          {
           "hp_le": 159
+         },
+         {
+          "not": {
+           "hp_frac_ge": 0.95
+          }
          },
          {
           "have_ge": {

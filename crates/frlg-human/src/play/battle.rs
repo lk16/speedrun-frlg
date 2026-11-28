@@ -2203,6 +2203,24 @@ fn pb_turn(
             );
             use_item(f, c, sc, battle_ram::POCKET_POKE_BALLS, id, false)
         }
+        // An HP item at full HP has no effect and the menu asks again: the turn would repeat forever
+        // (ext-E2-c-s1087). Attack instead.
+        Act::Item(ref i)
+            if sc.me.hp >= sc.me.max_hp
+                && (matches!(
+                    i.as_str(),
+                    "ITEM_POTION" | "ITEM_SUPER_POTION" | "ITEM_HYPER_POTION" | "ITEM_MAX_POTION"
+                ) || (i == "ITEM_FULL_RESTORE" && sc.me.status == Status1::None)) =>
+        {
+            log.push(
+                f.frame(),
+                "model-vs-actual",
+                format!("playbook item {i} at full HP has no effect: best move"),
+                json!({}),
+            );
+            let mv = best_move(dex, sc);
+            use_move(f, c, sc, mv)
+        }
         Act::Item(i) => {
             let id = n.id(&i);
             let x = matches!(

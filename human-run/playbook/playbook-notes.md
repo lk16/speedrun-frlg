@@ -497,7 +497,7 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Elite Four Lorelei 2: sParty_EliteFourLorelei2: Dewgong 64, Cloyster 63, Piloswine 63, Jynx 66 (Lovely Kiss), Lapras 66. Shock Wave on the water types (Cloyster: a sure KO), Psychic on Piloswine, Earthquake on Jynx (Def base 35). Lapras (268 HP, Shock Wave 0.40 at the min roll) took five hits through Lorelei's Full Restore and killed Mewtwo in 2 of 8 (ext-E2-f): one X Special first (0.60, two hits). Their worst hits on Mewtwo are 63-90 (frlg-human dmg --incoming): Recover is the heal.
 - Elite Four Lorelei 2, before; Elite Four Bruno 2, before; Elite Four Agatha 2, before; Elite Four Lance 2, before; Champion Rematch Bulbasaur, before: `if HP <= 0 and 1+ Revive: Revive`: off (never applies) (lead fainted: Revive)
 - Elite Four Lorelei 2, before; Elite Four Bruno 2, before; Elite Four Agatha 2, before: `if not none and not (HP <= 60 %): Full Heal`: any status: Full Heal
-- Elite Four Lorelei 2, before; Elite Four Bruno 2, before; Elite Four Agatha 2, before; Elite Four Lance 2, before; Champion Rematch Bulbasaur, before: `if not none: Full Restore`: any status: Full Restore
+- Elite Four Lorelei 2, before; Elite Four Bruno 2, before; Elite Four Agatha 2, before; Elite Four Lance 2, before: `if not none: Full Restore`: any status: Full Restore
 - Elite Four Lorelei 2, before; Elite Four Bruno 2, before; Elite Four Agatha 2, before: `if HP <= 60 %: Hyper Potion`: HP <= 60 %
 - Elite Four Lorelei 2, before; Elite Four Bruno 2, before; Elite Four Agatha 2, before: `if HP <= 60 %: Max Potion`: HP <= 60 %
 - Elite Four Lorelei 2, before; Elite Four Bruno 2, before; Elite Four Agatha 2, before: `if HP <= 60 %: Full Restore`: HP <= 60 %
@@ -590,12 +590,12 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Elite Four Lance 2, before: `if Lv >= 65 and (Psychic PP <= 6 or Shock Wave PP <= 4): Elixir`: Psychic <= 6 or Shock Wave <= 4 PP
 - Elite Four Lance 2, Gyarados: `if Lv >= 65 and not paralysis and (not (its Spe stage >= +1) or Spe >= 205) and its bar <= 80 % and not (Shock Wave PP <= 0): Shock Wave`: its bar <= 80 % and faster: the KO
 - Elite Four Lance 2, Gyarados: `if Lv >= 65 and it used Hyper Beam and not (after its move missed) and HP <= 93 and not (Recover PP <= 0): Recover`: it must recharge: a free Recover
-- Elite Four Lance 2, Gyarados: `if Lv >= 65 and its Atk stage >= +3 and HP <= 232: Max Potion`: its atk at +3: HP <= 232
-- Elite Four Lance 2, Gyarados: `if Lv >= 65 and its Atk stage >= +3 and HP <= 232: Full Restore`: its atk at +3: HP <= 232
-- Elite Four Lance 2, Gyarados: `if Lv >= 65 and its Atk stage >= +2 and HP <= 186: Max Potion`: its atk at +2: HP <= 186
-- Elite Four Lance 2, Gyarados: `if Lv >= 65 and its Atk stage >= +2 and HP <= 186: Full Restore`: its atk at +2: HP <= 186
-- Elite Four Lance 2, Gyarados: `if Lv >= 65 and its Atk stage >= +1 and HP <= 139: Max Potion`: its atk at +1: HP <= 139
-- Elite Four Lance 2, Gyarados: `if Lv >= 65 and its Atk stage >= +1 and HP <= 139: Full Restore`: its atk at +1: HP <= 139
+- Elite Four Lance 2, Gyarados: `if Lv >= 65 and its Atk stage >= +3 and HP <= 232 and not (HP >= 95 %): Max Potion`: its atk at +3: HP <= 232
+- Elite Four Lance 2, Gyarados: `if Lv >= 65 and its Atk stage >= +3 and HP <= 232 and not (HP >= 95 %): Full Restore`: its atk at +3: HP <= 232
+- Elite Four Lance 2, Gyarados: `if Lv >= 65 and its Atk stage >= +2 and HP <= 186 and not (HP >= 95 %): Max Potion`: its atk at +2: HP <= 186
+- Elite Four Lance 2, Gyarados: `if Lv >= 65 and its Atk stage >= +2 and HP <= 186 and not (HP >= 95 %): Full Restore`: its atk at +2: HP <= 186
+- Elite Four Lance 2, Gyarados: `if Lv >= 65 and its Atk stage >= +1 and HP <= 139 and not (HP >= 95 %): Max Potion`: its atk at +1: HP <= 139
+- Elite Four Lance 2, Gyarados: `if Lv >= 65 and its Atk stage >= +1 and HP <= 139 and not (HP >= 95 %): Full Restore`: its atk at +1: HP <= 139
 - Elite Four Lance 2, Gyarados: `if Lv >= 65 and (HP <= 71 or not (not paralysis and (not (its Spe stage >= +1) or Spe >= 205)) or Recover PP <= 0) and HP <= 93: Max Potion`: HP <= 93: Max Potion
 - Elite Four Lance 2, Gyarados: `if Lv >= 65 and (HP <= 71 or not (not paralysis and (not (its Spe stage >= +1) or Spe >= 205)) or Recover PP <= 0) and HP <= 93: Full Restore`: HP <= 93: Full Restore
 - Elite Four Lance 2, Gyarados: `if Lv >= 65 and HP <= 93 and not (Recover PP <= 0): Recover`: HP <= 93: Recover
@@ -606,12 +606,12 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Elite Four Lance 2, Dragonite: `if Lv >= 65 and HP <= 92 and not (Recover PP <= 0): Recover`: HP <= 92: Recover
 - Elite Four Lance 2, Dragonite: `if Lv >= 65 and SpA stage <= +0 and (it used Hyper Beam and not (after its move missed) or HP >= 90 %): X Special`: X Special to +1
 - Elite Four Lance 2, Kingdra: `if Lv >= 65 and not paralysis and not (its Spe stage >= +2) and its bar <= 40 % and not (Psychic PP <= 0): Psychic`: its bar <= 40 % and faster: the KO
-- Elite Four Lance 2, Kingdra: `if Lv >= 65 and its Atk stage >= +3 and HP <= 215: Max Potion`: its atk at +3: HP <= 215
-- Elite Four Lance 2, Kingdra: `if Lv >= 65 and its Atk stage >= +3 and HP <= 215: Full Restore`: its atk at +3: HP <= 215
-- Elite Four Lance 2, Kingdra: `if Lv >= 65 and its Atk stage >= +2 and HP <= 172: Max Potion`: its atk at +2: HP <= 172
-- Elite Four Lance 2, Kingdra: `if Lv >= 65 and its Atk stage >= +2 and HP <= 172: Full Restore`: its atk at +2: HP <= 172
-- Elite Four Lance 2, Kingdra: `if Lv >= 65 and its Atk stage >= +1 and HP <= 129: Max Potion`: its atk at +1: HP <= 129
-- Elite Four Lance 2, Kingdra: `if Lv >= 65 and its Atk stage >= +1 and HP <= 129: Full Restore`: its atk at +1: HP <= 129
+- Elite Four Lance 2, Kingdra: `if Lv >= 65 and its Atk stage >= +3 and HP <= 215 and not (HP >= 95 %): Max Potion`: its atk at +3: HP <= 215
+- Elite Four Lance 2, Kingdra: `if Lv >= 65 and its Atk stage >= +3 and HP <= 215 and not (HP >= 95 %): Full Restore`: its atk at +3: HP <= 215
+- Elite Four Lance 2, Kingdra: `if Lv >= 65 and its Atk stage >= +2 and HP <= 172 and not (HP >= 95 %): Max Potion`: its atk at +2: HP <= 172
+- Elite Four Lance 2, Kingdra: `if Lv >= 65 and its Atk stage >= +2 and HP <= 172 and not (HP >= 95 %): Full Restore`: its atk at +2: HP <= 172
+- Elite Four Lance 2, Kingdra: `if Lv >= 65 and its Atk stage >= +1 and HP <= 129 and not (HP >= 95 %): Max Potion`: its atk at +1: HP <= 129
+- Elite Four Lance 2, Kingdra: `if Lv >= 65 and its Atk stage >= +1 and HP <= 129 and not (HP >= 95 %): Full Restore`: its atk at +1: HP <= 129
 - Elite Four Lance 2, Kingdra: `if Lv >= 65 and (HP <= 57 or not (not paralysis and not (its Spe stage >= +2)) or Recover PP <= 0) and HP <= 86: Max Potion`: HP <= 86: Max Potion
 - Elite Four Lance 2, Kingdra: `if Lv >= 65 and (HP <= 57 or not (not paralysis and not (its Spe stage >= +2)) or Recover PP <= 0) and HP <= 86: Full Restore`: HP <= 86: Full Restore
 - Elite Four Lance 2, Kingdra: `if Lv >= 65 and SpA stage <= +0 and HP >= 90 %: X Special`: X Special to +1
@@ -621,10 +621,13 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Elite Four Lance 2, Aerodactyl: `if Lv >= 65 and (HP <= 55 or not (not paralysis and (Spe >= 209 or Spe stage >= +1)) or Recover PP <= 0) and HP <= 85: Full Restore`: HP <= 85: Full Restore
 - Elite Four Lance 2, Aerodactyl: `if Lv >= 65 and HP <= 85 and not (Recover PP <= 0): Recover`: HP <= 85: Recover
 - Champion Rematch Bulbasaur: sParty_ChampionRematchBulbasaur: Heracross 72 (Megahorn: up to 330 on Mewtwo, a one-hit KO; Psychic is 0.90-1.13 of its HP, so one Psychic in four or five fails to KO), Alakazam 73 (181), Tyranitar 72 (Crunch up to 138 plus sandstorm), Gyarados 73, Arcanine 73 (Overheat 145), Venusaur 75. Blastoise leads (branch champion-2-blastoise-lead, revived and healed by the room prep): it outlasts one Megahorn (136 at most) and Surfs, and Mewtwo comes in free when it faints and finishes Heracross (Blastoise is never switched out: a switch gave a free Sludge Bomb on Mewtwo in ext-E2-d). Earthquake on Alakazam (Def base 45), Tyranitar and Arcanine; one X Special before Shock Wave on Gyarados (0.70 of its HP at the min roll, 1.05 at +1: a hit that leaves it under a quarter brings the Champion's Full Restore, decompiled/src/battle_ai_switch_items.c ShouldUseItem, and Gyarados Dragon Danced through four of them in ext-E2-e-s87) and Psychic on Venusaur (0.80, 1.20 at +1). Recover nets nothing against Tyranitar: without the X Attacks Mewtwo attacks rather than loop on Recover (20 Recovers in ext-E2-d-s2083).
-- Champion Rematch Bulbasaur, before: `if not none and not (HP <= 90 %): Full Heal`: any status: Full Heal
-- Champion Rematch Bulbasaur, before: `if HP <= 90 %: Hyper Potion`: HP <= 90 %
-- Champion Rematch Bulbasaur, before: `if HP <= 90 %: Max Potion`: HP <= 90 %
-- Champion Rematch Bulbasaur, before: `if HP <= 90 %: Full Restore`: HP <= 90 %
+- Champion Rematch Bulbasaur, before: `if Lv <= 64 and Lv >= 50 and HP <= 140: Max Potion`: Blastoise below one Megahorn
+- Champion Rematch Bulbasaur, before: `if Lv <= 64 and Lv >= 50 and HP <= 140: Full Restore`: Blastoise below one Megahorn
+- Champion Rematch Bulbasaur, before: `if Lv >= 65 and not none and not (HP <= 90 %): Full Heal`: any status: Full Heal
+- Champion Rematch Bulbasaur, before: `if Lv >= 65 and not none: Full Restore`: any status: Full Restore
+- Champion Rematch Bulbasaur, before: `if Lv >= 65 and HP <= 90 %: Hyper Potion`: HP <= 90 %
+- Champion Rematch Bulbasaur, before: `if Lv >= 65 and HP <= 90 %: Max Potion`: HP <= 90 %
+- Champion Rematch Bulbasaur, before: `if Lv >= 65 and HP <= 90 %: Full Restore`: HP <= 90 %
 - Champion Rematch Bulbasaur, before: `if Lv >= 65 and (Psychic PP <= 3 or Shock Wave PP <= 3 or Earthquake PP <= 5): Max Elixir`: Psychic or Shock Wave <= 3, Earthquake <= 5 PP
 - Champion Rematch Bulbasaur, before: `if Lv >= 65 and (Psychic PP <= 3 or Shock Wave PP <= 3 or Earthquake PP <= 5): Elixir`: Psychic or Shock Wave <= 3, Earthquake <= 5 PP
 - Champion Rematch Bulbasaur, Heracross: `if Lv >= 65 and it used Hyper Beam and not (after its move missed) and HP <= 0 and not (Recover PP <= 0): Recover`: off (never applies) (it must recharge: a free Recover)
@@ -634,16 +637,16 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Champion Rematch Bulbasaur (Alakazam, Tyranitar): `if Lv >= 65 and not paralysis and Atk stage >= +3 and not (Earthquake PP <= 0): Earthquake`: a sure KO at this stage and faster
 - Champion Rematch Bulbasaur (Alakazam, Arcanine): `if Lv >= 65 and not paralysis and its bar <= 40 % and not (Earthquake PP <= 0): Earthquake`: its bar <= 40 % and faster: the KO
 - Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and it used Hyper Beam and not (after its move missed) and HP <= 82 and not (Recover PP <= 0): Recover`: it must recharge: a free Recover
-- Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and its SpA stage >= +3 and HP <= 205: Max Potion`: its spa at +3: HP <= 205
-- Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and its SpA stage >= +3 and HP <= 205: Full Restore`: its spa at +3: HP <= 205
-- Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and its SpA stage >= +2 and HP <= 164: Max Potion`: its spa at +2: HP <= 164
-- Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and its SpA stage >= +2 and HP <= 164: Full Restore`: its spa at +2: HP <= 164
-- Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and its SpA stage >= +1 and HP <= 123: Max Potion`: its spa at +1: HP <= 123
-- Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and its SpA stage >= +1 and HP <= 123: Full Restore`: its spa at +1: HP <= 123
+- Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and its SpA stage >= +3 and HP <= 205 and not (HP >= 95 %): Max Potion`: its spa at +3: HP <= 205
+- Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and its SpA stage >= +3 and HP <= 205 and not (HP >= 95 %): Full Restore`: its spa at +3: HP <= 205
+- Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and its SpA stage >= +2 and HP <= 164 and not (HP >= 95 %): Max Potion`: its spa at +2: HP <= 164
+- Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and its SpA stage >= +2 and HP <= 164 and not (HP >= 95 %): Full Restore`: its spa at +2: HP <= 164
+- Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and its SpA stage >= +1 and HP <= 123 and not (HP >= 95 %): Max Potion`: its spa at +1: HP <= 123
+- Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and its SpA stage >= +1 and HP <= 123 and not (HP >= 95 %): Full Restore`: its spa at +1: HP <= 123
 - Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and (HP <= 49 or paralysis or Recover PP <= 0) and HP <= 82: Max Potion`: HP <= 82: Max Potion
 - Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and (HP <= 49 or paralysis or Recover PP <= 0) and HP <= 82: Full Restore`: HP <= 82: Full Restore
 - Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and HP <= 82 and not (Recover PP <= 0): Recover`: HP <= 82: Recover
-- Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and Atk stage <= +2 and HP >= 40 % and not (its SpA stage >= +2): X Attack`: X Attack to +3
+- Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and Atk stage <= +2 and HP >= 90 and (not (its SpA stage >= +1) or HP >= 124) and (not (its SpA stage >= +2) or HP >= 165) and (not (its SpA stage >= +3) or HP >= 206): X Attack`: X Attack to +3
 - Champion Rematch Bulbasaur, Tyranitar: `if Lv >= 65 and not paralysis and Atk stage >= +2 and its bar <= 70 % and not (Earthquake PP <= 0): Earthquake`: a sure KO at this stage and faster
 - Champion Rematch Bulbasaur, Tyranitar: `if Lv >= 65 and not paralysis and its bar <= 30 % and not (Earthquake PP <= 0): Earthquake`: its bar <= 30 % and faster: the KO
 - Champion Rematch Bulbasaur, Tyranitar: `if Lv >= 65 and it used Hyper Beam and not (after its move missed) and HP <= 166 and not (Recover PP <= 0): Recover`: it must recharge: a free Recover
@@ -651,12 +654,12 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Champion Rematch Bulbasaur, Tyranitar: `if Lv >= 65 and HP <= 166: Full Restore`: HP <= 166: Full Restore
 - Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and not paralysis and SpA stage >= +1 and not (Shock Wave PP <= 0): Shock Wave`: a sure KO at this stage and faster
 - Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and not paralysis and its bar <= 60 % and not (Shock Wave PP <= 0): Shock Wave`: its bar <= 60 % and faster: the KO
-- Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and its Atk stage >= +3: Max Potion`: its atk at +3: HP <= 265
-- Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and its Atk stage >= +3: Full Restore`: its atk at +3: HP <= 265
-- Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and its Atk stage >= +2 and HP <= 212: Max Potion`: its atk at +2: HP <= 212
-- Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and its Atk stage >= +2 and HP <= 212: Full Restore`: its atk at +2: HP <= 212
-- Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and its Atk stage >= +1 and HP <= 159: Max Potion`: its atk at +1: HP <= 159
-- Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and its Atk stage >= +1 and HP <= 159: Full Restore`: its atk at +1: HP <= 159
+- Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and its Atk stage >= +3 and not (HP >= 95 %): Max Potion`: its atk at +3: HP <= 265
+- Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and its Atk stage >= +3 and not (HP >= 95 %): Full Restore`: its atk at +3: HP <= 265
+- Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and its Atk stage >= +2 and HP <= 212 and not (HP >= 95 %): Max Potion`: its atk at +2: HP <= 212
+- Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and its Atk stage >= +2 and HP <= 212 and not (HP >= 95 %): Full Restore`: its atk at +2: HP <= 212
+- Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and its Atk stage >= +1 and HP <= 159 and not (HP >= 95 %): Max Potion`: its atk at +1: HP <= 159
+- Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and its Atk stage >= +1 and HP <= 159 and not (HP >= 95 %): Full Restore`: its atk at +1: HP <= 159
 - Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and (HP <= 97 or paralysis or Recover PP <= 0) and HP <= 106: Max Potion`: HP <= 106: Max Potion
 - Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and (HP <= 97 or paralysis or Recover PP <= 0) and HP <= 106: Full Restore`: HP <= 106: Full Restore
 - Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and SpA stage <= +0 and HP >= 50 %: X Special`: X Special to +1
