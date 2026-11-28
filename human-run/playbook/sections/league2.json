@@ -76,7 +76,7 @@
      "note": "HP <= 75 %"
     }
    ],
-   "note": "sParty_EliteFourLorelei2: Dewgong 64, Cloyster 63, Piloswine 63, Jynx 66 (Lovely Kiss), Lapras 66. Calm Mind twice on Dewgong, then Shock Wave on the water types, Psychic on Piloswine.",
+   "note": "sParty_EliteFourLorelei2: Dewgong 64, Cloyster 63, Piloswine 63, Jynx 66 (Lovely Kiss), Lapras 66. Calm Mind twice on Dewgong, then Shock Wave on the water types, Psychic on Piloswine. A Lovely Kiss sleep is waited out (Jynx hits for little; two Full Restores went on it in ext-E-l2c-s1083).",
    "mons": [
     {
      "species": "SPECIES_DEWGONG",
@@ -102,28 +102,6 @@
         "item": "ITEM_AWAKENING"
        },
        "note": "asleep: Awakening"
-      },
-      {
-       "when": {
-        "all": [
-         {
-          "level_ge": 40
-         },
-         {
-          "status": "sleep"
-         },
-         {
-          "have_ge": {
-           "item": "ITEM_FULL_RESTORE",
-           "n": 1
-          }
-         }
-        ]
-       },
-       "then": {
-        "item": "ITEM_FULL_RESTORE"
-       },
-       "note": "asleep: Full Restore"
       },
       {
        "when": {
@@ -317,28 +295,6 @@
           "level_ge": 40
          },
          {
-          "status": "sleep"
-         },
-         {
-          "have_ge": {
-           "item": "ITEM_FULL_RESTORE",
-           "n": 1
-          }
-         }
-        ]
-       },
-       "then": {
-        "item": "ITEM_FULL_RESTORE"
-       },
-       "note": "asleep: Full Restore"
-      },
-      {
-       "when": {
-        "all": [
-         {
-          "level_ge": 40
-         },
-         {
           "status": "paralysis"
          },
          {
@@ -486,28 +442,6 @@
         "item": "ITEM_AWAKENING"
        },
        "note": "asleep: Awakening"
-      },
-      {
-       "when": {
-        "all": [
-         {
-          "level_ge": 40
-         },
-         {
-          "status": "sleep"
-         },
-         {
-          "have_ge": {
-           "item": "ITEM_FULL_RESTORE",
-           "n": 1
-          }
-         }
-        ]
-       },
-       "then": {
-        "item": "ITEM_FULL_RESTORE"
-       },
-       "note": "asleep: Full Restore"
       },
       {
        "when": {
@@ -671,28 +605,6 @@
           "level_ge": 40
          },
          {
-          "status": "sleep"
-         },
-         {
-          "have_ge": {
-           "item": "ITEM_FULL_RESTORE",
-           "n": 1
-          }
-         }
-        ]
-       },
-       "then": {
-        "item": "ITEM_FULL_RESTORE"
-       },
-       "note": "asleep: Full Restore"
-      },
-      {
-       "when": {
-        "all": [
-         {
-          "level_ge": 40
-         },
-         {
           "status": "paralysis"
          },
          {
@@ -848,28 +760,6 @@
           "level_ge": 40
          },
          {
-          "status": "sleep"
-         },
-         {
-          "have_ge": {
-           "item": "ITEM_FULL_RESTORE",
-           "n": 1
-          }
-         }
-        ]
-       },
-       "then": {
-        "item": "ITEM_FULL_RESTORE"
-       },
-       "note": "asleep: Full Restore"
-      },
-      {
-       "when": {
-        "all": [
-         {
-          "level_ge": 40
-         },
-         {
           "status": "paralysis"
          },
          {
@@ -1016,28 +906,6 @@
       "item": "ITEM_AWAKENING"
      },
      "note": "asleep: Awakening"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "level_ge": 40
-       },
-       {
-        "status": "sleep"
-       },
-       {
-        "have_ge": {
-         "item": "ITEM_FULL_RESTORE",
-         "n": 1
-        }
-       }
-      ]
-     },
-     "then": {
-      "item": "ITEM_FULL_RESTORE"
-     },
-     "note": "asleep: Full Restore"
     },
     {
      "when": {
@@ -1254,7 +1122,7 @@
      "note": "HP <= 75 %"
     }
    ],
-   "note": "sParty_EliteFourBruno2: Steelix 65 (Crunch, Earthquake), Hitmonchan 65, Hitmonlee 65 (Mega Kick), Steelix 66, Machamp 68. Calm Mind once on Steelix, Shock Wave on both Steelix, Psychic on the fighters (Main97: Fire Blast on Steelix; this Mewtwo has no Fire Blast).",
+   "note": "sParty_EliteFourBruno2: Steelix 65 (Crunch, Earthquake), Hitmonchan 65, Hitmonlee 65 (Mega Kick), Steelix 66, Machamp 68. Earthquake on both Steelix (2x; Steelix is Ground, immune to Shock Wave: ext-E-l2a lost three seeds to that), Psychic on the fighters (Main97: Fire Blast on Steelix; this Mewtwo has no Fire Blast).",
    "mons": [
     {
      "species": "SPECIES_STEELIX",
@@ -1412,49 +1280,6 @@
         "item": "ITEM_FULL_RESTORE"
        },
        "note": "HP <= 45 %"
-      },
-      {
-       "when": {
-        "all": [
-         {
-          "level_ge": 60
-         },
-         {
-          "stage_le": {
-           "stat": "spa",
-           "n": 0
-          }
-         },
-         {
-          "hp_frac_ge": 0.6
-         },
-         {
-          "not": {
-           "pp_le": {
-            "mv": "MOVE_CALM_MIND",
-            "n": 0
-           }
-          }
-         }
-        ]
-       },
-       "then": {
-        "move": "MOVE_CALM_MIND"
-       },
-       "note": "Calm Mind to +1"
-      },
-      {
-       "when": {
-        "not": {
-         "pp_le": {
-          "mv": "MOVE_SHOCK_WAVE",
-          "n": 0
-         }
-        }
-       },
-       "then": {
-        "move": "MOVE_SHOCK_WAVE"
-       }
       },
       {
        "when": {
@@ -3283,7 +3108,7 @@
      "note": "Psychic or Shock Wave <= 5 PP"
     }
    ],
-   "note": "sParty_EliteFourLance2: Gyarados 68 (Dragon Dance, Thunder Wave), Dragonite 66, Kingdra 66, Aerodactyl 70, Dragonite 72; Hyper Beam on all five. Calm Mind twice on Gyarados (Main97: Safeguard + X Special), Shock Wave on Gyarados (4x) and Aerodactyl (2x), Psychic on the dragons.",
+   "note": "sParty_EliteFourLance2: Gyarados 68 (Dragon Dance, Thunder Wave), Dragonite 66, Kingdra 66, Aerodactyl 70, Dragonite 72; Hyper Beam on all five. Shock Wave on Gyarados at once (4x; it falls below a quarter, so Lance spends his Full Restore instead of attacking: decompiled/src/battle_ai_switch_items.c ShouldUseItem; two Calm Minds first cost two Hyper Beams in ext-E-l2b), Shock Wave on Aerodactyl (2x), Psychic on the dragons.",
    "mons": [
     {
      "species": "SPECIES_GYARADOS",
@@ -3444,36 +3269,6 @@
       },
       {
        "when": {
-        "all": [
-         {
-          "level_ge": 60
-         },
-         {
-          "stage_le": {
-           "stat": "spa",
-           "n": 1
-          }
-         },
-         {
-          "hp_frac_ge": 0.6
-         },
-         {
-          "not": {
-           "pp_le": {
-            "mv": "MOVE_CALM_MIND",
-            "n": 0
-           }
-          }
-         }
-        ]
-       },
-       "then": {
-        "move": "MOVE_CALM_MIND"
-       },
-       "note": "Calm Mind to +2"
-      },
-      {
-       "when": {
         "not": {
          "pp_le": {
           "mv": "MOVE_SHOCK_WAVE",
@@ -3590,7 +3385,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.6
+          "hp_frac_le": 0.58
          },
          {
           "have_ge": {
@@ -3603,7 +3398,7 @@
        "then": {
         "item": "ITEM_HYPER_POTION"
        },
-       "note": "HP <= 60 %"
+       "note": "HP <= 57 %"
       },
       {
        "when": {
@@ -3612,7 +3407,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.6
+          "hp_frac_le": 0.58
          },
          {
           "have_ge": {
@@ -3625,7 +3420,7 @@
        "then": {
         "item": "ITEM_MAX_POTION"
        },
-       "note": "HP <= 60 %"
+       "note": "HP <= 57 %"
       },
       {
        "when": {
@@ -3634,7 +3429,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.6
+          "hp_frac_le": 0.58
          },
          {
           "have_ge": {
@@ -3647,7 +3442,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "HP <= 60 %"
+       "note": "HP <= 57 %"
       },
       {
        "when": {
@@ -5627,6 +5422,7 @@
  "logistics": [],
  "notes": [
   "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages lorelei-2 .. hall-of-fame-2. Main97's split: Champ 2 3:24:12, End 3:25:25 (video-analysis/wr-3.25.25-main97.md).",
-  "The rematch trainers (FLAG_SYS_CAN_LINK_WITH_RS, decompiled/data/maps/PokemonLeague_LoreleisRoom/scripts.inc:57-62,80; decompiled/data/maps/PokemonLeague_ChampionsRoom/scripts.inc:136). The second Hall of Fame ends the run."
+  "The rematch trainers (FLAG_SYS_CAN_LINK_WITH_RS, decompiled/data/maps/PokemonLeague_LoreleisRoom/scripts.inc:57-62,80; decompiled/data/maps/PokemonLeague_ChampionsRoom/scripts.inc:136). The second Hall of Fame ends the run.",
+  "Workstream E (2026-11-28): Mewtwo leads every rematch room (legs3 round2_planned skips the controller's Blastoise-first lead choice and PP swaps). Moves as taught by the controller: Calm Mind, Shock Wave, Earthquake, Psychic (12 PP)."
  ]
 }

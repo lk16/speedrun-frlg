@@ -42,6 +42,7 @@
  ],
  "notes": [
   "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages mewtwo, league2-entry. Main97's split: inside Lorelei 2 3:13:59 (video-analysis/wr-3.25.25-main97.md).",
-  "Mewtwo is a Lv 70 static in Cerulean Cave (decompiled/data/maps/CeruleanCave_B1F/scripts.inc:37). The controller throws the Master Ball (no encounter rule yet)."
+  "Mewtwo is a Lv 70 static in Cerulean Cave (decompiled/data/maps/CeruleanCave_B1F/scripts.inc:37). The controller throws the Master Ball (no encounter rule yet).",
+  "Workstream E (2026-11-28): the Mewtwo encounter (Master Ball) is left to workstream D's encounter rules (mewtwo.enc.json); without one the controller throws the Master Ball (controller_fallback). The rematch shopping at league2-entry is `shops` below."
  ]
 }

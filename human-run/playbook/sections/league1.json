@@ -943,7 +943,7 @@
           "foe_bar_gt": 0.3
          },
          {
-          "hp_frac_ge": 0.12
+          "hp_frac_ge": 0.3
          },
          {
           "not": {
@@ -1217,7 +1217,7 @@
           "foe_bar_gt": 0.3
          },
          {
-          "hp_frac_ge": 0.12
+          "hp_frac_ge": 0.3
          },
          {
           "stage_ge": {
@@ -1443,7 +1443,7 @@
           "foe_bar_gt": 0.3
          },
          {
-          "hp_frac_ge": 0.12
+          "hp_frac_ge": 0.3
          },
          {
           "stage_ge": {
@@ -1669,7 +1669,7 @@
           "foe_bar_gt": 0.3
          },
          {
-          "hp_frac_ge": 0.12
+          "hp_frac_ge": 0.3
          },
          {
           "not": {
@@ -2134,7 +2134,7 @@
           "foe_bar_gt": 0.3
          },
          {
-          "hp_frac_ge": 0.12
+          "hp_frac_ge": 0.45
          },
          {
           "stage_ge": {
@@ -2439,7 +2439,7 @@
           "foe_bar_gt": 0.3
          },
          {
-          "hp_frac_ge": 0.12
+          "hp_frac_ge": 0.3
          },
          {
           "stage_ge": {
@@ -2690,7 +2690,7 @@
           "foe_bar_gt": 0.3
          },
          {
-          "hp_frac_ge": 0.12
+          "hp_frac_ge": 0.3
          },
          {
           "stage_ge": {
@@ -2941,7 +2941,7 @@
           "foe_bar_gt": 0.3
          },
          {
-          "hp_frac_ge": 0.12
+          "hp_frac_ge": 0.3
          },
          {
           "stage_ge": {
@@ -5277,7 +5277,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.6
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -5290,7 +5290,7 @@
        "then": {
         "item": "ITEM_HYPER_POTION"
        },
-       "note": "HP <= 60 %"
+       "note": "HP <= 50 %"
       },
       {
        "when": {
@@ -5299,7 +5299,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.6
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -5312,7 +5312,7 @@
        "then": {
         "item": "ITEM_MAX_POTION"
        },
-       "note": "HP <= 60 %"
+       "note": "HP <= 50 %"
       },
       {
        "when": {
@@ -5321,7 +5321,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.6
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -5334,7 +5334,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "HP <= 60 %"
+       "note": "HP <= 50 %"
       },
       {
        "when": {
@@ -6150,6 +6150,8 @@
  "notes": [
   "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages lorelei .. hall-of-fame. Main97's split: Champ 1 2:48:50 (video-analysis/wr-3.25.25-main97.md).",
   "Lorelei, Bruno, Agatha, Lance, the Champion (decompiled/data/maps/PokemonLeague_LoreleisRoom/scripts.inc:76, decompiled/data/maps/PokemonLeague_BrunosRoom/scripts.inc:71, decompiled/data/maps/PokemonLeague_AgathasRoom/scripts.inc:72, decompiled/data/maps/PokemonLeague_LancesRoom/scripts.inc:125, decompiled/data/maps/PokemonLeague_ChampionsRoom/scripts.inc:124). A death here resets the attempt.",
-  "The Hall of Fame save ends round 1 (decompiled/src/hall_of_fame.c:428-468)."
+  "The Hall of Fame save ends round 1 (decompiled/src/hall_of_fame.c:428-468).",
+  "Workstream E (2026-11-28, journal 2026-11-28-23-00-ext-E-league.md): the five fights are the playbook's (controller_fallback no longer applies to them); the between-room heals and Elixirs are each trainer's `pre` (legs2::room_prep replaces the controller's league_prep); the Indigo shopping list is `shops` below.",
+  "Carry level: Blastoise Lv 51-52 at the Indigo mart in the phase-0 states (ext-A-smoke2-s83..90, ext-A-ext-s91..94), Main97 Lv 50: not underleveled. The bag is what is short: X Special 11-12 (Main97 18-20), X Accuracy 0-2 (Main97 2-3), 12-14 heals. Requested from the purchases before Indigo (workstream C, celadon-shopping / Saffron): X Special to 20, X Accuracy to 3, X Speed to 4 (350 / 950 / 350 each at Celadon 5F, decompiled/data/maps/CeladonCity_DepartmentStore_5F/scripts.inc), and Hyper Potions with the spare money (1200 at Saffron / Cinnabar, decompiled/src/data/items.json; a full heal of a carry under 200 HP)."
  ]
 }

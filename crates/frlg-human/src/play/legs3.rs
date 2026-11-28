@@ -1761,10 +1761,15 @@ fn icefall(s: &mut Session) -> PResult<()> {
         "FLAG_HIDE_FOUR_ISLAND_STAR_PIECE",
         "ITEM_STAR_PIECE",
     )?;
-    let n = ROPES.saturating_sub(have(s, "ITEM_ESCAPE_ROPE"));
-    if n > 0 {
-        super::shop::buy(s, "MAP_FOUR_ISLAND_MART", None, &[("ITEM_ESCAPE_ROPE", n)])?;
-    }
+    // A top-up (`shop::mart_topup`), so the playbook's `shops` entry at `icefall`
+    // (`sections/postgame.json`: heals for the warehouse) can replace the list.
+    super::shop::mart_topup(
+        s,
+        "MAP_FOUR_ISLAND_MART",
+        None,
+        &[("ITEM_ESCAPE_ROPE", ROPES)],
+        "Escape Ropes for Icefall and the Dotted Hole",
+    )?;
     s.seg = "icefall-cave-walk".into();
     let f1 = s.graph().id("MAP_FOUR_ISLAND_ICEFALL_CAVE_1F");
     if have(s, "ITEM_HM07") == 0 {
