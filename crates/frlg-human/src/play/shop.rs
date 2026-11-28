@@ -491,10 +491,30 @@ pub fn sell(s: &mut Session, map: &str, clerk: Option<(i16, i16)>, items: &[&str
             if confirmed && super::items::bag_input(s) {
                 break;
             }
+            // Workstream C2: the whole stack is gone, so the sale went through even if this loop
+            // missed its boxes; a spare A may have opened the next row's "I can't buy that"
+            // (ext-C2-f5-s85, Indigo: 10 Super Potions sold, then the Moon Stone). Back to the list.
+            if s.hf.fed() - start > 30 && super::items::pocket_of(s, item).is_none() {
+                press_until(
+                    s,
+                    "the sell bag after the sale",
+                    keys::B,
+                    600,
+                    super::items::bag_input,
+                )?;
+                break;
+            }
             // The A that should start the sale can land while the list still moves (the bag takes
             // input again with the item untouched: 2026-11-28 ext-A-smoke2-s87, 36 soft-locks at
             // the Celadon Nugget sale). Press it again.
             if !confirmed && super::items::bag_input(s) && s.hf.fed() - start > 30 {
+                // Workstream C2: the sale can finish without this loop seeing its last box (ext-C2-f5-s85,
+                // Indigo: all 10 Super Potions sold, then this A landed on the Moon Stone that took
+                // their row: "MOON STONE? Oh, no. I can't buy that."). Gone from the bag = sold.
+                match super::items::pocket_of(s, item) {
+                    None => break,
+                    Some((_, i)) => list_goto(s, i as u16)?,
+                }
                 s.hf.press(keys::A)?;
                 s.hf.idle(2)?;
                 continue;
