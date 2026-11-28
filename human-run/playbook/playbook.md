@@ -68,7 +68,7 @@ Trainers, in order:
   - Caterpie Lv 6 [outspeeds; Tackle hits up to 4, crit 8]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (5 hits; 3 hits in Torrent)
 - **Bug Catcher Sammy** (Weedle Lv 9); facts at Lv 6
   - before: if HP <= 10: Potion
-  - Weedle Lv 9 [slower; Poison Sting hits up to 4, crit 9]: if poison and HP <= 8 and 1+ Potion: Potion (poisoned: Poison Sting (up to 4, crit 9) plus the tick (max HP / 8, battle_util.c:805-813) can take this much in one turn); if HP <= 40 % and 1+ Potion: Potion (in-battle heal); if its first turn and not (Lv >= 7): Tail Whip (Lv 6 has Tackle only (Bubble at Lv 7, level_up_learnsets.h): Weedle's Defense -1 a whip); if not (Lv >= 7): Tackle (7 hits, 95 % acc); else Bubble (6 hits)
+  - Weedle Lv 9 [slower; Poison Sting hits up to 4, crit 9]: if poison and HP <= 8 and 1+ Potion: Potion (poisoned: Poison Sting (up to 4, crit 9) plus the tick (max HP / 8, battle_util.c:805-813) can take this much in one turn); if HP <= 30 % and 1+ Potion: Potion (in-battle heal); if its first turn and not (Lv >= 7): Tail Whip (Lv 6 has Tackle only (Bubble at Lv 7, level_up_learnsets.h): Weedle's Defense -1 a whip); if not (Lv >= 7): Tackle (7 hits, 95 % acc); else Bubble (6 hits)
 
 At the end: if poison and HP <= 99: Antidote (Sammy's poison: cure at the forest exit rather than walk it down to Pewter (the walk to the gym costs about 22 HP, 1 HP every 4 steps, decompiled/src/field_poison.c:93-118)).
 
@@ -280,7 +280,7 @@ Reset if timer >= 36:40: Misty too slow.
 - `route3_spearow_potion_hp` = 10
 - `sammy_heal_hp` = 10
 - `sammy_poison_potion_hp` = 8
-- `sammy_potion_below` = 0.4
+- `sammy_potion_below` = 0.3
 - `sammy_tail_whips` = 1
 - `spearow_balls` = 5
 - `spearow_catch_hp` = 0
