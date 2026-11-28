@@ -64,6 +64,16 @@ valid, but its plans, rankings and next steps are not.
   s). The naming-screen gap is TID_hw = TM1_mGBA - about 220 cycles (sd 25-30), which is irrelevant for the
   table.
 
+**Status 2026-11-29 (p4-misty, journal `2026-11-29-10-00-playbook-gap-main97.md`).** Gap table against
+Main97's WR VOD in `playbook/DESIGN.md` ("Gap to Main97"; `playbook/tools/gap.py`). His splits are at the battle-end
+fade and his timer is video - 4.8 s; like for like p3 was +144 s at the Misty battle end, all of it after Brock and
+almost all playbook (20 more action menus than his: no Torrent on Route 3 / Mt. Moon; the Spearow hunt; the second
+candy; the Cerulean mart). Fixed: the "Robin detour" was a field-poison whiteout (guard per step); the lab battle
+is playbook-driven (Oak's controller) and whips twice; Route 3 Potions at 20 % / 15 %. Sim (b) 2 607 -> 2 534 s,
+(a) 248.7 -> 222.5 h; played (12 seeds, `pbgap-p4-s61..72`) 11 beat Misty, section end median 30:39 (was 31:05),
+Misty battle end median 30:02 (was 30:26). Next: DESIGN.md Open 00 (Mt. Moon Torrent and Center skip, Torrent
+Brock, a Route 3 Spearow hunt before the Center).
+
 **Status 2026-11-28 late (p3-misty, journal `2026-11-28-23-00-playbook-spearow-lab-liam.md`).** Spearow is
 required before Misty: caught when met on Route 3/4, else hunted on Route 4 after the tutor, else a reset at
 Route 4's end; 100 % of continuing attempts own one (played 10 of 10), cost +83 s at the Misty p50. A lost lab

@@ -267,8 +267,10 @@ attempts) the controller's walker avoids Lass Robin's sight line at Route 3 (40,
 to the Route 4 Center instead of 77 ("detour ... walked 603 tiles, shortest legal 77 when planned (10
 re-plans)"), with wild battles on the way: the Route 3 stage takes 466 s instead of 308 s (mean +158 s, +20 s
 per attempt). The Rattata, Caterpie, Metapod, Kakuna, Weedle and Pikachu logged in section route3 are not in
-Route 3's LeafGreen table (`wild_encounters.json`): they were met on that detour. A human would wait or fight.
-The simulator does not model it; the controller should (open).
+Route 3's LeafGreen table (`wild_encounters.json`): they were met on that detour. **Corrected 2026-11-29**: it
+was not a sight-line detour but a field-poison whiteout after the Robin wait (the carry fainted from poison, woke
+in the player's house in Pallet and walked back through Route 2 and the forest); fixed in phase 8 ("Gap to
+Main97", Fixes 1).
 
 ### Objective (a) (`playbook/compose.rs`, `pbsim --rung WR+20m`)
 
@@ -305,6 +307,113 @@ Half honest: the post-Misty part is the old full-knowledge model.
   executors (`Cond::Lost`), Liam (the lab reset and a Potion threshold), fidelity on Route 3, Mt. Moon and the
   wild battles (`pbfid --wild`), calib v4 (hunt detours) and v5 (`run_battle_s`). Journal
   `2026-11-28-23-00-playbook-spearow-lab-liam.md`.
+- **Phase 8 (2026-11-29)**: `p4-misty`: the gap table against Main97's WR VOD (below), the field-poison
+  whiteout that had been logged as a "Robin detour", the lab battle under the playbook (Tail Whip), Route 3
+  Potion thresholds. Journal `2026-11-29-10-00-playbook-gap-main97.md`.
+
+## Gap to Main97, power-on to Misty (2026-11-29)
+
+Reproduce: `python3 human-run/playbook/tools/gap.py <run dirs>` (stdlib). WR landmarks:
+`video-analysis/data/wr-landmarks-misty.json`, read off the WR VOD with the METHOD.md pipeline
+(`wr-3.25.25-main97.md`, "Landmarks to Misty"). The WR is the only full video of a run to Misty; it is the
+FireRed-era route, and the LeafGreen PB (27:43) has only its splits, which are the WR's to within 18 s at Brock and
+Misty (STRATEGY.md 3.1: 14:23 / 27:43 against 14:40 / 28:01), so the WR stands in for both.
+
+**Measuring point.** Main97's splits are pressed at the battle-end fade: "Misty 28:01" is the Misty battle's end.
+Our "time at Misty" (31:05, the `cerulean` section end) is later: after the badge text and the TM03 (Water Pulse)
+teach. Main97 teaches Water Pulse right after the gym too (28:32.7). Like for like, the p3 gap was **+144 s at the
+Misty battle end** (30:26 against 28:01; +163 s against the LG PB's 27:43) and +152 s at Water Pulse taught, not
+the 202 s the two headline numbers suggest. The run timer is video - 4.8 s, not - 35 s (both start at New Game).
+
+**Table** (p3-misty as played, `pbsp-p3-s41..50`, medians of 10; seconds; "menus" are trainer-battle action
+menus; our battle end is the "battle over" event, before the closing text, so 3-5 s a fight sit in our field
+column that the WR has in its battle column). Attribution: a playbook choice is what is done (fights, turns at
+10.5 s each, `calib.turn_s`; catches, hunts, heals, pickups, purchases), the controller is how fast the same thing
+is done (walking, text, menus).
+
+| section | WR | played | gap | WR trainer / other / field | played trainer / other / field | menus WR / played | playbook | controller (and accounting) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| New Game to the lab battle (bedroom, starter, Oak) | 133 | 131 (116-158) | -2 | 0 / 0 / 133 | 0 / 0 / 131 | | (the ball wait, 12 s median) | about even |
+| lab rival and out of the lab | 62 | 65 | +3 | 55 / 0 / 7 | 49 / 0 / 16 | 7 / (mashed) | | +3 |
+| Route 1 to Viridian | 89 | 32 | -57 | 0 / 54 / 36 | 0 / 0 / 32 | | -54: seed 51591 has no battle here; the WR fights two wild mons | -3 |
+| parcel, Pokedex trip, old man | 189 | 196 | +7 | 0 / 37 / 152 | 0 / 38 / 158 | | | +7 (walking and text) |
+| Route 2 and the forest to Sammy | 160 | 68 | -92 | 0 / 79 / 81 | 0 / 0 / 68 | | -79: the WR catches Weedle and Caterpie here; we defer the bugs past Misty (the grass-avoiding walk meets none) | -13 |
+| Sammy and out of the forest | 81 | 92 (77-121) | +11 | 61 / 8 / 12 | 72 / 0 / 21 | 6 / 7 | +16: one more menu (Lv 6, Tackle only), the Antidote (0.8) and a Potion (0.6) | -5 |
+| to the gym, Liam | 35 | 32 | -3 | | 0 / 0 / 32 | | | -3 |
+| Liam and Brock | 132 | 145 (129-155) | +14 | 121 / 0 / 11 | 129 / 0 / 17 | 5 / 10 | +52: Bubble out of Torrent, 2 hits a mon (the WR enters Brock in Torrent: 1 menu a mon), Potion 0.6 | -38 (our fights' fixed text is shorter, plus the accounting) |
+| Brock end to the Pewter mart exit | 59 | 59 | 0 | | 0 / 0 / 59 | | | 0 |
+| to Colton | 29 | 28 | -1 | | | | | -1 |
+| **Colton, Greg, James** | 140 | **243** (215-294) | **+103** | 128 / 0 / 12 | 219 / 0 / 24 | 9 / 19 | **+105**: Tackle at Colton (Water Gun comes at Lv 13 inside the fight), Water Gun in 2 hits out of Torrent (the WR one-shots in Torrent), 1.9 Potion menus | -2 |
+| to the Mt. Moon Center | 58 | 43 | -14 | 0 / 27 / 30 | 0 / 0 / 43 | | -27: the WR catches its Spearow here (Route 3 east, 1119) | +13 (the Center heal, the Magikarp buy, Robin's wait) |
+| Mt. Moon (Robby, Rocket, Miguel) | 317 | 309 (304-386) | -8 | 133 / 84 / 100 | 165 / 0 / 144 | 10 / 17 | +74 (7 more menus: Water Gun 2 hits, out of Torrent), +16 (4 Repels), -84 (the WR's Zubat and Paras catches and the evolution scene) | -14 |
+| fossil and the Mega Kick tutor | 42 | 46 | +4 | | 0 / 0 / 46 | | | +4 |
+| **Route 4 and Cerulean to Misty** | 98 | **187** (169-253) | **+89** | 0 / 0 / 98 | 0 / 47 / 138 | | **+70** Spearow hunt (62 s median + 8 s of walk; required, the WR met its Spearow on Route 3), **+28** hidden Rare Candy, **+15** the second candy, **+26** the Cerulean mart, -15 the WR's PC deposit | about -35 (our Route 4 and Cerulean walk is shorter than the WR's) |
+| Misty | 59 | 82 (47-209) | +23 | 59 / 0 / 0 | 82 / 0 / 0 | 5 / 7 | +21: 2.5 Potion menus | +2 |
+| Misty end to Water Pulse taught | 31 | 37 | +6 | | | | | +6 |
+| **New Game to the Misty battle end** | **1682** (28:01.5) | **1826** (30:26) | **+144** | 557 / 289 / 836 | 729 / 85 / 968 | 42 / 60 | | |
+| to the Brock battle end | 881 | 758 | -123 | | | 18 / 16 | -133 (catches deferred, no Route 1 battles), +68 (Sammy, Brock menus) | about -58 (most of it battle-end accounting) |
+| Brock end to the Misty battle end | 801 | 1057 | +256 | | | 24 / 44 | about +290 | about -35 |
+
+Reading:
+- **The controller is not where the time goes.** Walking, text and menus for the same actions are within a few
+  seconds of Main97's in every section (the largest, +13 s to the Mt. Moon Center, holds a heal and the Magikarp
+  buy). Per action menu the controller is as fast as he is (Sammy 10.3 s against 10.1 s). Two controller bugs did
+  cost time and are fixed (below): the field-poison whiteout on Route 3 (+16 s per attempt on average, 12.5 % of
+  walks) and the mashed lab battle (no Tail Whip possible).
+- **The gap is the playbook's, and after Brock it is fights.** 20 more action menus than the WR from Brock to Misty
+  (44 against 24): Route 3 +10, Mt. Moon +7, Misty +2. Main97 fights Route 3 and Mt. Moon in Torrent and one-shots
+  (STRATEGY.md 4: "Torrent for Route 3 through level 17"); we heal out of Torrent and need two Water Guns a mon.
+  The second item is Route 4 and Cerulean: the required Spearow hunt (70 s; the WR met one on Route 3), the second
+  Rare Candy (hidden, 43 s with eating it) and the Cerulean mart (26 s).
+- **Before Brock we are 123 s ahead**, because the WR catches Weedle, Caterpie and fights two Route 1 battles
+  (133 s), which our route defers past Misty (and the old model after Misty has to pay for them).
+
+### Fixes (phase 8)
+
+1. **The "Robin detour" was a field-poison whiteout** (controller). Replaying the 120 Route 3 resumes
+   (`pbsp-p3-s41..50` x seeds 2000-2011 from `pewter-mart`) reproduced 15 detours; `FRLG_WALK_DEBUG=2` showed the
+   player in `PalletTown_PlayersHouse_1F` right after the Robin wait: the carry left James poisoned at 13/40 HP, the
+   walker checked the field guard once per plan, and the 77-tile plan to the Route 4 Center walked it to 0
+   (`DoPoisonFieldEffect`, `decompiled/src/field_poison.c:93-118`, 1 HP every 4 steps). With one mon, a field faint
+   whites out to the last heal spot, the player's house; the walker then walked back (603 tiles, the Route 2 and
+   forest wild mons). Fix: the guard is checked before every step (`walk::follow`), and under the playbook a field
+   faint is a death (`early::field_guard_due`). Re-run of the same 120: 0 whiteouts, 0 deaths, the stage mean
+   327.7 -> 311.7 s (median 304 both), base sd 36.4 -> 5.3 s; the base (124.1 s with the Center heal) matches the
+   simulator's 109.4 + 13.4, so the simulator needed no change: it never had the bug. Robin's wait itself (1-6 s)
+   is inside the measured base.
+2. **The lab battle is playbook-driven** (controller). The Oak tutorial controller has its own static
+   `HandleInputChooseAction` (`decompiled/src/battle_controller_oak_old_man.c:184`, set at `:1799-1810` for
+   `BATTLE_TYPE_FIRST_BATTLE`) and wraps the move menu in `OakOldManHandleInputChooseMove` (`:338-343`). The symbol
+   table kept only the first of four same-named statics, so the action menu was never recognised and the mash
+   picked Tackle. `SymbolTable::all` lists every address of a name; the battle driver accepts Oak's action handler
+   (the one between `SetControllerToOakOrOldMan` and `OakOldManHandleInputChooseMove`) and move wrapper. Played: the
+   rival battle now logs its menus and plays the rules (4 of 4 resumes whipped on turn 1).
+3. **Tail Whip in the lab** (playbook, new `Cond::FoeTurnLt`, param `lab_tail_whips`): the optimiser picks 2
+   (simulator n 20 000, seed 31: lab losses 7.3 / 5.0 / 2.5 % for 0 / 1 / 2 whips; 3 is worse). Each whip costs a
+   menu, but a lost rival resets the attempt (assumption 7), so the losses dominate.
+4. **Route 3 Potion thresholds** (playbook, `route3_potion_below` 0.3 -> 0.2 in battle, `route3_heal_below` 0.3
+   -> 0.15 before a fight): more Water Guns in Torrent, fewer Potion menus. `pbsim --opt` n 10 000 seed 31, two
+   passes: 2599 -> 2527 s per Misty (lab and Route 3 together). Colton deaths rise 0.1 -> 0.7 % in the simulator;
+   0.1 in battle loses (2659 s).
+
+### Results (phase 8)
+
+| | p3-misty (before) | p4-misty (after) |
+| --- | --- | --- |
+| simulator, n 10 000 seed 21: Misty beaten / deaths / resets | 83.2 / 9.5 / 7.4 % | 87.5 / 9.3 / 3.2 % |
+| simulator: section end p10 / p50 / p90 | 30:23 / 31:49 / 33:41 | 30:00 / 31:31 / 33:27 |
+| (b) wall s per Misty beaten | 2 607 | **2 534** |
+| (a) EHT at WR+20m | 248.7 h (62 successes) | **222.5 h** (73) |
+| played from power-on | 10 of 10 beat Misty (`pbsp-p3-s41..50`) | 11 of 12 (`pbgap-p4-s61..72`; s61 died to Misty) |
+| played section end (Water Pulse taught) min / median / max | 28:48 / 31:05 / 32:10 | 28:53 / **30:39** / 33:13 |
+| played Misty battle end, median | 30:26 | **30:02** |
+| played Colton-Greg-James, median (menus) | 243 s (19) | 216 s (16) |
+| played Route 4 and Cerulean to Misty, median | 187 s | 235 s (Spearow hunts: 72 s of battles against 47; 12 hunts is a small sample) |
+| gap to the WR at the Misty battle end | +144 s | +120 s |
+
+The 12 played attempts after: section ends 28:53, 29:18, 29:33, 29:43, 30:29, 30:39, 30:45, 30:54, 30:57,
+32:44, 33:13, and one Misty death. Same simulator binary for both columns ((a) differences under about 10 % are
+noise).
 
 ## Results (2026-11-28, `p3-misty`: Spearow required, lab loss, Liam)
 
@@ -435,13 +544,25 @@ the old model's.
 
 ## Open (next steps)
 
-0. New in phase 7 (2026-11-28):
-   - The Robin detour on Route 3 (Fidelity, above): 12.5 % of controller walks, +158 s each. Fix it in the
-     walker (wait for her to turn, or walk into the fight), then re-measure the `mt-moon-pc` base.
+00. New in phase 8 (2026-11-29), ranked by the gap table:
+   - Fights after Brock in Torrent (Main97's way): 20 more menus than the WR from Brock to Misty. Next levers in
+     the simulator: Mt. Moon trainers' own Potion thresholds (they share `battle_potion_below` /
+     `trainer_heal_below` with Brock and Misty), the Mt. Moon Center skip with enough Potions (Main97: "Center skip
+     needs ~6 potions"), a Brock entry in Torrent without poison (Liam's damage, no `brock_heal_hp` Potion).
+   - The Spearow hunt on Route 3's east grass (x 33-47, y 11-16, beside the path after James) before the Center
+     heal, instead of Route 4 after it: same encounter rate, weaker Spearow, damage healed free. Needs the
+     controller's hunt to start there (its pacing pairs are picked near the player, `dex::pace_pairs`).
+   - The Cerulean mart (26 s) and the hidden candy (43 s with the second candy) before Misty: both are old
+     controller decisions or earlier optimiser picks; re-check them against the Misty death rate.
+   - The simulator's lab stage: the lab is now played with menus (2 whips, about 5 menus); recalibrate the
+     `rival-lab` base and check the lab's turn time against `turn_s` (played lab section 72 s median).
+   - Colton deaths rose to 0.7 % with the lower Route 3 thresholds; a Weedle Poison Sting rule (heal on poison
+     plus HP) may buy them back.
+0. From phase 7 (2026-11-28):
+   - Done 2026-11-29: the Robin detour was a field-poison whiteout (phase 8, Fixes 1).
    - The Route 1 fight makes Brock deadlier in the simulator (1.7 -> 5.3 %) and kills 0.8 % on Route 1: find
      out why before trusting either number.
-   - The lab battle: the controller mashes A through the Oak tutorial controller, so the playbook's lab rule
-     holds only while it is "Tackle". A Tail Whip opener (5.1 % loss against 7.2 %) needs move input there.
+   - Done 2026-11-29: the lab battle is playbook-driven and whips twice (phase 8, Fixes 2-3).
    - A poisoned carry at 18/48 HP did not heal against Miguel's Koffing and died (s44): a Potion rule on
      poison plus HP, if the simulator finds it worth a menu.
    - The controller's Route 3 hunt walks most of Route 3 first, and two of four played ones ended in
