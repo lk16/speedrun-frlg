@@ -60,9 +60,18 @@ const IVS: [&str; 6] = ["hp", "atk", "def", "spe", "spa", "spd"];
 
 impl Domain {
     pub fn of(pb: &Playbook, dex: &Dex) -> Domain {
+        Self::upto(pb, dex, pb.sections.len())
+    }
+
+    /// The domain of section `i` (0-based) and the sections before it: the lead's level is bounded by the
+    /// trainer plans' expected levels up to that section, not by the League's (a poison walk "to 99 HP",
+    /// the off switch of the early sections, is a no-op while the lead's max HP stays below 99, but not
+    /// for a Lv 55 carry). `i >= sections.len()` is the whole playbook.
+    pub fn upto(pb: &Playbook, dex: &Dex, i: usize) -> Domain {
         let planned = pb
             .sections
             .iter()
+            .take(i.saturating_add(1))
             .flat_map(|s| s.trainers.iter().filter_map(|t| t.level))
             .max()
             .unwrap_or(5);
@@ -550,8 +559,8 @@ mod tests {
         let mut folded = 0;
         for pb in &variants {
             let e = Engine::new(pb, &dex);
-            let d = Domain::of(pb, &dex);
-            for sec in &pb.sections {
+            for (si, sec) in pb.sections.iter().enumerate() {
+                let d = Domain::upto(pb, &dex, si);
                 let mut conds: Vec<(&Cond, Ctx)> = vec![];
                 for (rules, ctx) in lists(sec) {
                     let s = d.rules(&e, rules, ctx);
@@ -623,7 +632,13 @@ mod tests {
         let json = std::fs::read_to_string(root.join(super::super::PLAYBOOK_JSON)).unwrap();
         let pb = super::super::parse(&json).unwrap();
         let e = Engine::new(&pb, &dex);
-        let d = Domain::of(&pb, &dex);
+        // The early sections' domain (to Misty): their poison-walk off switch "to 99 HP" folds there;
+        // the whole playbook's domain (a League carry over 99 HP) must not fold it.
+        let misty = pb.sections.iter().position(|s| s.until == "misty").unwrap();
+        assert!(
+            !Domain::of(&pb, &dex).noop(&e, &Act::PoisonWalk(super::super::schema::Num::Lit(99.0)))
+        );
+        let d = Domain::upto(&pb, &dex, misty);
         let c = |s: &str| -> Cond { serde_json::from_str(s).unwrap() };
         for s in [
             r#"{"level_le": 0}"#,

@@ -42,13 +42,13 @@ Sammy rule: poisoned by Sammy means no bug catches; otherwise catch both bugs on
   - run: Metapod 10 %, Kakuna 5 %, Pikachu 5 %
 - Skip Bug Catcher Rick.
 - **Bug Catcher Sammy** (you Lv 6). Before: if HP <= 10: Potion. Weedle Lv 9 [slower; Poison Sting <= 4, crit 9]: if poisoned and HP <= 8: Potion; if HP <= 30 %: Potion; if its first turn and Lv <= 6: Tail Whip; if Lv <= 6: Tackle (7 hits, 95 % acc); else Bubble (6 hits)
-- End: if poisoned and HP <= 99: Antidote.
+- End: if poisoned: Antidote.
 
 ## 4. Pewter Gym: Liam and Brock
 
 No Center, no heal in the gym.
 
-- **Camper Liam** (you Lv 11). Before: if poisoned: walk down to 99 HP; if poisoned: Antidote; if HP <= 14: Potion. In battle, first: if HP <= 45 %: Potion.
+- **Camper Liam** (you Lv 11). Before: if poisoned: Antidote; if HP <= 14: Potion. In battle, first: if HP <= 45 %: Potion.
   - Geodude Lv 10 [faster; Tackle <= 7, crit 14]: Bubble (OHKO)
   - Sandshrew Lv 11 [faster; Scratch <= 7, crit 14]: Bubble (3 hits; 2 hits in Torrent)
 - **Leader Brock** (you Lv 12). Before: if poisoned: walk down to 11 HP; if poisoned: Antidote; if HP <= 9: Potion. In battle, first: if HP <= 40 %: Potion.

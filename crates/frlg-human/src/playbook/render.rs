@@ -1200,7 +1200,7 @@ fn badges_before(pb: &Playbook, i: usize) -> u8 {
 
 /// Both documents: (`playbook.md`, `playbook-notes.md`).
 pub fn render_both(pb: &Playbook, dex: &Dex) -> (String, String) {
-    let r = R {
+    let mut r = R {
         e: Engine::new(pb, dex),
         dex,
         d: Domain::of(pb, dex),
@@ -1303,6 +1303,7 @@ pub fn render_both(pb: &Playbook, dex: &Dex) -> (String, String) {
         let _ = writeln!(notes, "- {n}");
     }
     for (i, sec) in pb.sections.iter().enumerate() {
+        r.d = Domain::upto(pb, dex, i);
         r.section(&mut out, &mut notes, i, sec, badges_before(pb, i));
     }
     if !pb.params.is_empty() {
