@@ -762,13 +762,16 @@ fn press_error(s: &mut Session, p: f64) -> i64 {
 /// assumption 1; `human-run/video-analysis/main97-target-frame.md`).
 pub fn poke_wild_seed(s: &mut Session, seed: u32) {
     let a = s.sym("sWildEncounterData");
-    for (i, b) in seed.to_le_bytes().iter().enumerate() {
+    let bytes = seed.to_le_bytes();
+    for (i, b) in bytes.iter().enumerate() {
         s.hf.rec.emu().write8(a + i as u32, *b);
     }
+    // `nums.poke` is what a replay from power-on reapplies (`frlg_route::replay`): without it the
+    // video and `play-verify` desync from this frame on.
     s.event(
         "playbook",
         format!("wild seed written: {seed} (setup; mGBA cannot reach it from the title press)"),
-        json!({"wild_seed": seed}),
+        json!({"wild_seed": seed, "poke": {"addr": a, "bytes": bytes}}),
     );
 }
 

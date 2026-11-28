@@ -687,6 +687,12 @@ impl<'p> Session<'p> {
         let mut log = self.full_log();
         log.frames.truncate(c.rec.frame as usize);
         std::fs::write(d.join("run.ilog"), log.encode()).map_err(|e| e.to_string())?;
+        // The cartridge save the run booted with: a replay from power-on attaches it
+        // (`frlg_route::replay`), or the same keys drive a different game.
+        if self.plan.params.options_save {
+            let save = super::optsave::options_save(&self.cfg.rom, &self.cfg.sym)?;
+            std::fs::write(d.join("save.sav"), save).map_err(|e| e.to_string())?;
+        }
         let mut ev = EventLog {
             events: self.log.events.clone(),
             new_game_frame: self.log.new_game_frame,
@@ -715,7 +721,11 @@ pub fn verify(rom: &Path, dir: &Path, save: Option<&[u8]>) -> Result<usize, Stri
         .map(|l| serde_json::from_str(l).map_err(|e| e.to_string()))
         .collect::<Result<_, _>>()?;
     let mut rec = Recorder::from_reset(rom).map_err(|e| e.to_string())?;
-    if let Some(save) = save {
+    // The run's own setup (save.sav, logged RAM writes) when it recorded one; else the plan's save.
+    let setup = frlg_route::replay::ReplaySetup::load(dir)?;
+    if setup.save.is_some() {
+        setup.attach(rec.emu()).map_err(|e| e.to_string())?;
+    } else if let Some(save) = save {
         super::optsave::attach(&mut rec, save)?;
     }
     let emu = rec.emu();
@@ -731,6 +741,7 @@ pub fn verify(rom: &Path, dir: &Path, save: Option<&[u8]>) -> Result<usize, Stri
             ));
         }
         while at < f {
+            setup.apply(emu, at);
             emu.step(ilog.frames[at]);
             at += 1;
         }
