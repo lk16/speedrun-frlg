@@ -57,7 +57,7 @@
    "act": {
     "catch": {
      "ball": "ITEM_POKE_BALL",
-     "max_balls": 4
+     "max_balls": 6
     }
    }
   },
@@ -103,7 +103,7 @@
    "act": {
     "catch": {
      "ball": "ITEM_POKE_BALL",
-     "max_balls": 4
+     "max_balls": 6
     }
    }
   },
@@ -149,7 +149,7 @@
    "act": {
     "catch": {
      "ball": "ITEM_POKE_BALL",
-     "max_balls": 4
+     "max_balls": 6
     }
    }
   },
@@ -195,7 +195,7 @@
    "act": {
     "catch": {
      "ball": "ITEM_POKE_BALL",
-     "max_balls": 5
+     "max_balls": 8
     }
    }
   },
@@ -226,7 +226,7 @@
    "act": {
     "catch": {
      "ball": "ITEM_POKE_BALL",
-     "max_balls": 3
+     "max_balls": 5
     }
    }
   },
@@ -272,7 +272,7 @@
    "act": {
     "catch": {
      "ball": "ITEM_POKE_BALL",
-     "max_balls": 4
+     "max_balls": 6
     }
    }
   },
@@ -318,7 +318,7 @@
    "act": {
     "catch": {
      "ball": "ITEM_POKE_BALL",
-     "max_balls": 4
+     "max_balls": 6
     }
    }
   },
@@ -364,7 +364,7 @@
    "act": {
     "catch": {
      "ball": "ITEM_POKE_BALL",
-     "max_balls": 4
+     "max_balls": 6
     }
    }
   },

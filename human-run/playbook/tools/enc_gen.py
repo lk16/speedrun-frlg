@@ -50,11 +50,15 @@ def ball_rules(sp, rate, nballs):
     balls += ["ITEM_GREAT_BALL", "ITEM_POKE_BALL"]
     out = []
     for b in balls:
+        # A Poke Ball multiplies the odds by 1, a Great Ball by 1.5 (`Cmd_handleballthrow`,
+        # decompiled/src/battle_script_commands.c:9549-9556): 1.5x the throws for the same chance
+        # (ext-M: the post-HoF dex fill buys Poke Balls, 200 yen against 600).
+        n = min(8, -(-3 * nballs // 2)) if b == "ITEM_POKE_BALL" else nballs
         out.append(
             {
                 "species": sp,
                 "when": {"have_ge": {"item": b, "n": 1}},
-                "act": {"catch": {"ball": b, "max_balls": nballs}},
+                "act": {"catch": {"ball": b, "max_balls": n}},
             }
         )
     return out
