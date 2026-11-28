@@ -21,7 +21,8 @@
   "v8: tutorial branch_heal viridian-center 15 s: the Viridian Center heal after the Route 1 fight (door (26, 26) beside the road north); a guess until played.",
   "v9 (2026-11-30, Spearow hunt phase): the wild LCG. The rate test draws from a private LCG seeded once at the title exit (wild_encounter.c:302-307,661-671), so a hunt's encounters fall on fixed tests once its start index is known. Indices read with play-inspect at the checkpoints of 48 played attempts (pbexp-p6, pbtor-p5, pbgap-p4, pbsp-p3, pbsp-h4): forest-north wild_idx 69-75 (the Route 3 walk makes no test: mt-moon-pc equals forest-north in all 48); rolls mt-moon-1f 65-73, miguel 194-205 (Mt. Moon under Repel), mega-kick 9-14. hunt_check_s 0.30 s an encounter check while pacing (least squares over 47 played Route 4 hunts: 47.9 s + 0.304 s a check + 9.55 s an extra encounter, residual sd 9.7 s); the model's checks to the played encounter count from the played index put 46 of 47 hunts inside its 90 % band (the controller counts 2 fewer: the grass of the walk there).",
   "v9: Route 3 (mt-moon-pc) and the Miguel -> tutor walk (mega-kick) checks 5 and 10 -> 0: no played attempt of pbexp-p6, pbtor-p5 or pbgap-p4 (34) met a wild battle there (every route4-section battle was in the hunt), and the LCG index does not move on Route 3 (forest-north = mt-moon-pc in all 48 read); the mega-kick stage's 9-14 tests are Mt. Moon B2F under Repel (wild_rolls).",
-  "v10 (2026-12-01, Potion phase): the forest's hidden Potion (3, 22) is given after Sammy, not before (`give` `after`): the controller picks it up after his fight (`play/early.rs` `forest`, \"Forest hidden Potion at (3, 22): found (241 frames after Sammy)\"), so the simulator's Sammy had one Potion more than every played Sammy (2 against the played 1-2)."
+  "v10 (2026-12-01, Potion phase): the forest's hidden Potion (3, 22) is given after Sammy, not before (`give` `after`): the controller picks it up after his fight (`play/early.rs` `forest`, \"Forest hidden Potion at (3, 22): found (241 frames after Sammy)\"), so the simulator's Sammy had one Potion more than every played Sammy (2 against the played 1-2).",
+  "v10: the Potion budget (DESIGN.md phase 12). Optional pickups and the TM39 sale, timed on paired played resumes (the source run's seed replays it up to the change; field frames = stage frames minus battle frames, medians of 11-12): the forest item ball (21, 34) +8.7 s, the ball (49, 60) +13.1 s (both +21.8), the Mt. Moon 1F ball (26, 32) +11.9 s, the TM39 sale with 2-3 more Potions bought +7.3 s (437 frames). The sale also leaves money for the Route 4 Magikarp (500), which the played p7 marts left short in 11 of 14 attempts; its buy is about 470 frames (pbhunt-p7-s85 1069 frames from Robin to the buy, s83 598 without), so mt-moon-pc adds 11/14 x 8 = 6.3 s with tm39_sell. pewter_potions is the Pewter top-up target (to_param). pewter_awakenings 0 drops the Awakening row (-2.5 s, the v6 row guess); the Awakenings are then owed after Misty (not priced here)."
  ],
  "turn_s": 10.46,
  "wild_s": 8.5,
@@ -106,6 +107,16 @@
     {
      "item": "ITEM_POTION",
      "n": 1,
+     "if_on": "forest_potion_ball2"
+    },
+    {
+     "item": "ITEM_POTION",
+     "n": 1,
+     "if_on": "forest_potion_ball"
+    },
+    {
+     "item": "ITEM_POTION",
+     "n": 1,
      "after": true
     },
     {
@@ -177,6 +188,18 @@
     70,
     69,
     71
+   ],
+   "param_s": [
+    [
+     "forest_potion_ball",
+     8.7,
+     0.0
+    ],
+    [
+     "forest_potion_ball2",
+     13.1,
+     0.0
+    ]
    ]
   },
   {
@@ -197,7 +220,8 @@
    "give": [
     {
      "item": "ITEM_POTION",
-     "to": 10
+     "to": 10,
+     "to_param": "pewter_potions"
     },
     {
      "item": "ITEM_POKE_BALL",
@@ -214,6 +238,16 @@
      "cerulean_mart",
      0.0,
      5.0
+    ],
+    [
+     "tm39_sell",
+     7.3,
+     0.0
+    ],
+    [
+     "pewter_awakenings",
+     0.0,
+     -2.5
     ]
    ]
   },
@@ -234,6 +268,13 @@
    "branch_heal": [
     "mt-moon-center",
     13.4
+   ],
+   "param_s": [
+    [
+     "tm39_sell",
+     6.3,
+     0.0
+    ]
    ]
   },
   {
@@ -291,6 +332,20 @@
     70,
     68,
     67
+   ],
+   "give": [
+    {
+     "item": "ITEM_POTION",
+     "n": 1,
+     "if_on": "mtmoon_potion"
+    }
+   ],
+   "param_s": [
+    [
+     "mtmoon_potion",
+     11.9,
+     0.0
+    ]
    ]
   },
   {
