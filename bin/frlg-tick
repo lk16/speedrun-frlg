@@ -114,6 +114,8 @@ def main() -> int:
     ap.add_argument("--idle-load", type=float, default=4.0)
     ap.add_argument("--beat", type=int, default=90)
     ap.add_argument("--once", action="store_true")
+    # Agents' play logs (e.g. "^ext-"): an agent reports its own runs, so they need not wake the foreground.
+    ap.add_argument("--ignore-runs", default=None, help="regex on play-log names to ignore")
     a = ap.parse_args()
     r = repo()
     art = Path(os.environ.get("FRLG_ARTIFACTS", "/nonexistent"))
@@ -141,6 +143,8 @@ def main() -> int:
             del procs0[p]
         logs = play_logs(art)
         for f, size in logs.items():
+            if a.ignore_runs and re.search(a.ignore_runs, f.name):
+                continue
             for ln in fatal_lines(f, logs0.get(f, size)):
                 events.append(f"run: {f.name}: {ln[:160]}")
         logs0 = logs
