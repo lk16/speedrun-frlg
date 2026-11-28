@@ -5831,7 +5831,7 @@
      "note": "Psychic or Shock Wave <= 3 PP"
     }
    ],
-   "note": "sParty_ChampionRematchBulbasaur: Heracross 72 (Megahorn: a one-hit KO of Mewtwo, guess), Alakazam 73, Tyranitar 72, Gyarados 73, Arcanine 73 (Overheat), Venusaur 75. Psychic Heracross at once (Mewtwo is faster); Calm Mind twice on Alakazam; Earthquake Tyranitar; Shock Wave Gyarados (4x).",
+   "note": "sParty_ChampionRematchBulbasaur: Heracross 72 (Megahorn: a one-hit KO of Mewtwo, guess), Alakazam 73, Tyranitar 72, Gyarados 73, Arcanine 73 (Overheat), Venusaur 75. Psychic Heracross at once (Mewtwo is faster); Earthquake on Alakazam (Def base 45; two Calm Minds and Shock Waves met its own Calm Minds and cost two Full Restores in ext-E-l2g-s87); Earthquake Tyranitar; Shock Wave Gyarados (4x).",
    "mons": [
     {
      "species": "SPECIES_HERACROSS",
@@ -6331,50 +6331,20 @@
       },
       {
        "when": {
-        "all": [
-         {
-          "level_ge": 60
-         },
-         {
-          "stage_le": {
-           "stat": "spa",
-           "n": 1
-          }
-         },
-         {
-          "hp_frac_ge": 0.55
-         },
-         {
-          "not": {
-           "pp_le": {
-            "mv": "MOVE_CALM_MIND",
-            "n": 0
-           }
-          }
-         }
-        ]
-       },
-       "then": {
-        "move": "MOVE_CALM_MIND"
-       },
-       "note": "Calm Mind to +2"
-      },
-      {
-       "when": {
         "not": {
          "pp_le": {
-          "mv": "MOVE_SHOCK_WAVE",
+          "mv": "MOVE_EARTHQUAKE",
           "n": 0
          }
         }
        },
        "then": {
-        "move": "MOVE_SHOCK_WAVE"
+        "move": "MOVE_EARTHQUAKE"
        }
       },
       {
        "then": {
-        "move": "MOVE_EARTHQUAKE"
+        "move": "MOVE_SHOCK_WAVE"
        }
       }
      ]

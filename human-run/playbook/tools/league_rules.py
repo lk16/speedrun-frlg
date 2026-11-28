@@ -341,10 +341,10 @@ league2 = [
         ]),
         'note': 'sParty_ChampionRematchBulbasaur: Heracross 72 (Megahorn: a one-hit KO of Mewtwo, guess), Alakazam 73, '
                 'Tyranitar 72, Gyarados 73, Arcanine 73 (Overheat), Venusaur 75. Psychic Heracross at once (Mewtwo is faster); '
-                'Calm Mind twice on Alakazam; Earthquake Tyranitar; Shock Wave Gyarados (4x).',
+                'Earthquake on Alakazam (Def base 45; two Calm Minds and Shock Waves met its own Calm Minds and cost two Full Restores in ext-E-l2g-s87); Earthquake Tyranitar; Shock Wave Gyarados (4x).',
         'mons': [
             mon('HERACROSS', heal(0.3, lv=65) + attack('PSYCHIC', 'SHOCK_WAVE')),
-            mon('ALAKAZAM', heal(0.5, lv=65) + [cm(2, 0.55)] + attack('SHOCK_WAVE', 'EARTHQUAKE')),
+            mon('ALAKAZAM', heal(0.5, lv=65) + attack('EARTHQUAKE', 'SHOCK_WAVE')),
             mon('TYRANITAR', heal(0.55, lv=65) + attack('EARTHQUAKE', 'SHOCK_WAVE')),
             mon('GYARADOS', heal(0.5, lv=65) + attack('SHOCK_WAVE', 'PSYCHIC')),
             mon('ARCANINE', heal(0.55, lv=65) + [rule(stage_ge('spa', 2), move('PSYCHIC'))] + attack('EARTHQUAKE', 'PSYCHIC', 'SHOCK_WAVE')),
