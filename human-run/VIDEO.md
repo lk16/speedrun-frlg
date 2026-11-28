@@ -16,6 +16,13 @@ target/release/frlg video \
 bin/frlg-artifacts-gc
 ```
 
+- **Setup beyond the inputs.** A playbook run boots with the options save and writes the wild seed
+  into RAM, so its keys alone replay a different game (the first p6 review video never left the
+  bedroom). The replay reads the run directory's `save.sav` and its RAM writes (`pokes.json`, else
+  the `nums.poke` events) via `frlg_route::replay` and prints `setup save attached / N RAM
+  write(s)`; `play-verify` uses the same. New runs record both; for a run played before that,
+  `frlg-human play-setup --playbook human-run/playbook/playbook.json <dir>` backfills them, and
+  `play-verify` must pass before the video is worth rendering.
 - `--overlay` needs `--input`. It bypasses the tier-2 gate of the publishable `frlg video` and
   writes no description: a review video is not a publication.
 - `--rom` defaults to the ROM whose sha1 the log names (both versions live in

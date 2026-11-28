@@ -19,6 +19,7 @@ pub mod overlay;
 pub mod plan;
 pub mod publish;
 pub mod record;
+pub mod replay;
 pub mod scan;
 pub mod search;
 pub mod segments;

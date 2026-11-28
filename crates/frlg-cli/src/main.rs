@@ -908,6 +908,7 @@ fn cmd_video(args: VideoArgs) -> Result<()> {
         expect_boot: led.bios.clone(),
         title: Some(title.clone()),
         overlay: None,
+        setup: Default::default(),
     };
     println!("title   {title}");
     println!("encode  {} -> {}", format.describe(), video_path.display());
@@ -969,6 +970,20 @@ fn cmd_video_review(args: VideoArgs) -> Result<()> {
     check_log_rom(&log, frlg_emu::file_sha1(&rom)?)?;
 
     let events = overlay::read_events(&events_path)?;
+    // The run's cartridge save and RAM writes (`frlg_route::replay`): without them the replay
+    // feeds the run's keys to a different game.
+    let run_dir = input.parent().unwrap_or(Path::new("."));
+    let setup = frlg_route::replay::ReplaySetup::load(run_dir).map_err(|e| anyhow::anyhow!(e))?;
+    println!(
+        "setup   save {} / {} RAM write(s) from {}",
+        if setup.save.is_some() {
+            "attached"
+        } else {
+            "none"
+        },
+        setup.pokes.len(),
+        run_dir.display()
+    );
     let plan = match &args.plan {
         Some(path) => Some(overlay::read_plan(path)?),
         None => None,
@@ -1029,6 +1044,7 @@ fn cmd_video_review(args: VideoArgs) -> Result<()> {
             ass: ass_path.clone(),
             timer: overlay::timer_filters(&built),
         }),
+        setup,
     };
     println!("title   {title}");
     println!("events  {} ({} lines)", events_path.display(), events.len());

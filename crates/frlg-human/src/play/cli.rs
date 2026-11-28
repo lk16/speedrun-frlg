@@ -44,6 +44,8 @@ pub fn usage() -> &'static str {
      \x20      [--force-rollback <stage>[,<stage>]] [--retries n] [--model-R n]\n\
      \x20                                      continue a played attempt from its last checkpoint\n\
      \x20 play-verify --plan <plan.md> <dir>    replay <dir>/run.ilog from boot, check checkpoint RAM hashes\n\
+     \x20 play-setup [--playbook <pb.json>] <dir>  backfill <dir>/save.sav and pokes.json (runs played before\n\
+     \x20                                      the setup was recorded), so a replay from power-on reproduces it\n\
      \x20 play-battles --plan <plan.md> <dir>   replay <dir>/run.ilog, one line per battle (trainer, exp)\n\
      \x20 play-inspect --plan <plan.md> <state> print map, position, party, bag of a savestate\n\
      \x20 play-text-check <dir>...            check each turn's RAM facts (crit, miss, order) against its battle text\n\
@@ -169,6 +171,49 @@ pub fn main(cmd: &str, args: &[String], dex: &'static Dex) {
                     std::process::exit(1)
                 }
             }
+        }
+        "play-setup" => {
+            let dir = args
+                .iter()
+                .skip(1)
+                .filter(|a| !a.starts_with("--"))
+                .find(|a| Path::new(a).is_dir())
+                .expect("play-setup <dir>");
+            let dir = Path::new(dir);
+            if plan.params.options_save {
+                let save = super::optsave::options_save(&rom, &sym).expect("options save");
+                std::fs::write(dir.join("save.sav"), save).expect("writing save.sav");
+                println!("wrote {}", dir.join("save.sav").display());
+            }
+            // Runs played before `poke_wild_seed` logged its write: rebuild it from `nums.wild_seed`.
+            let syms = frlg_emu::SymbolTable::load(&sym).expect("sym file");
+            let addr = syms
+                .get("sWildEncounterData")
+                .expect("sWildEncounterData")
+                .addr;
+            let text = std::fs::read_to_string(dir.join("events.jsonl")).expect("events.jsonl");
+            let pokes: Vec<frlg_route::replay::Poke> = text
+                .lines()
+                .filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok())
+                .filter_map(|v| {
+                    let seed = v["nums"]["wild_seed"].as_u64()? as u32;
+                    Some(frlg_route::replay::Poke {
+                        frame: v["frame"].as_u64()? as usize,
+                        addr,
+                        bytes: seed.to_le_bytes().to_vec(),
+                    })
+                })
+                .collect();
+            std::fs::write(
+                dir.join("pokes.json"),
+                serde_json::to_string_pretty(&pokes).unwrap(),
+            )
+            .expect("writing pokes.json");
+            println!(
+                "wrote {} ({} RAM write(s))",
+                dir.join("pokes.json").display(),
+                pokes.len()
+            );
         }
         "play-verify" => {
             let dir = args

@@ -199,6 +199,8 @@ pub struct Options {
     /// Review overlay: the picture is scaled 5x onto a 1920x1080 canvas and
     /// these panels are burned in (`overlay.rs`). Use with `Format::Review`.
     pub overlay: Option<OverlayFiles>,
+    /// The run's cartridge save and RAM writes (`replay.rs`); empty for a pure input log.
+    pub setup: crate::replay::ReplaySetup,
 }
 
 /// The ffmpeg side of an overlay: the ASS track on disk and the timer's
@@ -219,6 +221,7 @@ impl Default for Options {
             expect_boot: String::new(),
             title: None,
             overlay: None,
+            setup: crate::replay::ReplaySetup::default(),
         }
     }
 }
@@ -325,6 +328,7 @@ fn capture_audio(
     changes.push((0, rate));
 
     for (index, &frame_keys) in keys.iter().enumerate() {
+        opts.setup.apply(&mut emu, index);
         emu.step(frame_keys);
         per_frame.push(emu.drain_audio(&mut samples));
         let now = emu.audio_sample_rate();
@@ -482,6 +486,7 @@ fn encode_video(
 
     let mut broken = false;
     for (index, &frame_keys) in keys.iter().enumerate() {
+        opts.setup.apply(&mut emu, index);
         emu.step(frame_keys);
         if stdin.write_all(&emu.screen_rgba()).is_err() {
             // ffmpeg died; its own message is already on stderr and its exit
@@ -576,6 +581,7 @@ fn boot(rom: &Path, opts: &Options) -> Result<Emu, VideoError> {
         });
     }
     emu.reset();
+    opts.setup.attach(&mut emu)?;
     emu.clear_audio();
     Ok(emu)
 }

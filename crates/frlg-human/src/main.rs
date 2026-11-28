@@ -64,7 +64,7 @@ fn main() {
     match args.first().map(String::as_str) {
         Some(
             c @ ("play" | "play-verify" | "play-inspect" | "play-battles" | "play-walk"
-            | "play-text-check"),
+            | "play-text-check" | "play-setup"),
         ) => {
             frlg_human::play::cli::main(c, &args, dex());
         }
