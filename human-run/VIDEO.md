@@ -23,6 +23,16 @@ bin/frlg-artifacts-gc
   write(s)`; `play-verify` uses the same. New runs record both; for a run played before that,
   `frlg-human play-setup --playbook human-run/playbook/playbook.json <dir>` backfills them, and
   `play-verify` must pass before the video is worth rendering.
+- **A playbook run: `--plan` takes the playbook.** Pass the `playbook.json` the run played (an older one:
+  `git show <commit>:human-run/playbook/playbook.json > dir/playbook.json`). The dex grid then shows the
+  starter and the species the playbook catches, and the splits table has one row per playbook section (the
+  controller's `section <id> done` events) with the simulator's section median as P50, when
+  `dir/playbook.sim.json` holds them for the same playbook name:
+  `frlg-human pbsim --playbook dir/playbook.json --n 4000 --sections-out dir/playbook.sim.json` (medians of
+  the simulated attempts that beat Misty). `frlg video` prints which it found. Without the sim file the P50
+  column is "-". The chat shows the playbook's actions in game names (older logs' `Move("MOVE_...")` forms
+  are rewritten), and the starter box reads the starter event (`nums.starter`, or an older log's "starter
+  accepted" line).
 - `--overlay` needs `--input`. It bypasses the tier-2 gate of the publishable `frlg video` and
   writes no description: a review video is not a publication.
 - `--rom` defaults to the ROM whose sha1 the log names (both versions live in
@@ -43,7 +53,7 @@ bin/frlg-artifacts-gc
 | --- | --- | --- |
 | Game 360,16 1200x800 | 5x nearest-neighbour | the replay |
 | Left 16,16 328x1048 | run timer (`drawtext`, pts offset so New Game reads 0); splits table (actual, model p50, delta, newest last); plan / attempt / seed / rollback count; starter box | the event with `t == 0`; `split` events' `nums.name/actual/p50`; `nums.attempt/seed`; `rollback` events; the event with `nums.starter` (`nature`, `ivs`, `resets`, `off_timer`) |
-| Dex 360,832 1200x232 | the planned species grid, lit with the run time when obtained; `CAUGHT n / N` | the first `nums.dex_planned` (fallback: every `SPECIES_*` in `--plan`); `catch` events with `nums.species` plus `nums.caught` or `nums.gift`; the starter |
+| Dex 360,832 1200x232 | the planned species grid, lit with the run time when obtained; `CAUGHT n / N` | a playbook `--plan`: its starter and catches; else the first `nums.dex_planned` (fallback: every `SPECIES_*` in `--plan`); `catch` events with `nums.species` plus `nums.caught` or `nums.gift`; the starter |
 | Chat 1576,16 328x1048 | every event, `[h:mm:ss]` run time (`[--:--]` before New Game), wrapped at 38 columns with continuation lines under the text, 65 lines, newest at the bottom, coloured by kind | all events |
 
 Chat colours: split green, decision grey, battle light blue, catch gold, encounter teal, warn

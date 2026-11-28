@@ -8,8 +8,9 @@ and every assumption made on the way. The phase log is at the end.
 - `playbook.json`: the plan, data only. Rules of the form "if <observable> then <action>", with tunable
   numbers written as `{"param": "<name>"}` and kept in the top-level `params` map, so the optimiser
   mutates numbers without touching structure.
-- `playbook.md`: generated from the JSON by `frlg-human playbook-render`. Never edit it by hand: the
-  test `playbook::render::tests::md_is_current` fails when it is stale.
+- `playbook.md`: generated from the JSON by `frlg-human playbook-render`, with its companion
+  `playbook-notes.md` (the why). Never edit either by hand: the test
+  `playbook::render::tests::md_is_current` fails when one is stale. How it is rendered: "The renderer" below.
 - One engine (`crates/frlg-human/src/playbook/engine.rs`) evaluates the rules. Two executors call it:
   the tier-1 emulator controller (the truth) and the fast simulator (checked against the controller).
 
@@ -952,6 +953,40 @@ the old model's.
 5. Optimiser: two passes, more attempts per candidate (objective noise is about 10 %), the reset rules
    on objective (a) once the post-Misty model is better than the old one.
 
+
+## The renderer (`playbook/render.rs`, `playbook/simplify.rs`, 2026-11-30)
+
+`playbook.md` is the route as a runner reads it (human request, NEXT.md REDESIGN): setup, then one compact
+section per stretch, the damage facts, no walking paths, about 120 lines (297 before). Only the rendering
+changed; the JSON and the engine are as they were.
+
+- **Disabled rules disappear.** The optimiser switches a rule off with a threshold no run meets (`Lv <= 0`,
+  `HP <= 0 %`, `HP >= 110 %`, a poison walk to 99 HP). `simplify.rs` folds conditions on the *domain* of
+  observations a run can produce: our lead is alive (1 <= HP <= max HP <= `hp_max`, the carry's species at
+  `level_max` with IV 31 and 255 EVs), `level_max` = the highest planned level + 5, the starter is an
+  accepted one (IVs, nature), and battle-only facts are false in the field. A rule list keeps only rules
+  that can be the first match (false conditions go; so does a rule whose condition implies an earlier one's;
+  an always-true rule ends the list). `simplify::tests::agrees_with_the_engine` checks every condition, rule
+  list (`Engine::first`, `Engine::field_action`) and encounter chain (`Engine::encounter`) of the committed
+  playbook against the engine on random observations of the domain, also with every parameter at 0, x1.1 and
+  x100; a deliberately wrong fold fails it.
+- **A no-op still stops.** `field_action` returns the first matching rule even when it does nothing (a poison
+  walk down to more HP than the carry has), so the rules after it do not run. `playbook.md` says so
+  ("if poisoned: nothing (stay poisoned)") and drops the unreachable Antidote after it. Finding: with
+  `liam_steer_hp` 99 (meant as "off"), a carry poisoned at Liam gets **no Antidote and no Potion** before
+  Liam (the rule list is walk, Antidote, Potion); the same holds at Brock after the walk to 11 HP. That is
+  the engine's behaviour today; the notes file lists it. Strategy is not changed here.
+- **No repetition.** A heal rule that every battle of a section starts with (two or more fights) is said once
+  ("In every battle, first: if HP <= 20 %: Potion"); one every foe of a trainer starts with, on the trainer's
+  line. Rules compare by their rendered text, so two parameters with one value are one rule. Wild species with
+  the same action are one line; a site where everything runs is one line; trailing runs are dropped.
+- **The why moves out.** Rule notes, section notes, citations, simulator numbers, rules that are off (with
+  their parameters) and the parameter table go to `playbook-notes.md`, keyed by section and by the rule as
+  `playbook.md` words it; one rule with one note on several foes is listed once. `playbook.md` keeps a note's
+  first sentence without parentheses when it is short and not evidence (no "Main97"): "Repel on.".
+- **Game names.** `render::game_name`: "Water Gun", "Potion", "Poké Ball", "Nidoran♀", "Swimmer Luis",
+  "Route 3", "Mt. Moon B2F"; route choices as places ("Mt. Moon Center: go."). `render::act_label` is the same
+  for the controller's decision log (the review video's chat).
 
 ## Damage facts (`playbook/facts.rs`)
 
