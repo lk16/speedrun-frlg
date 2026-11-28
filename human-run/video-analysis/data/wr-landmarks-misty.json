@@ -1,0 +1,324 @@
+{
+ "video": "frlgr2-wr-3.25.25-main97.mp4",
+ "run": "Main97 WR 3:25:25.3 (FireRed era); splits Brock 14:40, Misty 28:01 (LG PB 14:23, 27:43)",
+ "offset_s": 4.8,
+ "offset_note": "run timer = video - 4.8 s, read off the LiveSplit timer: 3:15.2 at video 200.0, 14:53.9 at 898.7, 15:10.2 at 915.0, 28:01.6 at 1686.4 (journal 2026-11-29). The older note \"run = video - 35 s\" (wr-3.25.25-main97.md) is off by 30 s; differences between WR times are unaffected. The Brock and Misty splits are pressed at the battle-end fade (884.8 and 1685.8).",
+ "method": "METHOD.md: battle-feat.sh over video 0-1800 s, nonfight/timeline.py for the black runs (warps, fades), one game-window frame per segment start read by eye (scratch sheets pbgap-sh1..4). Fights from wr-fight-timing.json, other battles from wr-battle-chains.jsonl.",
+ "landmarks": {
+  "lab_start": {
+   "video_s": 137.77,
+   "what": "fade into the lab rival battle"
+  },
+  "lab_exit": {
+   "video_s": 199.8,
+   "what": "outside the lab after the rival (Pallet Town after the black at 198.8)"
+  },
+  "viridian": {
+   "video_s": 289.0,
+   "what": "Viridian City name box (Route 1 at 288, the box at 290)"
+  },
+  "oldman_done": {
+   "video_s": 478.0,
+   "what": "the old man's last line done, walking north (476 text, 478 moving)"
+  },
+  "sammy_start": {
+   "video_s": 638.02,
+   "what": "fade into Bug Catcher Sammy"
+  },
+  "forest_out": {
+   "video_s": 718.7,
+   "what": "Route 2 north of the forest gate (black 717.7)"
+  },
+  "liam_start": {
+   "video_s": 753.97,
+   "what": "fade into Camper Liam"
+  },
+  "brock_end": {
+   "video_s": 885.45,
+   "what": "Brock battle ends (split 14:40 at 884.8)"
+  },
+  "mart_exit": {
+   "video_s": 944.3,
+   "what": "out of the Pewter mart (Rock Tomb TM case look, Parlyz Heal)"
+  },
+  "colton_start": {
+   "video_s": 973.27,
+   "what": "fade into Bug Catcher Colton"
+  },
+  "james_end": {
+   "video_s": 1113.23,
+   "what": "Bug Catcher James battle ends"
+  },
+  "mtmoon_pc": {
+   "video_s": 1170.87,
+   "what": "out of the Route 4 (Mt. Moon) Center"
+  },
+  "miguel_end": {
+   "video_s": 1488.2,
+   "what": "Super Nerd Miguel battle ends"
+  },
+  "megakick": {
+   "video_s": 1529.7,
+   "what": "Route 4 after the Mega Kick tutor (teach screen 1524, black 1529.35)"
+  },
+  "misty_start": {
+   "video_s": 1627.38,
+   "what": "fade into Misty"
+  },
+  "misty_end": {
+   "video_s": 1686.35,
+   "what": "Misty battle ends (split 28:01 at 1685.8)"
+  },
+  "section_end": {
+   "video_s": 1717.5,
+   "what": "Water Pulse (TM03) taught and the TM case closed, outside the gym (learned at 1715, case closed 1717); our section end is the same point (the misty checkpoint after the TM03 teach)"
+  }
+ },
+ "sections": [
+  [
+   "New Game to the lab battle (bedroom, starter, Oak)",
+   "new_game",
+   "lab_start"
+  ],
+  [
+   "lab rival and out of the lab",
+   "lab_start",
+   "lab_exit"
+  ],
+  [
+   "Route 1 to Viridian",
+   "lab_exit",
+   "viridian"
+  ],
+  [
+   "parcel, Pokedex trip, old man",
+   "viridian",
+   "oldman_done"
+  ],
+  [
+   "Route 2 and the forest to Sammy",
+   "oldman_done",
+   "sammy_start"
+  ],
+  [
+   "Sammy and out of the forest",
+   "sammy_start",
+   "forest_out"
+  ],
+  [
+   "to the gym, Liam",
+   "forest_out",
+   "liam_start"
+  ],
+  [
+   "Liam and Brock",
+   "liam_start",
+   "brock_end"
+  ],
+  [
+   "Brock end to the Pewter mart exit",
+   "brock_end",
+   "mart_exit"
+  ],
+  [
+   "to Colton",
+   "mart_exit",
+   "colton_start"
+  ],
+  [
+   "Colton, Greg, James",
+   "colton_start",
+   "james_end"
+  ],
+  [
+   "to the Mt. Moon Center",
+   "james_end",
+   "mtmoon_pc"
+  ],
+  [
+   "Mt. Moon (Robby, Rocket, Miguel)",
+   "mtmoon_pc",
+   "miguel_end"
+  ],
+  [
+   "fossil and the Mega Kick tutor",
+   "miguel_end",
+   "megakick"
+  ],
+  [
+   "Route 4 and Cerulean to Misty",
+   "megakick",
+   "misty_start"
+  ],
+  [
+   "Misty",
+   "misty_start",
+   "misty_end"
+  ],
+  [
+   "Misty end to Water Pulse taught",
+   "misty_end",
+   "section_end"
+  ],
+  [
+   "TOTAL: New Game to the Misty battle end",
+   "new_game",
+   "misty_end"
+  ],
+  [
+   "TOTAL: New Game to Water Pulse taught (our section end)",
+   "new_game",
+   "section_end"
+  ],
+  [
+   "to the Brock battle end",
+   "new_game",
+   "brock_end"
+  ],
+  [
+   "Brock end to the Misty battle end",
+   "brock_end",
+   "misty_end"
+  ]
+ ],
+ "battles": [
+  {
+   "t0": 137.767,
+   "t1": 193.067,
+   "menus": 7,
+   "trainer": "RIVAL_OAKS_LAB"
+  },
+  {
+   "t0": 220.1,
+   "t1": 246.317,
+   "menus": 3,
+   "what": "wild, Route 1"
+  },
+  {
+   "t0": 256.633,
+   "t1": 283.967,
+   "menus": 3,
+   "what": "wild, Route 1"
+  },
+  {
+   "t0": 402.483,
+   "t1": 410.05,
+   "menus": 1,
+   "what": "wild, Route 1 north"
+  },
+  {
+   "t0": 441.683,
+   "t1": 470.733,
+   "menus": 1,
+   "what": "the old man's catching demo (with a bag look at 450)"
+  },
+  {
+   "t0": 525.833,
+   "t1": 533.45,
+   "menus": 1,
+   "what": "wild, forest"
+  },
+  {
+   "t0": 547.967,
+   "t1": 577.65,
+   "menus": 4,
+   "what": "Weedle caught (forest)"
+  },
+  {
+   "t0": 582.533,
+   "t1": 624.667,
+   "menus": 5,
+   "what": "Caterpie caught (forest)"
+  },
+  {
+   "t0": 638.017,
+   "t1": 698.883,
+   "menus": 6,
+   "trainer": "BUG_CATCHER_SAMMY"
+  },
+  {
+   "t0": 703.817,
+   "t1": 711.467,
+   "menus": 1,
+   "what": "wild, forest"
+  },
+  {
+   "t0": 753.967,
+   "t1": 809.367,
+   "menus": 3,
+   "trainer": "CAMPER_LIAM"
+  },
+  {
+   "t0": 820.25,
+   "t1": 885.45,
+   "menus": 2,
+   "trainer": "LEADER_BROCK"
+  },
+  {
+   "t0": 973.267,
+   "t1": 1017.3,
+   "menus": 3,
+   "trainer": "BUG_CATCHER_COLTON"
+  },
+  {
+   "t0": 1023.6,
+   "t1": 1078.067,
+   "menus": 4,
+   "trainer": "BUG_CATCHER_GREG"
+  },
+  {
+   "t0": 1083.75,
+   "t1": 1113.233,
+   "menus": 2,
+   "trainer": "BUG_CATCHER_JAMES"
+  },
+  {
+   "t0": 1119.25,
+   "t1": 1146.567,
+   "menus": 4,
+   "what": "Spearow caught (Route 3 east)"
+  },
+  {
+   "t0": 1182.433,
+   "t1": 1210.917,
+   "menus": 4,
+   "what": "Zubat caught (Mt. Moon 1F)"
+  },
+  {
+   "t0": 1226.45,
+   "t1": 1269.03,
+   "menus": 3,
+   "trainer": "BUG_CATCHER_ROBBY"
+  },
+  {
+   "t0": 1269.48,
+   "t1": 1293.583,
+   "menus": 0,
+   "what": "evolution to Wartortle after Robby"
+  },
+  {
+   "t0": 1318.35,
+   "t1": 1350.25,
+   "menus": 4,
+   "what": "Paras caught (Mt. Moon B1F)"
+  },
+  {
+   "t0": 1391.6,
+   "t1": 1422.0,
+   "menus": 2,
+   "trainer": "TEAM_ROCKET_GRUNT"
+  },
+  {
+   "t0": 1428.233,
+   "t1": 1488.2,
+   "menus": 5,
+   "trainer": "SUPER_NERD_MIGUEL"
+  },
+  {
+   "t0": 1627.383,
+   "t1": 1686.35,
+   "menus": 5,
+   "trainer": "LEADER_MISTY"
+  }
+ ]
+}

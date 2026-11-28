@@ -90,7 +90,8 @@ this video (the stream file's chat was mined instead), per-fight turn detail.
 ## Appendix: condensed route reconstruction (from `data/wr-scene-*.jsonl`)
 
 Catch counter `[caught/total]` is his tracker. Highlights, video-minute based
-(run starts ~0:00:35, so run time ~= video minus 35 s):
+(the "run starts ~0:00:35" reading was wrong: the LiveSplit timer gives run time = video - 4.8 s,
+see "Landmarks to Misty" below; the minutes here are video minutes):
 
 - 0:02 rival (Bulbasaur) at lab; 0:04-0:11 Route 1/22/2, Weedle caught with a
   plain Poké Ball at 0:09 (chat: weaken first, "usually 78%" not guaranteed);
@@ -149,3 +150,27 @@ Catch counter `[caught/total]` is his tracker. Highlights, video-minute based
 Unresolved overlay details: what "TOTAL: m" counts (grows 22->60 over the
 run; not simply caught), the "Bounty" comparison's exact meaning (aggressive
 target pace summing to 3:25:30), the deposit/party logistics at Indigo.
+
+## Landmarks to Misty (2026-11-29, `data/wr-landmarks-misty.json`)
+
+Second pass for the playbook gap table (`human-run/playbook/DESIGN.md`, "Gap to Main97"), with the
+METHOD.md pipeline: `tools/battle-feat.sh` over video 0-1800 s, `tools/nonfight/timeline.py` for the
+black runs (doors, warps, fades), one labelled game-window frame per segment start read by eye, and the
+LiveSplit panel read at four times.
+
+- **Timer offset: run time = video - 4.8 s**, not - 35 s: the panel reads 3:15.2 at video 200.0,
+  14:53.9 at 898.7, 15:10.2 at 915.0 and 28:01.6 at 1686.4. The timer starts at New Game (the naming
+  screen shows at video 33). Differences between WR times (all earlier fight timings) are unaffected.
+- **The Brock and Misty splits are pressed at the battle-end fade** (884.8 against the Brock battle's
+  end 885.45; 1685.8 against Misty's 1686.35), so "Misty 28:01" is the Misty battle end, before the
+  badge and TM text. Water Pulse (TM03) is taught outside the gym right after: learned at 1715, TM case
+  closed at 1717 (28:32.7 run time).
+- Landmarks (video s): lab battle 137.8, out of the lab 199.8, Viridian 289, old man done 478, Sammy
+  638.0, Route 2 north of the forest 718.7, Liam 754.0, Brock end 885.5, out of the Pewter mart 944.3,
+  Colton 973.3, James end 1113.2, out of the Mt. Moon Center 1170.9, Miguel end 1488.2, Mega Kick taught
+  and back on Route 4 1529.7, Cerulean 1551, Misty 1627.4 to 1686.4. Catches on the way: two Route 1 wild
+  battles (220, 257), Weedle (548) and Caterpie (583) in the forest, Spearow on Route 3 east of James
+  (1119), Zubat (1182) and Paras (1318) in Mt. Moon; Wartortle evolves after Robby (1270-1294); one Rare
+  Candy in Cerulean (1570), the Center and its PC (1588-1610).
+- Not extracted: the exact Viridian and Cerulean entry frames (name boxes only, +-1 s), what was bought at
+  the Pewter mart beyond the TM case look (917-943).

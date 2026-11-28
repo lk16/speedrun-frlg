@@ -252,7 +252,7 @@ so ~2600 attempts since [S12]. E4 R1 as a block 2:36:05 -> 2:48:50 = **12:45**; 
 Lorelei 2 fight to End ~**11:26** [WR]. Post-HoF1 chain Champ 1 -> Lorelei 2 = **25:09** of Sevii
 questline [WR]. In the LG route the E4 segments themselves are near-identical to the WR's [S12].
 
-### 3.2 Route order, WR route (FireRed-era) [M: WR scene log at 60 s sampling; run time ~ video - 35 s]
+### 3.2 Route order, WR route (FireRed-era) [M: WR scene log at 60 s sampling; run time = video - 4.8 s (corrected 2026-11-29, wr-3.25.25-main97.md "Landmarks to Misty"); the times below are video times]
 
 1. Lab (rival 1) -> Route 1 -> Viridian -> Route 2 -> Viridian Forest -> Pewter; **Weedle caught
    with a plain Poke Ball** ~0:09 (chat: weaken first, "usually 78%") ; Pewter mart (Parlyz Heal;
