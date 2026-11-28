@@ -58,11 +58,13 @@ its battle engine (`battle::TurnFacts`). Journal `2026-11-28-12-00-playbook-cont
 - `sections[]`, in route order, each ending at a controller checkpoint `until`:
   - `sites`: maps whose wild tables are rendered and answered;
   - `encounters[]`: `{species | "*", when, act}`, `act` one of `run`, `fight {rules}`,
-    `catch {ball, max_balls, weaken, throw_below}`. A `catch` applies only while the species is not
-    owned ("catch if we don't have one"); an owned species falls through to the next rule;
+    `catch {ball, max_balls, weaken, throw_below, rules}`. A `catch` applies only while the species is not
+    owned ("catch if we don't have one"); an owned species falls through to the next rule. The catch's own
+    `rules` are checked first at every menu (the in-catch Potion);
   - `trainers[]` in route order: `{trainer, optional, fight_if, level, tree, pre, mons[{species, rules}],
     default}`;
-  - `hunts[]`: stand in a map's grass for unowned species, up to `max_s` seconds (the Spearow catch);
+  - `hunts[]`: stand in a map's grass for unowned species, up to `max_s` seconds (the Spearow catch), after
+    the field rules `pre` (a Potion first); a zero budget skips the hunt;
   - `field[]`: item rules applied at the section end (heals);
   - `resets[]`: `{when, reason}` checked at the section end, keyed to the timer;
   - `target_hp`: the HP band the section should end in (rendered).
@@ -70,7 +72,8 @@ its battle engine (`battle::TurnFacts`). Journal `2026-11-28-12-00-playbook-cont
 - `Cond` reads only `Obs`: HP (exact, fraction, Torrent = HP <= max/3), status, foe bar / colour /
   status / level / turns, the foe's last move, moved first, crits, misses, super / not very effective
   (ours and the foe's), bag, owned, timer, level,
-  displayed stat, starter IV / nature, PP, trainer.
+  displayed stat, starter IV / nature, PP, trainer, `lost` (a trainer lost to without a blackout: the
+  lab rival; `Obs::lost`).
 - `Act`: `move`, `item`, `ball`, `switch`, `run`, `repeat`, `reset`.
 
 ## The engine (`playbook/engine.rs`)
@@ -115,8 +118,18 @@ its battle engine (`battle::TurnFacts`). Journal `2026-11-28-12-00-playbook-cont
    guard against poison faints, which trainers the walk cannot avoid. The Magikarp buy follows the human's
    review (item 19 of `video-analysis/1122-lgdescent-human-review.md`, "buy it"). The simulator mirrors them
    (`calib.json` `give`, `simx::St::learn`, Mt. Moon under Repel).
-7. **Lab rival**: an early-rival battle; losing it continues the game and the script heals the party
-   after it (`battle_setup.c:905-915`, `PalletTown_ProfessorOaksLab/scripts.inc:467-468`).
+7. **Lab rival** (settled from the decomp 2026-11-28, both executors agree): the lab script fights
+   `trainerbattle_earlyrival TRAINER_RIVAL_OAKS_LAB_*, RIVAL_BATTLE_TUTORIAL`
+   (`decompiled/data/maps/PalletTown_ProfessorOaksLab/scripts.inc:333,386,442`). `RIVAL_BATTLE_TUTORIAL` is 3
+   and includes `RIVAL_BATTLE_HEAL_AFTER` (1) (`decompiled/include/constants/battle.h:72-73`), so on a loss
+   `CB2_EndTrainerBattle` heals the party and returns to the script instead of `CB2_WhiteOut`
+   (`decompiled/src/battle_setup.c:905-915`); the battle prints no white-out text and pays no prize money
+   (`battle_main.c:3781-3787`, `BattleScript_RivalBattleLost`), and the script's `EndRivalBattle` heals again
+   (`scripts.inc:467-468`). A loss costs the rival's exp (his Bulbasaur never fainted) and his prize money.
+   The tier-1 controller ended the attempt there (played `pbook-p5c-s15`); it now records the loss
+   (`fallback_battle::battle_inner`, `PbRun::lost`) and goes on: the replay of seed 15 lost, was healed and
+   walked Route 1 at 20/20 HP. Whether to go on is the reset rule `lost` x `lab_loss_reset_s` (results below:
+   reset).
 
 ## Executors
 
@@ -156,7 +169,10 @@ fills `last` only while the same foe mon is out, tier 1 from the battle's second
 - Exp after the battle (approximation: the game levels up at each faint, so a level-up move learned
   mid-fight, Bite at 19, comes one fight late in the simulator).
 - Time per stage: `calib.json` base (walking, text, fixed intros) + `turn_s` per action menu +
-  `wild_s` per wild battle + `throw_s` / `catch_end_s`, measured on played runs (`tools/calib.py`).
+  `wild_s` per wild battle + `throw_s` / `catch_end_s`, measured on played runs (`tools/calib.py`). A wild battle
+  run from on its first menu costs `run_battle_s` (8.7 s, calib v5, fitted on 13 played Route 4 hunts; it was
+  `wild_s + turn_s` = 19 s). A hunt adds `hunt_detour_s` (the walk to its grass and back: Route 4 8 s; calib v4).
+- Wild mons draw six independent IVs (was one value repeated, a bug: `[rng.below(32); 6]`).
 - Encounters: seed 51591 fixes the pre-Sammy count (1 on the third Route 1 crossing); after Sammy a
   per-check model at the map's rate (`calib.json` checks, guesses set low by the played runs).
 - Starter: the TID procedure and the press probabilities (assumptions 2, 4, 5).
@@ -217,6 +233,43 @@ simulator's arrival states still differ from the played ones in one visible way:
 spend Potions the played runs did not (simulated Misty arrivals carry 7.9 Potions on average, with a tail at
 2-6; played 6-9).
 
+### Fidelity on Route 3, Mt. Moon and the wild battles (2026-11-28, playbook `p3-misty`)
+
+Same method, with the final playbook. Ten attempts played from power-on (`pbsp-p3-s41..50`, all ten beat
+Misty), then each resumed with seeds 2000-2011 from three checkpoints: `pewter-mart` (Route 3: Colton, Greg,
+James and the Route 3 grass), `mt-moon-pc` (Robby, the B2F Rocket, Miguel) and `miguel` (the Mega Kick tutor,
+the Route 4 Spearow hunt, the walk to Cerulean). 360 resumes, 1150 distinct played battles. `pbfid --wild`
+now replays wild battles too (`simx::replay_wild`: the played species, level and starting state, the foe's IVs
+drawn as `CreateMon` draws them); `fidelity.py` adds the catch rate and balls for those lines. The old man's
+scripted Weedle (`BATTLE_TYPE_OLD_MAN_TUTORIAL`, `battle_script_commands.c:9485-9490`) is skipped.
+
+| fight (pooled over the 10 states) | played | emulator | 95 % CI | simulator | turns emu / sim | Potions emu / sim |
+| --- | --- | --- | --- | --- | --- | --- |
+| Colton | 119 | win 1.000 | 0.969-1.000 | 0.999 | 8.1 / 8.2 | 0.47 / 0.46 |
+| Greg | 118 | win 1.000 | 0.968-1.000 | 1.000 | 7.1 / 7.1 | 0.65 / 0.62 |
+| James | 120 | win 1.000 | 0.969-1.000 | 1.000 | 3.5 / 3.5 | 0.26 / 0.28 |
+| Robby | 119 | win 1.000 | 0.969-1.000 | 1.000 | 5.4 / 5.3 | 0.00 / 0.00 |
+| Rocket Grunt | 120 | win 1.000 | 0.969-1.000 | 1.000 | 4.0 / 4.0 | 0.01 / 0.02 |
+| Miguel | 120 | win 0.992 | 0.954-0.999 | 0.998 | 7.2 / 7.1 | 0.54 / 0.42 |
+| wild Spearow, Route 4 (catch) | 127 | caught 0.945 | 0.891-0.973 | 0.934 | balls 1.06 / 1.10 | 0.46 / 0.49 |
+| wild, run from (Route 3, Route 4, to Cerulean) | 307 | survived 1.000 | 0.988-1.000 | 1.000 | | |
+
+Per starting state, 59 of 60 trainer groups hold the simulator inside the emulator's interval; the miss is
+`pbsp-p3-s44` Miguel, one death in 12 (0.917, 0.646-0.985) against the simulator's 0.996: Koffing took the
+Wartortle from 18/48 HP in one turn (a crit plus a poison tick is the likely combination; the dead attempt's
+battle text is cut back with its event file), with the in-battle Potion threshold of 30 % not yet reached. One
+in sixty outside a 95 % interval is within chance; pooled, Miguel is inside. Every wild group is inside, catch
+rate included. Nothing to fix in the battle engine.
+
+Found on the way (time, not fights): in 15 of the 120 Route 3 resumes (12.5 %, and in one of the ten played
+attempts) the controller's walker avoids Lass Robin's sight line at Route 3 (40, 9) (`TRAINER_LASS_ROBIN`, `decompiled/data/scripts/trainers.inc:85-86`,
+`Route3/map.json:54`) by walking about 600 tiles
+to the Route 4 Center instead of 77 ("detour ... walked 603 tiles, shortest legal 77 when planned (10
+re-plans)"), with wild battles on the way: the Route 3 stage takes 466 s instead of 308 s (mean +158 s, +20 s
+per attempt). The Rattata, Caterpie, Metapod, Kakuna, Weedle and Pikachu logged in section route3 are not in
+Route 3's LeafGreen table (`wild_encounters.json`): they were met on that detour. A human would wait or fight.
+The simulator does not model it; the controller should (open).
+
 ### Objective (a) (`playbook/compose.rs`, `pbsim --rung WR+20m`)
 
 The old model (plan 2013) without resets gives post-Misty trajectories (split clocks, end, finished);
@@ -247,6 +300,62 @@ Half honest: the post-Misty part is the old full-knowledge model.
 
 - **Phase 6 (2026-11-28)**: fidelity (section "Fidelity" above; calib v2), re-optimisation, and the
   faster Brock-to-Misty line `p2-misty` (calib v3). Journal `2026-11-28-18-00-playbook-fidelity-p2.md`.
+- **Phase 7 (2026-11-28)**: `p3-misty`: Spearow required (catch rules, the Route 4 hunt with a Potion first,
+  a reset without one, in a new section `route4`), the lab loss settled from the decomp and handled by both
+  executors (`Cond::Lost`), Liam (the lab reset and a Potion threshold), fidelity on Route 3, Mt. Moon and the
+  wild battles (`pbfid --wild`), calib v4 (hunt detours) and v5 (`run_battle_s`). Journal
+  `2026-11-28-23-00-playbook-spearow-lab-liam.md`.
+
+## Results (2026-11-28, `p3-misty`: Spearow required, lab loss, Liam)
+
+Reproduce: `frlg-human pbsim --n 10000 --seed 21 --rung WR+20m` (committed playbook and calib v5); the
+same-simulator column is `p2-misty` (`git show 9410d340:human-run/playbook/playbook.json`) under the same
+binary and calib.
+
+| | p2-misty as committed (calib v3) | p2-misty, same sim (calib v5) | **p3-misty (calib v5)** | played p3-misty (`pbsp-p3-s41..50`) |
+| --- | --- | --- | --- | --- |
+| Spearow owned at Misty | 22.8 % | 21.5 % | **100 %** (6 of 10 000 reset at Route 4's end without one) | 10 of 10 |
+| Spearow hunt time (Misty beaters) | | | 79.7 s mean | 62 s mean (43-117 s), plus 8 s of detour |
+| lab rival lost | 7.0 % (all went on, none beat Misty) | 7.0 % | 7.0 %, reset at once | 0 of 10 |
+| P(death before Misty) | 17.4 % | 17.2 % | **9.5 %** | 0 of 10 |
+| of which Liam | 7.6 % | | **0.6 %** | 0 |
+| resets | 0 | 0 | 7.4 % (lab 7.0, Misty too slow 0.4) | 0 |
+| Misty beaten | 82.6 % | 82.8 % | **83.2 %** | 10 of 10 |
+| time at Misty p10 / p50 / p90 | 29:30 / 30:43 / 32:04 | 29:13 / 30:26 / 31:50 | **30:23 / 31:49 / 33:41** | 28:48 / 31:05 / 32:10 (min / median / max) |
+| (b) wall s per Misty beaten | 2 585 | 2 561 | **2 607** | |
+| (a) EHT at WR+20m | 176.6 h (88 successes) | 165.2 h (94) | **248.7 h** (62) | |
+
+Reading:
+- **Spearow**: a hard rule now, and observable: catch the first one met on Route 3 or 4 (Tackle while the bar
+  is above 50 %, then up to five Poké Balls, a Potion at 25 % HP), else hunt the Route 4 grass after the Mega
+  Kick tutor (a Potion first at 30 % HP; up to 600 s), else reset at the end of Route 4. Spearow's catch rate is
+  255 (`decompiled/src/data/pokemon/species_info.h:618-627`), so `Cmd_handleballthrow`
+  (`decompiled/src/battle_script_commands.c:9549-9556`: odds = 255 x (3 max - 2 hp) / (3 max)) gives a Poké
+  Ball 34 % at full HP, 79 % at half and a sure catch from 30 % (`sim::catch_prob`). Weakening to half is the
+  cheap rule: throw_below 0.3 risks the KO and 1.0 runs out of balls (Misty beaten -9 and -11 points in the
+  optimiser). Route 3 hunts lose: the controller walks most of Route 3 first (about 120 s of detour, calib v4)
+  and two of four played Route 3 hunts died to field poison afterwards. Cost against p2 under the same
+  simulator: +83 s at the Misty p50, (b) +1.8 %.
+- **(a) rises** from 165 to 249 h because the composed post-Misty model rewards the Misty time steeply (every
+  minute at Misty moves the WR+20m finish rate), and because p2's (a) never paid for the Spearow: the old model
+  after Misty assumed one would be caught later at no cost. The two numbers are not like for like.
+- **Liam**: about 670 of the 758 simulated Liam deaths were attempts that had lost the lab rival (no rival
+  exp: Lv 6 without Bubble at Sammy and Liam; 0 of 696 lab losers beat Misty). The reset on a lost rival is
+  the main fix (Liam deaths 7.6 % -> 0.9 %); the Liam in-battle Potion threshold 30 -> 45 % takes them to
+  0.6 %. Probed and rejected by the optimiser: the Route 1 fight (Misty beaten 83 -> 78 %: Brock deaths 1.7 ->
+  5.3 % and 0.8 % die on Route 1 itself; not understood, open), Rick (79.8 %), forest fights (no change: the
+  walk meets almost nothing there), Liam's pre-fight heal at 14 or 18 HP (no gain).
+- **Lab loss**: going on after a loss never reached Misty in 696 simulated losses, so the rule resets
+  (`lab_loss_reset_s` 0; 99 999, i.e. go on, scored 2 795 against 2 741 s per Misty). A Tail Whip opener lowers
+  the loss rate from 7.2 to 5.1 % in the simulator (2 719 against 2 731 s, inside the noise); the controller
+  mashes the lab battle through the Oak tutorial controller, so it is not adopted (open).
+- Reset thresholds on (a): `misty_reset_s` 2100 gave 281 h against 288 h at 2200 (n 10 000, seed 21, 53-62
+  successes: inside the noise), 2300-99 999 gave 288 h; `brock_reset_s` does not bind. Kept at 2200.
+- Simulator against played: the Misty median is 31:49 simulated, 31:05 played (10 runs); the hunt is 80 s
+  simulated against 62 s played (7 of 13 played hunts met a Spearow first, against 35 % expected).
+- Optimiser: `pbsim --opt` n 4000 seed 31, two passes over lab_loss_reset_s, the Spearow knobs, the Route 1 and
+  forest fights, the Liam Potion and heal, Rick. Kept: Liam Potion 45 %, 5 balls per Spearow, hunt heal 30 %,
+  in-catch Potion 25 %, lab reset.
 
 ## Results (2026-11-28, corrected simulator)
 
@@ -326,16 +435,28 @@ the old model's.
 
 ## Open (next steps)
 
-1. Done 2026-11-28 (fidelity, above): per-fight replays agree; the arrival state was wrong. Not replayed
-   yet: Route 3 / Mt. Moon trainers and wild battles (no played checkpoint right before them; the `pbstart`
-   dumps of new played runs give them). The p3-s1 Misty group sits just outside its interval.
+0. New in phase 7 (2026-11-28):
+   - The Robin detour on Route 3 (Fidelity, above): 12.5 % of controller walks, +158 s each. Fix it in the
+     walker (wait for her to turn, or walk into the fight), then re-measure the `mt-moon-pc` base.
+   - The Route 1 fight makes Brock deadlier in the simulator (1.7 -> 5.3 %) and kills 0.8 % on Route 1: find
+     out why before trusting either number.
+   - The lab battle: the controller mashes A through the Oak tutorial controller, so the playbook's lab rule
+     holds only while it is "Tackle". A Tail Whip opener (5.1 % loss against 7.2 %) needs move input there.
+   - A poisoned carry at 18/48 HP did not heal against Miguel's Koffing and died (s44): a Potion rule on
+     poison plus HP, if the simulator finds it worth a menu.
+   - The controller's Route 3 hunt walks most of Route 3 first, and two of four played ones ended in
+     field-poison faints (the hunt walk may lack the field-poison guard): unused now; check before any Route 3
+     hunt.
+   - The simulator's hunt is 80 s against 62 s played: more played hunts, or an encounter-rate check.
+1. Done 2026-11-28 (fidelity, above): per-fight replays agree; the arrival state was wrong. Route 3 / Mt. Moon
+   trainers and the wild battles are replayed too (phase 7: all inside). The p3-s1 Misty group sits just
+   outside its interval.
 2. Brock to Misty: done in part (`p2-misty`, results above). Next: the Mt. Moon Center (`center_below`
    probes lost in the simulator, but played runs arrive with 10 Potions), Route 1-2 wild fights back for
    Liam, a Misty Potion rule on the observed foe move (the new battle text), the Spearow after Misty.
-3. Done: Spearow caught on Route 3 or 4 when it appears, no hunt (23 % owned at Misty).
-3a. The lab rival: played `pbook-p5c-s15` "blacked out in TRAINER_RIVAL_OAKS_LAB_BULBASAUR" and the
-   controller ended the attempt, while the simulator continues (assumption 7, `battle_setup.c:905-915`).
-   One of the two is wrong; check the controller's early-rival handling.
+3. Done (phase 7): Spearow is required before Misty, and 100 % of the attempts that go on own one.
+3a. Done (phase 7): the lab rival loss is survivable (assumption 7); the controller was wrong; the playbook
+   resets on it.
 4. Tier-1 gaps: mGBA's TID differs from his. Done 2026-11-28: the last turn's battle text (moved first,
    crits, misses, super / not very effective) is read from RAM and filled by the simulator. No rule uses
    it yet; the simulator and tier 1 differ only on `last` right after a send-out. The Magikarp

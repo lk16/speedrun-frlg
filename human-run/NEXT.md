@@ -64,6 +64,16 @@ valid, but its plans, rankings and next steps are not.
   s). The naming-screen gap is TID_hw = TM1_mGBA - about 220 cycles (sd 25-30), which is irrelevant for the
   table.
 
+**Status 2026-11-28 late (p3-misty, journal `2026-11-28-23-00-playbook-spearow-lab-liam.md`).** Spearow is
+required before Misty: caught when met on Route 3/4, else hunted on Route 4 after the tutor, else a reset at
+Route 4's end; 100 % of continuing attempts own one (played 10 of 10), cost +83 s at the Misty p50. A lost lab
+rival is survivable (`RIVAL_BATTLE_TUTORIAL` includes `RIVAL_BATTLE_HEAL_AFTER`, `battle_setup.c:905-915`):
+the controller now goes on, and the playbook resets on it (losers never beat Misty; they were most of the
+7.6 % Liam deaths, now 0.6 %). Fidelity on Route 3, Mt. Moon and the wild battles: all inside (1150 played
+battles). Sim (calib v5): Misty beaten 83.2 %, p50 31:49, (b) 2 607 s per Misty (p2 2 561 on the same sim),
+(a) 248.7 h (p2 165.2 h, which never paid for its Spearow); played Misty 28:48-32:10, median 31:05. Next: the
+walker's Robin detour on Route 3 (12.5 % of walks, +158 s), DESIGN.md Open item 0.
+
 **Status 2026-11-28 (fidelity + p2-misty, journal `2026-11-28-18-00-playbook-fidelity-p2.md`).** The
 simulator's battles match tier 1 fight by fight (`frlg-human pbfid`, 1074 played fights); the death gap
 was the arrival state (the controller's Rare Candy at Cerulean, missing in the sim; calib v2). Playbook
