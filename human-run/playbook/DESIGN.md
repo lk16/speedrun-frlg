@@ -322,6 +322,96 @@ Half honest: the post-Misty part is the old full-knowledge model.
 
 - **Phase 11 (2026-11-30)**: `p7-misty`: Main97's Spearow from the videos (Route 3 middle grass right after James), the wild LCG in the simulator (exact rate tests, played indices, calib v9; `tools/hunt_lcg.py`), the Route 3 hunt after James with an 18-HP gate (sim tie, played -23 s at Misty's start), Sammy rules (Tail Whip at Lv 6, Potions), the Route 3 Torrent package priced and rejected; 16 played seeds, paired -43 s. Journal `2026-11-30-10-00-playbook-spearow-hunt.md`.
 
+- **Phase 12 (2026-12-01)**: `p8-misty`: Sammy / Liam / Brock fidelity at scale (2016 emulator resumes): four battle-engine fixes (Bind is a hit, Defense Curl has no viability script, no end-of-turn tick on the winning turn, the AI's tie-break list), the forest Potion given after Sammy (calib v10), field rules fall through a rule that cannot act; the Potion budget priced (TM39 sale, Awakenings, pickups) and `p8-misty` played on 16 seeds: 16 of 16 beat Misty, but +92 s paired. Journal `2026-12-01-10-00-playbook-potion-budget.md`.
+
+## Sammy / Brock fidelity and the Potion budget (phase 12, 2026-12-01, `p8-misty`)
+
+**Fidelity, phase 6's method at scale.** The played `tutorial` states of 32 p6/p7 attempts and the `pewter-gym` states of
+52 (p6, p7 and the `pbhunt-b7` / `t7` arms) resumed with seeds 2000-2023, 2016 emulator fights; each replayed 400 times
+by `pbfid` under the playbook it was played with. Pooled (expected deaths = sum of the simulator's per-state rates):
+
+| | emulator deaths | simulator, p7 binary | + Bind | + Defense Curl | + no tick on the winning turn |
+| --- | --- | --- | --- | --- | --- |
+| Sammy (768) | 21 | 30.1 | 30.1 | 30.1 | **25.0** (HP after a win: emu - sim +1.38 -> +0.07) |
+| Liam (1248) | 9 | 12.2 | 12.2 | 12.2 | 12.2 |
+| Brock (1239) | 69 | (lower) | 50.3 (P 0.001) | 62.7 | **61.3** (P 0.13; HP after a win +1.06 -> +0.12) |
+
+The four mechanisms (`crates/frlg-human/src/battle.rs`):
+1. **Bind was a status move.** `EFFECT_TRAP` is a 15-power hit plus `MOVE_EFFECT_WRAP` (`BattleScript_EffectTrap`,
+   `decompiled/data/battle_scripts_1.s:829-836`); the engine played it through the status-only path (no damage). The
+   wrap counter (3-6, `battle_script_commands.c:2490`) is decremented before the tick (`battle_util.c:872-889`): 2-5
+   ticks, not 3-6. `AI_CBM_CantEscape` is Mean Look's (`battle_ai_scripts.s:161,434-436`), so Bind stays a candidate
+   on a wrapped target; a wrap ends when its user leaves (`battle_main.c:2375-2376,2450-2451`). Mean Look is now its own
+   no-damage escape prevention. Test `bind_hits_and_wraps_two_to_five_ticks`.
+2. **Defense Curl had Defense Up's viability script.** `MOVE_DEFENSE_CURL` is `EFFECT_DEFENSE_CURL`
+   (`src/data/battle_moves.h:1448`), which `AI_CheckViability` does not list (`battle_ai_scripts.s:660` jumps to
+   `AI_CV_DefenseUp` for `EFFECT_DEFENSE_UP` only): Brock's Geodude ties it with Tackle. Emulator: our HP dropped on
+   547 of 1110 turn-1 menus (49 %); the simulator's Geodude Tackled 34 % of the time. The low-HP Brock entries die on
+   that Tackle (12 HP -> 6, Lv 11 at 8/31, Onix's Rock Tomb), which is why the gap sat in the Torrent and 40 % arms.
+   Liam's trainer has `AI_SCRIPT_CHECK_BAD_MOVE` only (`trainers.h:1422`): unaffected.
+3. **No end-of-turn effects on the winning turn.** After each action `HandleAction_TryFinish` runs
+   `HandleFaintedMonActions`, whose `checkteamslost` sets `B_OUTCOME_WON` (`battle_main.c:4433-4439`,
+   `battle_script_commands.c:3385-3413`); `BattleTurnPassed` runs `DoBattlerEndTurnEffects` only while the outcome is 0
+   (`battle_main.c:2953-2963`). The simulator ticked Sammy's poison (and Onix's wrap) after the last faint.
+4. The AI's tie-break list is built as `BattleAI_ChooseMoveOrAction` builds it (`battle_ai_script_commands.c:389-408`:
+   a new best at slot >= 1 enters the list twice).
+
+Arrival state: calib v10 gives the forest's hidden Potion (3, 22) after Sammy (the controller picks it up after his
+fight); the simulator's Sammy had one Potion more than the played ones. Open: the seed's Route 1 fight ends 1.0 HP
+lower in the emulator (40 played, SE 0.57, 3.9 against 3.6 turns), not explained.
+
+**So the played Sammy and Brock deaths were not a fight-fidelity gap at p7's rules** (p7 per state: Sammy 6 played
+against 7.0, Brock 3 against 4.5); the old simulator was lenient on Brock at low HP only, where the b7 / t7 arms lived.
+On the corrected simulator p7 is (b) 2 410 s per Misty, deaths 6.3 % (Sammy 1.3, Liam 0.4, Brock 0.9, Misty 3.1 %),
+(a) 192.2 h.
+
+**Field rules fall through** (the coordinator's find): a matching field rule that cannot act (an item not in the bag,
+a poison walk already at its target, e.g. Liam's "poisoned: walk to 99 HP", the off switch) ended the list, hiding the
+Antidote and Potion after it (`Engine::field_action`; the simplifier keeps such rules only behind an action that
+always acts). No played or simulated p4-p7 attempt reached Liam or Brock poisoned (the forest-exit cure), so no number
+moves.
+
+**The money** (`decompiled/src/data/items.json` prices, sold at half `item_menu.c:1933`; prize = 4 x last mon's level x
+class value, `battle_script_commands.c:5373`, `battle_main.c:451-482`): ¥3000 at New Game, +80 rival, +108 Sammy, +220
+Liam, +1400 Brock = **¥4808 at the Pewter mart** (`PewterCity_Mart/scripts.inc:24-33`), +360 Colton / Greg / James
+before the Route 4 Magikarp (¥500, human review item 19). p7's list (4 Repels 1400, Potions to 10, 3 Awakenings 750,
+Antidotes to 2) leaves ¥58-208: the Magikarp was skipped for money in 11 of 14 played p7 attempts (about 8 s each, so p7's
+played times are about 6 s flattered).
+
+| option (priced on paired played resumes, same seed: the field frames of the stage) | cost | Potions | sim (b), n 10 000 seed 21 |
+| --- | --- | --- | --- |
+| p7 | | 10 at Pewter | 2 410 |
+| sell TM39 (¥1500), Potions to 12 / 13 | +7.3 s at the mart + 6.3 s (the Magikarp is now paid, 11/14 x 8 s) | +2 / +3 | 2 392 / **2 383** |
+| no Awakenings, Potions to 12 | -2.5 s, but owes the Awakenings after Misty (a Cerulean mart visit, about 22 s, not priced) | +2 | 2 375 |
+| forest item ball (21, 34), before Sammy | +8.7 s | +1 before Brock | 2 407 |
+| forest item ball (49, 60) | +13.1 s | +1 | 2 412 |
+| Mt. Moon 1F ball (26, 32) | +11.9 s | +1 | 2 404 |
+| TM39 + 13 + ball (21, 34) | | | **2 379** |
+| fewer Repels / Poké Balls | Mt. Moon needs all 4 Repels (each 100 steps, all used by B2F); no balls are bought | | not run |
+
+Then `pbsim --opt` (n 4000, seed 31) on Potion thresholds: Sammy 0.3 -> 0.4, Brock 0.4 -> 0.5, Misty 0.5 -> 0.6 (each
+-2 to -5 s, inside the noise). That is `p8-misty`.
+
+**Results** (simulator n 10 000 seed 21 on the corrected binary for every column; played from power-on, seeds 81-96):
+
+| | p7-misty | TM39 + 13 | + ball, p7 thresholds | **p8-misty** (+ thresholds) |
+| --- | --- | --- | --- | --- |
+| sim Misty beaten / deaths | 90.8 / 6.3 % | 92.5 / 4.7 % | 93.5 / 3.7 % | 94.2 / 3.0 % |
+| sim Misty p50 | 30:42 | 30:57 | 31:07 | 31:23 |
+| (b) wall s per Misty | 2 410 | 2 383 | 2 379 | **2 383** |
+| (a) EHT at WR+20m | **192.2 h** (91) | 201.5 h (88) | 207.9 h (86) | 219.1 h (82) |
+| played, beat Misty | 14 of 16 | | | **16 of 16** (`pbpot-p8-s81..96`) |
+| played Misty battle end, median (min-max) | 28:37 (27:14-30:42) | | | 29:48 (28:54-31:30) |
+| paired by seed (14) | | | | **+92 s median** (+63 mean); Brock end +22 s |
+| gap to the WR at the Misty battle end | +36 s | | | +107 s |
+
+Reading: **the Potions buy survival with time, and the two objectives disagree.** (b) gains 27-31 s per Misty (deaths
+6.3 -> 3.0 %); (a), which pays steeply for every second at Misty through the post-Misty model, loses 5-14 % (its noise
+is about 10 %, but the order is monotone in the time spent). Played, the cost is larger than simulated: Misty +22 s
+(Potions at 60 %: 8 menus against 5-6), Route 3 +9, Mt. Moon +10, the forest ball +9, the mart +7. `play-verify` passes
+on `pbpot-p8-s83` and `s91` (17 checkpoints each). Found on the way: with 0 Potions at Pewter, a top-up to 13 leaves
+¥418 and the Magikarp is skipped again (4 of 16); `pewter_potions` 12 always leaves the ¥500.
+
 ## The Spearow hunt, Sammy, Route 3 in Torrent (phase 11, 2026-11-30, `p7-misty`)
 
 **Where Main97 catches his Spearow** (`video-analysis/main97-spearow.md`, read frame by frame). Both the WR and
@@ -879,6 +969,17 @@ the old model's.
 
 ## Open (next steps)
 
+000000. New in phase 12 (2026-12-01):
+   - Done: Sammy / Liam / Brock fidelity at scale (four battle-engine fixes, all three fights inside now), the Potion
+     budget priced, field-rule fall-through, `p8-misty` played (16 of 16, +92 s paired).
+   - The objectives disagree on Potions: (b) says buy them (-27 s per Misty), (a) and the played clock say the time
+     costs more. Next candidate to play: TM39 + `pewter_potions` 12 (always leaves the Magikarp money) with p7's
+     thresholds (Sammy 0.3, Brock 0.4, Misty 0.5): sim (b) about 2 380-2 390, (a) about 200 h; or revert to p7 if (a) is
+     the decision objective. The thresholds at 60 % for Misty cost 22 s played.
+   - The Route 1 fight ends 1.0 HP lower in the emulator (40 played, SE 0.57; 3.9 against 3.6 turns): check the wild
+     mon's nature (the simulator uses neutral) and our Tackle rolls.
+   - The (a) composition charges our Misty time against the old full-knowledge post-Misty model; the Awakenings and
+     the Magikarp are bought before Misty for that model's needs, which this objective cannot see.
 00000. New in phase 11 (2026-11-30):
    - Done: where Main97 catches his Spearow (`video-analysis/main97-spearow.md`), the hunt's LCG model (checked on 58
      played hunts), the Route 3 hunt (a tie in the simulator; kept with the 18-HP gate), Sammy rules, Route 3 in Torrent

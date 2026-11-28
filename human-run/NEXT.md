@@ -64,6 +64,16 @@ valid, but its plans, rankings and next steps are not.
   s). The naming-screen gap is TID_hw = TM1_mGBA - about 220 cycles (sd 25-30), which is irrelevant for the
   table.
 
+**Status 2026-12-01 (p8-misty, journal `2026-12-01-10-00-playbook-potion-budget.md`).** Fidelity of Sammy, Liam and
+Brock on 2016 emulator resumes: four battle-engine fixes (Bind is a 15-power hit, Defense Curl has no viability script
+so Geodude Tackles half the time, no poison / wrap tick on the winning turn, the AI's tie-break list); all three now
+inside (Brock 69 played deaths against 61.3, was 50.3). Field rules fall through a rule that cannot act (no number
+moved). Potion budget: sell TM39 (+¥1500, +7.3 s, and the Magikarp gets paid), Potions to 13, the forest ball (21, 34),
+higher Potion thresholds. Sim (b) 2 410 -> 2 383, deaths 6.3 -> 3.0 %, but (a) 192 -> 219 h; played 16 of 16 beat
+Misty (`pbpot-p8-s81..96`), Misty battle end median 29:48 (+107 s on the WR), paired +92 s against p7. **Decision for
+the human: (a) and the clock prefer p7, (b) prefers p8.** Next: DESIGN.md Open 000000 (TM39 + 12 Potions with p7's
+thresholds).
+
 **Status 2026-11-30 (p7-misty, journal `2026-11-30-10-00-playbook-spearow-hunt.md`).** Main97 catches his Spearow in
 Route 3's middle grass right after James (WR and S18417, `video-analysis/main97-spearow.md`); p7 hunts there when HP >= 18,
 else on Route 4 as before. The hunt's walking is fixed by the private encounter LCG (seed 51591; index 69-75 on Route 3,
