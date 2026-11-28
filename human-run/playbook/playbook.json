@@ -87,7 +87,9 @@
   "brock_potion_below": 0.3,
   "miguel_poison_hp": 0,
   "liam_steer_hp": 99,
-  "cerulean_mart": 1
+  "cerulean_mart": 1,
+  "stall_below": 0,
+  "stall_floor_hp": 10
  },
  "sections": [
   {
@@ -791,6 +793,114 @@
      "level": 13,
      "mons": [
       {
+       "species": "SPECIES_CATERPIE",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "route3_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "not": "torrent"
+           },
+           {
+            "hp_frac_le": {
+             "param": "stall_below"
+            }
+           },
+           {
+            "hp_ge": {
+             "param": "stall_floor_hp"
+            }
+           }
+          ]
+         },
+         "then": {
+          "move": "MOVE_TACKLE"
+         },
+         "note": "stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      },
+      {
+       "species": "SPECIES_WEEDLE",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "route3_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "not": "torrent"
+           },
+           {
+            "hp_frac_le": {
+             "param": "stall_below"
+            }
+           },
+           {
+            "hp_ge": {
+             "param": "stall_floor_hp"
+            }
+           }
+          ]
+         },
+         "then": {
+          "move": "MOVE_TACKLE"
+         },
+         "note": "stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      },
+      {
        "species": "*",
        "rules": [
         {
@@ -840,6 +950,114 @@
      "level": 14,
      "mons": [
       {
+       "species": "SPECIES_CATERPIE",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "route3_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "not": "torrent"
+           },
+           {
+            "hp_frac_le": {
+             "param": "stall_below"
+            }
+           },
+           {
+            "hp_ge": {
+             "param": "stall_floor_hp"
+            }
+           }
+          ]
+         },
+         "then": {
+          "move": "MOVE_TACKLE"
+         },
+         "note": "stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      },
+      {
+       "species": "SPECIES_WEEDLE",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "route3_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "not": "torrent"
+           },
+           {
+            "hp_frac_le": {
+             "param": "stall_below"
+            }
+           },
+           {
+            "hp_ge": {
+             "param": "stall_floor_hp"
+            }
+           }
+          ]
+         },
+         "then": {
+          "move": "MOVE_TACKLE"
+         },
+         "note": "stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      },
+      {
        "species": "*",
        "rules": [
         {
@@ -888,6 +1106,114 @@
      "trainer": "TRAINER_BUG_CATCHER_JAMES",
      "level": 15,
      "mons": [
+      {
+       "species": "SPECIES_CATERPIE",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "route3_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "not": "torrent"
+           },
+           {
+            "hp_frac_le": {
+             "param": "stall_below"
+            }
+           },
+           {
+            "hp_ge": {
+             "param": "stall_floor_hp"
+            }
+           }
+          ]
+         },
+         "then": {
+          "move": "MOVE_TACKLE"
+         },
+         "note": "stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      },
+      {
+       "species": "SPECIES_WEEDLE",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "route3_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "not": "torrent"
+           },
+           {
+            "hp_frac_le": {
+             "param": "stall_below"
+            }
+           },
+           {
+            "hp_ge": {
+             "param": "stall_floor_hp"
+            }
+           }
+          ]
+         },
+         "then": {
+          "move": "MOVE_TACKLE"
+         },
+         "note": "stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      },
       {
        "species": "*",
        "rules": [
@@ -1012,6 +1338,114 @@
      },
      "level": 15,
      "mons": [
+      {
+       "species": "SPECIES_CATERPIE",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "mtmoon_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "not": "torrent"
+           },
+           {
+            "hp_frac_le": {
+             "param": "stall_below"
+            }
+           },
+           {
+            "hp_ge": {
+             "param": "stall_floor_hp"
+            }
+           }
+          ]
+         },
+         "then": {
+          "move": "MOVE_TACKLE"
+         },
+         "note": "stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      },
+      {
+       "species": "SPECIES_WEEDLE",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "mtmoon_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "not": "torrent"
+           },
+           {
+            "hp_frac_le": {
+             "param": "stall_below"
+            }
+           },
+           {
+            "hp_ge": {
+             "param": "stall_floor_hp"
+            }
+           }
+          ]
+         },
+         "then": {
+          "move": "MOVE_TACKLE"
+         },
+         "note": "stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      },
       {
        "species": "*",
        "rules": [
