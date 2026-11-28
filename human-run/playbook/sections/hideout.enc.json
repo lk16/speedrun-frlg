@@ -1,0 +1,168 @@
+{
+ "sites": [
+  "MAP_ROUTE7",
+  "MAP_ROUTE8"
+ ],
+ "encounters": [
+  {
+   "species": "SPECIES_PIDGEY",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Pidgey L18-22, catch rate 255 (Route7 30 %, Route8 30 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_PIDGEY",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_MEOWTH",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Meowth L17-20, catch rate 255 (Route7 30 %, Route8 20 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_MEOWTH",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_VULPIX",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Vulpix L15-20, catch rate 190 (Route8 20 %, Route7 10 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_VULPIX",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_BELLSPROUT",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Bellsprout L19-22, catch rate 255 (Route7 20 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_BELLSPROUT",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_SANDSHREW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Sandshrew L17-19, catch rate 255 (Route8 20 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_SANDSHREW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "*",
+   "act": "run",
+   "note": "everything else: run"
+  }
+ ]
+}

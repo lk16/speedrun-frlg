@@ -1,0 +1,253 @@
+{
+ "sites": [
+  "MAP_POKEMON_TOWER_3F",
+  "MAP_POKEMON_TOWER_4F",
+  "MAP_POKEMON_TOWER_5F",
+  "MAP_POKEMON_TOWER_6F",
+  "MAP_ROUTE16"
+ ],
+ "encounters": [
+  {
+   "species": "SPECIES_SNORLAX",
+   "act": "run",
+   "note": "static Lv30 (Route 12 / 16, woken with the Poke Flute; catch rate 25, asleep after the flute is not a state the battle starts in): run; no catch, the Master Ball is Mewtwo's"
+  },
+  {
+   "species": "SPECIES_GASTLY",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Gastly L13-19, catch rate 190 (Pokémon Tower 3F 80 %, Pokémon Tower 4F 76 %, Pokémon Tower 5F 76 %, Pokémon Tower 6F 75 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_GASTLY",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_CUBONE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Cubone L15-19, catch rate 190 (Pokémon Tower 3F 9 %, Pokémon Tower 4F 9 %, Pokémon Tower 5F 9 %, Pokémon Tower 6F 9 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_CUBONE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_SPEAROW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Spearow L20-22, catch rate 255 (Route16 30 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_SPEAROW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_RATTATA",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Rattata L18-22, catch rate 255 (Route16 30 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_RATTATA",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_DODUO",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Doduo L18-22, catch rate 190 (Route16 25 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_DODUO",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_HAUNTER",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Haunter L20-23, catch rate 90 (Pokémon Tower 6F 6 %, Pokémon Tower 4F 5 %, Pokémon Tower 5F 5 %, Pokémon Tower 3F 1 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_HAUNTER",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_HAUNTER",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_RATICATE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Raticate L23-25, catch rate 127 (Route16 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_RATICATE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "*",
+   "act": "run",
+   "note": "everything else: run"
+  }
+ ]
+}

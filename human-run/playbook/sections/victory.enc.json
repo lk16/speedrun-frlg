@@ -1,0 +1,555 @@
+{
+ "sites": [
+  "MAP_ROUTE22",
+  "MAP_ROUTE23",
+  "MAP_VICTORY_ROAD_1F",
+  "MAP_VICTORY_ROAD_2F",
+  "MAP_VICTORY_ROAD_3F"
+ ],
+ "encounters": [
+  {
+   "species": "SPECIES_ONIX",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Onix L40-48, catch rate 45 (Victory Road 1F 30 %, Victory Road 3F 30 %, Victory Road 2F 20 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_ONIX",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_ONIX",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_MANKEY",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Mankey L2-34, catch rate 190 (Route22 35 %, Route23 30 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_MANKEY",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_MACHOP",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 3
+    }
+   },
+   "note": "Machop L32-34, catch rate 180 (Victory Road 1F 20 %, Victory Road 2F 20 %, Victory Road 3F 20 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_MACHOP",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 3
+    }
+   }
+  },
+  {
+   "species": "SPECIES_RATTATA",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Rattata L2-5, catch rate 255 (Route22 45 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_RATTATA",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_GEODUDE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Geodude L32-34, catch rate 255 (Victory Road 1F 10 %, Victory Road 2F 10 %, Victory Road 3F 10 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_GEODUDE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_ZUBAT",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Zubat L32-34, catch rate 255 (Victory Road 1F 10 %, Victory Road 2F 10 %, Victory Road 3F 10 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_ZUBAT",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_SPEAROW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Spearow L3-34, catch rate 255 (Route23 15 %, Route22 10 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_SPEAROW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_SANDSHREW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Sandshrew L32-34, catch rate 255 (Route23 20 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_SANDSHREW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_SANDSLASH",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Sandslash L44-46, catch rate 90 (Route23 5 %, Victory Road 1F 5 %, Victory Road 2F 5 %, Victory Road 3F 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_SANDSLASH",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_SANDSLASH",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_FEAROW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Fearow L40-44, catch rate 90 (Route23 15 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_FEAROW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_FEAROW",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_PRIMEAPE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Primeape L42-42, catch rate 75 (Victory Road 2F 10 %, Route23 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_PRIMEAPE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_PRIMEAPE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_GOLBAT",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Golbat L44-46, catch rate 90 (Victory Road 1F 5 %, Victory Road 2F 5 %, Victory Road 3F 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_GOLBAT",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_GOLBAT",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_MAROWAK",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Marowak L44-48, catch rate 75 (Victory Road 1F 5 %, Victory Road 2F 5 %, Victory Road 3F 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_MAROWAK",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_MAROWAK",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_MACHOKE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Machoke L44-48, catch rate 90 (Victory Road 1F 5 %, Victory Road 2F 5 %, Victory Road 3F 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_MACHOKE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_MACHOKE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "*",
+   "act": "run",
+   "note": "everything else: run"
+  }
+ ]
+}

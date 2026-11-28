@@ -1,0 +1,185 @@
+{
+ "sites": [
+  "MAP_DIGLETTS_CAVE_B1F"
+ ],
+ "encounters": [
+  {
+   "species": "SPECIES_DIGLETT",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Diglett L15-22, catch rate 255 (Digletts Cave B1F 85 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_DIGLETT",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_CATERPIE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Caterpie L3-5, catch rate 255 (Viridian Forest 40 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_CATERPIE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_WEEDLE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 2
+    }
+   },
+   "note": "Weedle L3-5, catch rate 255 (Viridian Forest 30 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_WEEDLE",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 2
+    }
+   }
+  },
+  {
+   "species": "SPECIES_DUGTRIO",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_ULTRA_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_ULTRA_BALL",
+     "max_balls": 4
+    }
+   },
+   "note": "Dugtrio L29-31, catch rate 50 (Digletts Cave B1F 5 %): catch if not owned"
+  },
+  {
+   "species": "SPECIES_DUGTRIO",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_GREAT_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "SPECIES_DUGTRIO",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_POKE_BALL",
+     "n": 1
+    }
+   },
+   "act": {
+    "catch": {
+     "ball": "ITEM_POKE_BALL",
+     "max_balls": 4
+    }
+   }
+  },
+  {
+   "species": "*",
+   "act": "run",
+   "note": "everything else: run"
+  }
+ ],
+ "hunts": [
+  {
+   "after": "giovanni",
+   "site": "MAP_VIRIDIAN_FOREST",
+   "species": [
+    "SPECIES_CATERPIE",
+    "SPECIES_WEEDLE"
+   ],
+   "max_s": 45,
+   "note": "top-up for the 60 (Main97 catches these on the way): up to 2 new of 2",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 2
+    }
+   }
+  },
+  {
+   "after": "giovanni",
+   "site": "MAP_VIRIDIAN_FOREST",
+   "species": [
+    "SPECIES_CATERPIE",
+    "SPECIES_WEEDLE"
+   ],
+   "max_s": 45,
+   "note": "top-up for the 60 (Main97 catches these on the way): up to 2 new of 2",
+   "when": {
+    "have_ge": {
+     "item": "ITEM_GREAT_BALL",
+     "n": 2
+    }
+   }
+  }
+ ]
+}
