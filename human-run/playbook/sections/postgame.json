@@ -1173,7 +1173,83 @@
    "trainer": "TRAINER_TEAM_ROCKET_ADMIN_2",
    "level": 59,
    "tree": true,
-   "note": "sParty_TeamRocketAdmin2: Golbat 53, Weezing 54 (Explosion), Houndoom 55 (Crunch, Flamethrower); one Hyper Potion. Blizzard on Golbat (2x) while it has PP, Surf on the rest (2x on Houndoom).",
+   "pre": [
+    {
+     "when": {
+      "all": [
+       {
+        "not": {
+         "status": "none"
+        }
+       },
+       {
+        "not": {
+         "hp_frac_le": 0.9
+        }
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "note": "any status: Full Heal"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "not": {
+         "status": "none"
+        }
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "any status: Full Restore"
+    },
+    {
+     "when": {
+      "hp_frac_le": 0.9
+     },
+     "then": {
+      "item": "ITEM_HYPER_POTION"
+     },
+     "note": "HP <= 90 %"
+    },
+    {
+     "when": {
+      "hp_frac_le": 0.9
+     },
+     "then": {
+      "item": "ITEM_MAX_POTION"
+     },
+     "note": "HP <= 90 %"
+    },
+    {
+     "when": {
+      "hp_frac_le": 0.9
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "HP <= 90 %"
+    }
+   ],
+   "note": "sParty_TeamRocketAdmin2: Golbat 53, Weezing 54 (Explosion), Houndoom 55 (Crunch, Flamethrower); one Hyper Potion. Both warehouse deaths in ext-E-pgd were here: Blastoise came in unhealed (no room prep: 51/181 HP in s89) and Weezing's Explosion took the last 105 HP (s87). Now the prep heals above 90 %; Explosion does up to 167 to a Lv 58-59 Blastoise (frlg-human dmg TRAINER_TEAM_ROCKET_ADMIN_2 59 --incoming: 334 with a crit), so against Weezing Blastoise heals at HP <= 170 and finishes it with Surf at its bar <= 50 % (Surf 97-115 of its 147 HP; Blastoise 123-126 Spe, Weezing 73). Blizzard is a sure KO of Golbat (70 % accuracy), Surf of Houndoom.",
    "mons": [
     {
      "species": "SPECIES_GOLBAT",
@@ -1418,7 +1494,7 @@
         "not": {
          "pp_le": {
           "mv": "MOVE_BLIZZARD",
-          "n": 1
+          "n": 0
          }
         }
        },
@@ -1469,6 +1545,30 @@
           "level_ge": 40
          },
          {
+          "foe_bar_le": 0.5
+         },
+         {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_SURF",
+            "n": 0
+           }
+          }
+         }
+        ]
+       },
+       "then": {
+        "move": "MOVE_SURF"
+       },
+       "note": "its bar <= 50 %: Surf is a sure KO"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
           "status": "sleep"
          },
          {
@@ -1495,7 +1595,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.45
+           "hp_frac_le": 0.3
           }
          },
          {
@@ -1544,7 +1644,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.45
+           "hp_frac_le": 0.3
           }
          },
          {
@@ -1593,7 +1693,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.45
+           "hp_frac_le": 0.3
           }
          },
          {
@@ -1638,7 +1738,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.45
+          "hp_frac_le": 0.3
          },
          {
           "have_ge": {
@@ -1651,7 +1751,7 @@
        "then": {
         "item": "ITEM_HYPER_POTION"
        },
-       "note": "HP <= 45 %"
+       "note": "HP <= 30 %"
       },
       {
        "when": {
@@ -1660,7 +1760,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.45
+          "hp_frac_le": 0.3
          },
          {
           "have_ge": {
@@ -1673,7 +1773,7 @@
        "then": {
         "item": "ITEM_MAX_POTION"
        },
-       "note": "HP <= 45 %"
+       "note": "HP <= 30 %"
       },
       {
        "when": {
@@ -1682,7 +1782,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.45
+          "hp_frac_le": 0.3
          },
          {
           "have_ge": {
@@ -1695,7 +1795,73 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "HP <= 45 %"
+       "note": "HP <= 30 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_le": 170
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 170: Explosion range"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_le": 170
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 170: Explosion range"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_le": 170
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 170: Explosion range"
       },
       {
        "when": {
@@ -1740,6 +1906,30 @@
           "level_ge": 40
          },
          {
+          "hp_ge": 40
+         },
+         {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_SURF",
+            "n": 0
+           }
+          }
+         }
+        ]
+       },
+       "then": {
+        "move": "MOVE_SURF"
+       },
+       "note": "Surf is a sure KO"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
           "status": "sleep"
          },
          {
@@ -1766,7 +1956,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.45
+           "hp_frac_le": 0.3
           }
          },
          {
@@ -1815,7 +2005,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.45
+           "hp_frac_le": 0.3
           }
          },
          {
@@ -1864,7 +2054,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.45
+           "hp_frac_le": 0.3
           }
          },
          {
@@ -1909,7 +2099,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.45
+          "hp_frac_le": 0.3
          },
          {
           "have_ge": {
@@ -1922,7 +2112,7 @@
        "then": {
         "item": "ITEM_HYPER_POTION"
        },
-       "note": "HP <= 45 %"
+       "note": "HP <= 30 %"
       },
       {
        "when": {
@@ -1931,7 +2121,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.45
+          "hp_frac_le": 0.3
          },
          {
           "have_ge": {
@@ -1944,7 +2134,7 @@
        "then": {
         "item": "ITEM_MAX_POTION"
        },
-       "note": "HP <= 45 %"
+       "note": "HP <= 30 %"
       },
       {
        "when": {
@@ -1953,7 +2143,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.45
+          "hp_frac_le": 0.3
          },
          {
           "have_ge": {
@@ -1966,7 +2156,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "HP <= 45 %"
+       "note": "HP <= 30 %"
       },
       {
        "when": {

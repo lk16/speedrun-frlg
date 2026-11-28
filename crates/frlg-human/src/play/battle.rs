@@ -2056,6 +2056,24 @@ fn pb_obs(f: &mut HumanFeed, c: &mut Ctl, log: &EventLog, sc: &Scene) -> crate::
         o.party.resize(sc.active + 1, MonObs::default());
     }
     o.party[sc.active] = me;
+    // The bench as the party screen shows it now (the snapshot is the battle start's).
+    for (i, m) in sc.party.iter().enumerate() {
+        if i == sc.active || m.is_egg {
+            continue;
+        }
+        if o.party.len() <= i {
+            o.party.resize(i + 1, MonObs::default());
+        }
+        if let Some(name) = ids::SPECIES
+            .get(m.species as usize)
+            .filter(|n| !n.is_empty())
+        {
+            o.party[i].species = name.to_string();
+        }
+        o.party[i].hp = m.hp as i32;
+        o.party[i].max_hp = m.max_hp as i32;
+        o.party[i].level = m.level as u32;
+    }
     let n = super::names::names();
     o.bag = sc
         .items
@@ -2087,6 +2105,7 @@ fn pb_obs(f: &mut HumanFeed, c: &mut Ctl, log: &EventLog, sc: &Scene) -> crate::
         last,
         balls_thrown: c.pb_mem.balls,
         stages: sc.me.stages,
+        foe_stages: sc.foe.stages,
     });
     o
 }
@@ -2199,6 +2218,31 @@ fn pb_turn(
             use_item(f, c, sc, battle_ram::POCKET_ITEMS, id, !x)
         }
         Act::Run if c.wild => flee(f, c, log, sc),
+        Act::SwitchTo(ref sp)
+            if sc.party.iter().enumerate().any(|(i, m)| {
+                i != sc.active
+                    && m.hp > 0
+                    && !m.is_egg
+                    && ids::SPECIES
+                        .get(m.species as usize)
+                        .is_some_and(|s| *s == sp.as_str())
+            }) =>
+        {
+            let slot = sc
+                .party
+                .iter()
+                .enumerate()
+                .position(|(i, m)| {
+                    i != sc.active
+                        && m.hp > 0
+                        && !m.is_egg
+                        && ids::SPECIES
+                            .get(m.species as usize)
+                            .is_some_and(|s| *s == sp.as_str())
+                })
+                .unwrap();
+            switch_to(f, c, slot)
+        }
         other => {
             log.push(
                 f.frame(),

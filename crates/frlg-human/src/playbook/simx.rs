@@ -530,6 +530,7 @@ impl St<'_> {
             }),
             balls_thrown: balls,
             stages: me.stages,
+            foe_stages: foe.stages,
         });
         o
     }
