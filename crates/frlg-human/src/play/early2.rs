@@ -100,6 +100,8 @@ pub fn fight_trainer(s: &mut Session, trainer: &str, seg: &str, o: &Opts) -> PRe
     let Some((map, lid, x0, y0)) = trainer_obj(s, trainer) else {
         return Err(PlayError::Fatal(format!("no object fights {trainer}")));
     };
+    // Playbook: the trainer plan's `pre` heal (no plan or no playbook: nothing).
+    super::pbook::pre_fight(s, trainer)?;
     let prev = std::mem::replace(&mut s.seg, seg.to_string());
     let mid = s.graph().id(&map);
     let t0 = s.frame();
@@ -498,7 +500,14 @@ fn stock_up(
             want.push((it, h + n));
         }
     }
-    if want.is_empty() {
+    // A playbook `shops` entry for this stage and mart runs even when the controller's list is empty
+    // (it may sell first, so the money is not there yet).
+    let pb_shop = s.pb.as_ref().and_then(|r| r.section()).is_some_and(|sec| {
+        sec.shops
+            .iter()
+            .any(|sh| sh.at == s.stage_name && sh.mart == map)
+    });
+    if want.is_empty() && !pb_shop {
         return Ok(());
     }
     s.event(
@@ -1219,6 +1228,17 @@ fn misty(s: &mut Session) -> PResult<()> {
 /// (`CeruleanCity/map.json`, `VAR_MAP_SCENE_CERULEAN_CITY_RIVAL` 0).
 fn rival_cerulean(s: &mut Session) -> PResult<()> {
     s.seg = "rival-cerulean".into();
+    if s.pb.is_some() {
+        // Playbook (workstream B): the trainer plan has no X items or switches, so the human heals
+        // at the Cerulean Center before walking up to the rival (the Center is the badge stop's
+        // neighbour). `rival_center_below` (default 0.7) is a guess, not an optimised value.
+        let below = super::early::pb_param(s, "rival_center_below").unwrap_or(0.7);
+        let lead = Ram::new(&s.obs).party(s.hf.rec.emu())[0].clone();
+        if (lead.hp as f64) < below * lead.max_hp.max(1) as f64 {
+            center_heal(s, "MAP_CERULEAN_CITY_POKEMON_CENTER_1F")?;
+        }
+    }
+    super::pbook::pre_fight(s, "TRAINER_RIVAL_CERULEAN_BULBASAUR")?;
     go_map(s, "MAP_ROUTE24", &Opts::default())?;
     settle(s)?;
     let v = var(s, "VAR_MAP_SCENE_CERULEAN_CITY_RIVAL");
@@ -1276,6 +1296,17 @@ fn nugget_bridge(s: &mut Session) -> PResult<()> {
 /// teleporter PC (sign (4, 5), facing north), Bill again for the S.S. Ticket
 /// (`Route25_SeaCottage/scripts.inc`).
 fn bill(s: &mut Session) -> PResult<()> {
+    if s.pb.is_some() {
+        // Playbook (workstream B): the bridge fights leave the carry low and the bag has few Potions
+        // (ext-B seeds died to Wayne at 3/64 HP with no heal item): the human goes back to the
+        // Cerulean Center, which is a few steps south of Route 24. `route25_center_below` is a guess.
+        let below = super::early::pb_param(s, "route25_center_below").unwrap_or(0.6);
+        let lead = Ram::new(&s.obs).party(s.hf.rec.emu())[0].clone();
+        if (lead.hp as f64) < below * lead.max_hp.max(1) as f64 {
+            go_map(s, "MAP_CERULEAN_CITY", &Opts::default())?;
+            center_heal(s, "MAP_CERULEAN_CITY_POKEMON_CENTER_1F")?;
+        }
+    }
     s.seg = "route25-trainers".into();
     let fights: Vec<(String, String)> = plan_fights(s, "route25-trainers", &[])
         .into_iter()
@@ -1517,6 +1548,7 @@ fn ss_anne(s: &mut Session) -> PResult<()> {
         "Super Potions for the S.S. Anne rival",
     )?;
     s.seg = "rival-ss-anne".into();
+    super::pbook::pre_fight(s, "TRAINER_RIVAL_SS_ANNE_BULBASAUR")?;
     go_map(s, "MAP_SSANNE_2F_CORRIDOR", &Opts::default())?;
     if var(s, "VAR_MAP_SCENE_S_S_ANNE_2F_CORRIDOR") == 0 {
         let mid = s.graph().id("MAP_SSANNE_2F_CORRIDOR");
@@ -1887,6 +1919,7 @@ fn giovanni(s: &mut Session) -> PResult<()> {
     }
     s.seg = "hideout-giovanni".into();
     if !beaten(s, "TRAINER_BOSS_GIOVANNI") {
+        super::pbook::pre_fight(s, "TRAINER_BOSS_GIOVANNI")?;
         // The barrier closed at map load: leave and re-enter is not needed in the live grid
         // (`setmetatile` patches VMap), walk to Giovanni and talk.
         talk_to(s, "MAP_ROCKET_HIDEOUT_B4F", 1)?;
