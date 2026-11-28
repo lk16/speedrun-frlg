@@ -4082,8 +4082,16 @@ fn run(
                 return out;
             }
 
-            end_of_turn(me, &mut e, &mut fs.my_side, &mut out, true, rng);
-            end_of_turn(&mut e, me, &mut fs.en_side, &mut out, false, rng);
+            // The last foe's faint ends the battle before the end-of-turn effects: `HandleAction_TryFinish`
+            // runs `HandleFaintedMonActions` after each action, whose `checkteamslost` sets
+            // `B_OUTCOME_WON` (`battle_main.c:4433-4439`, `battle_script_commands.c:3385-3413`), and
+            // `BattleTurnPassed` runs `DoBattlerEndTurnEffects` only while the outcome is 0
+            // (`battle_main.c:2953-2963`): no poison or wrap tick on the winning turn.
+            let battle_won = e.hp <= 0 && bench.is_empty();
+            if !battle_won {
+                end_of_turn(me, &mut e, &mut fs.my_side, &mut out, true, rng);
+                end_of_turn(&mut e, me, &mut fs.en_side, &mut out, false, rng);
+            }
             if depth == 0 && std::env::var_os("FRLG_BATTLE_TRACE").is_some() {
                 eprintln!(
                     "   end of turn: me {}/{} {:?}, foe {}/{}",
