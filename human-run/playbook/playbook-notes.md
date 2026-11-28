@@ -145,6 +145,8 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Juggler Kirk (Drowzee, Kadabra); Juggler Kayden, Hypno; Tamer Edgar (Arbok, Sandslash); Leader Koga (Koffing, Muk, Weezing): `if HP <= 20 %: Full Restore`: in-battle Full Restore
 - Juggler Kirk (Drowzee, Kadabra); Juggler Kayden, Hypno; Tamer Edgar (Arbok, Sandslash): `if HP <= 35 %: Hyper Potion`: in-battle Hyper Potion (200 HP beats Toxic / Sludge)
 - Juggler Kirk (Drowzee, Kadabra); Juggler Kayden, Hypno; Tamer Edgar (Arbok, Sandslash): `if HP <= 35 %: Super Potion`: in-battle Super Potion
+- Juggler Kirk (Drowzee, Kadabra); Juggler Kayden, Hypno; Tamer Edgar (Arbok, Sandslash); Leader Koga (Koffing, Muk, Weezing): `if sleep: Awakening`: asleep: wake it (Sleep Powder)
+- Juggler Kirk (Drowzee, Kadabra); Juggler Kayden, Hypno; Tamer Edgar (Arbok, Sandslash); Leader Koga (Koffing, Muk, Weezing): `if sleep: Full Heal`: asleep: wake it (Sleep Powder)
 - Juggler Kirk (Drowzee, Kadabra); Juggler Kayden, Hypno; Tamer Edgar (Arbok, Sandslash); Leader Koga (Koffing, Muk, Weezing): `if poisoned and HP <= 60 %: Full Heal`: cure poison once HP matters
 - Juggler Kirk (Drowzee, Kadabra); Juggler Kayden, Hypno; Tamer Edgar (Arbok, Sandslash); Leader Koga (Koffing, Muk, Weezing): `if poisoned and HP <= 60 %: Antidote`: cure poison once HP matters
 - Leader Koga: Koga: Koffing 37 [Self-Destruct, Sludge, Smokescreen, Toxic], Muk 39 [Minimize, Sludge, Acid Armor, Toxic], Koffing 37, Weezing 43 [Tackle, Sludge, Smokescreen, Toxic] (decompiled/src/data/trainer_parties.h sParty_LeaderKoga); he carries 2 Hyper Potions and a Full Heal (decompiled/src/data/trainers.h TRAINER_LEADER_KOGA). Plan: Surf the first Koffing (one hit, it never acts), one X Special on Muk's first turn, then Surf. Koga's AI uses a Hyper Potion only below a quarter of max HP (200 HP heals more than Muk's max, so only the hp < maxHP / 4 test can pass: decompiled/src/battle_ai_switch_items.c:599-605 ShouldUseItem). Seen: a +2 Surf leaves Muk at 0.2 of its bar (ext-C-m-s87) and a +3 Surf at 0.1 (ext-C2-k1-s83), both then healed to full; a +1 Surf takes ~55-63 %, so the first leaves it above a quarter and the second kills (guess from those two points and the linear stage multiplier). More X Specials cost turns in which Koffing Smokescreens and Toxics: X Special to +3 on the first Koffing killed 3 of 8 (ext-C2-k1). X Accuracy is +1 accuracy stage, not a sure hit: the item adds 1 to STAT_ACC (decompiled/src/pokemon.c:4133-4139, decompiled/src/data/pokemon/item_effects.h:260) and the hit chance uses our accuracy stage minus the target's evasion stage (decompiled/src/battle_script_commands.c:1046-1067, sAccuracyStageRatios :570-585). So one X Accuracy cancels one Smokescreen (or one Minimize); it is used when our accuracy is at -1 or lower. Surf has 15 PP: Water Pulse after it. Main97: Surf x5 in the Torrent window, no items (main97-route.md section 5).
@@ -155,6 +157,7 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Leader Koga (Koffing, Weezing): `if HP <= 45 %: Super Potion`: in-battle Super Potion
 - Leader Koga (Koffing, Muk, Weezing): `if Acc stage <= -1 and HP >= 40 %: X Accuracy`: Smokescreen took our accuracy down: one X Accuracy (+1 stage) puts it back
 - Leader Koga (Koffing, Muk, Weezing): `if Surf PP <= 0: Water Pulse`: Surf out of PP (15): Water Pulse, not Mega Kick
+- Leader Koga (Muk, Weezing): `if its bar <= 45 % and not (Surf PP <= 0): Surf`: finish it: the foe is slower and at most 45 % of its bar, one +1 Surf kills it; healing instead loops (ext-C2-f1-s90: Full Heal and five Super Potions against Muk at 0.3, then fainted)
 - Leader Koga, Muk: `if HP <= 30 %: Hyper Potion`: in-battle Hyper Potion
 - Leader Koga, Muk: `if HP <= 30 %: Super Potion`: in-battle Super Potion
 - Leader Koga (Muk, Weezing): `if SpA stage <= +0 and HP >= 40 %: X Special`: one X Special (+1, not more): two +1 Surfs kill Muk, and the first leaves it above a quarter, where Koga's AI never uses a Hyper Potion
@@ -175,6 +178,8 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Leader Blaine (Growlithe, Ponyta, Rapidash, Arcanine): `if HP <= 20 %: Full Restore`: in-battle Full Restore
 - Leader Blaine (Growlithe, Ponyta, Rapidash, Arcanine): `if HP <= 55 %: Hyper Potion`: in-battle Hyper Potion (200 HP beats Toxic / Sludge)
 - Leader Blaine (Growlithe, Ponyta, Rapidash, Arcanine): `if HP <= 55 %: Super Potion`: in-battle Super Potion
+- Leader Blaine (Growlithe, Ponyta, Rapidash, Arcanine): `if sleep: Awakening`: asleep: wake it (Sleep Powder)
+- Leader Blaine (Growlithe, Ponyta, Rapidash, Arcanine): `if sleep: Full Heal`: asleep: wake it (Sleep Powder)
 - Leader Blaine (Growlithe, Ponyta, Rapidash, Arcanine): `if poisoned and HP <= 60 %: Full Heal`: cure poison once HP matters
 - Leader Blaine (Growlithe, Ponyta, Rapidash, Arcanine): `if poisoned and HP <= 60 %: Antidote`: cure poison once HP matters
 - Base case (`controller_fallback`): a trainer not listed, and a wild species no rule matches, are played by the old controller's policy, logged as `fallback: controller`.
@@ -186,14 +191,16 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Berry Forest: Lostelle and the Lv 30 Hypno static (decompiled/data/maps/ThreeIsland_BerryForest/scripts.inc:22-24).
 - Base case: Surf on the Three Island bikers and Paxton (Weezing / Muk), Blizzard on Violet's grass line. Items: Hyper Potion under 35 %, cure poison under 60 %. Levels: the controller's; Main97's carry is Lv42 at Blaine (main97-route.md section 6) and the islands give no exp worth planning on.
 - Cue Ball Paxton: Weezing 39, Muk 39: Surf; Weezing's Explosion / Self-Destruct took a 131 HP carry to 28 (ext-C-h-s83): enter healed, heal at 55 %
-- Cue Ball Paxton, before: `if HP <= 85 %: Hyper Potion`: Hyper Potion first: one use, one turn of the walk
-- Cue Ball Paxton, before: `if HP <= 85 %: Potion`: plain Potions top it up (the field list repeats up to 8 times)
-- Cue Ball Paxton, before: `if HP <= 85 %: Full Restore`: last resort
+- Cue Ball Paxton, before: `if HP <= 85 %: Hyper Potion`: full HP for Weezing's Self-Destruct
 - Cue Ball Paxton (Weezing, Muk); Biker Goon (Koffing, Grimer); Biker Goon 2, Koffing; Biker Goon 3, Grimer; Aroma Lady Violet (Bulbasaur, Ivysaur): `if HP <= 20 %: Full Restore`: in-battle Full Restore
-- Cue Ball Paxton (Weezing, Muk): `if HP <= 55 %: Hyper Potion`: in-battle Hyper Potion (200 HP beats Toxic / Sludge)
-- Cue Ball Paxton (Weezing, Muk): `if HP <= 55 %: Super Potion`: in-battle Super Potion
+- Cue Ball Paxton, Weezing: `if HP <= 75 %: Hyper Potion`: in-battle Hyper Potion (200 HP beats Toxic / Sludge)
+- Cue Ball Paxton, Weezing: `if HP <= 75 %: Super Potion`: in-battle Super Potion
+- Cue Ball Paxton (Weezing, Muk); Biker Goon (Koffing, Grimer); Biker Goon 2, Koffing; Biker Goon 3, Grimer; Aroma Lady Violet (Bulbasaur, Ivysaur): `if sleep: Awakening`: asleep: wake it (Sleep Powder)
+- Cue Ball Paxton (Weezing, Muk); Biker Goon (Koffing, Grimer); Biker Goon 2, Koffing; Biker Goon 3, Grimer; Aroma Lady Violet (Bulbasaur, Ivysaur): `if sleep: Full Heal`: asleep: wake it (Sleep Powder)
 - Cue Ball Paxton (Weezing, Muk); Biker Goon (Koffing, Grimer); Biker Goon 2, Koffing; Biker Goon 3, Grimer; Aroma Lady Violet (Bulbasaur, Ivysaur): `if poisoned and HP <= 60 %: Full Heal`: cure poison once HP matters
 - Cue Ball Paxton (Weezing, Muk); Biker Goon (Koffing, Grimer); Biker Goon 2, Koffing; Biker Goon 3, Grimer; Aroma Lady Violet (Bulbasaur, Ivysaur): `if poisoned and HP <= 60 %: Antidote`: cure poison once HP matters
+- Cue Ball Paxton, Muk: `if HP <= 55 %: Hyper Potion`: in-battle Hyper Potion (200 HP beats Toxic / Sludge)
+- Cue Ball Paxton, Muk: `if HP <= 55 %: Super Potion`: in-battle Super Potion
 - Biker Goon (Koffing, Grimer); Biker Goon 2, Koffing; Biker Goon 3, Grimer; Aroma Lady Violet (Bulbasaur, Ivysaur): `if HP <= 35 %: Hyper Potion`: in-battle Hyper Potion (200 HP beats Toxic / Sludge)
 - Biker Goon (Koffing, Grimer); Biker Goon 2, Koffing; Biker Goon 3, Grimer; Aroma Lady Violet (Bulbasaur, Ivysaur): `if HP <= 35 %: Super Potion`: in-battle Super Potion
 - Aroma Lady Violet: grass mons: Blizzard (a sleeping Bulbasaur takes three)
@@ -208,8 +215,10 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Shops: the Celadon department store stop at the start of this section is workstream E's; the Saffron mart after the badge (Great Balls to 25, 3 Hyper Potions) is the controller's.
 - Silph 11F: the president's Master Ball for Mewtwo; the Lapras gift on 7F (HM04 carrier later).
 - Team Rocket Grunt 28, Arbok; Rival Silph Bulbasaur (Pidgeot, Gyarados, Growlithe, Alakazam, Venusaur); Team Rocket Grunt 41 (Cubone, Drowzee, Marowak); Boss Giovanni 2 (Nidorino, Kangaskhan, Rhyhorn, Nidoqueen); Leader Sabrina (Kadabra, Mr Mime, Venomoth, Alakazam): `if HP <= 20 %: Full Restore`: in-battle Full Restore
-- Team Rocket Grunt 28, Arbok; Team Rocket Grunt 41 (Cubone, Drowzee, Marowak); Boss Giovanni 2 (Nidorino, Kangaskhan, Rhyhorn, Nidoqueen); Leader Sabrina (Kadabra, Mr Mime, Venomoth): `if HP <= 35 %: Hyper Potion`: in-battle Hyper Potion (200 HP beats Toxic / Sludge)
-- Team Rocket Grunt 28, Arbok; Team Rocket Grunt 41 (Cubone, Drowzee, Marowak); Boss Giovanni 2 (Nidorino, Kangaskhan, Rhyhorn, Nidoqueen); Leader Sabrina (Kadabra, Mr Mime, Venomoth): `if HP <= 35 %: Super Potion`: in-battle Super Potion
+- Team Rocket Grunt 28, Arbok; Team Rocket Grunt 41 (Cubone, Drowzee, Marowak); Boss Giovanni 2 (Nidorino, Kangaskhan, Rhyhorn, Nidoqueen); Leader Sabrina (Kadabra, Venomoth): `if HP <= 35 %: Hyper Potion`: in-battle Hyper Potion (200 HP beats Toxic / Sludge)
+- Team Rocket Grunt 28, Arbok; Team Rocket Grunt 41 (Cubone, Drowzee, Marowak); Boss Giovanni 2 (Nidorino, Kangaskhan, Rhyhorn, Nidoqueen); Leader Sabrina (Kadabra, Venomoth): `if HP <= 35 %: Super Potion`: in-battle Super Potion
+- Team Rocket Grunt 28, Arbok; Rival Silph Bulbasaur (Pidgeot, Gyarados, Growlithe, Alakazam, Venusaur); Team Rocket Grunt 41 (Cubone, Drowzee, Marowak); Boss Giovanni 2 (Nidorino, Kangaskhan, Rhyhorn, Nidoqueen); Leader Sabrina (Kadabra, Mr Mime, Venomoth, Alakazam): `if sleep: Awakening`: asleep: wake it (Sleep Powder)
+- Team Rocket Grunt 28, Arbok; Rival Silph Bulbasaur (Pidgeot, Gyarados, Growlithe, Alakazam, Venusaur); Team Rocket Grunt 41 (Cubone, Drowzee, Marowak); Boss Giovanni 2 (Nidorino, Kangaskhan, Rhyhorn, Nidoqueen); Leader Sabrina (Kadabra, Mr Mime, Venomoth, Alakazam): `if sleep: Full Heal`: asleep: wake it (Sleep Powder)
 - Team Rocket Grunt 28, Arbok; Rival Silph Bulbasaur (Pidgeot, Gyarados, Growlithe, Alakazam, Venusaur); Team Rocket Grunt 41 (Cubone, Drowzee, Marowak); Boss Giovanni 2 (Nidorino, Kangaskhan, Rhyhorn, Nidoqueen); Leader Sabrina (Kadabra, Mr Mime, Venomoth, Alakazam): `if poisoned and HP <= 60 %: Full Heal`: cure poison once HP matters
 - Team Rocket Grunt 28, Arbok; Rival Silph Bulbasaur (Pidgeot, Gyarados, Growlithe, Alakazam, Venusaur); Team Rocket Grunt 41 (Cubone, Drowzee, Marowak); Boss Giovanni 2 (Nidorino, Kangaskhan, Rhyhorn, Nidoqueen); Leader Sabrina (Kadabra, Mr Mime, Venomoth, Alakazam): `if poisoned and HP <= 60 %: Antidote`: cure poison once HP matters
 - Rival Silph Bulbasaur: Silph rival: Pidgeot 37, Gyarados 38, Growlithe 35, Alakazam 35, Venusaur 40 (decompiled/src/data/trainer_parties.h sParty_RivalSilphBulbasaur; no items, decompiled/src/data/trainers.h). The AI sends Venusaur right after Pidgeot (seen in every run: ext-C-b-s88, ext-C-h-s88), and Venusaur's Razor Leaf took 109 HP in one turn (ext-C-h-s88, a crit) while we set up on it. So the setup is on Pidgeot (weak hits): X Special to +2 (the second only above 70 %), X Accuracy (+1 accuracy stage, decompiled/src/pokemon.c:4133-4139: Blizzard 70 % -> 93 %, sAccuracyStageRatios decompiled/src/battle_script_commands.c:570-585), then Surf; Blizzard on Venusaur and Gyarados, healed above 65 % on Venusaur. Main97 (A1): X Special, X Accuracy, Blizzard Venusaur (main97-route.md section 8).
@@ -217,21 +226,25 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Rival Silph Bulbasaur, before; Boss Giovanni 2, before; Leader Sabrina, before: `if HP <= 90 %: Potion`: plain Potions top it up (the field list repeats up to 8 times)
 - Rival Silph Bulbasaur, before; Boss Giovanni 2, before; Leader Sabrina, before: `if HP <= 90 %: Full Restore`: last resort
 - Rival Silph Bulbasaur, Pidgeot: `if HP <= 50 %: Hyper Potion`: in-battle Hyper Potion
-- Rival Silph Bulbasaur, Pidgeot: `if HP <= 50 %: Super Potion`: in-battle Super Potion
+- Rival Silph Bulbasaur, Pidgeot; Leader Sabrina, Alakazam: `if HP <= 50 %: Super Potion`: in-battle Super Potion
 - Rival Silph Bulbasaur, Pidgeot: `if SpA stage <= +0: X Special`: X Special to +1 on the opener
 - Rival Silph Bulbasaur, Pidgeot: `if SpA stage <= +1 and HP >= 70 %: X Special`: X Special to +2 on the opener
 - Rival Silph Bulbasaur, Pidgeot: `if Acc stage <= +0 and HP >= 60 %: X Accuracy`: X Accuracy (+1 stage): Blizzard 70 -> 93 % on Venusaur
 - Rival Silph Bulbasaur (Gyarados, Growlithe, Alakazam): `if HP <= 45 %: Hyper Potion`: in-battle Hyper Potion
-- Rival Silph Bulbasaur (Gyarados, Growlithe, Alakazam); Leader Sabrina, Alakazam: `if HP <= 45 %: Super Potion`: in-battle Super Potion
+- Rival Silph Bulbasaur (Gyarados, Growlithe, Alakazam); Leader Sabrina, Mr Mime: `if HP <= 45 %: Super Potion`: in-battle Super Potion
 - Rival Silph Bulbasaur, Venusaur: `if HP <= 65 %: Hyper Potion`: in-battle Hyper Potion
 - Rival Silph Bulbasaur, Venusaur: `if HP <= 65 %: Super Potion`: in-battle Super Potion
 - Boss Giovanni 2: Nidorino 37, Kangaskhan 35, Rhyhorn 37, Nidoqueen 41 (sParty_BossGiovanni2). Surf is super effective on Rhyhorn (rock/ground, 4x) and on Nidoqueen (poison/ground, 2x); cure poison.
-- Leader Sabrina: Kadabra 38, Mr. Mime 37, Venomoth 38, Alakazam 43 [Psychic, Recover, Future Sight, Calm Mind] (sParty_LeaderSabrina). Main97: Water Pulse Kadabra and Mr. Mime, X Speed, Surf Venomoth and Alakazam, 43/135 entry (main97-route.md section 8); A1: Surf x5, one Super Potion. Base case: Surf throughout, X Speed on Alakazam (it outspeeds the carry), heal at 35 %, enter above 90 % because Alakazam's Psychic is the one hit that can take a third of the HP.
+- Leader Sabrina: Kadabra 38, Mr. Mime 37, Venomoth 38, Alakazam 43 [Psychic, Recover, Future Sight, Calm Mind] (sParty_LeaderSabrina). Main97: Water Pulse Kadabra and Mr. Mime, X Speed, Surf Venomoth and Alakazam, 43/135 entry (main97-route.md section 8); A1: Surf x5, one Super Potion. Base case: Surf throughout, X Speed on Alakazam (it outspeeds the carry), heal at 35 %, enter above 90 % because Alakazam's Psychic is the one hit that can take a third of the HP. C2: Mr. Mime [Barrier, Psybeam, Baton Pass, Calm Mind] passes its Calm Minds on, and Alakazam [Psychic, Recover, Future Sight, Calm Mind] then out-healed two Blizzards and took 131 HP in one turn (ext-C2-f1-s88, Surf out of PP). So one X Special on Kadabra and a second on Mr. Mime (both on their first turn): +2 Surfs end each of them before the Calm Minds stack. Moves: decompiled/src/data/trainer_parties.h sParty_LeaderSabrina.
+- Leader Sabrina, Kadabra: `if its first turn and SpA stage <= +0 and HP >= 60 %: X Special`: X Special to +1 before Calm Mind / Baton Pass stack
+- Leader Sabrina, Mr Mime: `if HP <= 45 %: Hyper Potion`: in-battle Hyper Potion (200 HP beats Toxic / Sludge)
+- Leader Sabrina, Mr Mime: `if its first turn and SpA stage <= +1 and HP >= 60 %: X Special`: X Special to +2 before Calm Mind / Baton Pass stack
 - Leader Sabrina, Alakazam: `if its first turn: X Speed`: opener: the boost stays while our carry stays in
-- Leader Sabrina, Alakazam: `if HP <= 45 %: Hyper Potion`: in-battle Hyper Potion (200 HP beats Toxic / Sludge)
-- Mart Celadon City Department Store 5F: The League's X items (workstream E's list: X Special 20, X Accuracy 3, X Speed 4) plus what the Silph rival and rival 7 use on the way (X Special 2 and X Accuracy 1 each). Celadon 5F is the only X-item counter (decompiled/data/maps/CeladonCity_DepartmentStore_5F/scripts.inc:29-35; X Special / X Speed 350, X Accuracy 950, decompiled/src/data/items.json). Top-up targets, bought in this order as far as the money goes; first the badge TMs no move plan uses are sold (Toxic, Dig, Rock Tomb; a TM sells for half its price, decompiled/src/tm_case.c:1295), which the controller otherwise sells at Indigo. Main97 at Silph: X Special 20, X Accuracy 3, X Speed 5 (main97-route.md section 8).
-- Mart Saffron City Mart: Hyper Potions (1200, decompiled/data/maps/SaffronCity_Mart/scripts.inc) for Silph and Sabrina with what the X items leave.
-- Mart Saffron City Mart: After Sabrina (the Silph and gym prize money): Hyper Potions to 8 first, then the dex's Great Balls to 25 (plan 1413 marts sabrina-badge).
+- Leader Sabrina, Alakazam: `if HP <= 50 %: Hyper Potion`: in-battle Hyper Potion (200 HP beats Toxic / Sludge)
+- Leader Sabrina, Alakazam: `if its first 2 turns and SpA stage <= +1 and HP >= 60 %: X Special`: X Special to +2 before Calm Mind / Baton Pass stack
+- Mart Celadon City Department Store 5F: The League's X items (workstream E's list: X Special 20, X Accuracy 3, X Speed 4) plus the X Accuracy the Silph rival and rival 7 use on the way (one each; their X Specials come out of the 20). Celadon 5F is the only X-item counter (decompiled/data/maps/CeladonCity_DepartmentStore_5F/scripts.inc:29-35; X Special / X Speed 350, X Accuracy 950, decompiled/src/data/items.json). Top-up targets, bought in this order as far as the money goes; first the badge TMs no move plan uses are sold (Toxic, Dig, Rock Tomb; a TM sells for half its price, decompiled/src/tm_case.c:1295), which the controller otherwise sells at Indigo. Main97 at Silph: X Special 20, X Accuracy 3, X Speed 5 (main97-route.md section 8).
+- Mart Saffron City Mart: Full Heals to 3 (the Silph Venusaur's default moves at Lv40 include Sleep Powder: the last four of decompiled/src/data/pokemon/level_up_learnsets.h sVenusaurLevelUpLearnset, a NoItemDefaultMoves party in decompiled/src/data/trainer_parties.h; ext-C2-f1-s84 slept through two Blizzards and fainted), then Hyper Potions (1200) with what the X items leave (decompiled/data/maps/SaffronCity_Mart/scripts.inc).
+- Mart Saffron City Mart: After Sabrina (the Silph and gym prize money): Revives to 2 first (a carry that faints in a wild fight with no Revive in the bag leaves the fodder to fight on: ext-C2-f1-s85 blacked out in Victory Road), Hyper Potions to 8, then the dex's Great Balls to 25 (plan 1413 marts sabrina-badge). Saffron sells all three (decompiled/data/maps/SaffronCity_Mart/scripts.inc).
 - Base case (`controller_fallback`): a trainer not listed, and a wild species no rule matches, are played by the old controller's policy, logged as `fallback: controller`.
 
 ## 17. Erika and Giovanni (`giovanni3`, to `giovanni`)
@@ -243,6 +256,8 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Beauty Bridget (Oddish, Bellsprout); Cooltrainer Mary (Bellsprout, Oddish, Weepinbell, Gloom, Ivysaur); Leader Erika (Victreebel, Tangela, Vileplume); Cooltrainer Warren (Marowak, Rhyhorn, Nidorina, Nidoqueen); Black Belt Takashi (Machoke, Machop); Leader Giovanni (Rhyhorn, Dugtrio, Nidoqueen, Nidoking): `if HP <= 20 %: Full Restore`: in-battle Full Restore
 - Beauty Bridget (Oddish, Bellsprout); Cooltrainer Mary (Bellsprout, Oddish, Weepinbell, Gloom, Ivysaur); Leader Erika (Victreebel, Tangela, Vileplume); Cooltrainer Warren (Marowak, Rhyhorn, Nidorina, Nidoqueen); Black Belt Takashi (Machoke, Machop); Leader Giovanni (Rhyhorn, Dugtrio, Nidoqueen, Nidoking): `if HP <= 35 %: Hyper Potion`: in-battle Hyper Potion (200 HP beats Toxic / Sludge)
 - Beauty Bridget (Oddish, Bellsprout); Cooltrainer Mary (Bellsprout, Oddish, Weepinbell, Gloom, Ivysaur); Leader Erika (Victreebel, Tangela, Vileplume); Cooltrainer Warren (Marowak, Rhyhorn, Nidorina, Nidoqueen); Black Belt Takashi (Machoke, Machop); Leader Giovanni (Rhyhorn, Dugtrio, Nidoqueen, Nidoking): `if HP <= 35 %: Super Potion`: in-battle Super Potion
+- Beauty Bridget (Oddish, Bellsprout); Cooltrainer Mary (Bellsprout, Oddish, Weepinbell, Gloom, Ivysaur); Leader Erika (Victreebel, Tangela, Vileplume); Cooltrainer Warren (Marowak, Rhyhorn, Nidorina, Nidoqueen); Black Belt Takashi (Machoke, Machop); Leader Giovanni (Rhyhorn, Dugtrio, Nidoqueen, Nidoking): `if sleep: Awakening`: asleep: wake it (Sleep Powder)
+- Beauty Bridget (Oddish, Bellsprout); Cooltrainer Mary (Bellsprout, Oddish, Weepinbell, Gloom, Ivysaur); Leader Erika (Victreebel, Tangela, Vileplume); Cooltrainer Warren (Marowak, Rhyhorn, Nidorina, Nidoqueen); Black Belt Takashi (Machoke, Machop); Leader Giovanni (Rhyhorn, Dugtrio, Nidoqueen, Nidoking): `if sleep: Full Heal`: asleep: wake it (Sleep Powder)
 - Beauty Bridget (Oddish, Bellsprout); Cooltrainer Mary (Bellsprout, Oddish, Weepinbell, Gloom, Ivysaur); Leader Erika (Victreebel, Tangela, Vileplume); Cooltrainer Warren (Marowak, Rhyhorn, Nidorina, Nidoqueen); Black Belt Takashi (Machoke, Machop); Leader Giovanni (Rhyhorn, Dugtrio, Nidoqueen, Nidoking): `if poisoned and HP <= 60 %: Full Heal`: cure poison once HP matters
 - Beauty Bridget (Oddish, Bellsprout); Cooltrainer Mary (Bellsprout, Oddish, Weepinbell, Gloom, Ivysaur); Leader Erika (Victreebel, Tangela, Vileplume); Cooltrainer Warren (Marowak, Rhyhorn, Nidorina, Nidoqueen); Black Belt Takashi (Machoke, Machop); Leader Giovanni (Rhyhorn, Dugtrio, Nidoqueen, Nidoking): `if poisoned and HP <= 60 %: Antidote`: cure poison once HP matters
 - Cooltrainer Mary: grass line: Bite is the base case
@@ -267,15 +282,17 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Rival Route22 Late Bulbasaur (Pidgeot, Rhyhorn, Gyarados, Growlithe, Alakazam, Venusaur): `if HP <= 20 %: Full Restore`: in-battle Full Restore
 - Rival Route22 Late Bulbasaur, Pidgeot: `if HP <= 50 %: Hyper Potion`: in-battle Hyper Potion
 - Rival Route22 Late Bulbasaur, Pidgeot: `if HP <= 50 %: Super Potion`: in-battle Super Potion
+- Rival Route22 Late Bulbasaur (Pidgeot, Rhyhorn, Gyarados, Growlithe, Alakazam, Venusaur): `if sleep: Awakening`: asleep: wake it (Sleep Powder)
+- Rival Route22 Late Bulbasaur (Pidgeot, Rhyhorn, Gyarados, Growlithe, Alakazam, Venusaur): `if sleep: Full Heal`: asleep: wake it (Sleep Powder)
 - Rival Route22 Late Bulbasaur (Pidgeot, Rhyhorn, Gyarados, Growlithe, Alakazam, Venusaur): `if poisoned and HP <= 60 %: Full Heal`: cure poison once HP matters
 - Rival Route22 Late Bulbasaur (Pidgeot, Rhyhorn, Gyarados, Growlithe, Alakazam, Venusaur): `if poisoned and HP <= 60 %: Antidote`: cure poison once HP matters
 - Rival Route22 Late Bulbasaur, Pidgeot: `if SpA stage <= +0: X Special`: X Special to +1 on the opener
 - Rival Route22 Late Bulbasaur, Pidgeot: `if SpA stage <= +1 and HP >= 70 %: X Special`: X Special to +2 on the opener
 - Rival Route22 Late Bulbasaur, Pidgeot: `if Acc stage <= +0 and HP >= 60 %: X Accuracy`: X Accuracy (+1 stage): Blizzard 70 -> 93 % on Venusaur
-- Rival Route22 Late Bulbasaur (Rhyhorn, Gyarados, Growlithe, Alakazam): `if HP <= 45 %: Hyper Potion`: in-battle Hyper Potion
-- Rival Route22 Late Bulbasaur (Rhyhorn, Gyarados, Growlithe, Alakazam): `if HP <= 45 %: Super Potion`: in-battle Super Potion
-- Rival Route22 Late Bulbasaur, Venusaur: `if HP <= 60 %: Hyper Potion`: in-battle Hyper Potion
-- Rival Route22 Late Bulbasaur, Venusaur: `if HP <= 60 %: Super Potion`: in-battle Super Potion
+- Rival Route22 Late Bulbasaur (Rhyhorn, Gyarados, Growlithe): `if HP <= 55 %: Hyper Potion`: in-battle Hyper Potion
+- Rival Route22 Late Bulbasaur (Rhyhorn, Gyarados, Growlithe): `if HP <= 55 %: Super Potion`: in-battle Super Potion
+- Rival Route22 Late Bulbasaur (Alakazam, Venusaur): `if HP <= 60 %: Hyper Potion`: in-battle Hyper Potion
+- Rival Route22 Late Bulbasaur (Alakazam, Venusaur): `if HP <= 60 %: Super Potion`: in-battle Super Potion
 - Base case (`controller_fallback`): a trainer not listed, and a wild species no rule matches, are played by the old controller's policy, logged as `fallback: controller`.
 
 ## 19. Elite Four, round 1 (`league1`, to `hall-of-fame`)

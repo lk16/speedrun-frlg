@@ -637,6 +637,22 @@ fn sevii_boat(s: &mut Session) -> PResult<()> {
     if pass == 0 {
         return Err(PlayError::Fatal("no Tri-Pass after Celio's scene".into()));
     }
+    // Workstream C2: Celio's scene leaves the player in the One Island Center, a few tiles from the
+    // nurse. The carry comes from Blaine with Surf at 1-8 PP and Blizzard at 0-1 (ext-A-smoke2-s83,
+    // ext-C-a-s89 `sevii` states), and Paxton's Weezing / Muk then outlasted it on Water Pulse
+    // (ext-C-q-s83, ext-C-h-s83). Playbook runs past Misty heal here when the carry is under 90 %
+    // or Surf is under 10 PP (a guess at what a human standing next to the nurse does).
+    let ext =
+        s.pb.as_ref()
+            .and_then(|r| r.section())
+            .is_some_and(|sec| sec.controller_fallback);
+    let lead = Ram::new(&s.obs).party(s.hf.rec.emu())[0].clone();
+    let surf_pp = lead
+        .knows(super::names::id("MOVE_SURF"))
+        .map_or(0, |i| lead.pp[i]);
+    if ext && ((lead.hp as f64) < 0.9 * lead.max_hp as f64 || surf_pp < 10) {
+        center_heal(s, "MAP_ONE_ISLAND_POKEMON_CENTER_1F")?;
+    }
     Ok(())
 }
 
@@ -666,6 +682,12 @@ fn three_island(s: &mut Session) -> PResult<()> {
     for (row, want) in [(27, 3), (26, 4)] {
         if var(s, "VAR_MAP_SCENE_THREE_ISLAND") >= want {
             continue;
+        }
+        if want == 4 {
+            // Workstream C2: the bikers and Paxton come in one scene with no break (the row 26
+            // trigger); the playbook's Paxton `pre` heals before the step onto it (his Weezing's
+            // Self-Destruct took a 95/130 carry, ext-C2-f1-s89).
+            super::pbook::pre_fight(s, "TRAINER_CUE_BALL_PAXTON")?;
         }
         let mid = s.graph().id("MAP_THREE_ISLAND");
         go_to(

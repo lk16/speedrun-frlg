@@ -69,6 +69,44 @@
       },
       {
        "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
         "item": "ITEM_FULL_HEAL"
        },
        "when": {
@@ -180,6 +218,44 @@
       },
       {
        "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
         "item": "ITEM_FULL_HEAL"
        },
        "when": {
@@ -290,6 +366,44 @@
     },
     {
      "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
       "item": "ITEM_FULL_HEAL"
      },
      "when": {
@@ -335,6 +449,32 @@
     {
      "then": {
       "move": "MOVE_SURF"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_SURF",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_PULSE"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_WATER_PULSE",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_BITE"
      }
     }
    ],
@@ -404,6 +544,44 @@
     },
     {
      "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
       "item": "ITEM_FULL_HEAL"
      },
      "when": {
@@ -449,6 +627,32 @@
     {
      "then": {
       "move": "MOVE_SURF"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_SURF",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_PULSE"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_WATER_PULSE",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_BITE"
      }
     }
    ]
@@ -516,6 +720,44 @@
     },
     {
      "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
       "item": "ITEM_FULL_HEAL"
      },
      "when": {
@@ -561,6 +803,32 @@
     {
      "then": {
       "move": "MOVE_SURF"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_SURF",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_PULSE"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_WATER_PULSE",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_BITE"
      }
     }
    ]
@@ -627,6 +895,44 @@
         ]
        },
        "note": "in-battle Super Potion"
+      },
+      {
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
       },
       {
        "then": {
@@ -712,6 +1018,32 @@
       {
        "then": {
         "move": "MOVE_SURF"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SURF",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_WATER_PULSE",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_BITE"
        }
       }
      ]
@@ -719,6 +1051,27 @@
     {
      "species": "SPECIES_MUK",
      "rules": [
+      {
+       "then": {
+        "move": "MOVE_SURF"
+       },
+       "when": {
+        "all": [
+         {
+          "foe_bar_le": 0.45
+         },
+         {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_SURF",
+            "n": 0
+           }
+          }
+         }
+        ]
+       },
+       "note": "finish it: the foe is slower and at most 45 % of its bar, one +1 Surf kills it; healing instead loops (ext-C2-f1-s90: Full Heal and five Super Potions against Muk at 0.3, then fainted)"
+      },
       {
        "then": {
         "item": "ITEM_FULL_RESTORE"
@@ -775,6 +1128,44 @@
         ]
        },
        "note": "in-battle Super Potion"
+      },
+      {
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
       },
       {
        "then": {
@@ -907,6 +1298,32 @@
       {
        "then": {
         "move": "MOVE_SURF"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SURF",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_WATER_PULSE",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_BITE"
        }
       }
      ]
@@ -914,6 +1331,27 @@
     {
      "species": "SPECIES_WEEZING",
      "rules": [
+      {
+       "then": {
+        "move": "MOVE_SURF"
+       },
+       "when": {
+        "all": [
+         {
+          "foe_bar_le": 0.45
+         },
+         {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_SURF",
+            "n": 0
+           }
+          }
+         }
+        ]
+       },
+       "note": "finish it: the foe is slower and at most 45 % of its bar, one +1 Surf kills it; healing instead loops (ext-C2-f1-s90: Full Heal and five Super Potions against Muk at 0.3, then fainted)"
+      },
       {
        "then": {
         "item": "ITEM_FULL_RESTORE"
@@ -970,6 +1408,44 @@
         ]
        },
        "note": "in-battle Super Potion"
+      },
+      {
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
       },
       {
        "then": {
@@ -1080,6 +1556,32 @@
       {
        "then": {
         "move": "MOVE_SURF"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SURF",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_WATER_PULSE",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_BITE"
        }
       }
      ]
@@ -1142,6 +1644,44 @@
       ]
      },
      "note": "in-battle Super Potion"
+    },
+    {
+     "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
     },
     {
      "then": {
@@ -1227,6 +1767,32 @@
     {
      "then": {
       "move": "MOVE_SURF"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_SURF",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_PULSE"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_WATER_PULSE",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_BITE"
      }
     }
    ],

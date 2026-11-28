@@ -1050,6 +1050,11 @@ pub fn hunt(s: &mut Session, h: &Hunt) -> PResult<HuntReport> {
 /// fights to a blackout (ext-C-d-s90). Slot 0 under 60 % HP: Hyper, Super, then a plain Potion; a
 /// fainted slot 0: a Revive when the bag has one. Outside playbook runs nothing changes.
 pub fn hunt_heal(s: &mut Session) -> PResult<()> {
+    heal_lead(s, 0.6)
+}
+
+/// [`hunt_heal`] with the HP fraction under which the lead gets a Potion.
+pub fn heal_lead(s: &mut Session, low: f64) -> PResult<()> {
     if s.pb.is_none() {
         return Ok(());
     }
@@ -1061,7 +1066,7 @@ pub fn hunt_heal(s: &mut Session) -> PResult<()> {
         ["ITEM_REVIVE"]
             .into_iter()
             .find(|i| super::legs2::have(s, i) > 0)
-    } else if (lead.hp as f64) < 0.6 * lead.max_hp as f64 {
+    } else if (lead.hp as f64) < low * lead.max_hp as f64 {
         ["ITEM_HYPER_POTION", "ITEM_SUPER_POTION", "ITEM_POTION"]
             .into_iter()
             .find(|i| super::legs2::have(s, i) > 0)
@@ -1121,6 +1126,22 @@ fn hunt_loop(
     let caught0 = s.dex.hunt.as_ref().map_or(0, |r| r.caught.len()) as u32;
     loop {
         hunt_heal(s)?;
+        // Workstream C2: a fainted lead with no Revive in the bag ends a playbook hunt; the fodder
+        // behind it lost the next fights (ext-C2-f1-s85, Route 23 before Victory Road).
+        if s.pb.is_some()
+            && Ram::new(&s.obs)
+                .party(s.hf.rec.emu())
+                .first()
+                .is_some_and(|m| m.hp == 0)
+        {
+            rep.why = "lead fainted, no Revive".into();
+            s.event(
+                "playbook",
+                "hunt stopped: the lead fainted and the bag has no Revive",
+                json!({}),
+            );
+            break;
+        }
         let own = owned_set(s);
         if sim::site_done(&s.ctx, slots, &|d| own[d as usize], skip) {
             rep.why = "complete".into();

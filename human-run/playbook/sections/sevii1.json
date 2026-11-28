@@ -36,7 +36,7 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.55
+          "hp_frac_le": 0.75
          },
          {
           "have_ge": {
@@ -55,7 +55,7 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.55
+          "hp_frac_le": 0.75
          },
          {
           "have_ge": {
@@ -66,6 +66,44 @@
         ]
        },
        "note": "in-battle Super Potion"
+      },
+      {
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
       },
       {
        "then": {
@@ -114,6 +152,32 @@
       {
        "then": {
         "move": "MOVE_SURF"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SURF",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_WATER_PULSE",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_BITE"
        }
       }
      ]
@@ -180,6 +244,44 @@
       },
       {
        "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
         "item": "ITEM_FULL_HEAL"
        },
        "when": {
@@ -225,6 +327,32 @@
       {
        "then": {
         "move": "MOVE_SURF"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SURF",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_WATER_PULSE",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_BITE"
        }
       }
      ]
@@ -290,6 +418,44 @@
     },
     {
      "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
       "item": "ITEM_FULL_HEAL"
      },
      "when": {
@@ -335,6 +501,32 @@
     {
      "then": {
       "move": "MOVE_SURF"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_SURF",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_PULSE"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_WATER_PULSE",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_BITE"
      }
     }
    ],
@@ -347,7 +539,7 @@
      "when": {
       "hp_frac_le": 0.85
      },
-     "note": "Hyper Potion first: one use, one turn of the walk"
+     "note": "full HP for Weezing's Self-Destruct"
     },
     {
      "then": {
@@ -362,22 +554,8 @@
       "item": "ITEM_POTION"
      },
      "when": {
-      "hp_frac_le": 0.85
-     },
-     "note": "plain Potions top it up (the field list repeats up to 8 times)"
-    },
-    {
-     "then": {
-      "item": "ITEM_FULL_RESTORE"
-     },
-     "when": {
-      "all": [
-       {
-        "hp_frac_le": 0.85
-       }
-      ]
-     },
-     "note": "last resort"
+      "hp_frac_le": 0.9
+     }
     }
    ],
    "note": "Weezing 39, Muk 39: Surf; Weezing's Explosion / Self-Destruct took a 131 HP carry to 28 (ext-C-h-s83): enter healed, heal at 55 %"
@@ -445,6 +623,44 @@
     },
     {
      "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
       "item": "ITEM_FULL_HEAL"
      },
      "when": {
@@ -490,6 +706,32 @@
     {
      "then": {
       "move": "MOVE_SURF"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_SURF",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_PULSE"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_WATER_PULSE",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_BITE"
      }
     }
    ]
@@ -557,6 +799,44 @@
     },
     {
      "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
       "item": "ITEM_FULL_HEAL"
      },
      "when": {
@@ -602,6 +882,32 @@
     {
      "then": {
       "move": "MOVE_SURF"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_SURF",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_PULSE"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_WATER_PULSE",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_BITE"
      }
     }
    ]
@@ -669,6 +975,44 @@
     },
     {
      "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
       "item": "ITEM_FULL_HEAL"
      },
      "when": {
@@ -714,6 +1058,32 @@
     {
      "then": {
       "move": "MOVE_SURF"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_SURF",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_PULSE"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_WATER_PULSE",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_BITE"
      }
     }
    ]
@@ -781,6 +1151,44 @@
     },
     {
      "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
       "item": "ITEM_FULL_HEAL"
      },
      "when": {
@@ -826,6 +1234,45 @@
     {
      "then": {
       "move": "MOVE_BLIZZARD"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_BLIZZARD",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_SURF"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_SURF",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_PULSE"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_WATER_PULSE",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_BITE"
      }
     }
    ],

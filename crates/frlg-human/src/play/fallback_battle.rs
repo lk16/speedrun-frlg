@@ -100,9 +100,14 @@ pub fn battle(s: &mut Session) -> PResult<()> {
         s.pb.as_ref()
             .and_then(|r| r.section())
             .is_some_and(|sec| sec.controller_fallback);
+    // Only a fainted lead or one under 40 %, and only on a free field: a scripted static's script
+    // goes on after its battle (ext-C2-f1-s83 healed at 52 % after Lostelle's Hypno, then soft-locked
+    // at the Two Island harbor; cause not proven).
     if wild && ext && s.dex.hunt.is_none() {
         super::prims::settle(s)?;
-        super::dex::hunt_heal(s)?;
+        if super::prims::is_free(s) {
+            super::dex::heal_lead(s, 0.4)?;
+        }
     }
     if s.carry_faint_dead && !lab_loss && super::dex::carry_hp_frac(s) == 0.0 {
         return Err(PlayError::Death(format!(
