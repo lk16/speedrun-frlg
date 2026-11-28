@@ -285,15 +285,15 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.6
+          "hp_frac_le": 0.4
          },
          {
           "any": [
            {
-            "foe_bar_gt": 0.3
+            "foe_bar_gt": 0.2
            },
            {
-            "hp_frac_le": 0.25
+            "hp_frac_le": 0.2
            }
           ]
          },
@@ -308,29 +308,7 @@
        "then": {
         "item": "ITEM_SUPER_POTION"
        },
-       "note": "heal while the foe is healthy"
-      },
-      {
-       "when": {
-        "all": [
-         {
-          "hp_frac_le": 0.4
-         },
-         {
-          "foe_bar_gt": 0.5
-         },
-         {
-          "have_ge": {
-           "item": "ITEM_POTION",
-           "n": 1
-          }
-         }
-        ]
-       },
-       "then": {
-        "item": "ITEM_POTION"
-       },
-       "note": "heal while the foe is healthy"
+       "note": "Super Potion at 40 % (Vine Whip ~24, crit ~46; we move first, so a red bar is attacked)"
       },
       {
        "when": {
@@ -339,20 +317,26 @@
        "then": {
         "item": "ITEM_AWAKENING"
        },
-       "note": "wake"
+       "note": "wake (Sleep Powder)"
       },
       {
        "when": {
-        "status": "paralysis"
+        "foe_bar_le": 0.5
        },
        "then": {
-        "item": "ITEM_PARALYZE_HEAL"
+        "move": "MOVE_BITE"
        },
-       "note": "cure paralysis"
+       "note": "finish with Bite: 100 % accurate (75 % after Sand-Attack, against Mega Kick's 56 %), flinches; one Mega Kick leaves it at or below half"
       },
       {
        "then": {
         "move": "MOVE_MEGA_KICK"
+       },
+       "note": "opener: two Mega Kicks or one and a Bite KO it"
+      },
+      {
+       "then": {
+        "move": "MOVE_BITE"
        }
       }
      ]
@@ -1592,7 +1576,24 @@
    "note": "Party: Oddish 13, Pidgey 13, Oddish 13 (decompiled/src/data/trainer_parties.h, sParty_LassHaley)."
   }
  ],
- "shops": [],
+ "shops": [
+  {
+   "at": "rival-cerulean",
+   "mart": "MAP_CERULEAN_CITY_MART",
+   "buy": [
+    [
+     "ITEM_SUPER_POTION",
+     2
+    ],
+    [
+     "ITEM_AWAKENING",
+     3
+    ]
+   ],
+   "sell": [],
+   "note": "ext-R: before the rival (Sleep Powder, Leech Seed, Poison Powder Bulbasaur; four deaths in 20 fin runs). Potions (20) heal less than one Vine Whip + seed. Guess sized to the money after Misty (Super Potion $700, Awakening $250, decompiled/src/data/items.json; CeruleanCity_Mart/scripts.inc:26,30)."
+  }
+ ],
  "logistics": [
   "Cerulean: after Misty, Water Pulse (TM03) replaces Bubble (decompiled/data/maps/CeruleanCity_Gym/scripts.inc, TM03 reward; the controller's choice of slot).",
   "Route 24: the five bridge trainers (Cale, Ali, Timmy, Reli, Ethan), then the Rocket grunt at the bridge end, who gives the Nugget when beaten (decompiled/data/maps/Route24/scripts.inc:51-57). The Nugget is sold later in Celadon (stage tea): not a purchase, an income of $5000.",

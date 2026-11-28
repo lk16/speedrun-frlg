@@ -1237,6 +1237,12 @@ fn rival_cerulean(s: &mut Session) -> PResult<()> {
         if (lead.hp as f64) < below * lead.max_hp.max(1) as f64 {
             center_heal(s, "MAP_CERULEAN_CITY_POKEMON_CENTER_1F")?;
         }
+        // ext-R: a playbook `shops` entry for the Cerulean mart at this stage (Super Potions and
+        // Awakenings for the Bulbasaur, `sections/bill.json`); without one nothing changes.
+        const MART: &str = "MAP_CERULEAN_CITY_MART";
+        if super::shop::pb_shop(s, MART).is_some() {
+            super::shop::mart_topup(s, MART, None, &[], "playbook: before the Cerulean rival")?;
+        }
     }
     super::pbook::pre_fight(s, "TRAINER_RIVAL_CERULEAN_BULBASAUR")?;
     go_map(s, "MAP_ROUTE24", &Opts::default())?;
@@ -1734,6 +1740,18 @@ fn xbuy(s: &mut Session) -> PResult<()> {
             format!("sold the Nugget for ${got} (plan specials sell after celadon-tea)"),
             json!({"money": got}),
         );
+    }
+    // ext-R: a playbook `shops` entry for the 2F counter at this stage (Paralyz Heal and Revive
+    // before the Hideout, `sections/hideout.json`); without one nothing changes.
+    const F2: &str = "MAP_CELADON_CITY_DEPARTMENT_STORE_2F";
+    if super::shop::pb_shop(s, F2).is_some() {
+        super::shop::mart_topup(
+            s,
+            F2,
+            Some((1, 8)),
+            &[],
+            "playbook: heals before the Hideout",
+        )?;
     }
     s.seg = "xbuy@celadon-tea".into();
     let xb: Vec<crate::params::XBuy> = s
