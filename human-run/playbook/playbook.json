@@ -94,10 +94,12 @@
   "viridian_center_below": 0,
   "forest_cure_hp": 99,
   "route3_hunt_s": 600,
-  "route3_hunt_heal_hp": 8,
-  "route3_spearow_potion_hp": 8,
+  "route3_hunt_heal_hp": 6,
+  "route3_spearow_potion_hp": 10,
   "sammy_potion_below": 0.3,
-  "sammy_poison_potion_hp": 0
+  "sammy_poison_potion_hp": 0,
+  "sammy_tail_whips": 0,
+  "route3_hunt_min_hp": 0
  },
  "sections": [
   {
@@ -446,6 +448,36 @@
           "item": "ITEM_POTION"
          },
          "note": "in-battle heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "foe_turn_lt": {
+             "param": "sammy_tail_whips"
+            }
+           },
+           {
+            "not": {
+             "level_ge": 7
+            }
+           }
+          ]
+         },
+         "then": {
+          "move": "MOVE_TAIL_WHIP"
+         },
+         "note": "Lv 6 has Tackle only (Bubble at Lv 7, level_up_learnsets.h): Weedle's Defense -1 a whip"
+        },
+        {
+         "when": {
+          "not": {
+           "level_ge": 7
+          }
+         },
+         "then": {
+          "move": "MOVE_TACKLE"
+         }
         },
         {
          "then": {
@@ -1235,10 +1267,19 @@
       "param": "route3_hunt_s"
      },
      "when": {
-      "have_ge": {
-       "item": "ITEM_POKE_BALL",
-       "n": 1
-      }
+      "all": [
+       {
+        "have_ge": {
+         "item": "ITEM_POKE_BALL",
+         "n": 1
+        }
+       },
+       {
+        "hp_ge": {
+         "param": "route3_hunt_min_hp"
+        }
+       }
+      ]
      },
      "pre": [
       {

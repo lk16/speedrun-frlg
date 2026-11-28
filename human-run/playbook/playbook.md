@@ -68,7 +68,7 @@ Trainers, in order:
   - Caterpie Lv 6 [outspeeds; Tackle hits up to 4, crit 8]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (5 hits; 3 hits in Torrent)
 - **Bug Catcher Sammy** (Weedle Lv 9); facts at Lv 7
   - before: if HP <= 10: Potion
-  - Weedle Lv 9 [slower; Poison Sting hits up to 4, crit 9]: if poison and HP <= 0 and 1+ Potion: Potion (poisoned: Poison Sting (up to 4, crit 9) plus the tick (max HP / 8, battle_util.c:805-813) can take this much in one turn); if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (6 hits; 4 hits in Torrent)
+  - Weedle Lv 9 [slower; Poison Sting hits up to 4, crit 9]: if poison and HP <= 0 and 1+ Potion: Potion (poisoned: Poison Sting (up to 4, crit 9) plus the tick (max HP / 8, battle_util.c:805-813) can take this much in one turn); if HP <= 30 % and 1+ Potion: Potion (in-battle heal); if not (Lv >= 7): Tackle (7 hits, 95 % acc); else Bubble (6 hits; 4 hits in Torrent)
 
 At the end: if poison and HP <= 99: Antidote (Sammy's poison: cure at the forest exit rather than walk it down to Pewter (the walk to the gym costs about 22 HP, 1 HP every 4 steps, decompiled/src/field_poison.c:93-118)).
 
@@ -109,14 +109,14 @@ Torrent (HP <= max / 3, pokemon.c:2500-2501): Water Gun one-shots every Route 3 
 Encounters, by rate:
 
 - Route3 (rate 21):
-  - Spearow 35 %, Lv 6-8: if none owned: catch (if HP <= 8 and 1+ Potion: Potion (in-battle heal (exact HP: the Mt. Moon Center heals after))): Tackle while the bar is above 50 %, then Poke Ball (up to 5) (the Farfetch'd trade (ingame_trades.h:66-80): required before Misty); if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
+  - Spearow 35 %, Lv 6-8: if none owned: catch (if HP <= 10 and 1+ Potion: Potion (in-battle heal (exact HP: the Mt. Moon Center heals after))): Tackle while the bar is above 50 %, then Poke Ball (up to 5) (the Farfetch'd trade (ingame_trades.h:66-80): required before Misty); if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
   - Pidgey 30 %, Lv 6-7: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
   - Nidoran F 14 %, Lv 6-7: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
   - Jigglypuff 10 %, Lv 3-7: run
   - Mankey 10 %, Lv 7: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
   - Nidoran M 1 %, Lv 6: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
 
-Hunt if 1+ Poke Ball (right after Bug Catcher James): walk the Route3 grass for Spearow until caught, at most 600 s (Main97's Spearow (WR video 1113-1146, stream run 18417 video 9525-9606; video-analysis/main97-spearow.md): the grass south of the path between James and Lass Robin, entered right after James; 35 % of Route 3 encounters, Lv 6-8; the Mt. Moon Center heals the damage). First: if HP <= 8: Potion.
+Hunt if 1+ Poke Ball (right after Bug Catcher James): walk the Route3 grass for Spearow until caught, at most 600 s (Main97's Spearow (WR video 1113-1146, stream run 18417 video 9525-9606; video-analysis/main97-spearow.md): the grass south of the path between James and Lass Robin, entered right after James; 35 % of Route 3 encounters, Lv 6-8; the Mt. Moon Center heals the damage). First: if HP <= 6: Potion.
 
 Trainers, in order:
 
@@ -273,13 +273,15 @@ Reset if timer >= 36:40: Misty too slow.
 - `route1_fight_above` = 0
 - `route3_end_heal_below` = 0.15
 - `route3_heal_below` = 0.15
-- `route3_hunt_heal_hp` = 8
+- `route3_hunt_heal_hp` = 6
+- `route3_hunt_min_hp` = 0
 - `route3_hunt_s` = 600
 - `route3_potion_below` = 0.2
-- `route3_spearow_potion_hp` = 8
+- `route3_spearow_potion_hp` = 10
 - `sammy_heal_hp` = 10
 - `sammy_poison_potion_hp` = 0
 - `sammy_potion_below` = 0.3
+- `sammy_tail_whips` = 0
 - `spearow_balls` = 5
 - `spearow_catch_hp` = 0
 - `spearow_hunt_heal` = 0.3
