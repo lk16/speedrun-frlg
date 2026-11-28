@@ -42,13 +42,13 @@ Sammy rule: poisoned by Sammy means no bug catches; otherwise catch both bugs on
   - run: Metapod 10 %, Kakuna 5 %, Pikachu 5 %
 - Skip Bug Catcher Rick.
 - **Bug Catcher Sammy** (you Lv 6). Before: if HP <= 10: Potion. Weedle Lv 9 [slower; Poison Sting <= 4, crit 9]: if poisoned and HP <= 8: Potion; if HP <= 30 %: Potion; if its first turn and Lv <= 6: Tail Whip; if Lv <= 6: Tackle (7 hits, 95 % acc); else Bubble (6 hits)
-- End: if poisoned and HP <= 99: Antidote.
+- End: if poisoned: Antidote.
 
 ## 4. Pewter Gym: Liam and Brock
 
 No Center, no heal in the gym.
 
-- **Camper Liam** (you Lv 11). Before: if poisoned: walk down to 99 HP; if poisoned: Antidote; if HP <= 14: Potion. In battle, first: if HP <= 45 %: Potion.
+- **Camper Liam** (you Lv 11). Before: if poisoned: Antidote; if HP <= 14: Potion. In battle, first: if HP <= 45 %: Potion.
   - Geodude Lv 10 [faster; Tackle <= 7, crit 14]: Bubble (OHKO)
   - Sandshrew Lv 11 [faster; Scratch <= 7, crit 14]: Bubble (3 hits; 2 hits in Torrent)
 - **Leader Brock** (you Lv 12). Before: if poisoned: walk down to 11 HP; if poisoned: Antidote; if HP <= 9: Potion. In battle, first: if HP <= 40 %: Potion.
@@ -123,51 +123,269 @@ Spearow is required before Misty: hunt Route 4 until one is caught; with none at
 
 The Cerulean rival is a coord-event fight north of the city. Route 24's five bridge trainers and the Rocket's coord-event fight are forced. Bill gives the S.S. Ticket.
 
+- **Rival Cerulean Bulbasaur** (you Lv 25). Before: if HP <= 50 %: Super Potion; if HP <= 85 %: Potion.
+  - Pidgeotto Lv 17 [faster; Gust <= 9, crit 18]:
+    - if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion
+    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep: Awakening
+    - if paralysis: Paralyze Heal
+    - else: Water Pulse (2 hits; OHKO in Torrent)
+  - Abra Lv 16 [faster]:
+    - if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion
+    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep: Awakening
+    - if paralysis: Paralyze Heal
+    - else: Bite (OHKO)
+  - Rattata Lv 15 [faster; Quick Attack <= 7, crit 15]:
+    - if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion
+    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep: Awakening
+    - if paralysis: Paralyze Heal
+    - else: Water Pulse (OHKO)
+  - Bulbasaur Lv 18 [faster; Vine Whip <= 18, crit 36]:
+    - if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion
+    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep: Awakening
+    - if paralysis: Paralyze Heal
+    - else: Mega Kick (2 hits; OHKO if Atk >= 41, 75 % acc)
+- **Bug Catcher Cale** (you Lv 26). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Caterpie Lv 10 [faster; Tackle <= 3, crit 6]: if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (OHKO)
+  - Weedle Lv 10 [faster; Poison Sting <= 4, crit 9]: if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (OHKO)
+  - Metapod Lv 10 [faster]: if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (OHKO)
+  - Kakuna Lv 10 [faster]: if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (OHKO)
+- **Lass Ali** (you Lv 26). Before: if HP <= 50 %: Super Potion; if HP <= 85 %: Potion.
+  - Pidgey Lv 12 [faster; Tackle <= 4, crit 9]: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (OHKO)
+  - Oddish Lv 12 [faster; Absorb <= 8, crit 18]: if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Bite (2 hits)
+  - Bellsprout Lv 12 [faster; Vine Whip <= 12, crit 24]: if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Bite (OHKO)
+- **Youngster Timmy** (you Lv 26). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Sandshrew Lv 14 [faster; Scratch <= 5, crit 10]: if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (OHKO)
+  - Ekans Lv 14 [faster; Bite <= 5, crit 10]: if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (2 hits; OHKO in Torrent)
+- **Lass Reli** (you Lv 26). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Nidoran♂ Lv 16 [faster; Double Kick <= 8, crit 16]: if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (2 hits; OHKO in Torrent)
+  - Nidoran♀ Lv 16 [faster; Double Kick <= 8, crit 16]: if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (2 hits; OHKO in Torrent)
+- **Camper Ethan** (you Lv 26). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. Mankey Lv 18 [faster; Fury Swipes <= 20, crit 40]: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+- **Team Rocket Grunt 6** (you Lv 26). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Ekans Lv 15 [faster; Bite <= 5, crit 10]: if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (2 hits; OHKO in Torrent)
+  - Zubat Lv 15 [faster; Astonish <= 4, crit 8]: if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (OHKO)
+- **Hiker Wayne** (you Lv 27). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. Onix Lv 17 [faster; Rock Throw <= 7, crit 15]: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+- **Picnicker Kelsey** (you Lv 27). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Nidoran♂ Lv 15 [faster; Double Kick <= 8, crit 16]: if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (OHKO)
+  - Nidoran♀ Lv 15 [faster; Double Kick <= 8, crit 16]: if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (2 hits; OHKO in Torrent)
+- **Camper Flint** (you Lv 27). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Rattata Lv 14 [faster; Hyper Fang <= 9, crit 18]: if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (OHKO)
+  - Ekans Lv 14 [faster; Bite <= 5, crit 10]: if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (OHKO)
+- **Lass Haley** (you Lv 27). Before: if HP <= 50 %: Super Potion; if HP <= 85 %: Potion.
+  - Oddish Lv 13 [faster; Absorb <= 8, crit 18]: if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Bite (2 hits)
+  - Pidgey Lv 13 [faster; Gust <= 6, crit 12]: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (OHKO)
+  - Oddish Lv 13 [faster; Absorb <= 8, crit 18]: if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Bite (2 hits)
+- On the way:
+  - Cerulean: after Misty, Water Pulse (TM03) replaces Bubble (decompiled/data/maps/CeruleanCity_Gym/scripts.inc, TM03 reward; the controller's choice of slot).
+  - Route 24: the five bridge trainers (Cale, Ali, Timmy, Reli, Ethan), then the Rocket grunt at the bridge end, who gives the Nugget when beaten (decompiled/data/maps/Route24/scripts.inc:51-57). The Nugget is sold later in Celadon (stage tea): not a purchase, an income of $5000.
+  - Route 25: Wayne, Kelsey, Flint, Haley, then Bill's cottage: help Bill (teleporter PC), take the S.S. Ticket (decompiled/data/maps/Route25_SeaCottage/scripts.inc:99-102).
+  - Heal: no Pokémon Center until Cerulean is revisited; Potions and Super Potions carry the stretch (rules below heal at 40 % in trainer fights, with Super Potions first).
 - Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
 
 ## 10. Dig grunt, S.S. Anne, Bicycle and Rock Tunnel
 
 The Dig grunt gives TM28. Vermilion: the Fan Club chairman's Bike Voucher, the S.S. Anne rival and the captain's HM01. Back to Cerulean for the Bicycle, then Route 9 and Rock Tunnel.
 
+- **Team Rocket Grunt 5** (you Lv 29). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Machop Lv 17 [faster; Karate Chop <= 12, crit 24]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Drowzee Lv 17 [faster; Confusion <= 7, crit 15]: if HP <= 40 % and its bar > 50 %: Potion; else Bite (2 hits)
+- **Camper Jeff** (you Lv 29). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Spearow Lv 16 [faster; Fury Attack <= 20, crit 45]: if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (OHKO)
+  - Raticate Lv 16 [faster; Hyper Fang <= 15, crit 30]: if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (2 hits)
+- **Rival Ss Anne Bulbasaur** (you Lv 27). Before: if HP <= 50 %: Super Potion; if HP <= 85 %: Potion.
+  - Pidgeotto Lv 19 [faster; Gust <= 9, crit 18]:
+    - if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion
+    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep: Awakening
+    - if paralysis: Paralyze Heal
+    - else: Water Pulse (2 hits; OHKO in Torrent)
+  - Raticate Lv 16 [faster; Hyper Fang <= 16, crit 33]:
+    - if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion
+    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep: Awakening
+    - if paralysis: Paralyze Heal
+    - else: Water Pulse (2 hits; OHKO in Torrent)
+  - Kadabra Lv 18 [slower; Confusion <= 18, crit 36]:
+    - if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion
+    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep: Awakening
+    - if paralysis: Paralyze Heal
+    - else: Bite (OHKO)
+  - Ivysaur Lv 20 [faster; Vine Whip <= 24, crit 48]:
+    - if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion
+    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep: Awakening
+    - if paralysis: Paralyze Heal
+    - else: Mega Kick (2 hits, 75 % acc)
+- **Picnicker Alicia** (you Lv 31). Before: if HP <= 50 %: Super Potion; if HP <= 85 %: Potion. In battle, first: if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Oddish Lv 18 [faster]: if HP <= 40 % and its bar > 50 %: Potion; else Bite (2 hits)
+  - Bellsprout Lv 18 [faster; Wrap <= 3, crit 6]: if HP <= 40 % and its bar > 50 %: Potion; else Bite (OHKO)
+  - Oddish Lv 18 [faster]: if HP <= 40 % and its bar > 50 %: Potion; else Bite (2 hits)
+  - Bellsprout Lv 18 [faster; Wrap <= 3, crit 6]: if HP <= 40 % and its bar > 50 %: Potion; else Bite (OHKO)
+- **Bug Catcher Conner** (you Lv 31). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Caterpie Lv 20 [faster; Tackle <= 4, crit 8]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Weedle Lv 20 [faster; Poison Sting <= 4, crit 9]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Venonat Lv 20 [faster; Confusion <= 6, crit 12]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+- **Pokemaniac Ashton** (you Lv 31). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Cubone Lv 23 [faster; Bone Club <= 15, crit 30]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Slowpoke Lv 23 [faster; Confusion <= 10, crit 21]: if HP <= 40 % and its bar > 50 %: Potion; else Bite (2 hits)
+- **Pokemaniac Winston** (you Lv 31). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. Slowpoke Lv 25 [faster; Confusion <= 12, crit 24]: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Bite (2 hits)
+- **Picnicker Martha** (you Lv 31). Before: if HP <= 50 %: Super Potion; if HP <= 85 %: Potion. In battle, first: if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Oddish Lv 22 [faster]: if HP <= 40 % and its bar > 50 %: Potion; else Bite (2 hits)
+  - Bulbasaur Lv 22 [faster; Razor Leaf <= 26, crit 54]: if HP <= 40 % and its bar > 50 %: Potion; else Mega Kick (OHKO, 75 % acc)
+- **Hiker Allen** (you Lv 31). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. Geodude Lv 25 [faster; Rock Throw <= 18, crit 36]: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+- **Hiker Lenny** (you Lv 31). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Geodude Lv 19 [faster; Rock Throw <= 12, crit 24]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Machop Lv 19 [faster; Seismic Toss <= 19, crit 19]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Geodude Lv 19 [faster; Rock Throw <= 12, crit 24]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Geodude Lv 19 [faster; Rock Throw <= 12, crit 24]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+- **Picnicker Sofia** (you Lv 31). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Jigglypuff Lv 21 [faster; Pound <= 7, crit 15]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Pidgey Lv 21 [faster; Gust <= 7, crit 15]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Meowth Lv 21 [faster; Scratch <= 9, crit 18]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+- **Hiker Dudley** (you Lv 31). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Geodude Lv 21 [faster; Rock Throw <= 13, crit 27]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Geodude Lv 21 [faster; Rock Throw <= 13, crit 27]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Graveler Lv 21 [faster; Rock Throw <= 15, crit 30]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+- **Picnicker Dana** (you Lv 31). Before: if HP <= 50 %: Super Potion; if HP <= 85 %: Potion.
+  - Meowth Lv 20 [faster; Scratch <= 9, crit 18]: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Oddish Lv 20 [faster]: if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Bite (2 hits)
+  - Pidgey Lv 20 [faster; Gust <= 7, crit 15]: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+- **Mart**, Cerulean City Mart (rock tunnel): sell every Nugget; then buy Super Potion to 10, Repel to 5.
+- **Mart**, Vermilion City Mart (hm01): buy Super Potion to 8, Awakening to 3.
 - On the way:
-  - As played in ext-A-post-s83 (the controller, seed-specific):
-  - Cerulean Rocket beaten: TM28 x1 (picked up, not taught: no_dig)
-  - hidden Rare Candy at Route6 (19, 5): 34 extra tiles, picked up
-  - trade Farfetchd: obtained (6 species owned)
-  - bought 5 Super Potion for $3500
-  - taught HM01 to Farfetchd
-  - bought 5 Repel for $1750
-  - bought 3 Super Potion for $2100
-  - hidden Rare Candy at Route9 (63, 2): 0 extra tiles, picked up
+  - Cerulean Rocket (Route 4 house side): Machop 17 + Drowzee 17; drops TM28 (Dig), picked up and not taught (decompiled/data/maps/CeruleanCity/scripts.inc).
+  - Vermilion: S.S. Anne for HM01 Cut (Captain), the rival on the ship (forced, decompiled/data/maps/SSAnne_2F_Corridor/scripts.inc); the Spearow -> Farfetch'd trade for the Cut carrier (decompiled/src/data/ingame_trades.h:66-80; Main97: main97-route.md section 3).
+  - Vermilion mart: the controller buys Super Potions and Repels (as played: 5 Super Potion $3500, then 5 Repel $1750 and 3 Super Potion $2100; Main97 buys no Repels here as far as the video shows: unknown).
+  - Bike voucher to the Fan Club and the Bike Shop swap (controller stages bike-voucher, bike), Route 6 Camper Jeff.
+  - Rock Tunnel: Flash (HM05, Route 2 aide) from the controller; the ten Rock Tunnel and Route 9/10 trainers above are the controller's forced/plan set, a human skips the six not listed (Main97 fights 10, EXTEND.md / main97-route.md section 4).
 - Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
 
 ## 11. Lavender, Celadon and the Rocket Hideout
 
 Celadon: the Dept. Store, the Tea. Rocket Hideout: the Lift Key grunt, Giovanni and the Silph Scope.
 
+- **Gamer Rich** (you Lv 33). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Growlithe Lv 24 [faster; Ember <= 6, crit 12]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Vulpix Lv 24 [faster; Quick Attack <= 5, crit 10]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+- **Team Rocket Grunt 7** (you Lv 33). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Raticate Lv 20 [faster; Hyper Fang <= 19, crit 39]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (2 hits; OHKO in Torrent)
+  - Zubat Lv 20 [faster; Bite <= 6, crit 12]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+- **Team Rocket Grunt 18** (you Lv 33). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Koffing Lv 21 [faster; Self Destruct <= 51, crit 102]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Zubat Lv 21 [faster; Wing Attack <= 10, crit 21]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+- **Team Rocket Grunt 16** (you Lv 34). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Sandshrew Lv 23 [faster; Slash <= 13, crit 26]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Ekans Lv 23 [faster; Bite <= 7, crit 14]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Sandslash Lv 23 [faster; Scratch <= 10, crit 20]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+- **Team Rocket Grunt 17** (you Lv 34). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Ekans Lv 23 [faster; Bite <= 7, crit 14]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Sandshrew Lv 23 [faster; Slash <= 13, crit 26]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Arbok Lv 23 [faster; Bite <= 10, crit 20]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (2 hits)
+- **Boss Giovanni** (you Lv 36). Before: if HP <= 50 %: Super Potion; if HP <= 85 %: Potion. In battle, first: if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Onix Lv 25 [faster; Rock Throw <= 12, crit 24]:
+    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep: Awakening
+    - if paralysis: Paralyze Heal
+    - else: Water Pulse (OHKO)
+  - Rhyhorn Lv 24 [faster; Fury Attack <= 20, crit 40]:
+    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep: Awakening
+    - if paralysis: Paralyze Heal
+    - else: Water Pulse (OHKO)
+  - Kangaskhan Lv 29 [faster; Mega Punch <= 33, crit 66]:
+    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep: Awakening
+    - if paralysis: Paralyze Heal
+    - else: Water Pulse (4 hits; 3 hits in Torrent)
+- **Team Rocket Grunt 12** (you Lv 36). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Grimer Lv 22 [faster; Sludge <= 13, crit 27]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Koffing Lv 22 [faster; Sludge <= 12, crit 24]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+- **Team Rocket Grunt 8** (you Lv 36). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Drowzee Lv 21 [faster; Confusion <= 7, crit 15]: if HP <= 40 % and its bar > 50 %: Potion; else Bite (OHKO)
+  - Machop Lv 21 [faster; Seismic Toss <= 21, crit 21]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
 - On the way:
-  - As played in ext-A-post-s83 (the controller, seed-specific):
-  - sold Nugget
-  - sold the Nugget for $5000
-  - bought 2 X Speed for $700
-  - bought 8 X Special for $2800
-  - gift Eevee: obtained (7 species owned)
-  - Rare Candy on the carry: Lv31 -> Lv32
-  - Rare Candy on the carry: Lv32 -> Lv33
-  - Rare Candy on the carry: Lv33 -> Lv34
+  - Celadon: Game Corner coins buy nothing here; the controller sells the Nugget ($5000) and buys 2 X Speed and 8 X Special at the Dept Store (as played, stage xbuy; Main97 shops there: main97-route.md section 4).
+  - Tea for the Saffron guards is picked up in Celadon Mansion (stage tea), Lift Key from the Hideout grunt, Silph Scope from Giovanni's room (decompiled/data/maps/RocketHideout_B4F/scripts.inc).
+  - Hideout order: B1F stairs, B2F (Moon Stone ball on the spinner maze), the elevator B1F -> B4F, grunts 16/17 then Giovanni; back out by the elevator and the Game Corner.
 - Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
 
 ## 12. HM02, Surge, Pokémon Tower and Snorlax
 
 HM02 Fly from the Route 16 house. Lt. Surge. Tower: the rival on 2F, the Marowak ghost, Mr. Fuji's Poké Flute. Snorlax is a Lv 30 static: a wild battle the encounter rules may answer.
 
+- **Gentleman Tucker** (you Lv 36). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. Pikachu Lv 23 [faster; Slam <= 10, crit 20]: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+- **Leader Lt Surge** (you Lv 37). Before: if HP <= 50 %: Super Potion; if HP <= 85 %: Potion. In battle, first: if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Voltorb Lv 21 [faster; Sonic Boom <= 20, crit 20]:
+    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep: Awakening
+    - if paralysis: Paralyze Heal
+    - else: Water Pulse (OHKO)
+  - Pikachu Lv 18 [faster; Shock Wave <= 14, crit 30]:
+    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep: Awakening
+    - if paralysis: Paralyze Heal
+    - else: Water Pulse (OHKO)
+  - Raichu Lv 24 [faster; Shock Wave <= 32, crit 66]:
+    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep: Awakening
+    - if paralysis: Paralyze Heal
+    - else: Water Pulse (2 hits; OHKO in Torrent)
+- **Rival Pokémon Tower Bulbasaur** (you Lv 37). Before: if HP <= 50 %: Super Potion; if HP <= 85 %: Potion.
+  - Pidgeotto Lv 25 [faster; Gust <= 10, crit 21]:
+    - if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion
+    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep: Awakening
+    - if paralysis: Paralyze Heal
+    - else: Water Pulse (2 hits; OHKO in Torrent)
+  - Gyarados Lv 23 [faster; Thrash <= 19, crit 38]:
+    - if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion
+    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep: Awakening
+    - if paralysis: Paralyze Heal
+    - else: Mega Kick (2 hits, 75 % acc)
+  - Growlithe Lv 22 [faster; Ember <= 3, crit 7]:
+    - if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion
+    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep: Awakening
+    - if paralysis: Paralyze Heal
+    - else: Water Pulse (OHKO)
+  - Kadabra Lv 20 [faster; Confusion <= 13, crit 27]:
+    - if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion
+    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep: Awakening
+    - if paralysis: Paralyze Heal
+    - else: Bite (OHKO)
+  - Ivysaur Lv 25 [faster; Razor Leaf <= 30, crit 60]:
+    - if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion
+    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep: Awakening
+    - if paralysis: Paralyze Heal
+    - else: Mega Kick (2 hits, 75 % acc)
+- **Channeler Tammy** (you Lv 37). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. Haunter Lv 23 [faster; Night Shade <= 23, crit 23]: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Bite (OHKO)
+- **Channeler Jennifer** (you Lv 37). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. Gastly Lv 24 [faster; Night Shade <= 24, crit 24]: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Bite (OHKO)
+- **Channeler Emilia** (you Lv 37). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. Gastly Lv 24 [faster; Night Shade <= 24, crit 24]: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Bite (OHKO)
+- **Team Rocket Grunt 19** (you Lv 37). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Zubat Lv 25 [faster; Wing Attack <= 10, crit 21]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Zubat Lv 25 [faster; Wing Attack <= 10, crit 21]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Golbat Lv 25 [faster; Wing Attack <= 16, crit 33]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (2 hits; OHKO in Torrent)
+- **Team Rocket Grunt 20** (you Lv 37). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Koffing Lv 26 [faster; Self Destruct <= 52, crit 104]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Drowzee Lv 26 [faster; Confusion <= 9, crit 18]: if HP <= 40 % and its bar > 50 %: Potion; else Bite (2 hits)
+- **Team Rocket Grunt 21** (you Lv 37). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+  - Zubat Lv 23 [faster; Wing Attack <= 9, crit 18]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Rattata Lv 23 [faster; Hyper Fang <= 15, crit 30]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Raticate Lv 23 [faster; Hyper Fang <= 19, crit 39]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+  - Zubat Lv 23 [faster; Wing Attack <= 9, crit 18]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+- **Mart**, Lavender Town Mart (lavender heal): buy Great Ball to 15, Antidote to 2, Super Potion to 8.
 - On the way:
-  - As played in ext-A-post-s83 (the controller, seed-specific):
-  - got HM02 (Fly) in the Route 16 house
-  - Pidgey forgets Sand Attack for HM02
-  - taught HM02 to Pidgey
-  - bought 15 Great Ball for $9000
-  - bought 2 Antidote for $200
+  - As played in ext-A-post-s83 (the controller, seed-specific): HM02 (Fly) from the Route 16 house (decompiled/data/maps/Route16_House/scripts.inc:9); Pidgey forgets Sand Attack for HM02 and carries Fly.
+  - Vermilion: the trash-can puzzle for the gym locks (controller stage surge-cans), Gentleman Tucker, Surge; the controller fights Surge before the Tower, Main97 after the Flute (EXTEND.md).
+  - Fly to Lavender, heal at the Center (stage lavender-heal), buy Great Balls and Antidotes (as played: 15 Great Ball $9000, 2 Antidote $200; whether Main97 buys these: unknown).
+  - Tower: rival on 2F, three channelers, the Marowak ghost on 6F (Silph Scope), three Rockets on 7F, Mr. Fuji and the Poke Flute (decompiled/data/maps/LavenderTown_VolunteerPokemonHouse/scripts.inc:9), then Fly to Celadon and wake the Route 16 Snorlax with the Flute (fled).
 - Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
 
 ## 13. Cycling Road, Safari Zone, Warden and Koga

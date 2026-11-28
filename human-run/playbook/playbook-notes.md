@@ -38,13 +38,13 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Bug Catcher Rick: exp for Bubble (Lv 7) before Sammy: with seed 51591 there is one Route 1 encounter
 - Bug Catcher Sammy, Weedle: `if poisoned and HP <= 8: Potion`: poisoned: Poison Sting (up to 4, crit 9) plus the tick (max HP / 8, battle_util.c:805-813) can take this much in one turn
 - Bug Catcher Sammy, Weedle: `if its first turn and Lv <= 6: Tail Whip`: Lv 6 has Tackle only (Bubble at Lv 7, level_up_learnsets.h): Weedle's Defense -1 a whip
-- End: `if poisoned and HP <= 99: Antidote`: Sammy's poison: cure at the forest exit rather than walk it down to Pewter (the walk to the gym costs about 22 HP, 1 HP every 4 steps, decompiled/src/field_poison.c:93-118)
+- End: `if poisoned: Antidote`: Sammy's poison: cure at the forest exit rather than walk it down to Pewter (the walk to the gym costs about 22 HP, 1 HP every 4 steps, decompiled/src/field_poison.c:93-118)
 
 ## 4. Pewter Gym: Liam and Brock (`pewter`, to `brock`)
 
 - No Center, no heal in the gym (Main97). Torrent at Brock: a poisoned carry walks down before the fight.
 - Main97 enters Liam at 4-6 HP and Brock at 10 HP, in Torrent, after walking Sammy's poison down (video-analysis/main97-torrent.md). The rules keep his poison walk before Liam (liam_steer_hp; 99 = off) and Brock; the simulator finds no gain in lower Liam / Brock heals at our level (pbsim --opt, DESIGN.md phase 9).
-- Camper Liam, before: `if poisoned: walk down to 99 HP`: Torrent entry (Main97 WR: 17/26 poisoned after Sammy, Antidote at 4/26, video-analysis/main97-torrent.md)
+- Camper Liam, before: `if poisoned: nothing (stay poisoned)`: never reached (an earlier rule covers it) (Torrent entry (Main97 WR: 17/26 poisoned after Sammy, Antidote at 4/26, video-analysis/main97-torrent.md))
 - Camper Liam (Geodude, Sandshrew): `if HP <= 45 %: Potion`: in-battle heal
 - Leader Brock, before: `if poisoned: walk down to 11 HP`: Torrent entry
 - Leader Brock (Geodude, Onix): `if HP <= 40 %: Potion`: in-battle heal
@@ -107,6 +107,23 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - The Cerulean rival is a coord-event fight north of the city (decompiled/data/maps/CeruleanCity/scripts.inc:69-77, the starter-keyed TRAINER_RIVAL_CERULEAN_*).
 - Route 24's five bridge trainers and the Rocket's coord-event fight are forced (forced-audit.md; decompiled/data/maps/Route24/scripts.inc:51-57, the Nugget then TRAINER_TEAM_ROCKET_GRUNT_6).
 - Bill gives the S.S. Ticket (decompiled/data/maps/Route25_SeaCottage/scripts.inc:99-102).
+- Rival Cerulean Bulbasaur: Rival 2: the Bulbasaur-line rival (starter-keyed set, decompiled/data/maps/CeruleanCity/scripts.inc:69-77). Water Pulse the flyers and the Bulbasaur if Mega Kick would miss; Bite the Abra; heal at 50 % (60 % against grass). Party: Pidgeotto 17, Abra 16, Rattata 15, Bulbasaur 18 (decompiled/src/data/trainer_parties.h, sParty_RivalCeruleanBulbasaur).
+- Rival Cerulean Bulbasaur (Pidgeotto, Abra, Rattata): `if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
+- Rival Cerulean Bulbasaur (Pidgeotto, Abra, Rattata, Bulbasaur); Bug Catcher Cale (Caterpie, Weedle, Metapod, Kakuna); Lass Ali (Pidgey, Oddish, Bellsprout); Youngster Timmy (Sandshrew, Ekans); Lass Reli (Nidoran♂, Nidoran♀); Camper Ethan, Mankey; Team Rocket Grunt 6 (Ekans, Zubat); Hiker Wayne, Onix; Picnicker Kelsey (Nidoran♂, Nidoran♀); Camper Flint (Rattata, Ekans); Lass Haley (Oddish, Pidgey): `if HP <= 40 % and its bar > 50 %: Potion`: heal while the foe is healthy
+- Rival Cerulean Bulbasaur (Pidgeotto, Abra, Rattata, Bulbasaur): `if sleep: Awakening`: wake
+- Rival Cerulean Bulbasaur (Pidgeotto, Abra, Rattata, Bulbasaur): `if paralysis: Paralyze Heal`: cure paralysis
+- Rival Cerulean Bulbasaur, Bulbasaur; Lass Ali (Oddish, Bellsprout); Lass Haley, Oddish: `if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
+- Bug Catcher Cale: Party: Caterpie 10, Weedle 10, Metapod 10, Kakuna 10 (decompiled/src/data/trainer_parties.h, sParty_BugCatcherCale).
+- Bug Catcher Cale (Caterpie, Weedle, Metapod, Kakuna); Lass Ali, Pidgey; Youngster Timmy (Sandshrew, Ekans); Lass Reli (Nidoran♂, Nidoran♀); Camper Ethan, Mankey; Team Rocket Grunt 6 (Ekans, Zubat); Hiker Wayne, Onix; Picnicker Kelsey (Nidoran♂, Nidoran♀); Camper Flint (Rattata, Ekans); Lass Haley, Pidgey: `if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
+- Lass Ali: Party: Pidgey 12, Oddish 12, Bellsprout 12 (decompiled/src/data/trainer_parties.h, sParty_LassAli).
+- Youngster Timmy: Party: Sandshrew 14, Ekans 14 (decompiled/src/data/trainer_parties.h, sParty_YoungsterTimmy).
+- Lass Reli: Party: Nidoran_M 16, Nidoran_F 16 (decompiled/src/data/trainer_parties.h, sParty_LassReli).
+- Camper Ethan: Party: Mankey 18 (decompiled/src/data/trainer_parties.h, sParty_CamperEthan).
+- Team Rocket Grunt 6: Party: Ekans 15, Zubat 15 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt6).
+- Hiker Wayne: Party: Onix 17 (decompiled/src/data/trainer_parties.h, sParty_HikerWayne).
+- Picnicker Kelsey: Party: Nidoran_M 15, Nidoran_F 15 (decompiled/src/data/trainer_parties.h, sParty_PicnickerKelsey).
+- Camper Flint: Party: Rattata 14, Ekans 14 (decompiled/src/data/trainer_parties.h, sParty_CamperFlint).
+- Lass Haley: Party: Oddish 13, Pidgey 13, Oddish 13 (decompiled/src/data/trainer_parties.h, sParty_LassHaley).
 - Base case (`controller_fallback`): a trainer not listed, and a wild species no rule matches, are played by the old controller's policy, logged as `fallback: controller`.
 
 ## 10. Dig grunt, S.S. Anne, Bicycle and Rock Tunnel (`rocktunnel`, to `rock-tunnel`)
@@ -115,6 +132,27 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - The Dig grunt gives TM28 (decompiled/data/maps/CeruleanCity/scripts.inc:172-187).
 - Vermilion: the Fan Club chairman's Bike Voucher (decompiled/data/maps/VermilionCity_PokemonFanClub/scripts.inc:24), the S.S. Anne rival (decompiled/data/maps/SSAnne_2F_Corridor/scripts.inc:71) and the captain's HM01 (decompiled/data/maps/SSAnne_CaptainsOffice/scripts.inc:18).
 - Back to Cerulean for the Bicycle (decompiled/data/maps/CeruleanCity_BikeShop/scripts.inc:35-36), then Route 9 and Rock Tunnel (10 forced fights, forced-audit.md).
+- Team Rocket Grunt 5: Cerulean house Rocket (dig-grunt; TM28 Dig drop). Party: Machop 17, Drowzee 17 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt5).
+- Team Rocket Grunt 5 (Machop, Drowzee); Camper Jeff (Spearow, Raticate); Bug Catcher Conner (Caterpie, Weedle, Venonat); Pokemaniac Ashton (Cubone, Slowpoke); Pokemaniac Winston, Slowpoke; Hiker Allen, Geodude; Hiker Lenny (Geodude, Machop); Picnicker Sofia (Jigglypuff, Pidgey, Meowth); Hiker Dudley (Geodude, Graveler); Picnicker Dana (Meowth, Pidgey): `if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
+- Team Rocket Grunt 5 (Machop, Drowzee); Camper Jeff (Spearow, Raticate); Rival Ss Anne Bulbasaur (Pidgeotto, Raticate, Kadabra, Ivysaur); Picnicker Alicia (Oddish, Bellsprout); Bug Catcher Conner (Caterpie, Weedle, Venonat); Pokemaniac Ashton (Cubone, Slowpoke); Pokemaniac Winston, Slowpoke; Picnicker Martha (Oddish, Bulbasaur); Hiker Allen, Geodude; Hiker Lenny (Geodude, Machop); Picnicker Sofia (Jigglypuff, Pidgey, Meowth); Hiker Dudley (Geodude, Graveler); Picnicker Dana (Meowth, Oddish, Pidgey): `if HP <= 40 % and its bar > 50 %: Potion`: heal while the foe is healthy
+- Camper Jeff: Route 6, the only trainer fought there. Party: Spearow 16, Raticate 16 (decompiled/src/data/trainer_parties.h, sParty_CamperJeff).
+- Rival Ss Anne Bulbasaur: Rival 3 on the S.S. Anne (decompiled/data/maps/SSAnne_2F_Corridor/scripts.inc). Mega Kick on the Ivysaur, Bite on the Kadabra, Water Pulse the rest; heal at 50 % (60 % against grass), potions up to 85 % beforehand. Party: Pidgeotto 19, Raticate 16, Kadabra 18, Ivysaur 20 (decompiled/src/data/trainer_parties.h, sParty_RivalSsAnneBulbasaur).
+- Rival Ss Anne Bulbasaur (Pidgeotto, Raticate, Kadabra): `if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
+- Rival Ss Anne Bulbasaur (Pidgeotto, Raticate, Kadabra, Ivysaur): `if sleep: Awakening`: wake
+- Rival Ss Anne Bulbasaur (Pidgeotto, Raticate, Kadabra, Ivysaur): `if paralysis: Paralyze Heal`: cure paralysis
+- Rival Ss Anne Bulbasaur, Ivysaur; Picnicker Alicia (Oddish, Bellsprout); Picnicker Martha (Oddish, Bulbasaur); Picnicker Dana, Oddish: `if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
+- Picnicker Alicia: Party: Oddish 18, Bellsprout 18, Oddish 18, Bellsprout 18 (decompiled/src/data/trainer_parties.h, sParty_PicnickerAlicia).
+- Bug Catcher Conner: Party: Caterpie 20, Weedle 20, Venonat 20 (decompiled/src/data/trainer_parties.h, sParty_BugCatcherConner).
+- Pokemaniac Ashton: Party: Cubone 23, Slowpoke 23 (decompiled/src/data/trainer_parties.h, sParty_PokemaniacAshton).
+- Pokemaniac Winston: Party: Slowpoke 25 (decompiled/src/data/trainer_parties.h, sParty_PokemaniacWinston).
+- Picnicker Martha: Her Lv 22 Bulbasaur took the carry from 73 HP to 0 in ext-B seeds with Bite (Water Pulse is resisted): Mega Kick on it. Party: Oddish 22, Bulbasaur 22 (decompiled/src/data/trainer_parties.h, sParty_PicnickerMartha).
+- Hiker Allen: Party: Geodude 25 (decompiled/src/data/trainer_parties.h, sParty_HikerAllen).
+- Hiker Lenny: Party: Geodude 19, Machop 19, Geodude 19, Geodude 19 (decompiled/src/data/trainer_parties.h, sParty_HikerLenny).
+- Picnicker Sofia: Party: Jigglypuff 21, Pidgey 21, Meowth 21 (decompiled/src/data/trainer_parties.h, sParty_PicnickerSofia).
+- Hiker Dudley: Party: Geodude 21, Geodude 21, Graveler 21 (decompiled/src/data/trainer_parties.h, sParty_HikerDudley).
+- Picnicker Dana: Party: Meowth 20, Oddish 20, Pidgey 20 (decompiled/src/data/trainer_parties.h, sParty_PicnickerDana).
+- Mart Cerulean City Mart: Sell the Bridge Nugget here (it sells for half its $10000 price, decompiled/src/data/items.json) so that Rock Tunnel's trainers have potions; the controller sells it later in Celadon. Guess: Super Potion to 10 and Repel to 5 fit the money.
+- Mart Vermilion City Mart: Before the S.S. Anne rival: the Ivysaur's Sleep Powder costs a turn each time without an Awakening (ext-B: three deaths in this fight), and Super Potions are the heal. Guess, sized to the money after the controller's 5 Super Potions.
 - Base case (`controller_fallback`): a trainer not listed, and a wild species no rule matches, are played by the old controller's policy, logged as `fallback: controller`.
 
 ## 11. Lavender, Celadon and the Rocket Hideout (`hideout`, to `hideout-out`)
@@ -122,6 +160,19 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages lavender .. hideout-out. Main97's split: Giovanni 1 1:04:56 (video-analysis/wr-3.25.25-main97.md).
 - Celadon: the Dept. Store (X items), the Tea (decompiled/data/maps/CeladonCity_Condominiums_1F/scripts.inc:12; it opens the Saffron gates, decompiled/data/maps/Route5_SouthEntrance/scripts.inc:39).
 - Rocket Hideout: the Lift Key grunt (decompiled/data/maps/RocketHideout_B4F/scripts.inc:66), Giovanni (decompiled/data/maps/RocketHideout_B4F/scripts.inc:26) and the Silph Scope (decompiled/data/maps/RocketHideout_B4F/scripts.inc:43).
+- Gamer Rich: Route 8, just before Celadon. Party: Growlithe 24, Vulpix 24 (decompiled/src/data/trainer_parties.h, sParty_GamerRich).
+- Gamer Rich (Growlithe, Vulpix); Team Rocket Grunt 7 (Raticate, Zubat); Team Rocket Grunt 18 (Koffing, Zubat); Team Rocket Grunt 16 (Sandshrew, Ekans, Sandslash); Team Rocket Grunt 17 (Ekans, Sandshrew, Arbok); Team Rocket Grunt 12 (Grimer, Koffing); Team Rocket Grunt 8 (Drowzee, Machop): `if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
+- Gamer Rich (Growlithe, Vulpix); Team Rocket Grunt 7 (Raticate, Zubat); Team Rocket Grunt 18 (Koffing, Zubat); Team Rocket Grunt 16 (Sandshrew, Ekans, Sandslash); Team Rocket Grunt 17 (Ekans, Sandshrew, Arbok); Boss Giovanni (Onix, Rhyhorn, Kangaskhan); Team Rocket Grunt 12 (Grimer, Koffing); Team Rocket Grunt 8 (Drowzee, Machop): `if HP <= 40 % and its bar > 50 %: Potion`: heal while the foe is healthy
+- Team Rocket Grunt 7: Game Corner Rocket. Party: Raticate 20, Zubat 20 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt7).
+- Team Rocket Grunt 18: Party: Koffing 21, Zubat 21 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt18).
+- Team Rocket Grunt 16: Party: Sandshrew 23, Ekans 23, Sandslash 23 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt16).
+- Team Rocket Grunt 17: Party: Ekans 23, Sandshrew 23, Arbok 23 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt17).
+- Boss Giovanni: Giovanni 1 (Rocket Hideout B4F, decompiled/data/maps/RocketHideout_B4F/scripts.inc). Onix/Rhyhorn fall to Water Pulse; the Kangaskhan is the damage dealer: heal at 50 % with Super Potions, Water Pulse otherwise. Party: Onix 25, Rhyhorn 24, Kangaskhan 29 (decompiled/src/data/trainer_parties.h, sParty_BossGiovanni).
+- Boss Giovanni (Onix, Rhyhorn, Kangaskhan): `if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
+- Boss Giovanni (Onix, Rhyhorn, Kangaskhan): `if sleep: Awakening`: wake
+- Boss Giovanni (Onix, Rhyhorn, Kangaskhan): `if paralysis: Paralyze Heal`: cure paralysis
+- Team Rocket Grunt 12: Hideout B1F, standing at the barrier (decompiled/data/maps/RocketHideout_B1F/scripts.inc OnLoad/SetBarrier, per the controller's giovanni stage notes). Party: Grimer 22, Koffing 22 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt12).
+- Team Rocket Grunt 8: Party: Drowzee 21, Machop 21 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt8).
 - Base case (`controller_fallback`): a trainer not listed, and a wild species no rule matches, are played by the old controller's policy, logged as `fallback: controller`.
 
 ## 12. HM02, Surge, Pokémon Tower and Snorlax (`tower`, to `snorlax`)
@@ -131,6 +182,22 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Lt. Surge (decompiled/data/maps/VermilionCity_Gym/scripts.inc:208). The controller fights him before the Tower; Main97 after the Poké Flute (EXTEND.md, left alone in the base case).
 - Tower: the rival on 2F (decompiled/data/maps/PokemonTower_2F/scripts.inc:60), the Marowak ghost (Lv 30, decompiled/data/maps/PokemonTower_6F/scripts.inc:9), Mr. Fuji's Poké Flute (decompiled/data/maps/LavenderTown_VolunteerPokemonHouse/scripts.inc:9).
 - Snorlax is a Lv 30 static (decompiled/data/maps/Route16/scripts.inc:40; decompiled/data/maps/Route12/scripts.inc:22): a wild battle the encounter rules may answer (none yet: the controller decides).
+- Gentleman Tucker: Party: Pikachu 23 (decompiled/src/data/trainer_parties.h, sParty_GentlemanTucker).
+- Gentleman Tucker, Pikachu; Channeler Tammy, Haunter; Channeler Jennifer, Gastly; Channeler Emilia, Gastly; Team Rocket Grunt 19 (Zubat, Golbat); Team Rocket Grunt 20 (Koffing, Drowzee); Team Rocket Grunt 21 (Zubat, Rattata, Raticate): `if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
+- Gentleman Tucker, Pikachu; Leader Lt Surge (Voltorb, Pikachu, Raichu); Rival Pokémon Tower Bulbasaur (Pidgeotto, Gyarados, Growlithe, Kadabra, Ivysaur); Channeler Tammy, Haunter; Channeler Jennifer, Gastly; Channeler Emilia, Gastly; Team Rocket Grunt 19 (Zubat, Golbat); Team Rocket Grunt 20 (Koffing, Drowzee); Team Rocket Grunt 21 (Zubat, Rattata, Raticate): `if HP <= 40 % and its bar > 50 %: Potion`: heal while the foe is healthy
+- Leader Lt Surge: Surge (decompiled/data/maps/VermilionCity_Gym/scripts.inc:208). The party is all Electric: Water Pulse and Mega Kick both land neutral; no Ground move in the set. Party: Voltorb 21, Pikachu 18, Raichu 24 (decompiled/src/data/trainer_parties.h, sParty_LeaderLtSurge).
+- Leader Lt Surge (Voltorb, Pikachu, Raichu); Rival Pokémon Tower Bulbasaur (Pidgeotto, Gyarados, Growlithe, Kadabra): `if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
+- Leader Lt Surge (Voltorb, Pikachu, Raichu); Rival Pokémon Tower Bulbasaur (Pidgeotto, Gyarados, Growlithe, Kadabra, Ivysaur): `if sleep: Awakening`: wake
+- Leader Lt Surge (Voltorb, Pikachu, Raichu); Rival Pokémon Tower Bulbasaur (Pidgeotto, Gyarados, Growlithe, Kadabra, Ivysaur): `if paralysis: Paralyze Heal`: cure paralysis
+- Rival Pokémon Tower Bulbasaur: Rival 4 on Tower 2F (decompiled/data/maps/PokemonTower_2F/scripts.inc:60). Mega Kick the Ivysaur and the Gyarados (Water Pulse is resisted by both), Bite the Kadabra, Water Pulse the Pidgeotto and the Growlithe. Party: Pidgeotto 25, Gyarados 23, Growlithe 22, Kadabra 20, Ivysaur 25 (decompiled/src/data/trainer_parties.h, sParty_RivalPokemonTowerBulbasaur).
+- Rival Pokémon Tower Bulbasaur, Ivysaur: `if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
+- Channeler Tammy: Party: Haunter 23 (decompiled/src/data/trainer_parties.h, sParty_ChannelerTammy).
+- Channeler Jennifer: Party: Gastly 24 (decompiled/src/data/trainer_parties.h, sParty_ChannelerJennifer).
+- Channeler Emilia: Party: Gastly 24 (decompiled/src/data/trainer_parties.h, sParty_ChannelerEmilia).
+- Team Rocket Grunt 19: Party: Zubat 25, Zubat 25, Golbat 25 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt19).
+- Team Rocket Grunt 20: Party: Koffing 26, Drowzee 26 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt20).
+- Team Rocket Grunt 21: Party: Zubat 23, Rattata 23, Raticate 23, Zubat 23 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt21).
+- Mart Lavender Town Mart: The controller's list (15 Great Ball, Antidotes) plus Super Potions for the Tower (decompiled/data/maps/LavenderTown_Mart/scripts.inc:29-37 sells them): the bag had no heal item at the Tower rival and Rockets in ext-B s84. Guess: 8 fit the money (about $22000 on arrival).
 - Base case (`controller_fallback`): a trainer not listed, and a wild species no rule matches, are played by the old controller's policy, logged as `fallback: controller`.
 
 ## 13. Cycling Road, Safari Zone, Warden and Koga (`koga`, to `koga`)
