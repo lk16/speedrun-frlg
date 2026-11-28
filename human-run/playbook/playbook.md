@@ -111,11 +111,11 @@ Trainers, in order:
 - **Bug Catcher Colton** (Caterpie Lv 10, Weedle Lv 10, Caterpie Lv 10); facts at Lv 13
   - before: if HP <= 15 %: Potion
   - Caterpie Lv 10 [outspeeds; Tackle hits up to 4, crit 8]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); if not in Torrent and HP <= 0 % and HP >= 10: Tackle (4 hits; 3 hits if Atk >= 20, 95 % acc) (stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)); else Water Gun (2 hits; OHKO in Torrent if SpA >= 24)
-  - Weedle Lv 10 [outspeeds; Poison Sting hits up to 4, crit 9]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); if not in Torrent and HP <= 0 % and HP >= 10: Tackle (3 hits, 95 % acc) (stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)); else Water Gun (2 hits; OHKO in Torrent)
+  - Weedle Lv 10 [outspeeds; Poison Sting hits up to 4, crit 9]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
   - Caterpie Lv 10 [outspeeds; Tackle hits up to 4, crit 8]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); if not in Torrent and HP <= 0 % and HP >= 10: Tackle (4 hits; 3 hits if Atk >= 20, 95 % acc) (stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)); else Water Gun (2 hits; OHKO in Torrent if SpA >= 24)
 - **Bug Catcher Greg** (Weedle Lv 9, Kakuna Lv 9, Caterpie Lv 9, Metapod Lv 9); facts at Lv 14
   - before: if HP <= 15 %: Potion
-  - Weedle Lv 9 [outspeeds; Poison Sting hits up to 4, crit 9]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); if not in Torrent and HP <= 0 % and HP >= 10: Tackle (3 hits, 95 % acc) (stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)); else Water Gun (2 hits; OHKO in Torrent)
+  - Weedle Lv 9 [outspeeds; Poison Sting hits up to 4, crit 9]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
   - Kakuna Lv 9 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
   - Caterpie Lv 9 [outspeeds; Tackle hits up to 3, crit 6]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); if not in Torrent and HP <= 0 % and HP >= 10: Tackle (4 hits; 3 hits if Atk >= 20, 95 % acc) (stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)); else Water Gun (OHKO)
   - Metapod Lv 9 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
@@ -124,7 +124,7 @@ Trainers, in order:
   - Caterpie Lv 11 [outspeeds; Tackle hits up to 4, crit 8]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); if not in Torrent and HP <= 0 % and HP >= 10: Tackle (3 hits, 95 % acc) (stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)); else Water Gun (2 hits; OHKO in Torrent)
   - Metapod Lv 11 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
 
-Route choice `mt-moon-center`: take it if (HP <= 100 % or Water Gun PP <= 10 or poison) (the Route 4 Center at Mt. Moon's entrance: HP, PP, status).
+Route choice `mt-moon-center`: take it if (HP <= 100 % or Water Gun PP <= 10 or poison and not (1+ Antidote)) (the Route 4 Center at Mt. Moon's entrance: HP, PP, status).
 
 At the end: if poison: Antidote; if HP <= 30 %: Potion.
 
