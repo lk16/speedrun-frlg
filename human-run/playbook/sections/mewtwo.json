@@ -4,7 +4,27 @@
  "until": "league2-entry",
  "controller_fallback": true,
  "trainers": [],
- "shops": [],
+ "shops": [
+  {
+   "at": "league2-entry",
+   "mart": "MAP_INDIGO_PLATEAU_POKEMON_CENTER_1F",
+   "buy": [
+    [
+     "ITEM_REVIVE",
+     2
+    ],
+    [
+     "ITEM_FULL_RESTORE",
+     5
+    ],
+    [
+     "ITEM_MAX_POTION",
+     10
+    ]
+   ],
+   "note": "Round 2 heals (legs2::league_shop at league2-entry): two Revives first (a fainted Mewtwo is revived between rooms by the room rules), Full Restores to 5, Max Potions to 10, as far as the money goes. Main97: Full Restore 5 -> 2 and one Max Elixir in round 2 (main97-route.md section 12)."
+  }
+ ],
  "logistics": [
   "As played in ext-A-post-s83 (the controller, seed-specific):",
   "deposited Tentacruel Lv40 in box 2",
@@ -22,6 +42,7 @@
  ],
  "notes": [
   "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages mewtwo, league2-entry. Main97's split: inside Lorelei 2 3:13:59 (video-analysis/wr-3.25.25-main97.md).",
-  "Mewtwo is a Lv 70 static in Cerulean Cave (decompiled/data/maps/CeruleanCave_B1F/scripts.inc:37). The controller throws the Master Ball (no encounter rule yet)."
+  "Mewtwo is a Lv 70 static in Cerulean Cave (decompiled/data/maps/CeruleanCave_B1F/scripts.inc:37). The controller throws the Master Ball (no encounter rule yet).",
+  "Workstream E (2026-11-28): the Mewtwo encounter (Master Ball) is left to workstream D's encounter rules (mewtwo.enc.json); without one the controller throws the Master Ball (controller_fallback). The rematch shopping at league2-entry is `shops` below."
  ]
 }

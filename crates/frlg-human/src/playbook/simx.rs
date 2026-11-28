@@ -529,6 +529,7 @@ impl St<'_> {
                 .with_facts(last_turn)
             }),
             balls_thrown: balls,
+            stages: me.stages,
         });
         o
     }

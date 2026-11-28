@@ -1761,10 +1761,15 @@ fn icefall(s: &mut Session) -> PResult<()> {
         "FLAG_HIDE_FOUR_ISLAND_STAR_PIECE",
         "ITEM_STAR_PIECE",
     )?;
-    let n = ROPES.saturating_sub(have(s, "ITEM_ESCAPE_ROPE"));
-    if n > 0 {
-        super::shop::buy(s, "MAP_FOUR_ISLAND_MART", None, &[("ITEM_ESCAPE_ROPE", n)])?;
-    }
+    // A top-up (`shop::mart_topup`), so the playbook's `shops` entry at `icefall`
+    // (`sections/postgame.json`: heals for the warehouse) can replace the list.
+    super::shop::mart_topup(
+        s,
+        "MAP_FOUR_ISLAND_MART",
+        None,
+        &[("ITEM_ESCAPE_ROPE", ROPES)],
+        "Escape Ropes for Icefall and the Dotted Hole",
+    )?;
     s.seg = "icefall-cave-walk".into();
     let f1 = s.graph().id("MAP_FOUR_ISLAND_ICEFALL_CAVE_1F");
     if have(s, "ITEM_HM07") == 0 {
@@ -1901,6 +1906,18 @@ fn warehouse(s: &mut Session) -> PResult<()> {
     s.seg = "five-island-approach".into();
     let t0 = s.timer().unwrap_or(0.0);
     seagallop(s, 6, 5)?;
+    // Playbook branch `five-island-center` (`sections/postgame.json`): the Five Island Center
+    // before the warehouse (`decompiled/data/maps/FiveIsland_PokemonCenter_1F`), when the carry
+    // comes from Icefall and the Dotted Hole low on HP or PP. The admin's Vileplume resists Surf
+    // and Stun Spores; with the bag the first round left, the old route lost here (ext-A-post-s89).
+    let o = super::pbook::field_obs(s);
+    let heal = s.pb.as_ref().is_some_and(|r| {
+        r.section()
+            .is_some_and(|sec| r.engine().branch(sec, "five-island-center", &o))
+    });
+    if heal {
+        center_heal(s, "MAP_FIVE_ISLAND_POKEMON_CENTER_1F")?;
+    }
     // The Meadow's PP Up (3, 22) and Max Potion (12, 11) balls, next to the warehouse door
     // (`FiveIsland_Meadow/map.json`, `FLAG_HIDE_FIVE_ISLAND_MEADOW_PP_UP` / `_MAX_POTION`).
     pickup(
@@ -1949,6 +1966,9 @@ fn warehouse(s: &mut Session) -> PResult<()> {
         "ITEM_PEARL",
     )?;
     s.seg = "warehouse-gideon".into();
+    // The admins stand between the door and Gideon (`FiveIsland_RocketWarehouse/scripts.inc:75,107`):
+    // the playbook's `pre` of the first admin (heals on the lead from the bag).
+    super::pbook::pre_fight(s, "TRAINER_TEAM_ROCKET_ADMIN")?;
     talk_script(s, "MAP_FIVE_ISLAND_ROCKET_WAREHOUSE", "EventScript_Gideon")?;
     if !flag(s, "FLAG_RECOVERED_SAPPHIRE") {
         return Err(PlayError::Fatal("no Sapphire after Gideon".into()));
@@ -2257,7 +2277,18 @@ fn league2_entry(s: &mut Session) -> PResult<()> {
     // Nugget) Full Restores first left nothing for a Revive, and every Champion-2 branch was
     // Mewtwo alone after Blastoise fell at Lance (dev `pg-dev-fin15`).
     let money = Ram::new(&s.obs).money(s.hf.rec.emu());
-    let n = (money / 1500).min(2) as u16;
+    let planned = s.pb.as_ref().is_some_and(|r| {
+        r.pb.sections
+            .iter()
+            .flat_map(|sec| sec.shops.iter())
+            .any(|sh| sh.at == "league2-entry")
+    });
+    // With a playbook list (`sections/mewtwo.json` `shops`) the Revives are on it.
+    let n = if planned {
+        0
+    } else {
+        (money / 1500).min(2) as u16
+    };
     if n > 0 {
         super::shop::buy(
             s,
@@ -2359,9 +2390,23 @@ fn lead_species(s: &mut Session, species: &str) -> PResult<()> {
 /// Lorelei 2 and Bruno 2 go to the carry, so Mewtwo's 25 attacks (Psychic 10, Fire Blast 5,
 /// Earthquake 10) last for Agatha, Lance and the Champion; the sim's Mewtwo has the plan's PP Ups
 /// and Max Elixirs for all five, which the played route never collected.
+/// A rematch room the playbook plans (`sections/league2.json`): Mewtwo leads every room (Main97's
+/// round 2, `human-run/playbook/main97-route.md` section 12) and the room's `pre` rules replace the
+/// controller's lead choice and PP prep. A fainted Mewtwo is revived by those rules, not here.
+fn round2_planned(s: &mut Session, who: &str) -> bool {
+    let t = if who == "champion-2" {
+        "TRAINER_CHAMPION_REMATCH".to_string()
+    } else {
+        super::legs2::e4_trainer(who)
+    };
+    super::legs2::pb_trainer(s, &t).is_some()
+}
+
 fn lorelei2(s: &mut Session) -> PResult<()> {
-    lead_species(s, "SPECIES_BLASTOISE")?;
-    pp_lead(s)?;
+    if !round2_planned(s, "lorelei-2") {
+        lead_species(s, "SPECIES_BLASTOISE")?;
+        pp_lead(s)?;
+    }
     super::legs2::e4_member(
         s,
         "MAP_POKEMON_LEAGUE_LORELEIS_ROOM",
@@ -2373,8 +2418,10 @@ fn lorelei2(s: &mut Session) -> PResult<()> {
 }
 
 fn bruno2(s: &mut Session) -> PResult<()> {
-    lead_species(s, "SPECIES_BLASTOISE")?;
-    pp_lead(s)?;
+    if !round2_planned(s, "bruno-2") {
+        lead_species(s, "SPECIES_BLASTOISE")?;
+        pp_lead(s)?;
+    }
     super::legs2::e4_member(
         s,
         "MAP_POKEMON_LEAGUE_BRUNOS_ROOM",
@@ -2386,8 +2433,10 @@ fn bruno2(s: &mut Session) -> PResult<()> {
 }
 
 fn agatha2(s: &mut Session) -> PResult<()> {
-    lead_species(s, "SPECIES_MEWTWO")?;
-    pp_lead(s)?;
+    if !round2_planned(s, "agatha-2") {
+        lead_species(s, "SPECIES_MEWTWO")?;
+        pp_lead(s)?;
+    }
     super::legs2::e4_member(
         s,
         "MAP_POKEMON_LEAGUE_AGATHAS_ROOM",
@@ -2399,7 +2448,9 @@ fn agatha2(s: &mut Session) -> PResult<()> {
 }
 
 fn lance2(s: &mut Session) -> PResult<()> {
-    pp_lead(s)?;
+    if !round2_planned(s, "lance-2") {
+        pp_lead(s)?;
+    }
     super::legs2::e4_member(
         s,
         "MAP_POKEMON_LEAGUE_LANCES_ROOM",
@@ -2410,15 +2461,10 @@ fn lance2(s: &mut Session) -> PResult<()> {
     )
 }
 
-/// "champion-2": the rematch Champion (`TRAINER_CHAMPION_REMATCH_*`; the room's scene as in the
-/// first round, `PokemonLeague_ChampionsRoom/scripts.inc`), then into the Hall of Fame room, whose
-/// scene ends in `special EnterHallOfFame` (`PokemonLeague_HallOfFame/scripts.inc`). Ends on the
-/// first frame of the Hall of Fame screen (`CB2_DoHallOfFameScreen`).
-fn champion2(s: &mut Session) -> PResult<()> {
-    s.seg = "champion-2".into();
+/// The controller's champion-2 prep (no playbook plan for the rematch Champion): the lead's PP and
+/// HP, then Blastoise's (the second fighter).
+fn champion2_prep(s: &mut Session) -> PResult<()> {
     pp_lead(s)?;
-    let room = s.graph().id("MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM");
-    let hof = s.graph().id("MAP_POKEMON_LEAGUE_HALL_OF_FAME");
     super::legs2::league_prep(s)?;
     // Into the Champion at full HP: a Full Restore from the reserve the rooms left
     // (`battle::CHAMPION2_RESERVE`) on a lead below full (a Revive leaves it at half).
@@ -2486,6 +2532,22 @@ fn champion2(s: &mut Session) -> PResult<()> {
                 json!({"hp": m.hp}),
             );
         }
+    }
+    Ok(())
+}
+
+/// "champion-2": the rematch Champion (`TRAINER_CHAMPION_REMATCH_*`; the room's scene as in the
+/// first round, `PokemonLeague_ChampionsRoom/scripts.inc`), then into the Hall of Fame room, whose
+/// scene ends in `special EnterHallOfFame` (`PokemonLeague_HallOfFame/scripts.inc`). Ends on the
+/// first frame of the Hall of Fame screen (`CB2_DoHallOfFameScreen`).
+fn champion2(s: &mut Session) -> PResult<()> {
+    s.seg = "champion-2".into();
+    let room = s.graph().id("MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM");
+    let hof = s.graph().id("MAP_POKEMON_LEAGUE_HALL_OF_FAME");
+    if round2_planned(s, "champion-2") {
+        super::legs2::room_prep(s, "TRAINER_CHAMPION_REMATCH")?;
+    } else {
+        champion2_prep(s)?;
     }
     super::legs2::e4_door(s)?;
     go_to(

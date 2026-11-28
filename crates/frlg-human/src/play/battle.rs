@@ -2086,6 +2086,7 @@ fn pb_obs(f: &mut HumanFeed, c: &mut Ctl, log: &EventLog, sc: &Scene) -> crate::
         active: sc.active,
         last,
         balls_thrown: c.pb_mem.balls,
+        stages: sc.me.stages,
     });
     o
 }

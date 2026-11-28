@@ -3,11 +3,5426 @@
  "title": "Elite Four, round 2",
  "until": "hall-of-fame-2",
  "controller_fallback": true,
- "trainers": [],
+ "trainers": [
+  {
+   "trainer": "TRAINER_ELITE_FOUR_LORELEI_2",
+   "tree": true,
+   "pre": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_le": 0
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_REVIVE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_REVIVE"
+     },
+     "note": "lead fainted: Revive"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "not": {
+         "status": "none"
+        }
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "any status: Full Restore"
+    },
+    {
+     "when": {
+      "hp_frac_le": 0.75
+     },
+     "then": {
+      "item": "ITEM_HYPER_POTION"
+     },
+     "note": "HP <= 75 %"
+    },
+    {
+     "when": {
+      "hp_frac_le": 0.75
+     },
+     "then": {
+      "item": "ITEM_MAX_POTION"
+     },
+     "note": "HP <= 75 %"
+    },
+    {
+     "when": {
+      "hp_frac_le": 0.75
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "HP <= 75 %"
+    }
+   ],
+   "note": "sParty_EliteFourLorelei2: Dewgong 64, Cloyster 63, Piloswine 63, Jynx 66 (Lovely Kiss), Lapras 66. Calm Mind twice on Dewgong, then Shock Wave on the water types, Psychic on Piloswine. A Lovely Kiss sleep is waited out (Jynx hits for little; two Full Restores went on it in ext-E-l2c-s1083).",
+   "mons": [
+    {
+     "species": "SPECIES_DEWGONG",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 60
+         },
+         {
+          "stage_le": {
+           "stat": "spa",
+           "n": 1
+          }
+         },
+         {
+          "hp_frac_ge": 0.6
+         },
+         {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_CALM_MIND",
+            "n": 0
+           }
+          }
+         }
+        ]
+       },
+       "then": {
+        "move": "MOVE_CALM_MIND"
+       },
+       "note": "Calm Mind to +2"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SHOCK_WAVE",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_CLOYSTER",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SHOCK_WAVE",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_PILOSWINE",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_PSYCHIC",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_JYNX",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SHOCK_WAVE",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_EARTHQUAKE"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_LAPRAS",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SHOCK_WAVE",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      }
+     ]
+    }
+   ],
+   "default": [
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "note": "asleep: Awakening"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "status": "paralysis"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "paralysed: Full Restore"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "status": "freeze"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "frozen: Full Restore"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "hp_frac_le": 0.45
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_HYPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_HYPER_POTION"
+     },
+     "note": "HP <= 45 %"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "hp_frac_le": 0.45
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_MAX_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_MAX_POTION"
+     },
+     "note": "HP <= 45 %"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "hp_frac_le": 0.45
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "HP <= 45 %"
+    },
+    {
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_SHOCK_WAVE",
+        "n": 0
+       }
+      }
+     },
+     "then": {
+      "move": "MOVE_SHOCK_WAVE"
+     }
+    },
+    {
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_PSYCHIC",
+        "n": 0
+       }
+      }
+     },
+     "then": {
+      "move": "MOVE_PSYCHIC"
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_EARTHQUAKE"
+     }
+    }
+   ]
+  },
+  {
+   "trainer": "TRAINER_ELITE_FOUR_BRUNO_2",
+   "tree": true,
+   "pre": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_le": 0
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_REVIVE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_REVIVE"
+     },
+     "note": "lead fainted: Revive"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "not": {
+         "status": "none"
+        }
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "any status: Full Restore"
+    },
+    {
+     "when": {
+      "hp_frac_le": 0.75
+     },
+     "then": {
+      "item": "ITEM_HYPER_POTION"
+     },
+     "note": "HP <= 75 %"
+    },
+    {
+     "when": {
+      "hp_frac_le": 0.75
+     },
+     "then": {
+      "item": "ITEM_MAX_POTION"
+     },
+     "note": "HP <= 75 %"
+    },
+    {
+     "when": {
+      "hp_frac_le": 0.75
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "HP <= 75 %"
+    }
+   ],
+   "note": "sParty_EliteFourBruno2: Steelix 65 (Crunch, Earthquake), Hitmonchan 65, Hitmonlee 65 (Mega Kick), Steelix 66, Machamp 68. Earthquake on both Steelix (2x; Steelix is Ground, immune to Shock Wave: ext-E-l2a lost three seeds to that), Psychic on the fighters (Main97: Fire Blast on Steelix; this Mewtwo has no Fire Blast).",
+   "mons": [
+    {
+     "species": "SPECIES_STEELIX",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "asleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_EARTHQUAKE",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_EARTHQUAKE"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_HITMONCHAN",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "asleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_PSYCHIC",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_HITMONLEE",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "asleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_PSYCHIC",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_MACHAMP",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "asleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.45
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 45 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_PSYCHIC",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      }
+     ]
+    }
+   ],
+   "default": [
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "note": "asleep: Awakening"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "asleep: Full Restore"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "status": "paralysis"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "paralysed: Full Restore"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "status": "freeze"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "frozen: Full Restore"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "hp_frac_le": 0.45
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_HYPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_HYPER_POTION"
+     },
+     "note": "HP <= 45 %"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "hp_frac_le": 0.45
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_MAX_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_MAX_POTION"
+     },
+     "note": "HP <= 45 %"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "hp_frac_le": 0.45
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "HP <= 45 %"
+    },
+    {
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_PSYCHIC",
+        "n": 0
+       }
+      }
+     },
+     "then": {
+      "move": "MOVE_PSYCHIC"
+     }
+    },
+    {
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_SHOCK_WAVE",
+        "n": 0
+       }
+      }
+     },
+     "then": {
+      "move": "MOVE_SHOCK_WAVE"
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_EARTHQUAKE"
+     }
+    }
+   ]
+  },
+  {
+   "trainer": "TRAINER_ELITE_FOUR_AGATHA_2",
+   "tree": true,
+   "pre": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_le": 0
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_REVIVE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_REVIVE"
+     },
+     "note": "lead fainted: Revive"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "not": {
+         "status": "none"
+        }
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "any status: Full Restore"
+    },
+    {
+     "when": {
+      "hp_frac_le": 0.8
+     },
+     "then": {
+      "item": "ITEM_HYPER_POTION"
+     },
+     "note": "HP <= 80 %"
+    },
+    {
+     "when": {
+      "hp_frac_le": 0.8
+     },
+     "then": {
+      "item": "ITEM_MAX_POTION"
+     },
+     "note": "HP <= 80 %"
+    },
+    {
+     "when": {
+      "hp_frac_le": 0.8
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "HP <= 80 %"
+    }
+   ],
+   "note": "sParty_EliteFourAgatha2: Gengar 66, Crobat 66, Misdreavus 65, Arbok 68, Gengar 70; Shadow Ball (2x on Mewtwo), Hypnosis, Confuse Ray. Psychic on all (2x on the poison types); Gengar has Levitate (no Earthquake). Main97: one X Special on Misdreavus, then one hit each.",
+   "mons": [
+    {
+     "species": "SPECIES_GENGAR",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "asleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_PSYCHIC",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_CROBAT",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "asleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_PSYCHIC",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_MISDREAVUS",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "asleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_PSYCHIC",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_ARBOK",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "asleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_PSYCHIC",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SHOCK_WAVE",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_EARTHQUAKE"
+       }
+      }
+     ]
+    }
+   ],
+   "default": [
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "note": "asleep: Awakening"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "asleep: Full Restore"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "status": "paralysis"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "paralysed: Full Restore"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "status": "freeze"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "frozen: Full Restore"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "hp_frac_le": 0.5
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_HYPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_HYPER_POTION"
+     },
+     "note": "HP <= 50 %"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "hp_frac_le": 0.5
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_MAX_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_MAX_POTION"
+     },
+     "note": "HP <= 50 %"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "hp_frac_le": 0.5
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "HP <= 50 %"
+    },
+    {
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_PSYCHIC",
+        "n": 0
+       }
+      }
+     },
+     "then": {
+      "move": "MOVE_PSYCHIC"
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_SHOCK_WAVE"
+     }
+    }
+   ]
+  },
+  {
+   "trainer": "TRAINER_ELITE_FOUR_LANCE_2",
+   "tree": true,
+   "pre": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_le": 0
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_REVIVE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_REVIVE"
+     },
+     "note": "lead fainted: Revive"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "not": {
+         "status": "none"
+        }
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "any status: Full Restore"
+    },
+    {
+     "when": {
+      "hp_frac_le": 0.8
+     },
+     "then": {
+      "item": "ITEM_HYPER_POTION"
+     },
+     "note": "HP <= 80 %"
+    },
+    {
+     "when": {
+      "hp_frac_le": 0.8
+     },
+     "then": {
+      "item": "ITEM_MAX_POTION"
+     },
+     "note": "HP <= 80 %"
+    },
+    {
+     "when": {
+      "hp_frac_le": 0.8
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "HP <= 80 %"
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "pp_le": {
+         "mv": "MOVE_PSYCHIC",
+         "n": 5
+        }
+       },
+       {
+        "pp_le": {
+         "mv": "MOVE_SHOCK_WAVE",
+         "n": 5
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_MAX_ELIXIR"
+     },
+     "note": "Psychic or Shock Wave <= 5 PP"
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "pp_le": {
+         "mv": "MOVE_PSYCHIC",
+         "n": 5
+        }
+       },
+       {
+        "pp_le": {
+         "mv": "MOVE_SHOCK_WAVE",
+         "n": 5
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_ELIXIR"
+     },
+     "note": "Psychic or Shock Wave <= 5 PP"
+    }
+   ],
+   "note": "sParty_EliteFourLance2: Gyarados 68 (Dragon Dance, Thunder Wave), Dragonite 66, Kingdra 66, Aerodactyl 70, Dragonite 72; Hyper Beam on all five. Shock Wave on Gyarados at once (4x; it falls below a quarter, so Lance spends his Full Restore instead of attacking: decompiled/src/battle_ai_switch_items.c ShouldUseItem; two Calm Minds first cost two Hyper Beams in ext-E-l2b), Shock Wave on Aerodactyl (2x), Psychic on the dragons.",
+   "mons": [
+    {
+     "species": "SPECIES_GYARADOS",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "asleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.55
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 55 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.55
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 55 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.55
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 55 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SHOCK_WAVE",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_DRAGONITE",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "asleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.58
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 57 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.58
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 57 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.58
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 57 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_PSYCHIC",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_KINGDRA",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "asleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_PSYCHIC",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_AERODACTYL",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "asleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.55
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 55 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.55
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 55 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.55
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 55 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SHOCK_WAVE",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      }
+     ]
+    }
+   ],
+   "default": [
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "note": "asleep: Awakening"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "asleep: Full Restore"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "status": "paralysis"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "paralysed: Full Restore"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "status": "freeze"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "frozen: Full Restore"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "hp_frac_le": 0.55
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_HYPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_HYPER_POTION"
+     },
+     "note": "HP <= 55 %"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "hp_frac_le": 0.55
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_MAX_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_MAX_POTION"
+     },
+     "note": "HP <= 55 %"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "hp_frac_le": 0.55
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "HP <= 55 %"
+    },
+    {
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_PSYCHIC",
+        "n": 0
+       }
+      }
+     },
+     "then": {
+      "move": "MOVE_PSYCHIC"
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_SHOCK_WAVE"
+     }
+    }
+   ]
+  },
+  {
+   "trainer": "TRAINER_CHAMPION_REMATCH_BULBASAUR",
+   "tree": true,
+   "pre": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_le": 0
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_REVIVE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_REVIVE"
+     },
+     "note": "lead fainted: Revive"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "not": {
+         "status": "none"
+        }
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "any status: Full Restore"
+    },
+    {
+     "when": {
+      "hp_frac_le": 0.9
+     },
+     "then": {
+      "item": "ITEM_HYPER_POTION"
+     },
+     "note": "HP <= 90 %"
+    },
+    {
+     "when": {
+      "hp_frac_le": 0.9
+     },
+     "then": {
+      "item": "ITEM_MAX_POTION"
+     },
+     "note": "HP <= 90 %"
+    },
+    {
+     "when": {
+      "hp_frac_le": 0.9
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "HP <= 90 %"
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "pp_le": {
+         "mv": "MOVE_PSYCHIC",
+         "n": 3
+        }
+       },
+       {
+        "pp_le": {
+         "mv": "MOVE_SHOCK_WAVE",
+         "n": 3
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_MAX_ELIXIR"
+     },
+     "note": "Psychic or Shock Wave <= 3 PP"
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "pp_le": {
+         "mv": "MOVE_PSYCHIC",
+         "n": 3
+        }
+       },
+       {
+        "pp_le": {
+         "mv": "MOVE_SHOCK_WAVE",
+         "n": 3
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_ELIXIR"
+     },
+     "note": "Psychic or Shock Wave <= 3 PP"
+    }
+   ],
+   "note": "sParty_ChampionRematchBulbasaur: Heracross 72 (Megahorn: a one-hit KO of Mewtwo, guess), Alakazam 73, Tyranitar 72, Gyarados 73, Arcanine 73 (Overheat), Venusaur 75. Psychic Heracross at once (Mewtwo is faster); Calm Mind twice on Alakazam; Earthquake Tyranitar; Shock Wave Gyarados (4x).",
+   "mons": [
+    {
+     "species": "SPECIES_HERACROSS",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "asleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.3
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 30 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.3
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 30 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.3
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 30 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_PSYCHIC",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_ALAKAZAM",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "asleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 60
+         },
+         {
+          "stage_le": {
+           "stat": "spa",
+           "n": 1
+          }
+         },
+         {
+          "hp_frac_ge": 0.55
+         },
+         {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_CALM_MIND",
+            "n": 0
+           }
+          }
+         }
+        ]
+       },
+       "then": {
+        "move": "MOVE_CALM_MIND"
+       },
+       "note": "Calm Mind to +2"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SHOCK_WAVE",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_EARTHQUAKE"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_TYRANITAR",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "asleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.55
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 55 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.55
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 55 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.55
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 55 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_EARTHQUAKE",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_EARTHQUAKE"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_GYARADOS",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "asleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SHOCK_WAVE",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_ARCANINE",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "asleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.55
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 55 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.55
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 55 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.55
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 55 %"
+      },
+      {
+       "when": {
+        "stage_ge": {
+         "stat": "spa",
+         "n": 2
+        }
+       },
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_EARTHQUAKE",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_EARTHQUAKE"
+       }
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_PSYCHIC",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_VENUSAUR",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "asleep: Awakening"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "asleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysed: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "frozen: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_MAX_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_POTION"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_PSYCHIC",
+          "n": 0
+         }
+        }
+       },
+       "then": {
+        "move": "MOVE_PSYCHIC"
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_SHOCK_WAVE"
+       }
+      }
+     ]
+    }
+   ],
+   "default": [
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "note": "asleep: Awakening"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "asleep: Full Restore"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "status": "paralysis"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "paralysed: Full Restore"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "status": "freeze"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "frozen: Full Restore"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "hp_frac_le": 0.5
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_HYPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_HYPER_POTION"
+     },
+     "note": "HP <= 50 %"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "hp_frac_le": 0.5
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_MAX_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_MAX_POTION"
+     },
+     "note": "HP <= 50 %"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "level_ge": 40
+       },
+       {
+        "hp_frac_le": 0.5
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_RESTORE",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_FULL_RESTORE"
+     },
+     "note": "HP <= 50 %"
+    },
+    {
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_PSYCHIC",
+        "n": 0
+       }
+      }
+     },
+     "then": {
+      "move": "MOVE_PSYCHIC"
+     }
+    },
+    {
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_SHOCK_WAVE",
+        "n": 0
+       }
+      }
+     },
+     "then": {
+      "move": "MOVE_SHOCK_WAVE"
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_EARTHQUAKE"
+     }
+    }
+   ]
+  }
+ ],
  "shops": [],
  "logistics": [],
  "notes": [
   "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages lorelei-2 .. hall-of-fame-2. Main97's split: Champ 2 3:24:12, End 3:25:25 (video-analysis/wr-3.25.25-main97.md).",
-  "The rematch trainers (FLAG_SYS_CAN_LINK_WITH_RS, decompiled/data/maps/PokemonLeague_LoreleisRoom/scripts.inc:57-62,80; decompiled/data/maps/PokemonLeague_ChampionsRoom/scripts.inc:136). The second Hall of Fame ends the run."
+  "The rematch trainers (FLAG_SYS_CAN_LINK_WITH_RS, decompiled/data/maps/PokemonLeague_LoreleisRoom/scripts.inc:57-62,80; decompiled/data/maps/PokemonLeague_ChampionsRoom/scripts.inc:136). The second Hall of Fame ends the run.",
+  "Workstream E (2026-11-28): Mewtwo leads every rematch room (legs3 round2_planned skips the controller's Blastoise-first lead choice and PP swaps). Moves as taught by the controller: Calm Mind, Shock Wave, Earthquake, Psychic (12 PP)."
  ]
 }

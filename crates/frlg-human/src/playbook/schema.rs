@@ -380,6 +380,16 @@ pub enum Cond {
         v: Num,
     },
     Nature(Vec<String>),
+    /// Our active mon's stat stage in this battle (`atk`, `def`, `spe`, `spa`, `spd`, `acc`, `eva`;
+    /// 0 = neutral, -6..=6), counted from the battle text.
+    StageGe {
+        stat: String,
+        n: i32,
+    },
+    StageLe {
+        stat: String,
+        n: i32,
+    },
     /// PP left of one of our moves.
     PpLe {
         mv: String,
