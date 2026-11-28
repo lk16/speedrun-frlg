@@ -554,10 +554,7 @@ fn blaine(s: &mut Session) -> PResult<()> {
     // Workstream C: the Sevii islands' fights (Three Island bikers, Paxton, the Berry Forest wilds)
     // follow with no heal, and a playbook run cannot roll back: ext-C-i-s83 left Blaine at 64/128
     // and blacked out in the Berry Forest. Blaine's scene ends on One Island, so its Center.
-    let lead = Ram::new(&s.obs).party(s.hf.rec.emu())[0].clone();
-    if lead.hp == 0 || lead.status != 0 || (lead.hp as f64) < 0.7 * lead.max_hp as f64 {
-        center_heal(s, "MAP_ONE_ISLAND_POKEMON_CENTER_1F")?;
-    }
+    heal_carry_if_low(s, "MAP_ONE_ISLAND_POKEMON_CENTER_1F")?;
     Ok(())
 }
 

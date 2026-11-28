@@ -1,0 +1,11 @@
+# 2026-11-28: workstream C, playbook rules koga .. victory (scratch `ext-C-`, runs `runs/human-play/ext-C-*`)
+
+Fragments `human-run/playbook/sections/{koga,blaine,sevii1,silph,giovanni3,victory}.json`: bosses (Koga, Blaine, Silph rival, Giovanni 2, Sabrina, Erika, Giovanni 3, rival 7) as decision trees with a `pre` heal (Hyper, Super, Potions to 90 %), in-battle Hyper/Super/Full Restore under a per-mon threshold, poison cures; Surf default, Blizzard on grass and Gyarados, Bite on Psychic foes, X Special openers (Koga: first Koffing + Muk; rivals: Pidgeot), X Speed on Sabrina's Alakazam. Other listed trainers: Surf default. Citations: `decompiled/src/data/trainer_parties.h`, `trainers.h` (Koga carries 2 Hyper Potions and a Full Heal).
+
+Code: `pre_fight` calls before the leaders / rivals (legs.rs, legs2.rs); Koga mart stop (3 Full Heal, 1 Revive, 8 Super Potion; the Fuchsia mart sells them); heal after Koga if poisoned or under 50 %; `heal_carry_if_low` (bag items, no Center) after the Power Plant, after Blaine, before Victory Road; `hunt_heal` between hunt battles (dex.rs, playbook runs only).
+
+## Measured (resumed from ext-A-smoke2-s83..90 at snorlax, no --pb-rollback; rules changed between batches, so counts mix versions)
+- Koga with the final rules (resumed from warden, runs ext-C-m-*): s83, s84, s85, s86, s88 pass; s87 and s90 die (2 of 7). Cause: Muk stacks Minimize (four Surfs in a row missed) while its Hyper Potions reset the bar. Earlier versions also killed s83, s85, s88.
+- Only ext-C-a-s89 (earlier rules) reached indigo-mart with no death (0 rollbacks). Carry then Lv50, Bite/Surf/Water Pulse/Blizzard, bag X Special 16, X Speed 2, Hyper Potion 7, Super 3, Potion 8, no X Accuracy.
+- Other deaths seen: rival 7 (Venusaur Lv53 hits about 80, Blizzard 70 %; s84, s85), Silph rival (s88, twice), Paxton (s83), Blaine Arcanine (s86, before the 55 % heal), Victory Road wild fights with a low carry (s84, s86, s89 on older code), a Mansion walk that never arrives after a Center heal at Cinnabar (61 re-plans; so no Center fallback), and a Center heal inside the Blaine gym (the Sevii scene moves the player, no path).
+- Not done: 8 seeds to indigo-mart on the final code. The X item bag E asked for (20 X Special, 3 X Accuracy, 4 X Speed) is the plan's `xbuys` in `legs2.rs` celadon_shopping; not changed.
