@@ -1234,6 +1234,26 @@ fn deliver(s: &mut Session) -> PResult<()> {
 fn tutorial(s: &mut Session) -> PResult<()> {
     s.carry_faint_dead = true;
     s.seg = "tutorial".into();
+    // Playbook route choice `viridian-center` (section route1): after the seed's one Route 1
+    // encounter, heal at the Viridian Center, whose door (26, 26) is beside the road north
+    // (`decompiled/data/maps/ViridianCity/map.json` warp_events), before the old man's demo.
+    let center = match s.pb.as_ref() {
+        Some(r) => r
+            .section()
+            .is_some_and(|sec| sec.branches.iter().any(|b| b.name == "viridian-center")),
+        None => false,
+    };
+    if center {
+        go_map(s, "MAP_VIRIDIAN_CITY", &Opts::default())?;
+        let o = super::pbook::field_obs(s);
+        let heal = s.pb.as_ref().is_some_and(|r| {
+            r.section()
+                .is_some_and(|sec| r.engine().branch(sec, "viridian-center", &o))
+        });
+        if heal {
+            super::legs::center_heal(s, "MAP_VIRIDIAN_CITY_POKEMON_CENTER_1F")?;
+        }
+    }
     go_map(s, "MAP_ROUTE2", &Opts::default())?;
     if var(s, "VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN") < 2 {
         return Err(PlayError::Fatal("on Route 2 without the tutorial".into()));

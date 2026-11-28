@@ -38,6 +38,8 @@ Encounters, by rate:
   - Pidgey 50 %, Lv 2-5: if not poison and HP >= 110 %: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (exp)
   - Rattata 50 %, Lv 2-4: if not poison and HP >= 110 %: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (exp)
 
+Route choice `viridian-center`: take it if HP <= 0 % (after the Route 1 fight: a free heal for Sammy, Liam and Brock (the Potions are the binding resource before the Pewter mart)).
+
 
 ## 3. Route 2 and Viridian Forest (to `forest-north`)
 
@@ -65,6 +67,8 @@ Trainers, in order:
 - **Bug Catcher Sammy** (Weedle Lv 9); facts at Lv 7
   - before: if HP <= 14: Potion
   - Weedle Lv 9 [slower; Poison Sting hits up to 4, crit 9]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (6 hits; 4 hits in Torrent)
+
+At the end: if poison and HP <= 0: Antidote (Sammy's poison: cure at the forest exit rather than walk it down to Pewter (the walk to the gym costs about 22 HP, 1 HP every 4 steps, decompiled/src/field_poison.c:93-118)).
 
 
 ## 4. Pewter Gym: Liam and Brock (to `brock`)
@@ -239,6 +243,7 @@ Reset if timer >= 36:40: Misty too slow.
 - `cerulean_mart` = 0
 - `field_heal_below` = 0.3
 - `fight_until_level` = 20
+- `forest_cure_hp` = 0
 - `forest_fight_above` = 1.1
 - `grind_if_level_le` = 0
 - `grind_s` = 60
@@ -277,4 +282,5 @@ Reset if timer >= 36:40: Misty too slow.
 - `staryu_kick_from_level` = 19
 - `title_hit` = 0.5
 - `trainer_heal_below` = 0.3
+- `viridian_center_below` = 0
 - `wild_fight_above` = 1.1

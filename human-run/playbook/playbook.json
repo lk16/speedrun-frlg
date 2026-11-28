@@ -90,7 +90,9 @@
   "cerulean_mart": 0,
   "stall_below": 0,
   "stall_floor_hp": 10,
-  "rocket_heal_below": 0.6
+  "rocket_heal_below": 0.6,
+  "viridian_center_below": 0,
+  "forest_cure_hp": 0
  },
  "sections": [
   {
@@ -207,6 +209,17 @@
        }
       ]
      }
+    }
+   ],
+   "branches": [
+    {
+     "name": "viridian-center",
+     "when": {
+      "hp_frac_le": {
+       "param": "viridian_center_below"
+      }
+     },
+     "note": "after the Route 1 fight: a free heal for Sammy, Liam and Brock (the Potions are the binding resource before the Pewter mart)"
     }
    ]
   },
@@ -419,6 +432,26 @@
        }
       }
      ]
+    }
+   ],
+   "field": [
+    {
+     "when": {
+      "all": [
+       {
+        "status": "poison"
+       },
+       {
+        "hp_le": {
+         "param": "forest_cure_hp"
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_ANTIDOTE"
+     },
+     "note": "Sammy's poison: cure at the forest exit rather than walk it down to Pewter (the walk to the gym costs about 22 HP, 1 HP every 4 steps, decompiled/src/field_poison.c:93-118)"
     }
    ]
   },

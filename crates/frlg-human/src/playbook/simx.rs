@@ -125,6 +125,9 @@ pub struct Calib {
     /// A wild battle run from on its first menu, start to field (replaces `wild_s` + `turn_s` there).
     #[serde(default)]
     pub run_battle_s: Option<f64>,
+    /// Seconds an action menu of a wild battle (weakening, fighting) costs; `turn_s` when absent.
+    #[serde(default)]
+    pub wild_turn_s: Option<f64>,
     /// Seconds of walking to a hunt's grass and back, keyed `after:site` (charged when the hunt runs).
     #[serde(default)]
     pub hunt_detour_s: std::collections::BTreeMap<String, f64>,
@@ -159,6 +162,23 @@ pub struct AttemptRes {
     pub lost: Vec<String>,
     /// Timer seconds spent in hunts (walking and the battles in the grass).
     pub hunt_s: f64,
+    /// The carry's state at the start of every trainer fight (`pbsim --fights`, the exp audit).
+    pub fights: Vec<FightLog>,
+}
+
+/// The carry at the start of one trainer fight, and how the fight went.
+#[derive(Clone, Debug)]
+pub struct FightLog {
+    pub trainer: String,
+    pub level: u32,
+    pub exp: u32,
+    pub hp: i32,
+    pub max_hp: i32,
+    pub potions: u32,
+    /// The carry knows Water Gun.
+    pub water_gun: bool,
+    pub won: bool,
+    pub turns: u32,
 }
 
 /// Exp, level-up stats and level-up moves of the carry, mid-fight or not.
@@ -250,6 +270,7 @@ struct St<'a> {
     turns: u32,
     hunt_s: f64,
     trace: bool,
+    fights: Vec<FightLog>,
 }
 
 impl St<'_> {
@@ -671,7 +692,10 @@ fn wild_battle(st: &mut St, sec: &Section, site: &str, cal: &Calib) -> Result<()
         r -= w;
     }
     let slot = &slots[k];
-    let level = st.rng.range(slot.min, slot.max + 1);
+    // `lo + Random() % (hi - lo + 1)`, both ends included (`decompiled/src/wild_encounter.c:155-174`,
+    // `ChooseWildMonLevel`); `Rng::range` is inclusive too (it was `max + 1`: half the wild mons one level
+    // too high, a Lv 5 Rattata on Route 1).
+    let level = st.rng.range(slot.min, slot.max);
     wild_fight(st, sec, slot.species, level, cal).map(|_| ())
 }
 
@@ -684,8 +708,25 @@ pub struct WildOut {
 }
 
 /// One wild battle against `species` at `level`: the engine's decision, then the fight, the throws or
-/// the run. A death is `Err`.
+/// the run. A death is `Err`. Its action menus cost `cal.wild_turn_s` (a wild exchange has no trainer
+/// text and no send-outs; calib v8), the trainer fights' `turn_s` without it.
 fn wild_fight(
+    st: &mut St,
+    sec: &Section,
+    species: usize,
+    level: u32,
+    cal: &Calib,
+) -> Result<WildOut, End> {
+    let prev = CAL_TURN.with(|c| c.get());
+    if let Some(w) = cal.wild_turn_s {
+        CAL_TURN.with(|c| c.set(w));
+    }
+    let r = wild_fight_inner(st, sec, species, level, cal);
+    CAL_TURN.with(|c| c.set(prev));
+    r
+}
+
+fn wild_fight_inner(
     st: &mut St,
     sec: &Section,
     species: usize,
@@ -911,6 +952,7 @@ pub fn attempt(
         turns: 0,
         hunt_s: 0.0,
         trace,
+        fights: vec![],
     };
     let order: Vec<&str> = cal.stages.iter().map(|s| s.stage.as_str()).collect();
     let mut splits = vec![];
@@ -926,6 +968,7 @@ pub fn attempt(
         turns: st.turns,
         lost: st.lost.clone(),
         hunt_s: st.hunt_s,
+        fights: st.fights.clone(),
     };
     let mut sec_i = 0usize;
     for sc in &cal.stages {
@@ -1011,6 +1054,17 @@ pub fn attempt(
                         .collect::<Vec<_>>()
                 );
             }
+            let mut log = FightLog {
+                trainer: t.clone(),
+                level: st.c.mon.level,
+                exp: st.c.exp,
+                hp: st.c.mon.hp,
+                max_hp: st.c.mon.max_hp,
+                potions: st.have("ITEM_POTION"),
+                water_gun: st.c.mon.moves.contains(&dex.move_id("MOVE_WATER_GUN")),
+                won: false,
+                turns: 0,
+            };
             let mut mem = BattleMem::default();
             let res = play_fight(
                 &mut st,
@@ -1036,6 +1090,9 @@ pub fn attempt(
             // (`decompiled/include/constants/battle.h:72-73`), so the loss heals instead of whiting out;
             // no exp (the rival's mon did not faint) and no prize money. The playbook's reset rules see
             // the loss (`Cond::Lost`).
+            log.won = res.won && st.c.mon.hp > 0;
+            log.turns = res.turns;
+            st.fights.push(log);
             let early_rival = t.starts_with("TRAINER_RIVAL_OAKS_LAB");
             if (!res.won || st.c.mon.hp <= 0) && !early_rival {
                 return fin(&st, End::Death(format!("{t} in {}", sec.id)), splits);
@@ -1287,6 +1344,54 @@ pub fn summarize(results: &[AttemptRes]) -> Summary {
     s
 }
 
+/// Per trainer, over every attempt that reached the fight: the carry's level distribution, exp, HP,
+/// Torrent at the start (HP <= max / 3, `decompiled/src/pokemon.c:2500-2501`), Potions, Water Gun known,
+/// the win rate and turns (`pbsim --fights`, the exp audit).
+pub fn fights_text(results: &[AttemptRes]) -> String {
+    let mut order: Vec<String> = vec![];
+    let mut by: std::collections::HashMap<String, Vec<&FightLog>> = Default::default();
+    for r in results {
+        for f in &r.fights {
+            if !by.contains_key(&f.trainer) {
+                order.push(f.trainer.clone());
+            }
+            by.entry(f.trainer.clone()).or_default().push(f);
+        }
+    }
+    let mut t = String::from(
+        "  fight                         reached  levels (share)            exp   HP %  in T  Potions  WGun  won     turns\n",
+    );
+    for k in &order {
+        let v = &by[k];
+        let n = v.len() as f64;
+        let mut lv: std::collections::BTreeMap<u32, u32> = Default::default();
+        for f in v {
+            *lv.entry(f.level).or_default() += 1;
+        }
+        let lvs = lv
+            .iter()
+            .filter(|(_, &c)| c as f64 / n >= 0.01)
+            .map(|(l, c)| format!("{l}:{:.0}", 100.0 * *c as f64 / n))
+            .collect::<Vec<_>>()
+            .join(" ");
+        let mean = |g: &dyn Fn(&FightLog) -> f64| v.iter().map(|f| g(f)).sum::<f64>() / n;
+        t.push_str(&format!(
+            "  {:<30} {:>6}  {:<24} {:>5.0} {:>5.0} {:>5.0} {:>8.2} {:>5.0} {:>6.1} {:>6.1}\n",
+            k.trim_start_matches("TRAINER_"),
+            v.len(),
+            lvs,
+            mean(&|f| f.exp as f64),
+            mean(&|f| 100.0 * f.hp as f64 / f.max_hp.max(1) as f64),
+            mean(&|f| 100.0 * (f.hp <= f.max_hp / 3) as u32 as f64),
+            mean(&|f| f.potions as f64),
+            mean(&|f| 100.0 * f.water_gun as u32 as f64),
+            mean(&|f| 100.0 * f.won as u32 as f64),
+            mean(&|f| f.turns as f64),
+        ));
+    }
+    t
+}
+
 /// Run `n` attempts in parallel.
 pub fn run_many(
     pb: &Playbook,
@@ -1454,6 +1559,7 @@ pub fn replay_fight(
                 turns: 0,
                 hunt_s: 0.0,
                 trace: false,
+                fights: vec![],
             };
             let mut mem = BattleMem::default();
             let before = pots(&st.bag);
@@ -1550,6 +1656,7 @@ pub fn replay_wild(
                 turns: 0,
                 hunt_s: 0.0,
                 trace: false,
+                fights: vec![],
             };
             let before = pots(&st.bag);
             let r = wild_fight(&mut st, sec, foe, level, cal);
@@ -1659,7 +1766,8 @@ pub fn optimise(
     );
 }
 
-/// `frlg-human pbsim [--playbook p.json] [--calib c.json] [--plan plan.md] [--n N] [--seed S] [--trace k]`.
+/// `frlg-human pbsim [--playbook p.json] [--calib c.json] [--plan plan.md] [--n N] [--seed S] [--trace k]
+/// [--fights]`.
 pub fn cli(args: &[String], dex: &'static Dex) {
     let flag = |n: &str| {
         args.iter()
@@ -1712,6 +1820,9 @@ pub fn cli(args: &[String], dex: &'static Dex) {
     }
     let res = run_many(&pb, dex, &plan, &cal, seed, n);
     print!("{}", summarize(&res).text());
+    if args.iter().any(|a| a == "--fights") {
+        print!("{}", fights_text(&res));
+    }
     // (a): the old model after Misty, at a rung of its reset table.
     if let Some(rung) = flag("--rung") {
         let m: u64 = flag("--old-n").map_or(20_000, |v| v.parse().unwrap());
