@@ -55,3 +55,24 @@ indigo-mart, merged E2 rules): s83, s84, s86, s88 Champion; s85 (f5d), s90 Lance
   are ¥2 100 each). Round 2's money depends on how many are caught before the League (workstream D): every
   species caught before the HoF is ~¥800 and ~1 min saved after it. The fill is also slow: 230-360 k frames
   (64-100 min) from 28-33 caught.
+
+## Follow-up: ropes, Cerulean Cave, round-2 money (batch m5, commit 5efd45a0)
+
+- Four Island list (`league_rules.py` -> `postgame.json`): Escape Ropes to **5** (the controller's 4 + a spare).
+- **"Mewtwo not in the party" (m3 s83)**: the `mewtwo` section had catch rules for every Cerulean Cave species. With the
+  fill's leftover Poké Balls in the bag it caught a Ditto (Lv67, the lead fainted throwing at Lv58-67 foes), the party
+  reached 6, and the Master-Ball Mewtwo went to the PC. (`dex::pass_plan` has a guard for this, but the playbook rules
+  come before it.) `enc_cfg.py` `sec("mewtwo", ..., catch=False)`: only Mewtwo is caught, everything else is run from.
+- Resumed `--from celio-rainbow --until league2-entry` on the 7 Four Island states, no `--pb-rollback`. 6 of 7 reach
+  league2-entry. Columns: ¥ arriving at Four Island (celio-rainbow), ¥ for round 2 (mewtwo state + the ¥4 450 Pearl /
+  Big Pearl sale; E2's Celadon X items and the Indigo list come out of it), ¥ after the league2-entry shop.
+
+| seed (state) | Four Island | round 2 pot | after shop |
+| --- | --- | --- | --- |
+| 87 (m2 ext-C2-f5-s87) | 11 285 | 16 887 | 787 |
+| 89 (m3 ext-A-smoke2-s89) | 13 362 | - | died at Warehouse admin 2 (¥5 478 after Four Island) |
+| 93 (m3 ext-A-ext-s93) | 19 011 | 24 849 | 2 549 |
+| 87 (m3 ext-A-smoke2-s87) | 29 635 | 33 519 | 8 719 |
+| 91 (m3 ext-A-ext-s91) | 28 092 | 30 090 | 2 290 |
+| 83 (m3 ext-A-smoke2-s83) | (state before) | 21 422 | 1 122 |
+| 107 (m2 fin-a-s107) | 2 754 | 15 856 | 2 456 |
