@@ -11,6 +11,7 @@ FR, HYPER, MAXP = 'ITEM_FULL_RESTORE', 'ITEM_HYPER_POTION', 'ITEM_MAX_POTION'
 AWAKE, ELIXIR, MAXEL, REVIVE = 'ITEM_AWAKENING', 'ITEM_ELIXIR', 'ITEM_MAX_ELIXIR', 'ITEM_REVIVE'
 XSPA, XSPE, XACC, GUARD = 'ITEM_X_SPECIAL', 'ITEM_X_SPEED', 'ITEM_X_ACCURACY', 'ITEM_GUARD_SPEC'
 FULLHEAL = 'ITEM_FULL_HEAL'
+XDEF = 'ITEM_X_DEFEND'
 
 
 def have(i, n=1):
@@ -170,7 +171,9 @@ league1 = [
             # 30 % line (44 of 148) left it in one-hit range; 40 % heals above it (ext-L1).
             # Paralysis cured here (Body Slam, 30 %): a paralysed carry lost two of eight turns to Lapras and its
             # Sitrus Berry + Lorelei's Full Restore outlasted it (ext-L1-c-s1163: four Hyper Potions).
-            mon('LAPRAS', heal(0.4, sleep_fr=False) + attack('BITE')),
+            # One X Defend on its first turn (ext-L1): Body Slam (physical) and the confusion self-hits are its damage,
+            # and the fight runs 8-12 turns (Sitrus Berry, Lorelei's Full Restores); ext-L1-g lost 2 of 8 here.
+            mon('LAPRAS', heal(0.4, sleep_fr=False) + [xitem(XDEF, 'def', 1, keep=4, min_hp=0.5)] + attack('BITE')),
         ],
         'default': heal(0.3, sleep_fr=False, para_fr=False) + attack('BITE', 'SURF'),
     },
@@ -184,8 +187,10 @@ league1 = [
                 'AI_CV_Roar), so the setup stops at +2 on the lead Onix (Roar); one more on Hitmonchan\'s first turn '
                 '(no Roar after the lead, sParty_EliteFourBruno) makes Surf one-hit the fighters (ext-L1).',
         'mons': [
+            # X Defend to +2 first (ext-L1; 550 at the Celadon store 5F, bought after Giovanni 3, victory.json shops):
+            # every Bruno hit is physical and a Def-105 carry (fin-b-s116) took 55-82 per hit from the fighters.
             mon('ONIX', [finish('WATER_PULSE')] + heal(0.5)
-                + [xitem(XSPA, 'spa', 2, keep=6), xitem(XSPE, 'spe', 1, keep=2)]
+                + [xitem(XDEF, 'def', 2, keep=2), xitem(XSPA, 'spa', 2, keep=6), xitem(XSPE, 'spe', 1, keep=2)]
                 + attack('WATER_PULSE', 'SURF', 'BITE')),
             # A third X Special on Hitmonchan's first turn (no Roar in its moves; the lead Onix has Roar, so +3 waits
             # for it to be gone): at +2 Surf left Hitmonchan / Hitmonlee at 10 % and Machamp at 30 % (ext-L1-b, -c);
@@ -243,7 +248,9 @@ league1 = [
         'mons': [
             # 50 %, was 55 %: Dragon Rage (a fixed 40) and Bite took a 156-167 HP carry to 87 and back after each heal
             # (2-3 heals on Gyarados in ext-L1-a/b).
-            mon('GYARADOS', heal(0.5) + [xitem(XSPA, 'spa', 2, keep=3, min_hp=0.5), xitem(XACC, 'acc', 1, keep=0, min_hp=0.5)]
+            # One X Defend first (ext-L1): the stage stays for Dragonite's and Aerodactyl's Hyper Beams.
+            mon('GYARADOS', heal(0.5) + [xitem(XDEF, 'def', 1, keep=1, min_hp=0.5),
+                                         xitem(XSPA, 'spa', 2, keep=3, min_hp=0.5), xitem(XACC, 'acc', 1, keep=0, min_hp=0.5)]
                 + [rule(not_(pp_le('MOVE_BLIZZARD', 2)), move('BLIZZARD'))] + attack('BITE', 'SURF')),
             mon('DRAGONAIR', heal(0.45) + [rule(not_(pp_le('MOVE_BLIZZARD', 1)), move('BLIZZARD'))]
                 + attack('BITE', 'SURF')),
@@ -269,6 +276,7 @@ league1 = [
         'mons': [
             mon('PIDGEOT', heal(0.35)
                 + [rule(all_(carry(), {'foe_turn_lt': 1}, have(GUARD)), item(GUARD), 'Guard Spec first (Sand Attack)'),
+                   xitem(XDEF, 'def', 1, keep=0, min_hp=0.35),
                    xitem(XSPE, 'spe', 1, keep=0, min_hp=0.35), xitem(XSPA, 'spa', 2, keep=0, min_hp=0.35),
                    xitem(XACC, 'acc', 1, keep=1, min_hp=0.35)]
                 + attack('SURF', 'WATER_PULSE', 'BITE')),

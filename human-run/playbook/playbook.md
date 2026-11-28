@@ -1020,6 +1020,7 @@ The late Route 22 rival; Victory Road's boulder puzzle is the controller's. Base
     - if poisoned and HP <= 60 %: Antidote
     - if not (Blizzard PP <= 0): Blizzard (3 hits, 70 % acc)
     - else: Bite (9 hits)
+- **Mart**, Celadon City Department Store 5F (route22): buy Guard Spec to 1, X Defend to 5.
 - **Mart**, Saffron City Mart (route22): buy Hyper Potion to 18.
 - On the way:
   - As played in ext-A-post-s83 (the controller, seed-specific):
@@ -1078,6 +1079,7 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
     - if Lv >= 40 and HP <= 40 %: Hyper Potion
     - if Lv >= 40 and HP <= 40 %: Max Potion
     - if Lv >= 40 and HP <= 40 %: Full Restore
+    - if Lv >= 40 and Def stage <= +0 and 5+ X Defend and HP >= 50 %: X Defend
     - else: Bite (10 hits)
 - **Elite Four Bruno** (you Lv 53). Before: if not none and not (HP <= 70 %): Full Heal; if not none: Full Restore; if HP <= 70 %: Hyper Potion; if HP <= 70 %: Max Potion; if HP <= 70 %: Full Restore.
   - Onix Lv 51 [faster; Earthquake <= 45, crit 90]:
@@ -1092,6 +1094,7 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
     - if Lv >= 40 and HP <= 50 %: Hyper Potion
     - if Lv >= 40 and HP <= 50 %: Max Potion
     - if Lv >= 40 and HP <= 50 %: Full Restore
+    - if Lv >= 40 and Def stage <= +1 and 3+ X Defend and HP >= 50 %: X Defend
     - if Lv >= 40 and SpA stage <= +1 and 7+ X Special and HP >= 50 %: X Special
     - if Lv >= 40 and Spe stage <= +0 and 3+ X Speed and HP >= 50 %: X Speed
     - if not (Water Pulse PP <= 0): Water Pulse (OHKO)
@@ -1140,6 +1143,7 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
     - if Lv >= 40 and HP <= 50 %: Hyper Potion
     - if Lv >= 40 and HP <= 50 %: Max Potion
     - if Lv >= 40 and HP <= 50 %: Full Restore
+    - if Lv >= 40 and Def stage <= +1 and 3+ X Defend and HP >= 50 %: X Defend
     - if Lv >= 40 and SpA stage <= +1 and 7+ X Special and HP >= 50 %: X Special
     - if Lv >= 40 and Spe stage <= +0 and 3+ X Speed and HP >= 50 %: X Speed
     - if not (Water Pulse PP <= 0): Water Pulse (OHKO)
@@ -1256,6 +1260,7 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
     - if Lv >= 40 and HP <= 50 %: Hyper Potion
     - if Lv >= 40 and HP <= 50 %: Max Potion
     - if Lv >= 40 and HP <= 50 %: Full Restore
+    - if Lv >= 40 and Def stage <= +0 and 2+ X Defend and HP >= 50 %: X Defend
     - if Lv >= 40 and SpA stage <= +1 and 4+ X Special and HP >= 50 %: X Special
     - if Lv >= 40 and Acc stage <= +0 and HP >= 50 %: X Accuracy
     - if not (Blizzard PP <= 2): Blizzard (4 hits, 70 % acc)
@@ -1327,6 +1332,7 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
     - if Lv >= 40 and HP <= 35 %: Max Potion
     - if Lv >= 40 and HP <= 35 %: Full Restore
     - if Lv >= 40 and its first turn: Guard Spec
+    - if Lv >= 40 and Def stage <= +0 and HP >= 35 %: X Defend
     - if Lv >= 40 and Spe stage <= +0 and HP >= 35 %: X Speed
     - if Lv >= 40 and SpA stage <= +1 and HP >= 35 %: X Special
     - if Lv >= 40 and Acc stage <= +0 and 2+ X Accuracy and HP >= 35 %: X Accuracy

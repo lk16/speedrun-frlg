@@ -943,6 +943,33 @@
        "note": "HP <= 40 %"
       },
       {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "stage_le": {
+           "stat": "def",
+           "n": 0
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_X_DEFEND",
+           "n": 5
+          }
+         },
+         {
+          "hp_frac_ge": 0.5
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_X_DEFEND"
+       }
+      },
+      {
        "then": {
         "move": "MOVE_BITE"
        }
@@ -1457,6 +1484,33 @@
         "item": "ITEM_FULL_RESTORE"
        },
        "note": "HP <= 50 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "stage_le": {
+           "stat": "def",
+           "n": 1
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_X_DEFEND",
+           "n": 3
+          }
+         },
+         {
+          "hp_frac_ge": 0.5
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_X_DEFEND"
+       }
       },
       {
        "when": {
@@ -4894,6 +4948,33 @@
          },
          {
           "stage_le": {
+           "stat": "def",
+           "n": 0
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_X_DEFEND",
+           "n": 2
+          }
+         },
+         {
+          "hp_frac_ge": 0.5
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_X_DEFEND"
+       }
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "stage_le": {
            "stat": "spa",
            "n": 1
           }
@@ -6499,6 +6580,33 @@
         "item": "ITEM_GUARD_SPEC"
        },
        "note": "Guard Spec first (Sand Attack)"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "stage_le": {
+           "stat": "def",
+           "n": 0
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_X_DEFEND",
+           "n": 1
+          }
+         },
+         {
+          "hp_frac_ge": 0.35
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_X_DEFEND"
+       }
       },
       {
        "when": {

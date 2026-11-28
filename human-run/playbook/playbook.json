@@ -23283,6 +23283,21 @@
    "shops": [
     {
      "at": "route22",
+     "mart": "MAP_CELADON_CITY_DEPARTMENT_STORE_5F",
+     "buy": [
+      [
+       "ITEM_GUARD_SPEC",
+       1
+      ],
+      [
+       "ITEM_X_DEFEND",
+       5
+      ]
+     ],
+     "note": "ext-L1: a Guard Spec. (700) and five X Defends (550; decompiled/src/data/items.json, CeladonCity_DepartmentStore_5F/scripts.inc) for League round 1, bought on the same flight as the Saffron Hyper Potions (Viridian -> Celadon -> Saffron -> Viridian, legs2::route22). Guard Spec. first against the Champion's Pidgeot (Sand Attack: two Surfs missed at -2 accuracy in ext-L1-g-s1165; Main97 opens with it, main97-route.md section 10). X Defend: +1 on Lorelei's Lapras (Body Slam), +2 at Bruno, +1 at Lance (Hyper Beams), +1 at the Champion. Not in Main97's bag: the power-on carry fin-b-s116 has Def 105 at Lv 51 against 113-132 in the ext-C2-f5 states, and Bruno's fighters and Machamp's Cross Chop (79-82 a hit on its 150-154 HP) put it into heal-hit loops (ext-L1-b..f; with X Defend, 6 of 6 passed Bruno in ext-L1-g)."
+    },
+    {
+     "at": "route22",
      "mart": "MAP_SAFFRON_CITY_MART",
      "buy": [
       [
@@ -24809,6 +24824,33 @@
          "note": "HP <= 40 %"
         },
         {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "stage_le": {
+             "stat": "def",
+             "n": 0
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_DEFEND",
+             "n": 5
+            }
+           },
+           {
+            "hp_frac_ge": 0.5
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_X_DEFEND"
+         }
+        },
+        {
          "then": {
           "move": "MOVE_BITE"
          }
@@ -25323,6 +25365,33 @@
           "item": "ITEM_FULL_RESTORE"
          },
          "note": "HP <= 50 %"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "stage_le": {
+             "stat": "def",
+             "n": 1
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_DEFEND",
+             "n": 3
+            }
+           },
+           {
+            "hp_frac_ge": 0.5
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_X_DEFEND"
+         }
         },
         {
          "when": {
@@ -28760,6 +28829,33 @@
            },
            {
             "stage_le": {
+             "stat": "def",
+             "n": 0
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_DEFEND",
+             "n": 2
+            }
+           },
+           {
+            "hp_frac_ge": 0.5
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_X_DEFEND"
+         }
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "stage_le": {
              "stat": "spa",
              "n": 1
             }
@@ -30365,6 +30461,33 @@
           "item": "ITEM_GUARD_SPEC"
          },
          "note": "Guard Spec first (Sand Attack)"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "stage_le": {
+             "stat": "def",
+             "n": 0
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_DEFEND",
+             "n": 1
+            }
+           },
+           {
+            "hp_frac_ge": 0.35
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_X_DEFEND"
+         }
         },
         {
          "when": {
