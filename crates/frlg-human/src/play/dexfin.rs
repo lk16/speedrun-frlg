@@ -983,6 +983,13 @@ pub fn finish_party(s: &mut Session) -> PResult<()> {
             ops.push(i);
         }
     }
+    // A party mon the finish evolved (the Eevee that became Jolteon) is in no box under its old
+    // species: leave it where it is (2026-11-28 ext-A-smoke3-s89 stopped on "SPECIES_EEVEE is in no
+    // box").
+    let boxed: Vec<u16> = (0..14u32)
+        .flat_map(|b| super::shop::box_species(s, b))
+        .collect();
+    need.retain(|m| boxed.contains(m));
     let mut pc_ops: Vec<PcOp> = ops.iter().rev().map(|&i| PcOp::Deposit(i)).collect();
     let free = 6 - party.len() + ops.len();
     pc_ops.extend(need.iter().take(free).map(|&m| PcOp::Withdraw(m)));

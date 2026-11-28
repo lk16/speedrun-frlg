@@ -474,6 +474,14 @@ pub fn sell(s: &mut Session, map: &str, clerk: Option<(i16, i16)>, items: &[&str
             if confirmed && super::items::bag_input(s) {
                 break;
             }
+            // The A that should start the sale can land while the list still moves (the bag takes
+            // input again with the item untouched: 2026-11-28 ext-A-smoke2-s87, 36 soft-locks at
+            // the Celadon Nugget sale). Press it again.
+            if !confirmed && super::items::bag_input(s) && s.hf.fed() - start > 30 {
+                s.hf.press(keys::A)?;
+                s.hf.idle(2)?;
+                continue;
+            }
             if menu::task(s, "Task_SelectQuantityToSell") {
                 if !adjusted {
                     s.hf.idle(4)?;
