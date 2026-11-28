@@ -110,6 +110,13 @@ pub fn played_fights(log: &str) -> Vec<Played> {
                     (a.parse().unwrap_or(0), b.parse().unwrap_or(0))
                 });
             let first = w.first().copied();
+            // The old man's catching demo on Route 1 is a scripted wild battle with no player menu
+            // (`BATTLE_TYPE_OLD_MAN_TUTORIAL`: three shakes, always caught,
+            // `decompiled/src/battle_script_commands.c:9485-9490`): nothing to replay.
+            if wild_line && first == Some("Caught") && turns == 0 {
+                i = j.max(i + 1);
+                continue;
+            }
             out.push(Played {
                 trainer: t,
                 caught: first == Some("Caught"),

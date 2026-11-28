@@ -3,6 +3,8 @@
 
 usage: fidelity.py <pbfid.jsonl> [--by trainer|start]
 
+Wild lines (`pbfid --wild`, trainer "WILD <species> <section>") also compare the catch rate and balls thrown.
+
 For each group (source run x trainer, the source run being the played attempt whose checkpoint the
 emulator samples resumed from), prints the emulator's win rate over its samples with its 95 % Wilson
 score interval, the simulator's win rate from the same starting states (each sample's state replayed
@@ -65,8 +67,18 @@ def main():
         poe = sum(r['emu']['potions'] for r in v) / n
         pos = sum(r['sim']['potions'] for r in v) / n
         ok = 'ok' if lo <= ps <= hi else 'OFF'
+        extra = ''
+        if 'caught' in v[0]['emu']:
+            # Wild battles: the catch rate (emulator interval, simulator) and balls per battle.
+            ce = sum(r['emu']['caught'] for r in v) / n
+            cs = sum(r['sim']['caught'] for r in v) / n
+            clo, chi = wilson(ce, n)
+            be = sum(r['emu']['balls'] for r in v) / n
+            bs = sum(r['sim']['balls'] for r in v) / n
+            cok = 'ok' if clo <= cs <= chi else 'OFF'
+            extra = f"  caught emu {ce:.3f} ({clo:.3f}-{chi:.3f}) sim {cs:.3f} {cok}, balls {be:.2f} / {bs:.2f}"
         print(f"{k:48} {n:4} {pe:8.3f} {lo:6.3f}-{hi:5.3f} {ps:8.3f} {te:6.1f} {ts:6.1f} {he:7.1f} {hs:7.1f} "
-              f"{poe:7.2f} {pos:7.2f} {ok}")
+              f"{poe:7.2f} {pos:7.2f} {ok}{extra}")
         tot[0] += n
         tot[1] += n * pe
         tot[2] += n * ps
