@@ -48,10 +48,10 @@ Sammy rule: poisoned by Sammy means no bug catches; otherwise catch both bugs on
 
 No Center, no heal in the gym.
 
-- **Camper Liam** (you Lv 11). Before: if poisoned: nothing (stay poisoned); if HP <= 14: Potion. In battle, first: if HP <= 45 %: Potion.
+- **Camper Liam** (you Lv 11). Before: if poisoned: Antidote; if HP <= 14: Potion. In battle, first: if HP <= 45 %: Potion.
   - Geodude Lv 10 [faster; Tackle <= 7, crit 14]: Bubble (OHKO)
   - Sandshrew Lv 11 [faster; Scratch <= 7, crit 14]: Bubble (3 hits; 2 hits in Torrent)
-- **Leader Brock** (you Lv 12). Before: if poisoned: walk down to 11 HP; if HP <= 9: Potion. In battle, first: if HP <= 40 %: Potion.
+- **Leader Brock** (you Lv 12). Before: if poisoned: walk down to 11 HP; if poisoned: Antidote; if HP <= 9: Potion. In battle, first: if HP <= 40 %: Potion.
   - Geodude Lv 12 [faster; Tackle <= 7, crit 14]: if in Torrent: Water Gun (OHKO); else Bubble (2 hits; OHKO in Torrent)
   - Onix Lv 14 [slower; Rock Tomb <= 12, crit 24]: if in Torrent: Water Gun (OHKO); else Bubble (2 hits)
 - **Reset** if timer >= 17:40.

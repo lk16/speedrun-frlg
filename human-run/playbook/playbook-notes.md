@@ -44,8 +44,7 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 
 - No Center, no heal in the gym (Main97). Torrent at Brock: a poisoned carry walks down before the fight.
 - Main97 enters Liam at 4-6 HP and Brock at 10 HP, in Torrent, after walking Sammy's poison down (video-analysis/main97-torrent.md). The rules keep his poison walk before Liam (liam_steer_hp; 99 = off) and Brock; the simulator finds no gain in lower Liam / Brock heals at our level (pbsim --opt, DESIGN.md phase 9).
-- Camper Liam, before: `if poisoned: nothing (stay poisoned)`: Torrent entry (Main97 WR: 17/26 poisoned after Sammy, Antidote at 4/26, video-analysis/main97-torrent.md)
-- Camper Liam, before; Leader Brock, before: `if poisoned: Antidote`: never reached (an earlier rule covers it)
+- Camper Liam, before: `if poisoned: nothing (stay poisoned)`: never reached (an earlier rule covers it) (Torrent entry (Main97 WR: 17/26 poisoned after Sammy, Antidote at 4/26, video-analysis/main97-torrent.md))
 - Camper Liam (Geodude, Sandshrew): `if HP <= 45 %: Potion`: in-battle heal
 - Leader Brock, before: `if poisoned: walk down to 11 HP`: Torrent entry
 - Leader Brock (Geodude, Onix): `if HP <= 40 %: Potion`: in-battle heal
@@ -121,6 +120,8 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 | `fight_until_level` | 20 |
 | `forest_cure_hp` | 99 |
 | `forest_fight_above` | 1.1 |
+| `forest_potion_ball` | 0 |
+| `forest_potion_ball2` | 0 |
 | `grind_if_level_le` | 0 |
 | `grind_s` | 60 |
 | `gym_trainers_if_level_le` | 0 |
@@ -137,8 +138,11 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 | `misty_reset_s` | 2200 |
 | `mtmoon_end_heal_below` | 0.3 |
 | `mtmoon_heal_below` | 0 |
+| `mtmoon_potion` | 0 |
 | `mtmoon_potion_below` | 0.3 |
 | `onix_withdraw_hp` | 0 |
+| `pewter_awakenings` | 3 |
+| `pewter_potions` | 10 |
 | `rick_if_level_le` | 0 |
 | `robby_if_level_le` | 15 |
 | `rocket_heal_below` | 0.6 |
@@ -164,6 +168,7 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 | `stall_floor_hp` | 10 |
 | `staryu_kick_from_level` | 19 |
 | `title_hit` | 0.5 |
+| `tm39_sell` | 0 |
 | `trainer_heal_below` | 0.3 |
 | `viridian_center_below` | 0 |
 | `wild_fight_above` | 1.1 |

@@ -237,17 +237,23 @@ impl<'a> Engine<'a> {
         self.resolve(a, o, mem)
     }
 
-    /// Field rules: the first matching action, if any (the executor applies it and asks again).
+    /// Field rules: the first matching rule whose action does something, if any (the executor applies it
+    /// and asks again). A matching rule that cannot act falls through to the next one: an item the bag
+    /// does not hold, or a poison walk already at (or below) its target HP. Before 2026-12-01 such a rule
+    /// ended the list, so "poisoned: walk down to 99 HP" (the off setting) hid the Antidote and the Potion
+    /// after it, and Brock's Antidote after the walk to 11 HP was never reached.
     pub fn field_action(&self, rules: &[Rule], o: &Obs) -> Option<Act> {
-        let r = self.first(rules, o)?;
-        match &r.then {
-            Act::Item(i) if o.have(i) == 0 => None,
-            Act::PoisonWalk(n) => o
-                .me()
-                .filter(|m| m.status == "poison" && m.hp as f64 > self.num(n))
-                .map(|_| r.then.clone()),
-            a => Some(a.clone()),
-        }
+        rules
+            .iter()
+            .filter(|r| self.cond(&r.when, o))
+            .find_map(|r| match &r.then {
+                Act::Item(i) if o.have(i) == 0 => None,
+                Act::PoisonWalk(n) => o
+                    .me()
+                    .filter(|m| m.status == "poison" && m.hp as f64 > self.num(n))
+                    .map(|_| r.then.clone()),
+                a => Some(a.clone()),
+            })
     }
 
     /// The section's reset rules at its end.
@@ -393,6 +399,32 @@ mod tests {
             }),
             ..Default::default()
         }
+    }
+
+    #[test]
+    fn field_rules_fall_through_a_noop() {
+        let p = pb(BASE);
+        let e = Engine::new(&p, dex());
+        let rules: Vec<Rule> = serde_json::from_str(
+            r#"[{"when": {"status": "poison"}, "then": {"poison_walk": 99}},
+                {"when": {"status": "poison"}, "then": {"item": "ITEM_ANTIDOTE"}},
+                {"when": {"hp_le": 14}, "then": {"item": "ITEM_POTION"}}]"#,
+        )
+        .unwrap();
+        let mut o = obs(12, "SPECIES_ONIX", 48);
+        o.party[0].status = "poison".into();
+        o.bag = vec![("ITEM_ANTIDOTE".into(), 1), ("ITEM_POTION".into(), 1)];
+        assert_eq!(
+            e.field_action(&rules, &o),
+            Some(Act::Item("ITEM_ANTIDOTE".into()))
+        );
+        o.party[0].status = "none".into();
+        assert_eq!(
+            e.field_action(&rules, &o),
+            Some(Act::Item("ITEM_POTION".into()))
+        );
+        o.bag.clear();
+        assert_eq!(e.field_action(&rules, &o), None);
     }
 
     #[test]

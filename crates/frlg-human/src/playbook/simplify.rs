@@ -260,8 +260,8 @@ impl Domain {
     }
 
     /// A field action that never does anything on the domain: a poison walk down to at least the
-    /// largest max HP (`liam_steer_hp` 99 = off). [`Engine::field_action`] still stops at it, so the
-    /// rule stays in the list ("nothing, if poisoned"); the renderer words it so.
+    /// largest max HP (`liam_steer_hp` 99 = off). [`Engine::field_action`] falls through it (since
+    /// 2026-12-01), so a field list drops the rule.
     pub fn noop(&self, e: &Engine, a: &Act) -> bool {
         matches!(a, Act::PoisonWalk(n) if e.num(n) >= self.hp_max)
     }
@@ -278,14 +278,25 @@ impl Domain {
     }
 
     /// [`Domain::rules`] with each kept rule's index in `rules` (the others are off or unreachable).
+    ///
+    /// Field lists ([`Engine::field_action`]): a matching rule whose action cannot act (an item not in
+    /// the bag, a poison walk at its target) falls through, so only an earlier rule whose action always
+    /// acts (not an item, not a walk) can shadow a later one or end the list, and a no-op walk goes.
     pub fn rules_idx(&self, e: &Engine, rules: &[Rule], ctx: Ctx) -> Vec<(usize, Rule)> {
         let mut out: Vec<(usize, Rule)> = vec![];
+        let always_acts =
+            |a: &Act| ctx == Ctx::Battle || !matches!(a, Act::Item(_) | Act::PoisonWalk(_));
         for (i, r) in rules.iter().enumerate() {
             let when = self.cond(e, &r.when, ctx);
-            if is_false(&when) || out.iter().any(|(_, k)| self.implies(e, &when, &k.when)) {
+            if is_false(&when)
+                || (ctx == Ctx::Field && self.noop(e, &r.then))
+                || out
+                    .iter()
+                    .any(|(_, k)| always_acts(&k.then) && self.implies(e, &when, &k.when))
+            {
                 continue;
             }
-            let end = is_true(&when);
+            let end = is_true(&when) && always_acts(&r.then);
             out.push((
                 i,
                 Rule {
@@ -546,9 +557,11 @@ mod tests {
                     folded += rules.len() - s.len();
                     for _ in 0..300 {
                         let o = obs(&mut r, &d, pb, ctx == Ctx::Battle);
-                        let a = e.first(rules, &o).map(|r| &r.then);
-                        let b = e.first(&s, &o).map(|r| &r.then);
-                        assert_eq!(a, b, "{}: first match of {rules:?}", sec.id);
+                        if ctx == Ctx::Battle {
+                            let a = e.first(rules, &o).map(|r| &r.then);
+                            let b = e.first(&s, &o).map(|r| &r.then);
+                            assert_eq!(a, b, "{}: first match of {rules:?}", sec.id);
+                        }
                         if ctx == Ctx::Field {
                             assert_eq!(e.field_action(rules, &o), e.field_action(&s, &o));
                         }
