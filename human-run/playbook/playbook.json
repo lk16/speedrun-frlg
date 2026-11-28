@@ -99,7 +99,13 @@
   "sammy_potion_below": 0.3,
   "sammy_poison_potion_hp": 8,
   "sammy_tail_whips": 1,
-  "route3_hunt_min_hp": 0
+  "route3_hunt_min_hp": 0,
+  "tm39_sell": 0,
+  "pewter_potions": 10,
+  "pewter_awakenings": 3,
+  "forest_potion_ball": 0,
+  "forest_potion_ball2": 0,
+  "mtmoon_potion": 0
  },
  "sections": [
   {

@@ -1397,8 +1397,14 @@ fn ai_cv(dex: &Dex, c: &CvCtx, fx: Effect, mv: usize, rng: &mut GameRng) -> i32 
                 sc -= 2;
             }
         }
-        // AI_CV_DefenseUp / SpDefUp (Bulk Up, Calm Mind and Cosmic Power share them).
-        Effect::StatChange(s @ (1 | 4), d, true) if d > 0 => {
+        // AI_CV_DefenseUp / SpDefUp (Bulk Up, Calm Mind and Cosmic Power share them). Defense Curl is
+        // `EFFECT_DEFENSE_CURL` (`src/data/battle_moves.h:1448`), which `AI_CheckViability` does not list
+        // (only `EFFECT_DEFENSE_UP` jumps to `AI_CV_DefenseUp`, `data/battle_ai_scripts.s:660`): it keeps its
+        // 100 and ties with Tackle, so Brock's and Liam's Geodude Tackle half the time on turn 1 (the
+        // emulator: 547 of 1110 played turn-1 menus lost HP).
+        Effect::StatChange(s @ (1 | 4), d, true)
+            if d > 0 && dex.moves[mv].effect != "EFFECT_DEFENSE_CURL" =>
+        {
             sc += cv_def_up(c, s as usize, last, rng)
         }
         Effect::TwoStat(0, 1, d) if d > 0 => sc += cv_def_up(c, 1, last, rng),
@@ -2068,10 +2074,21 @@ fn ai_choose(
             }
         }
     }
-    // Highest score wins; ties broken by Random() % n
-    // (`BattleAI_ChooseMoveOrAction`, `battle_ai_script_commands.c:389-408`).
-    let best = *score.iter().max().unwrap();
-    let tied: Vec<usize> = (0..n).filter(|&i| score[i] == best).collect();
+    // Highest score wins; ties broken by Random() % n over the game's candidate list
+    // (`BattleAI_ChooseMoveOrAction`, `battle_ai_script_commands.c:389-408`). The list is built as the game
+    // builds it: a new best found at slot i >= 1 resets the list to [i] and the equality test right after
+    // appends i again, so that slot enters twice (scores 98 / 100 / 100 pick slot 1 two times in three).
+    let mut best = score[0];
+    let mut tied = vec![0usize];
+    for i in 1..n {
+        if best < score[i] {
+            best = score[i];
+            tied = vec![i];
+        }
+        if best == score[i] {
+            tied.push(i);
+        }
+    }
     Some(tied[rng.modn(tied.len() as u32) as usize])
 }
 
