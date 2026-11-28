@@ -52,6 +52,11 @@ fn hideout_out(s: &mut Session) -> PResult<()> {
     // dynamic warp to the floor chosen
     // (`setdynamicwarp MAP_ROCKET_HIDEOUT_B1F, 255, 24, 25`).
     take_warp(s, "MAP_ROCKET_HIDEOUT_ELEVATOR", 2, 5, keys::DOWN)?;
+    // B1F's barrier (20..21, 19..20) stands until GRUNT_12 at (21, 27) is beaten
+    // (`RocketHideout_B1F/scripts.inc` `OnLoad` -> `SetBarrier`, `DefeatedGrunt5` -> `RemoveBarrier`):
+    // the walk to the Game Corner stairs (12, 2) runs through it, and the live grid has it closed (the
+    // layout's does not: 70 bumps over 8 seeds, ext-A smoke). Fight him first, as the human does.
+    super::early2::fight_trainer(s, "TRAINER_TEAM_ROCKET_GRUNT_12", "hideout-grunts", &o)?;
     go_map(s, "MAP_CELADON_CITY", &o)?;
     s.event(
         "decision",
@@ -212,9 +217,11 @@ fn surge_cans(s: &mut Session) -> PResult<()> {
     let mut tried: Vec<i16> = vec![];
     let mut found_first: Option<i16> = None;
     while !s.obs.flag(s.hf.rec.emu(), both).unwrap_or(false) {
-        if checked > 60 {
+        // 60 cans is about five wrong second guesses in a row (each wrong one re-rolls both locks,
+        // `TrySwitchTwo`): ext-B s83 hit it by luck, so the human keeps going to 150.
+        if checked > 150 {
             return Err(super::session::PlayError::Death(
-                "soft-lock: 60 trash cans without the locks".into(),
+                "soft-lock: 150 trash cans without the locks".into(),
             ));
         }
         let cand: Vec<i16> = match found_first {
@@ -336,6 +343,7 @@ fn surge(s: &mut Session) -> PResult<()> {
             o.open.push(("MAP_VERMILION_CITY_GYM", x, y));
         }
     }
+    super::pbook::pre_fight(s, "TRAINER_LEADER_LT_SURGE")?;
     go_face(s, "MAP_VERMILION_CITY_GYM", 5, 2, &o)?;
     s.seg = "surge".into();
     s.hf.press(keys::A)?;
@@ -356,6 +364,7 @@ fn tower_rival(s: &mut Session) -> PResult<()> {
     let _ = super::items::mount_bike(s)?;
     go_map(s, "MAP_POKEMON_TOWER_1F", &Opts::default())?;
     s.seg = "rival-tower".into();
+    super::pbook::pre_fight(s, "TRAINER_RIVAL_POKEMON_TOWER_BULBASAUR")?;
     go(s, "MAP_POKEMON_TOWER_2F", 16, 6, &Opts::default())?;
     settle(s)
 }

@@ -3,9 +3,1602 @@
  "title": "Rival 2, Nugget Bridge and Bill",
  "until": "bill",
  "controller_fallback": true,
- "trainers": [],
+ "trainers": [
+  {
+   "trainer": "TRAINER_RIVAL_CERULEAN_BULBASAUR",
+   "level": 25,
+   "tree": true,
+   "pre": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.5
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     }
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.85
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     }
+    }
+   ],
+   "mons": [
+    {
+     "species": "SPECIES_PIDGEOTTO",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "any": [
+           {
+            "foe_bar_gt": 0.3
+           },
+           {
+            "hp_frac_le": 0.25
+           }
+          ]
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_SUPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_SUPER_POTION"
+       },
+       "note": "heal while the foe is healthy"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.4
+         },
+         {
+          "foe_bar_gt": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       },
+       "note": "heal while the foe is healthy"
+      },
+      {
+       "when": {
+        "status": "sleep"
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "wake"
+      },
+      {
+       "when": {
+        "status": "paralysis"
+       },
+       "then": {
+        "item": "ITEM_PARALYZE_HEAL"
+       },
+       "note": "cure paralysis"
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_ABRA",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "any": [
+           {
+            "foe_bar_gt": 0.3
+           },
+           {
+            "hp_frac_le": 0.25
+           }
+          ]
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_SUPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_SUPER_POTION"
+       },
+       "note": "heal while the foe is healthy"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.4
+         },
+         {
+          "foe_bar_gt": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       },
+       "note": "heal while the foe is healthy"
+      },
+      {
+       "when": {
+        "status": "sleep"
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "wake"
+      },
+      {
+       "when": {
+        "status": "paralysis"
+       },
+       "then": {
+        "item": "ITEM_PARALYZE_HEAL"
+       },
+       "note": "cure paralysis"
+      },
+      {
+       "then": {
+        "move": "MOVE_BITE"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_RATTATA",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.5
+         },
+         {
+          "any": [
+           {
+            "foe_bar_gt": 0.3
+           },
+           {
+            "hp_frac_le": 0.25
+           }
+          ]
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_SUPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_SUPER_POTION"
+       },
+       "note": "heal while the foe is healthy"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.4
+         },
+         {
+          "foe_bar_gt": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       },
+       "note": "heal while the foe is healthy"
+      },
+      {
+       "when": {
+        "status": "sleep"
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "wake"
+      },
+      {
+       "when": {
+        "status": "paralysis"
+       },
+       "then": {
+        "item": "ITEM_PARALYZE_HEAL"
+       },
+       "note": "cure paralysis"
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_BULBASAUR",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.6
+         },
+         {
+          "any": [
+           {
+            "foe_bar_gt": 0.3
+           },
+           {
+            "hp_frac_le": 0.25
+           }
+          ]
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_SUPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_SUPER_POTION"
+       },
+       "note": "heal while the foe is healthy"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.4
+         },
+         {
+          "foe_bar_gt": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       },
+       "note": "heal while the foe is healthy"
+      },
+      {
+       "when": {
+        "status": "sleep"
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "wake"
+      },
+      {
+       "when": {
+        "status": "paralysis"
+       },
+       "then": {
+        "item": "ITEM_PARALYZE_HEAL"
+       },
+       "note": "cure paralysis"
+      },
+      {
+       "then": {
+        "move": "MOVE_MEGA_KICK"
+       }
+      }
+     ]
+    }
+   ],
+   "default": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.5
+       },
+       {
+        "any": [
+         {
+          "foe_bar_gt": 0.3
+         },
+         {
+          "hp_frac_le": 0.25
+         }
+        ]
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_SUPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "foe_bar_gt": 0.5
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "when": {
+      "status": "sleep"
+     },
+     "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "note": "wake"
+    },
+    {
+     "when": {
+      "status": "paralysis"
+     },
+     "then": {
+      "item": "ITEM_PARALYZE_HEAL"
+     },
+     "note": "cure paralysis"
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_PULSE"
+     }
+    }
+   ],
+   "note": "Rival 2: the Bulbasaur-line rival (starter-keyed set, decompiled/data/maps/CeruleanCity/scripts.inc:69-77). Water Pulse the flyers and the Bulbasaur if Mega Kick would miss; Bite the Abra; heal at 50 % (60 % against grass). Party: Pidgeotto 17, Abra 16, Rattata 15, Bulbasaur 18 (decompiled/src/data/trainer_parties.h, sParty_RivalCeruleanBulbasaur)."
+  },
+  {
+   "trainer": "TRAINER_BUG_CATCHER_CALE",
+   "level": 26,
+   "tree": false,
+   "pre": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.5
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     }
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.6
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     }
+    }
+   ],
+   "mons": [],
+   "default": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "any": [
+         {
+          "foe_bar_gt": 0.3
+         },
+         {
+          "hp_frac_le": 0.25
+         }
+        ]
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_SUPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "foe_bar_gt": 0.5
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_GUN"
+     }
+    }
+   ],
+   "note": "Party: Caterpie 10, Weedle 10, Metapod 10, Kakuna 10 (decompiled/src/data/trainer_parties.h, sParty_BugCatcherCale)."
+  },
+  {
+   "trainer": "TRAINER_LASS_ALI",
+   "level": 26,
+   "tree": false,
+   "pre": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.5
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     }
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.85
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     }
+    }
+   ],
+   "mons": [
+    {
+     "species": "SPECIES_ODDISH",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.6
+         },
+         {
+          "any": [
+           {
+            "foe_bar_gt": 0.3
+           },
+           {
+            "hp_frac_le": 0.25
+           }
+          ]
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_SUPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_SUPER_POTION"
+       },
+       "note": "heal while the foe is healthy"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.4
+         },
+         {
+          "foe_bar_gt": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       },
+       "note": "heal while the foe is healthy"
+      },
+      {
+       "then": {
+        "move": "MOVE_BITE"
+       }
+      }
+     ]
+    },
+    {
+     "species": "SPECIES_BELLSPROUT",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.6
+         },
+         {
+          "any": [
+           {
+            "foe_bar_gt": 0.3
+           },
+           {
+            "hp_frac_le": 0.25
+           }
+          ]
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_SUPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_SUPER_POTION"
+       },
+       "note": "heal while the foe is healthy"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.4
+         },
+         {
+          "foe_bar_gt": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       },
+       "note": "heal while the foe is healthy"
+      },
+      {
+       "then": {
+        "move": "MOVE_BITE"
+       }
+      }
+     ]
+    }
+   ],
+   "default": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "any": [
+         {
+          "foe_bar_gt": 0.3
+         },
+         {
+          "hp_frac_le": 0.25
+         }
+        ]
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_SUPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "foe_bar_gt": 0.5
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_GUN"
+     }
+    }
+   ],
+   "note": "Party: Pidgey 12, Oddish 12, Bellsprout 12 (decompiled/src/data/trainer_parties.h, sParty_LassAli)."
+  },
+  {
+   "trainer": "TRAINER_YOUNGSTER_TIMMY",
+   "level": 26,
+   "tree": false,
+   "pre": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.5
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     }
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.6
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     }
+    }
+   ],
+   "mons": [],
+   "default": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "any": [
+         {
+          "foe_bar_gt": 0.3
+         },
+         {
+          "hp_frac_le": 0.25
+         }
+        ]
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_SUPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "foe_bar_gt": 0.5
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_GUN"
+     }
+    }
+   ],
+   "note": "Party: Sandshrew 14, Ekans 14 (decompiled/src/data/trainer_parties.h, sParty_YoungsterTimmy)."
+  },
+  {
+   "trainer": "TRAINER_LASS_RELI",
+   "level": 26,
+   "tree": false,
+   "pre": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.5
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     }
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.6
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     }
+    }
+   ],
+   "mons": [],
+   "default": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "any": [
+         {
+          "foe_bar_gt": 0.3
+         },
+         {
+          "hp_frac_le": 0.25
+         }
+        ]
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_SUPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "foe_bar_gt": 0.5
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_GUN"
+     }
+    }
+   ],
+   "note": "Party: Nidoran_M 16, Nidoran_F 16 (decompiled/src/data/trainer_parties.h, sParty_LassReli)."
+  },
+  {
+   "trainer": "TRAINER_CAMPER_ETHAN",
+   "level": 26,
+   "tree": false,
+   "pre": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.5
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     }
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.6
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     }
+    }
+   ],
+   "mons": [],
+   "default": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "any": [
+         {
+          "foe_bar_gt": 0.3
+         },
+         {
+          "hp_frac_le": 0.25
+         }
+        ]
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_SUPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "foe_bar_gt": 0.5
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_PULSE"
+     }
+    }
+   ],
+   "note": "Party: Mankey 18 (decompiled/src/data/trainer_parties.h, sParty_CamperEthan)."
+  },
+  {
+   "trainer": "TRAINER_TEAM_ROCKET_GRUNT_6",
+   "level": 26,
+   "tree": false,
+   "pre": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.5
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     }
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.6
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     }
+    }
+   ],
+   "mons": [],
+   "default": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "any": [
+         {
+          "foe_bar_gt": 0.3
+         },
+         {
+          "hp_frac_le": 0.25
+         }
+        ]
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_SUPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "foe_bar_gt": 0.5
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_GUN"
+     }
+    }
+   ],
+   "note": "Party: Ekans 15, Zubat 15 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt6)."
+  },
+  {
+   "trainer": "TRAINER_HIKER_WAYNE",
+   "level": 27,
+   "tree": false,
+   "pre": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.5
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     }
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.6
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     }
+    }
+   ],
+   "mons": [],
+   "default": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "any": [
+         {
+          "foe_bar_gt": 0.3
+         },
+         {
+          "hp_frac_le": 0.25
+         }
+        ]
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_SUPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "foe_bar_gt": 0.5
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_PULSE"
+     }
+    }
+   ],
+   "note": "Party: Onix 17 (decompiled/src/data/trainer_parties.h, sParty_HikerWayne)."
+  },
+  {
+   "trainer": "TRAINER_PICNICKER_KELSEY",
+   "level": 27,
+   "tree": false,
+   "pre": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.5
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     }
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.6
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     }
+    }
+   ],
+   "mons": [],
+   "default": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "any": [
+         {
+          "foe_bar_gt": 0.3
+         },
+         {
+          "hp_frac_le": 0.25
+         }
+        ]
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_SUPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "foe_bar_gt": 0.5
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_GUN"
+     }
+    }
+   ],
+   "note": "Party: Nidoran_M 15, Nidoran_F 15 (decompiled/src/data/trainer_parties.h, sParty_PicnickerKelsey)."
+  },
+  {
+   "trainer": "TRAINER_CAMPER_FLINT",
+   "level": 27,
+   "tree": false,
+   "pre": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.5
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     }
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.6
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     }
+    }
+   ],
+   "mons": [],
+   "default": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "any": [
+         {
+          "foe_bar_gt": 0.3
+         },
+         {
+          "hp_frac_le": 0.25
+         }
+        ]
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_SUPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "foe_bar_gt": 0.5
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_GUN"
+     }
+    }
+   ],
+   "note": "Party: Rattata 14, Ekans 14 (decompiled/src/data/trainer_parties.h, sParty_CamperFlint)."
+  },
+  {
+   "trainer": "TRAINER_LASS_HALEY",
+   "level": 27,
+   "tree": false,
+   "pre": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.5
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     }
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_ge": 1
+       },
+       {
+        "hp_frac_le": 0.85
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     }
+    }
+   ],
+   "mons": [
+    {
+     "species": "SPECIES_ODDISH",
+     "rules": [
+      {
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.6
+         },
+         {
+          "any": [
+           {
+            "foe_bar_gt": 0.3
+           },
+           {
+            "hp_frac_le": 0.25
+           }
+          ]
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_SUPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_SUPER_POTION"
+       },
+       "note": "heal while the foe is healthy"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.4
+         },
+         {
+          "foe_bar_gt": 0.5
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       },
+       "note": "heal while the foe is healthy"
+      },
+      {
+       "then": {
+        "move": "MOVE_BITE"
+       }
+      }
+     ]
+    }
+   ],
+   "default": [
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "any": [
+         {
+          "foe_bar_gt": 0.3
+         },
+         {
+          "hp_frac_le": 0.25
+         }
+        ]
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_SUPER_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_SUPER_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "hp_frac_le": 0.4
+       },
+       {
+        "foe_bar_gt": 0.5
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_POTION",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     },
+     "note": "heal while the foe is healthy"
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_GUN"
+     }
+    }
+   ],
+   "note": "Party: Oddish 13, Pidgey 13, Oddish 13 (decompiled/src/data/trainer_parties.h, sParty_LassHaley)."
+  }
+ ],
  "shops": [],
- "logistics": [],
+ "logistics": [
+  "Cerulean: after Misty, Water Pulse (TM03) replaces Bubble (decompiled/data/maps/CeruleanCity_Gym/scripts.inc, TM03 reward; the controller's choice of slot).",
+  "Route 24: the five bridge trainers (Cale, Ali, Timmy, Reli, Ethan), then the Rocket grunt at the bridge end, who gives the Nugget when beaten (decompiled/data/maps/Route24/scripts.inc:51-57). The Nugget is sold later in Celadon (stage tea): not a purchase, an income of $5000.",
+  "Route 25: Wayne, Kelsey, Flint, Haley, then Bill's cottage: help Bill (teleporter PC), take the S.S. Ticket (decompiled/data/maps/Route25_SeaCottage/scripts.inc:99-102).",
+  "Heal: no Pokémon Center until Cerulean is revisited; Potions and Super Potions carry the stretch (rules below heal at 40 % in trainer fights, with Super Potions first)."
+ ],
  "notes": [
   "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages rival-cerulean .. bill. Main97's split: Bill 38:10 (video-analysis/wr-3.25.25-main97.md).",
   "The Cerulean rival is a coord-event fight north of the city (decompiled/data/maps/CeruleanCity/scripts.inc:69-77, the starter-keyed TRAINER_RIVAL_CERULEAN_*).",
