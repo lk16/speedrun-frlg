@@ -238,11 +238,13 @@ The Dig grunt gives TM28. Vermilion: the Fan Club chairman's Bike Voucher, the S
     - if paralysis: Paralyze Heal
     - else: Bite (OHKO)
   - Ivysaur Lv 20 [faster; Vine Whip <= 24, crit 48]:
-    - if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion
-    - if HP <= 40 % and its bar > 50 %: Potion
+    - if sleep and HP >= 41 %: Awakening
+    - if HP <= 40 %: Super Potion
     - if sleep: Awakening
     - if paralysis: Paralyze Heal
-    - else: Mega Kick (2 hits, 75 % acc)
+    - if its bar <= 40 %: Bite (4 hits)
+    - if not (Mega Kick PP <= 0): Mega Kick (2 hits, 75 % acc)
+    - else: Bite (4 hits)
 - **Picnicker Alicia** (you Lv 31). Before: if HP <= 50 %: Super Potion; if HP <= 85 %: Potion. In battle, first: if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion.
   - Oddish Lv 18 [faster]: if HP <= 40 % and its bar > 50 %: Potion; else Bite (2 hits)
   - Bellsprout Lv 18 [faster; Wrap <= 3, crit 6]: if HP <= 40 % and its bar > 50 %: Potion; else Bite (OHKO)

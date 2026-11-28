@@ -638,6 +638,14 @@ impl<'p> Session<'p> {
             let stem = dbg.join(format!("{died_at:07}-{tag}"));
             let _ = self.hf.emu().write_png(&stem.with_extension("png"));
             let _ = self.hf.rec.save_state_file(&stem.with_extension("state"));
+            // The events since the last checkpoint (the battle text of the fight that ended the
+            // attempt); `write_outputs` keeps only the events up to that checkpoint.
+            let from = self.ckpts.last().map_or(0, |c| c.ev_len);
+            let lost = EventLog {
+                events: self.log.events[from.min(self.log.events.len())..].to_vec(),
+                new_game_frame: self.log.new_game_frame,
+            };
+            let _ = lost.save(&stem.with_extension("events.jsonl"));
             eprintln!(
                 "dead at {} ({}); picture {}",
                 died_at,

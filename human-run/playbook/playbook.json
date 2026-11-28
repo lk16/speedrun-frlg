@@ -4410,17 +4410,32 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.6
+            "status": "sleep"
            },
            {
-            "any": [
-             {
-              "foe_bar_gt": 0.3
-             },
-             {
-              "hp_frac_le": 0.25
-             }
-            ]
+            "hp_frac_ge": 0.41000000000000003
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_AWAKENING",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_AWAKENING"
+         },
+         "note": "wake: asleep, the Ivysaur only Vine Whips (no status move on a statused target, AI_CBM_Sleep)"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "hp_ge": 1
+           },
+           {
+            "hp_frac_le": 0.4
            },
            {
             "have_ge": {
@@ -4433,33 +4448,21 @@
          "then": {
           "item": "ITEM_SUPER_POTION"
          },
-         "note": "heal while the foe is healthy"
+         "note": "heal only in reach of Vine Whip + Leech Seed (about 33 a turn); a heal above that is a free turn for the seed"
         },
         {
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.4
-           },
-           {
-            "foe_bar_gt": 0.5
+            "status": "sleep"
            },
            {
             "have_ge": {
-             "item": "ITEM_POTION",
+             "item": "ITEM_AWAKENING",
              "n": 1
             }
            }
           ]
-         },
-         "then": {
-          "item": "ITEM_POTION"
-         },
-         "note": "heal while the foe is healthy"
-        },
-        {
-         "when": {
-          "status": "sleep"
          },
          "then": {
           "item": "ITEM_AWAKENING"
@@ -4476,8 +4479,30 @@
          "note": "cure paralysis"
         },
         {
+         "when": {
+          "foe_bar_le": 0.4
+         },
+         "then": {
+          "move": "MOVE_BITE"
+         },
+         "note": "finish with Bite (100 % accurate, 30 % flinch; Mega Kick hits 75 %)"
+        },
+        {
+         "when": {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_MEGA_KICK",
+            "n": 0
+           }
+          }
+         },
          "then": {
           "move": "MOVE_MEGA_KICK"
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_BITE"
          }
         }
        ]
@@ -4559,7 +4584,7 @@
        }
       }
      ],
-     "note": "Rival 3 on the S.S. Anne (decompiled/data/maps/SSAnne_2F_Corridor/scripts.inc). Mega Kick on the Ivysaur, Bite on the Kadabra, Water Pulse the rest; heal at 50 % (60 % against grass), potions up to 85 % beforehand. Party: Pidgeotto 19, Raticate 16, Kadabra 18, Ivysaur 20 (decompiled/src/data/trainer_parties.h, sParty_RivalSsAnneBulbasaur)."
+     "note": "Rival 3 on the S.S. Anne (decompiled/data/maps/SSAnne_2F_Corridor/scripts.inc). Mega Kick on the Ivysaur until its bar is at 40 %, then Bite; Bite on the Kadabra, Water Pulse the rest; heal at 50 % (40 % against the Ivysaur: Leech Seed + Vine Whip take about 33 a turn and refill it, so a higher threshold healed every turn and never attacked, ext-SS journal), potions up to 85 % beforehand. Party: Pidgeotto 19, Raticate 16, Kadabra 18, Ivysaur 20 (decompiled/src/data/trainer_parties.h, sParty_RivalSsAnneBulbasaur)."
     },
     {
      "trainer": "TRAINER_PICNICKER_ALICIA",
