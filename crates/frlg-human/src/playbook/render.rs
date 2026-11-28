@@ -423,6 +423,12 @@ impl R<'_> {
         }
         for h in &sec.hunts {
             let sp: Vec<String> = h.species.iter().map(|s| pretty(s)).collect();
+            // `after` is a controller stage, or a trainer of the section (the hunt follows that fight).
+            let after = if h.after.starts_with("TRAINER_") {
+                format!("right after {}", pretty(&h.after))
+            } else {
+                format!("after `{}`", h.after)
+            };
             let when = if self.trivial(&h.when) {
                 String::new()
             } else {
@@ -431,8 +437,7 @@ impl R<'_> {
             if h.full {
                 let _ = writeln!(
                     out,
-                    "Grind{when} (after `{}`): walk the {} grass for {} s, encounters as above{}.\n",
-                    h.after,
+                    "Grind{when} ({after}): walk the {} grass for {} s, encounters as above{}.\n",
                     pretty(&h.site),
                     self.num(&h.max_s),
                     note(&h.note)
@@ -445,8 +450,7 @@ impl R<'_> {
                 };
                 let _ = writeln!(
                     out,
-                    "Hunt{when} (after `{}`): walk the {} grass for {} until caught, at most {} s{}.{pre}\n",
-                    h.after,
+                    "Hunt{when} ({after}): walk the {} grass for {} until caught, at most {} s{}.{pre}\n",
                     pretty(&h.site),
                     sp.join(" / "),
                     self.num(&h.max_s),

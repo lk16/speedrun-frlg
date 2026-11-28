@@ -1768,6 +1768,11 @@ fn route3(s: &mut Session) -> PResult<()> {
         super::legs::talk_to(s, "MAP_ROUTE3", local)?;
         settle(s)?;
         starter_alive(s, tr)?;
+        // A playbook hunt right after this trainer (the Route 3 Spearow after James), from where the fight
+        // left the player: the hunt paces the grass pair nearest to it (`dex::pace_pairs`).
+        s.seg = "route3".into();
+        super::pbook::run_hunts(s, tr)?;
+        starter_alive(s, "Route 3 hunt")?;
     }
     s.seg = "route3".into();
     go_map(s, "MAP_ROUTE4_POKEMON_CENTER_1F", &Opts::default())?;

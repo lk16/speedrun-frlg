@@ -318,6 +318,48 @@ pub fn stage_done(s: &mut Session, stage: &str) -> PResult<()> {
         return Ok(());
     };
     let e = s.pb.as_ref().unwrap().engine();
+    run_hunts(s, stage)?;
+    if sec.until != stage {
+        return Ok(());
+    }
+    apply_field(s, &sec.field, &format!("end of {}", sec.id))?;
+    let o = field_obs(s);
+    if let Some(reason) = e.reset(sec, &o) {
+        s.event(
+            "playbook",
+            format!(
+                "reset at the end of {} ({:.0} s): {reason}",
+                sec.id, o.timer_s
+            ),
+            json!({"section": sec.id, "timer": o.timer_s, "reason": reason}),
+        );
+        return Err(PlayError::Reset(reason));
+    }
+    s.event(
+        "playbook",
+        format!("section {} done at {:.1} s", sec.id, o.timer_s),
+        json!({"section": sec.id, "timer": o.timer_s,
+               "lead_hp": o.me().map(|m| m.hp), "lead_level": o.me().map(|m| m.level),
+               "owned": o.owned.len()}),
+    );
+    if let Some(r) = s.pb.as_mut() {
+        r.sec += 1;
+    }
+    Ok(())
+}
+
+/// The hunts of the current section that run after `key`: a stage (from [`stage_done`]) or a trainer the stage
+/// has just fought (`early::route3`: Main97's Route 3 Spearow right after James,
+/// `human-run/video-analysis/main97-spearow.md`).
+pub fn run_hunts(s: &mut Session, key: &str) -> PResult<()> {
+    let Some((pb, sec_i)) = s.pb.as_ref().map(|r| (r.pb, r.sec)) else {
+        return Ok(());
+    };
+    let Some(sec) = pb.sections.get(sec_i) else {
+        return Ok(());
+    };
+    let e = s.pb.as_ref().unwrap().engine();
+    let stage = key;
     for h in sec.hunts.iter().filter(|h| h.after == stage) {
         if e.num(&h.max_s) <= 0.0 {
             continue;
@@ -382,32 +424,6 @@ pub fn stage_done(s: &mut Session, stage: &str) -> PResult<()> {
             format!("hunt at {} done: {:?}", h.site, rep.why),
             json!({"site": h.site}),
         );
-    }
-    if sec.until != stage {
-        return Ok(());
-    }
-    apply_field(s, &sec.field, &format!("end of {}", sec.id))?;
-    let o = field_obs(s);
-    if let Some(reason) = e.reset(sec, &o) {
-        s.event(
-            "playbook",
-            format!(
-                "reset at the end of {} ({:.0} s): {reason}",
-                sec.id, o.timer_s
-            ),
-            json!({"section": sec.id, "timer": o.timer_s, "reason": reason}),
-        );
-        return Err(PlayError::Reset(reason));
-    }
-    s.event(
-        "playbook",
-        format!("section {} done at {:.1} s", sec.id, o.timer_s),
-        json!({"section": sec.id, "timer": o.timer_s,
-               "lead_hp": o.me().map(|m| m.hp), "lead_level": o.me().map(|m| m.level),
-               "owned": o.owned.len()}),
-    );
-    if let Some(r) = s.pb.as_mut() {
-        r.sec += 1;
     }
     Ok(())
 }
