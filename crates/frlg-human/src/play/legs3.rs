@@ -582,10 +582,12 @@ macro_rules! fill_stages {
 }
 fill_stages!(
     fill01, fill02, fill03, fill04, fill05, fill06, fill07, fill08, fill09, fill10, fill11, fill12,
-    fill13, fill14, fill15, fill16, fill17, fill18, fill19, fill20, fill21, fill22, fill23, fill24
+    fill13, fill14, fill15, fill16, fill17, fill18, fill19, fill20, fill21, fill22, fill23, fill24,
+    fill25, fill26, fill27, fill28, fill29, fill30, fill31, fill32
 );
 type StageFn = (&'static str, fn(&mut Session) -> PResult<()>);
-const FILL: [StageFn; 24] = [
+// ext-M: 32 rounds (was 24): ext-M-m2-ext-C2-f5-s89 ran out of rounds at 54 caught.
+const FILL: [StageFn; 32] = [
     ("dex-fill-01", fill01),
     ("dex-fill-02", fill02),
     ("dex-fill-03", fill03),
@@ -610,6 +612,14 @@ const FILL: [StageFn; 24] = [
     ("dex-fill-22", fill22),
     ("dex-fill-23", fill23),
     ("dex-fill-24", fill24),
+    ("dex-fill-25", fill25),
+    ("dex-fill-26", fill26),
+    ("dex-fill-27", fill27),
+    ("dex-fill-28", fill28),
+    ("dex-fill-29", fill29),
+    ("dex-fill-30", fill30),
+    ("dex-fill-31", fill31),
+    ("dex-fill-32", fill32),
 ];
 
 macro_rules! finish_stages {
