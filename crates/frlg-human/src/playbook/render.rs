@@ -52,11 +52,22 @@ impl R<'_> {
         format!("{:.0} %", self.e.num(n) * 100.0)
     }
 
+    /// Always true with the current parameters (`HP >= 0 %`, `timer >= 0:00`): left out of the text.
+    fn trivial(&self, c: &Cond) -> bool {
+        match c {
+            Cond::Always => true,
+            Cond::All(v) => v.iter().all(|c| self.trivial(c)),
+            Cond::HpFracGe(n) | Cond::HpGe(n) | Cond::TimerGe(n) => self.e.num(n) <= 0.0,
+            _ => false,
+        }
+    }
+
     fn cond(&self, c: &Cond) -> String {
         match c {
             Cond::Always => "always".into(),
             Cond::All(v) => v
                 .iter()
+                .filter(|c| !self.trivial(c))
                 .map(|c| self.cond(c))
                 .collect::<Vec<_>>()
                 .join(" and "),
@@ -150,7 +161,7 @@ impl R<'_> {
         for (i, r) in rules.iter().enumerate() {
             let a = self.act(&r.then, f, mentions_torrent(&r.when));
             let note = note(&r.note);
-            if r.when == Cond::Always {
+            if self.trivial(&r.when) {
                 if i == 0 {
                     parts.push(format!("{a}{note}"));
                 } else {
@@ -170,7 +181,7 @@ impl R<'_> {
     fn rules_tree(&self, out: &mut String, indent: &str, rules: &[Rule], f: Option<&FactCtx>) {
         for (i, r) in rules.iter().enumerate() {
             let a = self.act(&r.then, f, mentions_torrent(&r.when));
-            let head = if r.when == Cond::Always {
+            let head = if self.trivial(&r.when) {
                 if i == 0 {
                     String::new()
                 } else {
@@ -180,7 +191,7 @@ impl R<'_> {
                 format!("if {}: ", self.cond(&r.when))
             };
             let _ = writeln!(out, "{indent}- {head}{a}{}", note(&r.note));
-            if r.when == Cond::Always {
+            if self.trivial(&r.when) {
                 break;
             }
         }
@@ -334,7 +345,12 @@ impl R<'_> {
                 }
             };
             let n = note(&r.note);
-            if r.when == Cond::Always {
+            // A catch applies only while the species is not owned, so the rules after it still count.
+            if self.trivial(&r.when) && matches!(r.act, EncAct::Catch(_)) {
+                parts.push(format!("if none owned: {a}{n}"));
+                continue;
+            }
+            if self.trivial(&r.when) {
                 if parts.is_empty() {
                     parts.push(format!("{a}{n}"));
                 } else {
@@ -363,7 +379,7 @@ impl R<'_> {
         }
         for h in &sec.hunts {
             let sp: Vec<String> = h.species.iter().map(|s| pretty(s)).collect();
-            let when = if h.when == Cond::Always {
+            let when = if self.trivial(&h.when) {
                 String::new()
             } else {
                 format!(" if {}", self.cond(&h.when))
@@ -402,7 +418,7 @@ impl R<'_> {
             out.push('\n');
         }
         for b in &sec.branches {
-            let when = if b.when == Cond::Always {
+            let when = if self.trivial(&b.when) {
                 "always".to_string()
             } else {
                 self.cond(&b.when)

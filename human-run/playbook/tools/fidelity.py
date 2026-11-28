@@ -66,7 +66,7 @@ def main():
         hs = sum(hs_v) / len(hs_v) if hs_v else float('nan')
         poe = sum(r['emu']['potions'] for r in v) / n
         pos = sum(r['sim']['potions'] for r in v) / n
-        ok = 'ok' if lo <= ps <= hi else 'OFF'
+        ok = "ok" if lo - 1e-9 <= ps <= hi + 1e-9 else "OFF"
         extra = ''
         if 'caught' in v[0]['emu']:
             # Wild battles: the catch rate (emulator interval, simulator) and balls per battle.
@@ -75,7 +75,7 @@ def main():
             clo, chi = wilson(ce, n)
             be = sum(r['emu']['balls'] for r in v) / n
             bs = sum(r['sim']['balls'] for r in v) / n
-            cok = 'ok' if clo <= cs <= chi else 'OFF'
+            cok = "ok" if clo - 1e-9 <= cs <= chi + 1e-9 else "OFF"
             extra = f"  caught emu {ce:.3f} ({clo:.3f}-{chi:.3f}) sim {cs:.3f} {cok}, balls {be:.2f} / {bs:.2f}"
         print(f"{k:48} {n:4} {pe:8.3f} {lo:6.3f}-{hi:5.3f} {ps:8.3f} {te:6.1f} {ts:6.1f} {he:7.1f} {hs:7.1f} "
               f"{poe:7.2f} {pos:7.2f} {ok}{extra}")

@@ -25,7 +25,7 @@ Trainers, in order:
 - **Rival Oaks Lab Bulbasaur** (Bulbasaur Lv 5); facts at Lv 5
   - Bulbasaur Lv 5 [outspeeds]: Tackle (5 hits, 95 % acc)
 
-Reset if lost to Rival Oaks Lab Bulbasaur and timer >= 0:00: lost the lab rival (no exp).
+Reset if lost to Rival Oaks Lab Bulbasaur: lost the lab rival (no exp).
 
 
 ## 2. Route 1, the parcel, back north (to `tutorial`)
@@ -94,17 +94,17 @@ Reset if timer >= 17:40: Brock too slow.
 
 ## 5. Pewter Mart, Route 3 to the Mt. Moon Center (to `mt-moon-pc`)
 
+No Spearow hunt here: the controller's Route 3 hunt walks most of the route first (about 120 s of detour, calib v4) and two of four played hunts ended in field-poison faints; the Route 4 hunt is the one (pbsp-h3/h4 runs, 2026-11-28).
+
 Encounters, by rate:
 
 - Route3 (rate 21):
-  - Spearow 35 %, Lv 6-8: if HP >= 0 %: catch (if HP <= 25 % and 1+ Potion: Potion (in-battle heal)): Tackle while the bar is above 50 %, then Poke Ball (up to 5) (the Farfetch'd trade (ingame_trades.h:66-80): required before Misty); if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
+  - Spearow 35 %, Lv 6-8: if none owned: catch (if HP <= 25 % and 1+ Potion: Potion (in-battle heal)): Tackle while the bar is above 50 %, then Poke Ball (up to 5) (the Farfetch'd trade (ingame_trades.h:66-80): required before Misty); if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
   - Pidgey 30 %, Lv 6-7: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
   - Nidoran F 14 %, Lv 6-7: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
   - Jigglypuff 10 %, Lv 3-7: run
   - Mankey 10 %, Lv 7: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
   - Nidoran M 1 %, Lv 6: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
-
-Hunt if 1+ Poke Ball (after `pewter-mart`): walk the Route3 grass for Spearow until caught, at most 0 s (35 % of Route 3 encounters, Lv 6-8; the Mt. Moon Center heals after). First: if HP <= 30 %: Potion.
 
 Trainers, in order:
 
@@ -176,11 +176,11 @@ Encounters, by rate:
 
 - Route4 (rate 21):
   - Rattata 35 %, Lv 8-12: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
-  - Spearow 35 %, Lv 8-12: if HP >= 0 %: catch (if HP <= 25 % and 1+ Potion: Potion (in-battle heal)): Tackle while the bar is above 50 %, then Poke Ball (up to 5) (the Farfetch'd trade (ingame_trades.h:66-80): required before Misty); if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
+  - Spearow 35 %, Lv 8-12: if none owned: catch (if HP <= 25 % and 1+ Potion: Potion (in-battle heal)): Tackle while the bar is above 50 %, then Poke Ball (up to 5) (the Farfetch'd trade (ingame_trades.h:66-80): required before Misty); if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
   - Sandshrew 25 %, Lv 6-12: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
   - Mankey 5 %, Lv 10-12: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
 
-Hunt if 1+ Poke Ball and HP >= 0 % (after `mega-kick`): walk the Route4 grass for Spearow until caught, at most 600 s (35 % of Route 4 encounters, Lv 8-12; the Cerulean Center heals after). First: if HP <= 30 %: Potion.
+Hunt if 1+ Poke Ball (after `mega-kick`): walk the Route4 grass for Spearow until caught, at most 600 s (35 % of Route 4 encounters, Lv 8-12; the Cerulean Center heals after). First: if HP <= 30 %: Potion.
 
 Grind if Lv <= 0 and HP >= 110 % (after `mega-kick`): walk the Route4 grass for 60 s, encounters as above (exp for Bite (Lv 19)).
 
@@ -244,7 +244,6 @@ Reset if timer >= 36:40: Misty too slow.
 - `sammy_heal_hp` = 14
 - `spearow_balls` = 5
 - `spearow_catch_hp` = 0
-- `spearow_hunt3_s` = 0
 - `spearow_hunt_heal` = 0.3
 - `spearow_hunt_s` = 600
 - `spearow_potion_below` = 0.25

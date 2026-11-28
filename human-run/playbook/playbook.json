@@ -73,7 +73,6 @@
   "forest_fight_above": 1.1,
   "liam_potion_below": 0.45,
   "spearow_catch_hp": 0.0,
-  "spearow_hunt3_s": 0,
   "spearow_hunt_heal": 0.3,
   "spearow_potion_below": 0.25
  },
@@ -936,36 +935,9 @@
      }
     }
    ],
-   "hunts": [
-    {
-     "after": "pewter-mart",
-     "site": "MAP_ROUTE3",
-     "species": [
-      "SPECIES_SPEAROW"
-     ],
-     "max_s": {
-      "param": "spearow_hunt3_s"
-     },
-     "when": {
-      "have_ge": {
-       "item": "ITEM_POKE_BALL",
-       "n": 1
-      }
-     },
-     "pre": [
-      {
-       "when": {
-        "hp_frac_le": {
-         "param": "spearow_hunt_heal"
-        }
-       },
-       "then": {
-        "item": "ITEM_POTION"
-       }
-      }
-     ],
-     "note": "35 % of Route 3 encounters, Lv 6-8; the Mt. Moon Center heals after"
-    }
+   "hunts": [],
+   "notes": [
+    "No Spearow hunt here: the controller's Route 3 hunt walks most of the route first (about 120 s of detour, calib v4) and two of four played hunts ended in field-poison faints; the Route 4 hunt is the one (pbsp-h3/h4 runs, 2026-11-28)."
    ]
   },
   {
