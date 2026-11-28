@@ -82,6 +82,18 @@
       "item": "ITEM_FULL_RESTORE"
      },
      "note": "HP <= 80 %"
+    },
+    {
+     "when": {
+      "pp_le": {
+       "mv": "MOVE_BLIZZARD",
+       "n": 1
+      }
+     },
+     "then": {
+      "item": "ITEM_ELIXIR"
+     },
+     "note": "Blizzard <= 1 PP (Vileplume, Golbat)"
     }
    ],
    "note": "decompiled/src/data/trainer_parties.h sParty_TeamRocketAdmin: Muk 52 (Minimize), Arbok 53, Vileplume 54 (Sleep Powder, Stun Spore, Giga Drain; grass/poison resists Surf); one Hyper Potion (decompiled/src/data/trainers.h). Blizzard on Vileplume (2x).",
@@ -664,7 +676,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.45
+           "hp_frac_le": 0.55
           }
          },
          {
@@ -713,7 +725,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.45
+           "hp_frac_le": 0.55
           }
          },
          {
@@ -762,7 +774,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.45
+           "hp_frac_le": 0.55
           }
          },
          {
@@ -807,7 +819,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.45
+          "hp_frac_le": 0.55
          },
          {
           "have_ge": {
@@ -820,7 +832,7 @@
        "then": {
         "item": "ITEM_HYPER_POTION"
        },
-       "note": "HP <= 45 %"
+       "note": "HP <= 55 %"
       },
       {
        "when": {
@@ -829,7 +841,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.45
+          "hp_frac_le": 0.55
          },
          {
           "have_ge": {
@@ -842,7 +854,7 @@
        "then": {
         "item": "ITEM_MAX_POTION"
        },
-       "note": "HP <= 45 %"
+       "note": "HP <= 55 %"
       },
       {
        "when": {
@@ -851,7 +863,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.45
+          "hp_frac_le": 0.55
          },
          {
           "have_ge": {
@@ -864,7 +876,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "HP <= 45 %"
+       "note": "HP <= 55 %"
       },
       {
        "when": {
@@ -1247,6 +1259,18 @@
       "item": "ITEM_FULL_RESTORE"
      },
      "note": "HP <= 90 %"
+    },
+    {
+     "when": {
+      "pp_le": {
+       "mv": "MOVE_BLIZZARD",
+       "n": 0
+      }
+     },
+     "then": {
+      "item": "ITEM_ELIXIR"
+     },
+     "note": "Blizzard out of PP (Golbat)"
     }
    ],
    "note": "sParty_TeamRocketAdmin2: Golbat 53, Weezing 54 (Explosion), Houndoom 55 (Crunch, Flamethrower); one Hyper Potion. Both warehouse deaths in ext-E-pgd were here: Blastoise came in unhealed (no room prep: 51/181 HP in s89) and Weezing's Explosion took the last 105 HP (s87). Now the prep heals above 90 %; Explosion does up to 167 to a Lv 58-59 Blastoise (frlg-human dmg TRAINER_TEAM_ROCKET_ADMIN_2 59 --incoming: 334 with a crit), so against Weezing Blastoise heals at HP <= 170 and finishes it with Surf at its bar <= 50 % (Surf 97-115 of its 147 HP; Blastoise 123-126 Spe, Weezing 73). Blizzard is a sure KO of Golbat (70 % accuracy), Surf of Houndoom.",
@@ -2467,23 +2491,24 @@
    "at": "icefall",
    "mart": "MAP_FOUR_ISLAND_MART",
    "sell": [
-    "ITEM_TM38"
+    "ITEM_TM38",
+    "ITEM_TM04"
    ],
    "buy": [
     [
      "ITEM_ESCAPE_ROPE",
-     4
-    ],
-    [
-     "ITEM_FULL_HEAL",
-     2
+     3
     ],
     [
      "ITEM_MAX_POTION",
      4
+    ],
+    [
+     "ITEM_FULL_HEAL",
+     1
     ]
    ],
-   "note": "Four Island Mart (decompiled/data/maps/FourIsland_Mart/scripts.inc: Ultra Ball, Full Restore, Max Potion, Revive, Ice Heal, Full Heal, Escape Rope, Max Repel). TM38 is sold (this Mewtwo learns Shock Wave; selling the Great Balls soft-locked shop::sell in the Poke Balls pocket, ext-E-l2f). Then the controller's 4 Escape Ropes, 2 Full Heals (the admin's Vileplume has Sleep Powder and Stun Spore) and 4 Max Potions for the warehouse. ext-E-pga/pgb/pgc: 2 of 4 seeds lost to the admins, each with no heal or cure left (no money after the post-HoF Great Balls)."
+   "note": "Four Island Mart (decompiled/data/maps/FourIsland_Mart/scripts.inc: Ultra Ball, Full Restore, Max Potion, Revive, Ice Heal, Full Heal, Escape Rope, Max Repel). TM38 and TM04 are sold (this Mewtwo learns Shock Wave and keeps Recover, no Calm Mind; selling the Great Balls soft-locked shop::sell in the Poke Balls pocket, ext-E-l2f). Then 3 Escape Ropes (Icefall, the Dotted Hole; the fourth was left over in every run), Max Potions to 4, then a Full Heal (Stun Spore, Sleep Powder): ext-E2-wa-s89 had ¥5.5 k, spent it on ropes and Full Heals and met admin 2 at 22 HP with no heal. ext-E-pga/pgb/pgc: 2 of 4 seeds lost to the admins, each with no heal or cure left (no money after the post-HoF Great Balls)."
   }
  ],
  "logistics": [

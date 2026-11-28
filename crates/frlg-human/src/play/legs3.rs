@@ -2297,6 +2297,8 @@ fn mewtwo(s: &mut Session) -> PResult<()> {
             super::items::fly(s, "MAPSEC_CELADON_CITY")?;
             let w: Vec<(&str, u16)> = want.iter().map(|(i, k)| (i.as_str(), *k)).collect();
             super::shop::buy(s, DEPT5, Some((1, 7)), &w)?;
+            // Out of the store: Fly works only outdoors.
+            go_map(s, "MAP_CELADON_CITY", &hm_opts())?;
         }
     }
     let m = Ram::new(&s.obs).party(s.hf.rec.emu())[0].clone();

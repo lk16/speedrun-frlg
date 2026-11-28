@@ -24340,6 +24340,18 @@
         "item": "ITEM_FULL_RESTORE"
        },
        "note": "HP <= 80 %"
+      },
+      {
+       "when": {
+        "pp_le": {
+         "mv": "MOVE_BLIZZARD",
+         "n": 1
+        }
+       },
+       "then": {
+        "item": "ITEM_ELIXIR"
+       },
+       "note": "Blizzard <= 1 PP (Vileplume, Golbat)"
       }
      ],
      "note": "decompiled/src/data/trainer_parties.h sParty_TeamRocketAdmin: Muk 52 (Minimize), Arbok 53, Vileplume 54 (Sleep Powder, Stun Spore, Giga Drain; grass/poison resists Surf); one Hyper Potion (decompiled/src/data/trainers.h). Blizzard on Vileplume (2x).",
@@ -24922,7 +24934,7 @@
            },
            {
             "not": {
-             "hp_frac_le": 0.45
+             "hp_frac_le": 0.55
             }
            },
            {
@@ -24971,7 +24983,7 @@
            },
            {
             "not": {
-             "hp_frac_le": 0.45
+             "hp_frac_le": 0.55
             }
            },
            {
@@ -25020,7 +25032,7 @@
            },
            {
             "not": {
-             "hp_frac_le": 0.45
+             "hp_frac_le": 0.55
             }
            },
            {
@@ -25065,7 +25077,7 @@
             "level_ge": 40
            },
            {
-            "hp_frac_le": 0.45
+            "hp_frac_le": 0.55
            },
            {
             "have_ge": {
@@ -25078,7 +25090,7 @@
          "then": {
           "item": "ITEM_HYPER_POTION"
          },
-         "note": "HP <= 45 %"
+         "note": "HP <= 55 %"
         },
         {
          "when": {
@@ -25087,7 +25099,7 @@
             "level_ge": 40
            },
            {
-            "hp_frac_le": 0.45
+            "hp_frac_le": 0.55
            },
            {
             "have_ge": {
@@ -25100,7 +25112,7 @@
          "then": {
           "item": "ITEM_MAX_POTION"
          },
-         "note": "HP <= 45 %"
+         "note": "HP <= 55 %"
         },
         {
          "when": {
@@ -25109,7 +25121,7 @@
             "level_ge": 40
            },
            {
-            "hp_frac_le": 0.45
+            "hp_frac_le": 0.55
            },
            {
             "have_ge": {
@@ -25122,7 +25134,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "HP <= 45 %"
+         "note": "HP <= 55 %"
         },
         {
          "when": {
@@ -25505,6 +25517,18 @@
         "item": "ITEM_FULL_RESTORE"
        },
        "note": "HP <= 90 %"
+      },
+      {
+       "when": {
+        "pp_le": {
+         "mv": "MOVE_BLIZZARD",
+         "n": 0
+        }
+       },
+       "then": {
+        "item": "ITEM_ELIXIR"
+       },
+       "note": "Blizzard out of PP (Golbat)"
       }
      ],
      "note": "sParty_TeamRocketAdmin2: Golbat 53, Weezing 54 (Explosion), Houndoom 55 (Crunch, Flamethrower); one Hyper Potion. Both warehouse deaths in ext-E-pgd were here: Blastoise came in unhealed (no room prep: 51/181 HP in s89) and Weezing's Explosion took the last 105 HP (s87). Now the prep heals above 90 %; Explosion does up to 167 to a Lv 58-59 Blastoise (frlg-human dmg TRAINER_TEAM_ROCKET_ADMIN_2 59 --incoming: 334 with a crit), so against Weezing Blastoise heals at HP <= 170 and finishes it with Surf at its bar <= 50 % (Surf 97-115 of its 147 HP; Blastoise 123-126 Spe, Weezing 73). Blizzard is a sure KO of Golbat (70 % accuracy), Surf of Houndoom.",
@@ -26725,23 +26749,24 @@
      "at": "icefall",
      "mart": "MAP_FOUR_ISLAND_MART",
      "sell": [
-      "ITEM_TM38"
+      "ITEM_TM38",
+      "ITEM_TM04"
      ],
      "buy": [
       [
        "ITEM_ESCAPE_ROPE",
-       4
-      ],
-      [
-       "ITEM_FULL_HEAL",
-       2
+       3
       ],
       [
        "ITEM_MAX_POTION",
        4
+      ],
+      [
+       "ITEM_FULL_HEAL",
+       1
       ]
      ],
-     "note": "Four Island Mart (decompiled/data/maps/FourIsland_Mart/scripts.inc: Ultra Ball, Full Restore, Max Potion, Revive, Ice Heal, Full Heal, Escape Rope, Max Repel). TM38 is sold (this Mewtwo learns Shock Wave; selling the Great Balls soft-locked shop::sell in the Poke Balls pocket, ext-E-l2f). Then the controller's 4 Escape Ropes, 2 Full Heals (the admin's Vileplume has Sleep Powder and Stun Spore) and 4 Max Potions for the warehouse. ext-E-pga/pgb/pgc: 2 of 4 seeds lost to the admins, each with no heal or cure left (no money after the post-HoF Great Balls)."
+     "note": "Four Island Mart (decompiled/data/maps/FourIsland_Mart/scripts.inc: Ultra Ball, Full Restore, Max Potion, Revive, Ice Heal, Full Heal, Escape Rope, Max Repel). TM38 and TM04 are sold (this Mewtwo learns Shock Wave and keeps Recover, no Calm Mind; selling the Great Balls soft-locked shop::sell in the Poke Balls pocket, ext-E-l2f). Then 3 Escape Ropes (Icefall, the Dotted Hole; the fourth was left over in every run), Max Potions to 4, then a Full Heal (Stun Spore, Sleep Powder): ext-E2-wa-s89 had ¥5.5 k, spent it on ropes and Full Heals and met admin 2 at 22 HP with no heal. ext-E-pga/pgb/pgc: 2 of 4 seeds lost to the admins, each with no heal or cure left (no money after the post-HoF Great Balls)."
     }
    ],
    "logistics": [
@@ -26961,6 +26986,25 @@
         "item": "ITEM_FULL_RESTORE"
        },
        "note": "HP <= 60 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 65
+         },
+         {
+          "pp_le": {
+           "mv": "MOVE_PSYCHIC",
+           "n": 2
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_ELIXIR"
+       },
+       "note": "Psychic <= 2 PP"
       }
      ],
      "note": "sParty_EliteFourLorelei2: Dewgong 64, Cloyster 63, Piloswine 63, Jynx 66 (Lovely Kiss), Lapras 66. Shock Wave on the water types (Cloyster: a sure KO), Psychic on Piloswine, Earthquake on Jynx (Def base 35). Their worst hits on Mewtwo are 63-90 (frlg-human dmg --incoming): Recover is the heal.",
@@ -29392,6 +29436,25 @@
         "item": "ITEM_FULL_RESTORE"
        },
        "note": "HP <= 60 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 65
+         },
+         {
+          "pp_le": {
+           "mv": "MOVE_PSYCHIC",
+           "n": 2
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_ELIXIR"
+       },
+       "note": "Psychic <= 2 PP"
       }
      ],
      "note": "sParty_EliteFourBruno2: Steelix 65, Hitmonchan 65, Hitmonlee 65, Steelix 66, Machamp 68. Blastoise leads (branch bruno-2-blastoise-lead) and takes both Steelix: Surf is a sure KO of the first and 193-228 of the second's 195 HP; Steelix hits Blastoise for at most 78 and Mewtwo for 93 while Mewtwo's Earthquake needs three hits. Mewtwo takes the fighters: Psychic is a sure KO of all three (Machamp 0.95 of its HP at the min roll). Each side switches to the other (the switch-in takes one hit). Without Blastoise, Earthquake on Steelix with Recover (its worst hit 93 < half of max HP).",
@@ -31478,9 +31541,28 @@
         "item": "ITEM_FULL_RESTORE"
        },
        "note": "HP <= 60 %"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 65
+         },
+         {
+          "pp_le": {
+           "mv": "MOVE_PSYCHIC",
+           "n": 2
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_ELIXIR"
+       },
+       "note": "Psychic <= 2 PP"
       }
      ],
-     "note": "sParty_EliteFourAgatha2: Gengar 66, Crobat 66, Misdreavus 65, Arbok 68, Gengar 70. Psychic is a sure KO of all but Misdreavus (0.69 at the min roll: two hits) and Mewtwo is faster than all of them (Gengar 70: 180), so Mewtwo attacks unless paralysed or asleep. Shadow Ball hits Mewtwo for up to 114: no Recover here (it would not net HP), the bag at HP <= W. Gengar and Misdreavus have Levitate (no Earthquake).",
+     "note": "sParty_EliteFourAgatha2: Gengar 66, Crobat 66, Misdreavus 65, Arbok 68, Gengar 70. Psychic is a sure KO of all but Misdreavus (0.69 at the min roll: two hits) and Mewtwo is faster than all of them (Gengar 70: 180), so Mewtwo attacks unless paralysed or asleep. Shadow Ball hits Mewtwo for up to 114: no Recover here (it would not net HP), the bag at HP <= W. Gengar and Misdreavus have Levitate (no Earthquake). Arbok takes Earthquake (0.88 of its HP at the min roll) to keep Psychic's 12 PP for Lance (ext-E2-d-s87 met Kingdra with none).",
      "mons": [
       {
        "species": "SPECIES_GENGAR",
@@ -32686,9 +32768,12 @@
             }
            },
            {
+            "foe_bar_le": 0.8
+           },
+           {
             "not": {
              "pp_le": {
-              "mv": "MOVE_PSYCHIC",
+              "mv": "MOVE_EARTHQUAKE",
               "n": 0
              }
             }
@@ -32696,9 +32781,9 @@
           ]
          },
          "then": {
-          "move": "MOVE_PSYCHIC"
+          "move": "MOVE_EARTHQUAKE"
          },
-         "note": "a sure KO and faster: attack"
+         "note": "its bar <= 80 % and faster: the KO"
         },
         {
          "when": {
@@ -32753,7 +32838,7 @@
            {
             "not": {
              "pp_le": {
-              "mv": "MOVE_PSYCHIC",
+              "mv": "MOVE_EARTHQUAKE",
               "n": 0
              }
             }
@@ -32761,7 +32846,7 @@
           ]
          },
          "then": {
-          "move": "MOVE_PSYCHIC"
+          "move": "MOVE_EARTHQUAKE"
          },
          "note": "it must recharge: attack"
         },
@@ -32885,19 +32970,6 @@
          "when": {
           "not": {
            "pp_le": {
-            "mv": "MOVE_PSYCHIC",
-            "n": 0
-           }
-          }
-         },
-         "then": {
-          "move": "MOVE_PSYCHIC"
-         }
-        },
-        {
-         "when": {
-          "not": {
-           "pp_le": {
             "mv": "MOVE_EARTHQUAKE",
             "n": 0
            }
@@ -32905,6 +32977,19 @@
          },
          "then": {
           "move": "MOVE_EARTHQUAKE"
+         }
+        },
+        {
+         "when": {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_PSYCHIC",
+            "n": 0
+           }
+          }
+         },
+         "then": {
+          "move": "MOVE_PSYCHIC"
          }
         },
         {
@@ -33411,9 +33496,28 @@
         "item": "ITEM_ELIXIR"
        },
        "note": "Psychic <= 6 or Shock Wave <= 4 PP"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 65
+         },
+         {
+          "pp_le": {
+           "mv": "MOVE_PSYCHIC",
+           "n": 2
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_ELIXIR"
+       },
+       "note": "Psychic <= 2 PP"
       }
      ],
-     "note": "sParty_EliteFourLance2: Gyarados 68 (Thunder Wave, Dragon Dance), Dragonite 66, Kingdra 66, Aerodactyl 70 (speed 208), Dragonite 72; Hyper Beam on all five (up to 145 on Mewtwo). Shock Wave on Gyarados (0.88 at the min roll), Psychic on the dragons (Dragonite 72: three hits at +0), Shock Wave or Psychic on Aerodactyl. Paralysis is cured at once (Mewtwo at a quarter speed lost to Dragonite in ext-E-l2k-s1087). A Hyper Beam recharge turn is free: X Special then (two Psychics instead of three on the dragons).",
+     "note": "sParty_EliteFourLance2: Gyarados 68 (Thunder Wave, Dragon Dance), Dragonite 66, Kingdra 66, Aerodactyl 70 (speed 208), Dragonite 72; Hyper Beam on all five (up to 145 on Mewtwo). Shock Wave on Gyarados (0.88 at the min roll), Psychic on the dragons (Dragonite 72: three hits at +0), Shock Wave or Psychic on Aerodactyl. W is the largest hit other than Hyper Beam (its recharge turn is a free Recover; a heal line at Hyper Beam's 145 spent the bag in ext-E2-a/c). Paralysis is cured at once (Mewtwo at a quarter speed lost to Dragonite in ext-E-l2k-s1087). A Hyper Beam recharge turn is free: X Special then (two Psychics instead of three on the dragons).",
      "mons": [
       {
        "species": "SPECIES_GYARADOS",
@@ -33640,7 +33744,7 @@
             ]
            },
            {
-            "hp_le": 138
+            "hp_le": 93
            },
            {
             "not": {
@@ -33701,7 +33805,7 @@
             }
            },
            {
-            "hp_le": 345
+            "hp_le": 232
            },
            {
             "have_ge": {
@@ -33714,7 +33818,7 @@
          "then": {
           "item": "ITEM_MAX_POTION"
          },
-         "note": "its atk at +3: HP <= 345"
+         "note": "its atk at +3: HP <= 232"
         },
         {
          "when": {
@@ -33729,7 +33833,7 @@
             }
            },
            {
-            "hp_le": 345
+            "hp_le": 232
            },
            {
             "have_ge": {
@@ -33742,7 +33846,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "its atk at +3: HP <= 345"
+         "note": "its atk at +3: HP <= 232"
         },
         {
          "when": {
@@ -33757,7 +33861,7 @@
             }
            },
            {
-            "hp_le": 276
+            "hp_le": 186
            },
            {
             "have_ge": {
@@ -33770,7 +33874,7 @@
          "then": {
           "item": "ITEM_MAX_POTION"
          },
-         "note": "its atk at +2: HP <= 276"
+         "note": "its atk at +2: HP <= 186"
         },
         {
          "when": {
@@ -33785,7 +33889,7 @@
             }
            },
            {
-            "hp_le": 276
+            "hp_le": 186
            },
            {
             "have_ge": {
@@ -33798,7 +33902,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "its atk at +2: HP <= 276"
+         "note": "its atk at +2: HP <= 186"
         },
         {
          "when": {
@@ -33813,7 +33917,7 @@
             }
            },
            {
-            "hp_le": 207
+            "hp_le": 139
            },
            {
             "have_ge": {
@@ -33826,7 +33930,7 @@
          "then": {
           "item": "ITEM_MAX_POTION"
          },
-         "note": "its atk at +1: HP <= 207"
+         "note": "its atk at +1: HP <= 139"
         },
         {
          "when": {
@@ -33841,7 +33945,7 @@
             }
            },
            {
-            "hp_le": 207
+            "hp_le": 139
            },
            {
             "have_ge": {
@@ -33854,7 +33958,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "its atk at +1: HP <= 207"
+         "note": "its atk at +1: HP <= 139"
         },
         {
          "when": {
@@ -33865,7 +33969,49 @@
               "level_ge": 65
              },
              {
-              "hp_le": 138
+              "any": [
+               {
+                "hp_le": 71
+               },
+               {
+                "not": {
+                 "all": [
+                  {
+                   "not": {
+                    "status": "paralysis"
+                   }
+                  },
+                  {
+                   "any": [
+                    {
+                     "not": {
+                      "foe_stage_ge": {
+                       "stat": "spe",
+                       "n": 1
+                      }
+                     }
+                    },
+                    {
+                     "stat_ge": {
+                      "stat": "spe",
+                      "v": 205
+                     }
+                    }
+                   ]
+                  }
+                 ]
+                }
+               },
+               {
+                "pp_le": {
+                 "mv": "MOVE_RECOVER",
+                 "n": 0
+                }
+               }
+              ]
+             },
+             {
+              "hp_le": 93
              }
             ]
            },
@@ -33880,7 +34026,7 @@
          "then": {
           "item": "ITEM_MAX_POTION"
          },
-         "note": "HP <= 138: Max Potion"
+         "note": "HP <= 93: Max Potion"
         },
         {
          "when": {
@@ -33891,7 +34037,49 @@
               "level_ge": 65
              },
              {
-              "hp_le": 138
+              "any": [
+               {
+                "hp_le": 71
+               },
+               {
+                "not": {
+                 "all": [
+                  {
+                   "not": {
+                    "status": "paralysis"
+                   }
+                  },
+                  {
+                   "any": [
+                    {
+                     "not": {
+                      "foe_stage_ge": {
+                       "stat": "spe",
+                       "n": 1
+                      }
+                     }
+                    },
+                    {
+                     "stat_ge": {
+                      "stat": "spe",
+                      "v": 205
+                     }
+                    }
+                   ]
+                  }
+                 ]
+                }
+               },
+               {
+                "pp_le": {
+                 "mv": "MOVE_RECOVER",
+                 "n": 0
+                }
+               }
+              ]
+             },
+             {
+              "hp_le": 93
              }
             ]
            },
@@ -33906,7 +34094,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "HP <= 138: Full Restore"
+         "note": "HP <= 93: Full Restore"
         },
         {
          "when": {
@@ -33915,7 +34103,7 @@
             "level_ge": 65
            },
            {
-            "hp_le": 138
+            "hp_le": 93
            },
            {
             "not": {
@@ -33930,7 +34118,7 @@
          "then": {
           "move": "MOVE_RECOVER"
          },
-         "note": "HP <= 138: Recover"
+         "note": "HP <= 93: Recover"
         },
         {
          "when": {
@@ -34155,7 +34343,7 @@
             ]
            },
            {
-            "hp_le": 160
+            "hp_le": 92
            },
            {
             "not": {
@@ -34212,7 +34400,27 @@
               "level_ge": 65
              },
              {
-              "hp_le": 160
+              "any": [
+               {
+                "hp_le": 69
+               },
+               {
+                "not": {
+                 "not": {
+                  "status": "paralysis"
+                 }
+                }
+               },
+               {
+                "pp_le": {
+                 "mv": "MOVE_RECOVER",
+                 "n": 0
+                }
+               }
+              ]
+             },
+             {
+              "hp_le": 92
              }
             ]
            },
@@ -34227,7 +34435,7 @@
          "then": {
           "item": "ITEM_MAX_POTION"
          },
-         "note": "HP <= 160: Max Potion"
+         "note": "HP <= 92: Max Potion"
         },
         {
          "when": {
@@ -34238,7 +34446,27 @@
               "level_ge": 65
              },
              {
-              "hp_le": 160
+              "any": [
+               {
+                "hp_le": 69
+               },
+               {
+                "not": {
+                 "not": {
+                  "status": "paralysis"
+                 }
+                }
+               },
+               {
+                "pp_le": {
+                 "mv": "MOVE_RECOVER",
+                 "n": 0
+                }
+               }
+              ]
+             },
+             {
+              "hp_le": 92
              }
             ]
            },
@@ -34253,7 +34481,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "HP <= 160: Full Restore"
+         "note": "HP <= 92: Full Restore"
         },
         {
          "when": {
@@ -34262,7 +34490,7 @@
             "level_ge": 65
            },
            {
-            "hp_le": 160
+            "hp_le": 92
            },
            {
             "not": {
@@ -34277,7 +34505,7 @@
          "then": {
           "move": "MOVE_RECOVER"
          },
-         "note": "HP <= 160: Recover"
+         "note": "HP <= 92: Recover"
         },
         {
          "when": {
@@ -34556,7 +34784,7 @@
             ]
            },
            {
-            "hp_le": 103
+            "hp_le": 86
            },
            {
             "not": {
@@ -34617,7 +34845,7 @@
             }
            },
            {
-            "hp_le": 257
+            "hp_le": 215
            },
            {
             "have_ge": {
@@ -34630,7 +34858,7 @@
          "then": {
           "item": "ITEM_MAX_POTION"
          },
-         "note": "its atk at +3: HP <= 257"
+         "note": "its atk at +3: HP <= 215"
         },
         {
          "when": {
@@ -34645,7 +34873,7 @@
             }
            },
            {
-            "hp_le": 257
+            "hp_le": 215
            },
            {
             "have_ge": {
@@ -34658,7 +34886,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "its atk at +3: HP <= 257"
+         "note": "its atk at +3: HP <= 215"
         },
         {
          "when": {
@@ -34673,7 +34901,7 @@
             }
            },
            {
-            "hp_le": 206
+            "hp_le": 172
            },
            {
             "have_ge": {
@@ -34686,7 +34914,7 @@
          "then": {
           "item": "ITEM_MAX_POTION"
          },
-         "note": "its atk at +2: HP <= 206"
+         "note": "its atk at +2: HP <= 172"
         },
         {
          "when": {
@@ -34701,7 +34929,7 @@
             }
            },
            {
-            "hp_le": 206
+            "hp_le": 172
            },
            {
             "have_ge": {
@@ -34714,7 +34942,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "its atk at +2: HP <= 206"
+         "note": "its atk at +2: HP <= 172"
         },
         {
          "when": {
@@ -34729,7 +34957,7 @@
             }
            },
            {
-            "hp_le": 154
+            "hp_le": 129
            },
            {
             "have_ge": {
@@ -34742,7 +34970,7 @@
          "then": {
           "item": "ITEM_MAX_POTION"
          },
-         "note": "its atk at +1: HP <= 154"
+         "note": "its atk at +1: HP <= 129"
         },
         {
          "when": {
@@ -34757,7 +34985,7 @@
             }
            },
            {
-            "hp_le": 154
+            "hp_le": 129
            },
            {
             "have_ge": {
@@ -34770,7 +34998,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "its atk at +1: HP <= 154"
+         "note": "its atk at +1: HP <= 129"
         },
         {
          "when": {
@@ -34781,7 +35009,39 @@
               "level_ge": 65
              },
              {
-              "hp_le": 103
+              "any": [
+               {
+                "hp_le": 57
+               },
+               {
+                "not": {
+                 "all": [
+                  {
+                   "not": {
+                    "status": "paralysis"
+                   }
+                  },
+                  {
+                   "not": {
+                    "foe_stage_ge": {
+                     "stat": "spe",
+                     "n": 2
+                    }
+                   }
+                  }
+                 ]
+                }
+               },
+               {
+                "pp_le": {
+                 "mv": "MOVE_RECOVER",
+                 "n": 0
+                }
+               }
+              ]
+             },
+             {
+              "hp_le": 86
              }
             ]
            },
@@ -34796,7 +35056,7 @@
          "then": {
           "item": "ITEM_MAX_POTION"
          },
-         "note": "HP <= 103: Max Potion"
+         "note": "HP <= 86: Max Potion"
         },
         {
          "when": {
@@ -34807,7 +35067,39 @@
               "level_ge": 65
              },
              {
-              "hp_le": 103
+              "any": [
+               {
+                "hp_le": 57
+               },
+               {
+                "not": {
+                 "all": [
+                  {
+                   "not": {
+                    "status": "paralysis"
+                   }
+                  },
+                  {
+                   "not": {
+                    "foe_stage_ge": {
+                     "stat": "spe",
+                     "n": 2
+                    }
+                   }
+                  }
+                 ]
+                }
+               },
+               {
+                "pp_le": {
+                 "mv": "MOVE_RECOVER",
+                 "n": 0
+                }
+               }
+              ]
+             },
+             {
+              "hp_le": 86
              }
             ]
            },
@@ -34822,7 +35114,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "HP <= 103: Full Restore"
+         "note": "HP <= 86: Full Restore"
         },
         {
          "when": {
@@ -34831,7 +35123,7 @@
             "level_ge": 65
            },
            {
-            "hp_le": 103
+            "hp_le": 86
            },
            {
             "not": {
@@ -34846,7 +35138,7 @@
          "then": {
           "move": "MOVE_RECOVER"
          },
-         "note": "HP <= 103: Recover"
+         "note": "HP <= 86: Recover"
         },
         {
          "when": {
@@ -35090,7 +35382,7 @@
            {
             "not": {
              "pp_le": {
-              "mv": "MOVE_PSYCHIC",
+              "mv": "MOVE_SHOCK_WAVE",
               "n": 0
              }
             }
@@ -35098,7 +35390,7 @@
           ]
          },
          "then": {
-          "move": "MOVE_PSYCHIC"
+          "move": "MOVE_SHOCK_WAVE"
          },
          "note": "its bar <= 40 % and faster: the KO"
         },
@@ -35119,7 +35411,7 @@
             ]
            },
            {
-            "hp_le": 126
+            "hp_le": 85
            },
            {
             "not": {
@@ -35155,7 +35447,7 @@
            {
             "not": {
              "pp_le": {
-              "mv": "MOVE_PSYCHIC",
+              "mv": "MOVE_SHOCK_WAVE",
               "n": 0
              }
             }
@@ -35163,7 +35455,7 @@
           ]
          },
          "then": {
-          "move": "MOVE_PSYCHIC"
+          "move": "MOVE_SHOCK_WAVE"
          },
          "note": "it must recharge: attack"
         },
@@ -35176,7 +35468,47 @@
               "level_ge": 65
              },
              {
-              "hp_le": 126
+              "any": [
+               {
+                "hp_le": 55
+               },
+               {
+                "not": {
+                 "all": [
+                  {
+                   "not": {
+                    "status": "paralysis"
+                   }
+                  },
+                  {
+                   "any": [
+                    {
+                     "stat_ge": {
+                      "stat": "spe",
+                      "v": 209
+                     }
+                    },
+                    {
+                     "stage_ge": {
+                      "stat": "spe",
+                      "n": 1
+                     }
+                    }
+                   ]
+                  }
+                 ]
+                }
+               },
+               {
+                "pp_le": {
+                 "mv": "MOVE_RECOVER",
+                 "n": 0
+                }
+               }
+              ]
+             },
+             {
+              "hp_le": 85
              }
             ]
            },
@@ -35191,7 +35523,7 @@
          "then": {
           "item": "ITEM_MAX_POTION"
          },
-         "note": "HP <= 126: Max Potion"
+         "note": "HP <= 85: Max Potion"
         },
         {
          "when": {
@@ -35202,7 +35534,47 @@
               "level_ge": 65
              },
              {
-              "hp_le": 126
+              "any": [
+               {
+                "hp_le": 55
+               },
+               {
+                "not": {
+                 "all": [
+                  {
+                   "not": {
+                    "status": "paralysis"
+                   }
+                  },
+                  {
+                   "any": [
+                    {
+                     "stat_ge": {
+                      "stat": "spe",
+                      "v": 209
+                     }
+                    },
+                    {
+                     "stage_ge": {
+                      "stat": "spe",
+                      "n": 1
+                     }
+                    }
+                   ]
+                  }
+                 ]
+                }
+               },
+               {
+                "pp_le": {
+                 "mv": "MOVE_RECOVER",
+                 "n": 0
+                }
+               }
+              ]
+             },
+             {
+              "hp_le": 85
              }
             ]
            },
@@ -35217,7 +35589,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "HP <= 126: Full Restore"
+         "note": "HP <= 85: Full Restore"
         },
         {
          "when": {
@@ -35226,7 +35598,7 @@
             "level_ge": 65
            },
            {
-            "hp_le": 126
+            "hp_le": 85
            },
            {
             "not": {
@@ -35241,24 +35613,24 @@
          "then": {
           "move": "MOVE_RECOVER"
          },
-         "note": "HP <= 126: Recover"
+         "note": "HP <= 85: Recover"
         },
         {
          "when": {
           "not": {
            "pp_le": {
-            "mv": "MOVE_PSYCHIC",
+            "mv": "MOVE_SHOCK_WAVE",
             "n": 0
            }
           }
          },
          "then": {
-          "move": "MOVE_PSYCHIC"
+          "move": "MOVE_SHOCK_WAVE"
          }
         },
         {
          "then": {
-          "move": "MOVE_SHOCK_WAVE"
+          "move": "MOVE_PSYCHIC"
          }
         }
        ]
@@ -35465,7 +35837,7 @@
           ]
          },
          {
-          "hp_le": 160
+          "hp_le": 92
          },
          {
           "not": {
@@ -35522,7 +35894,27 @@
             "level_ge": 65
            },
            {
-            "hp_le": 160
+            "any": [
+             {
+              "hp_le": 69
+             },
+             {
+              "not": {
+               "not": {
+                "status": "paralysis"
+               }
+              }
+             },
+             {
+              "pp_le": {
+               "mv": "MOVE_RECOVER",
+               "n": 0
+              }
+             }
+            ]
+           },
+           {
+            "hp_le": 92
            }
           ]
          },
@@ -35537,7 +35929,7 @@
        "then": {
         "item": "ITEM_MAX_POTION"
        },
-       "note": "HP <= 160: Max Potion"
+       "note": "HP <= 92: Max Potion"
       },
       {
        "when": {
@@ -35548,7 +35940,27 @@
             "level_ge": 65
            },
            {
-            "hp_le": 160
+            "any": [
+             {
+              "hp_le": 69
+             },
+             {
+              "not": {
+               "not": {
+                "status": "paralysis"
+               }
+              }
+             },
+             {
+              "pp_le": {
+               "mv": "MOVE_RECOVER",
+               "n": 0
+              }
+             }
+            ]
+           },
+           {
+            "hp_le": 92
            }
           ]
          },
@@ -35563,7 +35975,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "HP <= 160: Full Restore"
+       "note": "HP <= 92: Full Restore"
       },
       {
        "when": {
@@ -35572,7 +35984,7 @@
           "level_ge": 65
          },
          {
-          "hp_le": 160
+          "hp_le": 92
          },
          {
           "not": {
@@ -35587,7 +35999,7 @@
        "then": {
         "move": "MOVE_RECOVER"
        },
-       "note": "HP <= 160: Recover"
+       "note": "HP <= 92: Recover"
       },
       {
        "when": {
@@ -35775,9 +36187,28 @@
         "item": "ITEM_ELIXIR"
        },
        "note": "Psychic or Shock Wave <= 3, Earthquake <= 5 PP"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 65
+         },
+         {
+          "pp_le": {
+           "mv": "MOVE_PSYCHIC",
+           "n": 2
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_MAX_ELIXIR"
+       },
+       "note": "Psychic <= 2 PP"
       }
      ],
-     "note": "sParty_ChampionRematchBulbasaur: Heracross 72 (Megahorn: up to 330 on Mewtwo, a one-hit KO; Psychic is 0.90-1.13 of its HP, so one Psychic in four or five fails to KO), Alakazam 73 (181), Tyranitar 72 (Crunch up to 138 plus sandstorm), Gyarados 73, Arcanine 73 (Overheat 145), Venusaur 75. Blastoise leads (branch champion-2-blastoise-lead, revived and healed by the room prep): it outlasts one Megahorn (136 at most) and Surfs, and Mewtwo comes in free when it faints and finishes Heracross. Earthquake on Alakazam (Def base 45), Tyranitar and Arcanine, Shock Wave on Gyarados, Psychic on Venusaur. Recover nets nothing against these hits: the bag heals.",
+     "note": "sParty_ChampionRematchBulbasaur: Heracross 72 (Megahorn: up to 330 on Mewtwo, a one-hit KO; Psychic is 0.90-1.13 of its HP, so one Psychic in four or five fails to KO), Alakazam 73 (181), Tyranitar 72 (Crunch up to 138 plus sandstorm), Gyarados 73, Arcanine 73 (Overheat 145), Venusaur 75. Blastoise leads (branch champion-2-blastoise-lead, revived and healed by the room prep): it outlasts one Megahorn (136 at most) and Surfs, and Mewtwo comes in free when it faints and finishes Heracross (Blastoise is never switched out: a switch gave a free Sludge Bomb on Mewtwo in ext-E2-d). Earthquake on Alakazam (Def base 45), Tyranitar and Arcanine, Shock Wave on Gyarados, Psychic on Venusaur. Recover nets nothing against Tyranitar: without the X Attacks Mewtwo attacks rather than loop on Recover (20 Recovers in ext-E2-d-s2083).",
      "mons": [
       {
        "species": "SPECIES_HERACROSS",
@@ -36126,25 +36557,6 @@
       {
        "species": "SPECIES_ALAKAZAM",
        "rules": [
-        {
-         "when": {
-          "all": [
-           {
-            "level_le": 64
-           },
-           {
-            "level_ge": 50
-           },
-           {
-            "party_alive": "SPECIES_MEWTWO"
-           }
-          ]
-         },
-         "then": {
-          "switch_to": "SPECIES_MEWTWO"
-         },
-         "note": "Mewtwo takes this one: switch"
-        },
         {
          "when": {
           "all": [
@@ -36728,7 +37140,7 @@
             }
            },
            {
-            "hp_frac_ge": 0.45
+            "hp_frac_ge": 0.55
            }
           ]
          },
@@ -37133,30 +37545,6 @@
         },
         {
          "when": {
-          "all": [
-           {
-            "level_ge": 65
-           },
-           {
-            "hp_le": 166
-           },
-           {
-            "not": {
-             "pp_le": {
-              "mv": "MOVE_RECOVER",
-              "n": 0
-             }
-            }
-           }
-          ]
-         },
-         "then": {
-          "move": "MOVE_RECOVER"
-         },
-         "note": "HP <= 166: Recover"
-        },
-        {
-         "when": {
           "not": {
            "pp_le": {
             "mv": "MOVE_SURF",
@@ -37191,25 +37579,6 @@
       {
        "species": "SPECIES_GYARADOS",
        "rules": [
-        {
-         "when": {
-          "all": [
-           {
-            "level_le": 64
-           },
-           {
-            "level_ge": 50
-           },
-           {
-            "party_alive": "SPECIES_MEWTWO"
-           }
-          ]
-         },
-         "then": {
-          "switch_to": "SPECIES_MEWTWO"
-         },
-         "note": "Mewtwo takes this one: switch"
-        },
         {
          "when": {
           "all": [
@@ -37410,7 +37779,7 @@
             ]
            },
            {
-            "hp_le": 157
+            "hp_le": 106
            },
            {
             "not": {
@@ -37471,7 +37840,7 @@
             }
            },
            {
-            "hp_le": 392
+            "hp_le": 265
            },
            {
             "have_ge": {
@@ -37484,7 +37853,7 @@
          "then": {
           "item": "ITEM_MAX_POTION"
          },
-         "note": "its atk at +3: HP <= 392"
+         "note": "its atk at +3: HP <= 265"
         },
         {
          "when": {
@@ -37499,7 +37868,7 @@
             }
            },
            {
-            "hp_le": 392
+            "hp_le": 265
            },
            {
             "have_ge": {
@@ -37512,7 +37881,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "its atk at +3: HP <= 392"
+         "note": "its atk at +3: HP <= 265"
         },
         {
          "when": {
@@ -37527,7 +37896,7 @@
             }
            },
            {
-            "hp_le": 314
+            "hp_le": 212
            },
            {
             "have_ge": {
@@ -37540,7 +37909,7 @@
          "then": {
           "item": "ITEM_MAX_POTION"
          },
-         "note": "its atk at +2: HP <= 314"
+         "note": "its atk at +2: HP <= 212"
         },
         {
          "when": {
@@ -37555,7 +37924,7 @@
             }
            },
            {
-            "hp_le": 314
+            "hp_le": 212
            },
            {
             "have_ge": {
@@ -37568,7 +37937,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "its atk at +2: HP <= 314"
+         "note": "its atk at +2: HP <= 212"
         },
         {
          "when": {
@@ -37583,7 +37952,7 @@
             }
            },
            {
-            "hp_le": 235
+            "hp_le": 159
            },
            {
             "have_ge": {
@@ -37596,7 +37965,7 @@
          "then": {
           "item": "ITEM_MAX_POTION"
          },
-         "note": "its atk at +1: HP <= 235"
+         "note": "its atk at +1: HP <= 159"
         },
         {
          "when": {
@@ -37611,7 +37980,7 @@
             }
            },
            {
-            "hp_le": 235
+            "hp_le": 159
            },
            {
             "have_ge": {
@@ -37624,7 +37993,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "its atk at +1: HP <= 235"
+         "note": "its atk at +1: HP <= 159"
         },
         {
          "when": {
@@ -37635,7 +38004,27 @@
               "level_ge": 65
              },
              {
-              "hp_le": 157
+              "any": [
+               {
+                "hp_le": 97
+               },
+               {
+                "not": {
+                 "not": {
+                  "status": "paralysis"
+                 }
+                }
+               },
+               {
+                "pp_le": {
+                 "mv": "MOVE_RECOVER",
+                 "n": 0
+                }
+               }
+              ]
+             },
+             {
+              "hp_le": 106
              }
             ]
            },
@@ -37650,7 +38039,7 @@
          "then": {
           "item": "ITEM_MAX_POTION"
          },
-         "note": "HP <= 157: Max Potion"
+         "note": "HP <= 106: Max Potion"
         },
         {
          "when": {
@@ -37661,7 +38050,27 @@
               "level_ge": 65
              },
              {
-              "hp_le": 157
+              "any": [
+               {
+                "hp_le": 97
+               },
+               {
+                "not": {
+                 "not": {
+                  "status": "paralysis"
+                 }
+                }
+               },
+               {
+                "pp_le": {
+                 "mv": "MOVE_RECOVER",
+                 "n": 0
+                }
+               }
+              ]
+             },
+             {
+              "hp_le": 106
              }
             ]
            },
@@ -37676,7 +38085,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "HP <= 157: Full Restore"
+         "note": "HP <= 106: Full Restore"
         },
         {
          "when": {
@@ -37685,7 +38094,7 @@
             "level_ge": 65
            },
            {
-            "hp_le": 157
+            "hp_le": 106
            },
            {
             "not": {
@@ -37700,7 +38109,7 @@
          "then": {
           "move": "MOVE_RECOVER"
          },
-         "note": "HP <= 157: Recover"
+         "note": "HP <= 106: Recover"
         },
         {
          "when": {
@@ -38117,25 +38526,6 @@
       {
        "species": "SPECIES_VENUSAUR",
        "rules": [
-        {
-         "when": {
-          "all": [
-           {
-            "level_le": 64
-           },
-           {
-            "level_ge": 50
-           },
-           {
-            "party_alive": "SPECIES_MEWTWO"
-           }
-          ]
-         },
-         "then": {
-          "switch_to": "SPECIES_MEWTWO"
-         },
-         "note": "Mewtwo takes this one: switch"
-        },
         {
          "when": {
           "all": [

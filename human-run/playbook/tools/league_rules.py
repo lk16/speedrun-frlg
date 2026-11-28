@@ -277,8 +277,10 @@ def heal2(th, crit=0.25, sleep_fr=True, para_fr=True):
 
 
 def pre2(th=0.75, extra=()):
+    # Psychic (12 PP) is the round's scarce move: the Max Elixir as soon as it is nearly out.
+    pp = [rule(all_({'level_ge': 65}, pp_le('MOVE_PSYCHIC', 2)), item(MAXEL), 'Psychic <= 2 PP')]
     return ([rule(all_({'hp_le': 0}, have(REVIVE)), item(REVIVE), 'lead fainted: Revive')]
-            + pre(th, extra))
+            + pre(th, list(extra) + pp))
 
 
 def xsetup2(spa=2, spe=1):
@@ -310,7 +312,7 @@ def foe_stage(st, n):
     return {'foe_stage_ge': {'stat': st, 'n': n}}
 
 
-def m2(W, kmv, kb, faster=FAST, rec=None, sleep_fr=True, xs=(), boost=None, kills=()):
+def m2(W, kmv, kb, faster=FAST, rec=None, sleep_fr=True, xs=(), boost=None, kills=(), rec_last=True):
     """Mewtwo's rules against one foe: status cures, finish (faster and the foe at or below the kill bar `kb`:
     `kmv`), a Hyper Beam recharge turn (decompiled/data/battle_scripts_1.s BattleScript_EffectRecharge: only after
     a hit), heals at HP <= W, then `xs` (X items), then `kmv`. `boost`: the foe's stat its boosting move raises
@@ -347,7 +349,8 @@ def m2(W, kmv, kb, faster=FAST, rec=None, sleep_fr=True, xs=(), boost=None, kill
         bag = all_(c, low)
     out += [rule(all_(bag, have(MAXP)), item(MAXP), f'HP <= {W}: Max Potion'),
             rule(all_(bag, have(FR)), item(FR), f'HP <= {W}: Full Restore')]
-    out.append(rule(all_(c, low, rpp), move('RECOVER'), f'HP <= {W}: Recover'))
+    if rec or rec_last:
+        out.append(rule(all_(c, low, rpp), move('RECOVER'), f'HP <= {W}: Recover'))
     out += list(xs)
     return out
 
@@ -408,12 +411,12 @@ league2 = [
         'note': 'sParty_EliteFourAgatha2: Gengar 66, Crobat 66, Misdreavus 65, Arbok 68, Gengar 70. Psychic is a sure KO '
                 'of all but Misdreavus (0.69 at the min roll: two hits) and Mewtwo is faster than all of them (Gengar 70: '
                 '180), so Mewtwo attacks unless paralysed or asleep. Shadow Ball hits Mewtwo for up to 114: no Recover '
-                'here (it would not net HP), the bag at HP <= W. Gengar and Misdreavus have Levitate (no Earthquake).',
+                'here (it would not net HP), the bag at HP <= W. Gengar and Misdreavus have Levitate (no Earthquake). Arbok takes Earthquake (0.88 of its HP at the min roll) to keep Psychic\'s 12 PP for Lance (ext-E2-d-s87 met Kingdra with none).',
         'mons': [
             mon('GENGAR', m2(126, 'PSYCHIC', 1.0) + attack('PSYCHIC', 'SHOCK_WAVE')),
             mon('CROBAT', m2(106, 'PSYCHIC', 1.0) + attack('PSYCHIC', 'SHOCK_WAVE')),
             mon('MISDREAVUS', m2(115, 'PSYCHIC', 0.6) + attack('PSYCHIC', 'SHOCK_WAVE')),
-            mon('ARBOK', m2(91, 'PSYCHIC', 1.0) + attack('PSYCHIC', 'EARTHQUAKE', 'SHOCK_WAVE')),
+            mon('ARBOK', m2(91, 'EARTHQUAKE', 0.8) + attack('EARTHQUAKE', 'PSYCHIC', 'SHOCK_WAVE')),
         ],
         'default': m2(126, 'PSYCHIC', 1.0) + attack('PSYCHIC', 'SHOCK_WAVE'),
     },
@@ -426,19 +429,20 @@ league2 = [
         'note': 'sParty_EliteFourLance2: Gyarados 68 (Thunder Wave, Dragon Dance), Dragonite 66, Kingdra 66, Aerodactyl 70 '
                 '(speed 208), Dragonite 72; Hyper Beam on all five (up to 145 on Mewtwo). Shock Wave on Gyarados (0.88 '
                 'at the min roll), Psychic on the dragons (Dragonite 72: three hits at +0), Shock Wave or Psychic on '
-                'Aerodactyl. Paralysis is cured at once (Mewtwo at a quarter speed lost to Dragonite in ext-E-l2k-s1087). '
+                'Aerodactyl. W is the largest hit other than Hyper Beam (its recharge turn is a free Recover; a heal line '
+                'at Hyper Beam\'s 145 spent the bag in ext-E2-a/c). Paralysis is cured at once (Mewtwo at a quarter speed lost to Dragonite in ext-E-l2k-s1087). '
                 'A Hyper Beam recharge turn is free: X Special then (two Psychics instead of three on the dragons).',
         'mons': [
-            mon('GYARADOS', m2(138, 'SHOCK_WAVE', 0.8, boost='atk',
+            mon('GYARADOS', m2(93, 'SHOCK_WAVE', 0.8, boost='atk',
                                faster=all_(FAST, any_(not_(foe_stage('spe', 1)), {'stat_ge': {'stat': 'spe', 'v': 205}})))
                 + attack('SHOCK_WAVE', 'PSYCHIC')),
-            mon('DRAGONITE', m2(160, 'PSYCHIC', 0.3,
+            mon('DRAGONITE', m2(92, 'PSYCHIC', 0.3,
                                 xs=[x2(XSPA, 'spa', 1, any_(all_({'foe_used': 'MOVE_HYPER_BEAM'}, not_('foe_missed')), hp_ge(0.9)))])
                 + attack('PSYCHIC', 'SHOCK_WAVE')),
-            mon('KINGDRA', m2(103, 'PSYCHIC', 0.4, boost='atk', faster=all_(FAST, not_(foe_stage('spe', 2))), xs=[x2(XSPA, 'spa', 1, hp_ge(0.9))]) + attack('PSYCHIC', 'SHOCK_WAVE')),
-            mon('AERODACTYL', m2(126, 'PSYCHIC', 0.4, faster=AERO_FAST) + attack('PSYCHIC', 'SHOCK_WAVE')),
+            mon('KINGDRA', m2(86, 'PSYCHIC', 0.4, boost='atk', faster=all_(FAST, not_(foe_stage('spe', 2))), xs=[x2(XSPA, 'spa', 1, hp_ge(0.9))]) + attack('PSYCHIC', 'SHOCK_WAVE')),
+            mon('AERODACTYL', m2(85, 'SHOCK_WAVE', 0.4, faster=AERO_FAST) + attack('SHOCK_WAVE', 'PSYCHIC')),
         ],
-        'default': m2(160, 'PSYCHIC', 0.3) + attack('PSYCHIC', 'SHOCK_WAVE'),
+        'default': m2(92, 'PSYCHIC', 0.3) + attack('PSYCHIC', 'SHOCK_WAVE'),
     },
     {
         'trainer': 'TRAINER_CHAMPION_REMATCH_BULBASAUR', 'tree': True,
@@ -452,25 +456,27 @@ league2 = [
                 'is 0.90-1.13 of its HP, so one Psychic in four or five fails to KO), Alakazam 73 (181), Tyranitar 72 '
                 '(Crunch up to 138 plus sandstorm), Gyarados 73, Arcanine 73 (Overheat 145), Venusaur 75. Blastoise '
                 'leads (branch champion-2-blastoise-lead, revived and healed by the room prep): it outlasts one '
-                'Megahorn (136 at most) and Surfs, and Mewtwo comes in free when it faints and finishes Heracross. '
+                'Megahorn (136 at most) and Surfs, and Mewtwo comes in free when it faints and finishes Heracross '
+                '(Blastoise is never switched out: a switch gave a free Sludge Bomb on Mewtwo in ext-E2-d). '
                 'Earthquake on Alakazam (Def base 45), Tyranitar and Arcanine, Shock Wave on Gyarados, Psychic on '
-                'Venusaur. Recover nets nothing against these hits: the bag heals.',
+                'Venusaur. Recover nets nothing against Tyranitar: without the X Attacks Mewtwo attacks rather than loop on '
+                'Recover (20 Recovers in ext-E2-d-s2083).',
         'mons': [
             mon('HERACROSS', m2(0, 'PSYCHIC', 1.0, rec=False) + attack('SURF', 'PSYCHIC')),
             # Main97's sweep (main97-route.md section 12: X Attack x2-3 on Alakazam, then one Earthquake each on
             # Alakazam, Tyranitar, Arcanine). Earthquake at +2 is 1.00 of Alakazam's HP at the min roll, at +3
             # 1.05 of Tyranitar's and 1.37 of Arcanine's; Alakazam's own hits are 60-74 (Calm Mind raises them).
-            mon('ALAKAZAM', [blast_switch()]
-                + m2(82, 'EARTHQUAKE', 0.4, boost='spa', kills=[(stage_ge('atk', 3), 'EARTHQUAKE')],
-                     xs=[x2('ITEM_X_ATTACK', 'atk', 3, hp_ge(0.45))])
+            mon('ALAKAZAM',
+                m2(82, 'EARTHQUAKE', 0.4, boost='spa', kills=[(stage_ge('atk', 3), 'EARTHQUAKE')],
+                     xs=[x2('ITEM_X_ATTACK', 'atk', 3, hp_ge(0.55))])
                 + attack('EARTHQUAKE', 'SHOCK_WAVE')),
-            mon('TYRANITAR', m2(166, 'EARTHQUAKE', 0.3, kills=[(stage_ge('atk', 3), 'EARTHQUAKE'),
+            mon('TYRANITAR', m2(166, 'EARTHQUAKE', 0.3, rec_last=False, kills=[(stage_ge('atk', 3), 'EARTHQUAKE'),
                                                               (all_(stage_ge('atk', 2), {'foe_bar_le': 0.7}), 'EARTHQUAKE')])
                 + attack('SURF', 'EARTHQUAKE', 'SHOCK_WAVE')),
-            mon('GYARADOS', [blast_switch()] + m2(157, 'SHOCK_WAVE', 0.6, boost='atk') + attack('SHOCK_WAVE', 'PSYCHIC')),
+            mon('GYARADOS', m2(106, 'SHOCK_WAVE', 0.6, boost='atk', rec=True) + attack('SHOCK_WAVE', 'PSYCHIC')),
             mon('ARCANINE', m2(160, 'EARTHQUAKE', 0.4, kills=[(stage_ge('atk', 2), 'EARTHQUAKE')])
                 + attack('SURF', 'EARTHQUAKE', 'PSYCHIC')),
-            mon('VENUSAUR', [blast_switch()] + m2(145, 'PSYCHIC', 0.7) + attack('PSYCHIC', 'SHOCK_WAVE')),
+            mon('VENUSAUR', m2(145, 'PSYCHIC', 0.7) + attack('PSYCHIC', 'SHOCK_WAVE')),
         ],
         'default': m2(150, 'PSYCHIC', 0.5) + attack('PSYCHIC', 'SHOCK_WAVE'),
     },
@@ -484,20 +490,20 @@ league2 = [
 postgame = [
     {
         'trainer': 'TRAINER_TEAM_ROCKET_ADMIN', 'level': 59, 'tree': True,
-        'pre': pre(0.8),
+        'pre': pre(0.8, [rule(pp_le('MOVE_BLIZZARD', 1), item(ELIXIR), 'Blizzard <= 1 PP (Vileplume, Golbat)')]),
         'note': 'decompiled/src/data/trainer_parties.h sParty_TeamRocketAdmin: Muk 52 (Minimize), Arbok 53, Vileplume 54 '
                 '(Sleep Powder, Stun Spore, Giga Drain; grass/poison resists Surf); one Hyper Potion '
                 '(decompiled/src/data/trainers.h). Blizzard on Vileplume (2x).',
         'mons': [
             mon('MUK', heal(0.45) + attack('SURF', 'WATER_PULSE', 'BITE')),
             mon('ARBOK', heal(0.45) + attack('SURF', 'WATER_PULSE', 'BITE')),
-            mon('VILEPLUME', heal(0.45) + attack('BLIZZARD', 'SURF', 'BITE')),
+            mon('VILEPLUME', heal(0.55) + attack('BLIZZARD', 'SURF', 'BITE')),
         ],
         'default': heal(0.45) + attack('SURF', 'WATER_PULSE', 'BITE'),
     },
     {
         'trainer': 'TRAINER_TEAM_ROCKET_ADMIN_2', 'level': 59, 'tree': True,
-        'pre': pre(0.9),
+        'pre': pre(0.9, [rule(pp_le('MOVE_BLIZZARD', 0), item(ELIXIR), 'Blizzard out of PP (Golbat)')]),
         'note': 'sParty_TeamRocketAdmin2: Golbat 53, Weezing 54 (Explosion), Houndoom 55 (Crunch, Flamethrower); one '
                 'Hyper Potion. Both warehouse deaths in ext-E-pgd were here: Blastoise came in unhealed (no room prep: '
                 '51/181 HP in s89) and Weezing\'s Explosion took the last 105 HP (s87). Now the prep heals above 90 %; '
@@ -614,11 +620,12 @@ if __name__ == '__main__':
                 'Main97: Full Restore 5 -> 2 and one Max Elixir in round 2 (main97-route.md section 12).'}]})
     write('postgame', postgame, extra={'branches': postgame_branches, 'shops': [{
         'at': 'icefall', 'mart': 'MAP_FOUR_ISLAND_MART',
-        'sell': ['ITEM_TM38'],
-        'buy': [['ITEM_ESCAPE_ROPE', 4], ['ITEM_FULL_HEAL', 2], [MAXP, 4]],
+        'sell': ['ITEM_TM38', 'ITEM_TM04'],
+        'buy': [['ITEM_ESCAPE_ROPE', 3], [MAXP, 4], ['ITEM_FULL_HEAL', 1]],
         'note': 'Four Island Mart (decompiled/data/maps/FourIsland_Mart/scripts.inc: Ultra Ball, Full Restore, Max Potion, '
-                'Revive, Ice Heal, Full Heal, Escape Rope, Max Repel). TM38 is sold (this Mewtwo learns Shock Wave; '
-                'selling the Great Balls soft-locked shop::sell in the Poke Balls pocket, ext-E-l2f). Then the controller\'s 4 Escape Ropes, 2 Full Heals (the admin\'s '
-                'Vileplume has Sleep Powder and Stun Spore) and 4 Max Potions for the warehouse. ext-E-pga/pgb/pgc: 2 of 4 '
+                'Revive, Ice Heal, Full Heal, Escape Rope, Max Repel). TM38 and TM04 are sold (this Mewtwo learns Shock Wave and keeps Recover, no Calm Mind; '
+                'selling the Great Balls soft-locked shop::sell in the Poke Balls pocket, ext-E-l2f). Then 3 Escape Ropes (Icefall, the Dotted Hole; '
+                'the fourth was left over in every run), Max Potions to 4, then a Full Heal (Stun Spore, Sleep Powder): '
+                'ext-E2-wa-s89 had ¥5.5 k, spent it on ropes and Full Heals and met admin 2 at 22 HP with no heal. ext-E-pga/pgb/pgc: 2 of 4 '
                 'seeds lost to the admins, each with no heal or cure left (no money after the post-HoF Great Balls).'}]})
     print('written')

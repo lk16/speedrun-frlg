@@ -431,6 +431,13 @@ pub fn sell(s: &mut Session, map: &str, clerk: Option<(i16, i16)>, items: &[&str
     }
     menu::choose(s, 1)?; // SELL
     wait_until(s, "the sell bag", 600, super::items::bag_input)?;
+    // The bottom rows first: a sold stack leaves the rows above it where they were. In list order the
+    // Pearl after the Big Pearl sold the Max Elixir below it instead (ext-E2-a-s1087: +¥2950 for a
+    // ¥700 Pearl, the Max Elixir gone) and a later sale soft-locked on the Moon Stone row (ext-E2-c-s87).
+    let mut todo = todo;
+    todo.sort_by_key(|it| {
+        std::cmp::Reverse(super::items::pocket_of(s, id(it)).map_or(0, |(p, i)| p * 1000 + i))
+    });
     for it in todo {
         let item = id(it);
         let tm = Ram::new(&s.obs)
