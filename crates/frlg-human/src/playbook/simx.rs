@@ -657,22 +657,38 @@ fn wild_battle(st: &mut St, sec: &Section, site: &str, cal: &Calib) -> Result<()
     }
     let slot = &slots[k];
     let level = st.rng.range(slot.min, slot.max + 1);
-    let mut foe = battle::make_mon(
-        dex,
-        slot.species,
-        level,
-        [st.rng.below(32); 6],
-        [0; 6],
-        0,
-        0,
-    );
-    foe.moves = dex.default_moves(slot.species, level);
+    wild_fight(st, sec, slot.species, level, cal).map(|_| ())
+}
+
+/// What one wild battle did (the fidelity check's wild lines).
+#[derive(Clone, Copy, Debug, Default)]
+pub struct WildOut {
+    pub caught: bool,
+    pub balls: u32,
+    pub ran: bool,
+}
+
+/// One wild battle against `species` at `level`: the engine's decision, then the fight, the throws or
+/// the run. A death is `Err`.
+fn wild_fight(
+    st: &mut St,
+    sec: &Section,
+    species: usize,
+    level: u32,
+    cal: &Calib,
+) -> Result<WildOut, End> {
+    let dex = st.dex;
+    let slot_species = species;
+    // Six independent IVs (`CreateMon` draws two random words, `decompiled/src/pokemon.c:1836-1852`).
+    let ivs = [0; 6].map(|_: u32| st.rng.below(32));
+    let mut foe = battle::make_mon(dex, slot_species, level, ivs, [0; 6], 0, 0);
+    foe.moves = dex.default_moves(slot_species, level);
     foe.set_pp(dex);
     st.wild += 1;
     st.clock += cal.wild_s;
     let mut o = st.field_obs();
     o.battle = Some(BattleObs {
-        foe_species: dex.species[slot.species].name.clone(),
+        foe_species: dex.species[slot_species].name.clone(),
         foe_level: level,
         foe_status: "none".into(),
         foe_bar_px: super::obs::BAR_PX,
@@ -682,14 +698,17 @@ fn wild_battle(st: &mut St, sec: &Section, site: &str, cal: &Calib) -> Result<()
     if st.trace {
         eprintln!(
             "  wild {} Lv{level} at {:.0}s: {:?}",
-            dex.species[slot.species].name, st.clock, d
+            dex.species[slot_species].name, st.clock, d
         );
     }
     if d == EncDecision::Run {
         // RUN on the first menu: one menu's time (the escape always succeeds against these early
         // wild mons, which the carry outspeeds: `TryRunFromBattle`, an approximation).
         st.clock += cal.turn_s;
-        return Ok(());
+        return Ok(WildOut {
+            ran: true,
+            ..Default::default()
+        });
     }
     let mut mem = BattleMem::default();
     let mut resume: Option<Mon> = None;
@@ -709,11 +728,14 @@ fn wild_battle(st: &mut St, sec: &Section, site: &str, cal: &Calib) -> Result<()
         if st.c.mon.hp <= 0 {
             return Err(End::Death(format!(
                 "wild {} in {}",
-                dex.species[slot.species].name, sec.id
+                dex.species[slot_species].name, sec.id
             )));
         }
         let Some((left, act)) = res.left else {
-            return Ok(()); // knocked out
+            return Ok(WildOut {
+                balls: mem.balls,
+                ..Default::default()
+            }); // knocked out
         };
         match act {
             Act::Ball(b) => {
@@ -740,7 +762,11 @@ fn wild_battle(st: &mut St, sec: &Section, site: &str, cal: &Calib) -> Result<()
                     if !st.owned.contains(&name) {
                         st.owned.push(name);
                     }
-                    return Ok(());
+                    return Ok(WildOut {
+                        caught: true,
+                        balls: mem.balls,
+                        ran: false,
+                    });
                 }
                 // The foe acts on the throw's turn.
                 resume = Some(left.clone());
@@ -748,11 +774,18 @@ fn wild_battle(st: &mut St, sec: &Section, site: &str, cal: &Calib) -> Result<()
             }
             _ => {
                 st.clock += cal.turn_s;
-                return Ok(());
+                return Ok(WildOut {
+                    balls: mem.balls,
+                    ran: true,
+                    ..Default::default()
+                });
             }
         }
     }
-    Ok(())
+    Ok(WildOut {
+        balls: mem.balls,
+        ..Default::default()
+    })
 }
 
 /// Encounter checks on one map: the 5 % cooldown gate for the first `8 - rate/10` checks after a map
@@ -1419,6 +1452,94 @@ pub fn replay_fight(
         })
         .collect();
     (out, notes)
+}
+
+/// The fidelity check's wild lines: replay a played wild battle (`species` at `level`, met in section
+/// `section`) `n` times from the played starting state, the foe's IVs drawn as the game draws them.
+#[allow(clippy::too_many_arguments)]
+pub fn replay_wild(
+    pb: &Playbook,
+    dex: &Dex,
+    ctx: &crate::sim::Ctx,
+    cal: &Calib,
+    s: &StartState,
+    species: &str,
+    level: u32,
+    section: &str,
+    n: u64,
+    seed: u64,
+) -> Vec<(FightOut, WildOut)> {
+    let Some(sec) = pb.sections.iter().find(|x| x.id == section) else {
+        return vec![];
+    };
+    if !dex.has_species(species) || !dex.has_species(&s.species) {
+        return vec![];
+    }
+    let sp = dex.id(&s.species);
+    let mut mon = battle::make_mon(dex, sp, s.level, s.ivs, s.evs, s.nature, s.badges);
+    mon.stat = s.stats;
+    mon.max_hp = s.max_hp;
+    mon.hp = s.hp;
+    mon.status = status_from_bits(s.status);
+    mon.moves = s.moves.iter().map(|(m, _)| dex.move_id(m)).collect();
+    mon.pp = s.moves.iter().map(|(_, p)| *p as i32).collect();
+    let growth = frlg_mon::stats::Growth::MediumSlow;
+    let exp = s
+        .exp
+        .max(frlg_mon::stats::exp_for_level(growth, s.level as u8));
+    let foe = dex.id(species);
+    let pots = |b: &[(String, u32)]| {
+        b.iter()
+            .filter(|(i, _)| i == "ITEM_POTION" || i == "ITEM_SUPER_POTION")
+            .map(|x| x.1)
+            .sum::<u32>()
+    };
+    (0..n)
+        .map(|k| {
+            let mut rng = Rng::new(seed, k, 0xF1D1);
+            let game = GameRng::from_u32(rng.next_u64() as u32);
+            let mut st = St {
+                dex,
+                e: Engine::new(pb, dex),
+                ctx,
+                rng,
+                game,
+                c: Carry {
+                    mon: mon.clone(),
+                    exp,
+                    ivs: s.ivs,
+                    evs: s.evs,
+                    nature: s.nature,
+                },
+                bag: s.bag.clone(),
+                owned: s.owned.clone(),
+                lost: vec![],
+                clock: s.timer,
+                badges: s.badges,
+                starter: StarterObs {
+                    nature: frlg_mon::stats::NATURE_NAMES[s.nature as usize].to_string(),
+                    ivs: s.ivs,
+                },
+                wild: 0,
+                turns: 0,
+                hunt_s: 0.0,
+                trace: false,
+            };
+            let before = pots(&st.bag);
+            let r = wild_fight(&mut st, sec, foe, level, cal);
+            let w = r.as_ref().copied().unwrap_or_default();
+            (
+                FightOut {
+                    won: r.is_ok(),
+                    turns: st.turns,
+                    hp: st.c.mon.hp.max(0),
+                    max_hp: st.c.mon.max_hp,
+                    potions: before - pots(&st.bag),
+                },
+                w,
+            )
+        })
+        .collect()
 }
 
 /// Coordinate descent on the playbook's parameters. `spec` = `name:v1/v2/v3;name2:...` (candidate values

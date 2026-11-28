@@ -12,7 +12,12 @@ use crate::data::Dex;
 
 /// One played trainer fight: its starting state and what the emulator did.
 pub struct Played {
+    /// `TRAINER_*`, or `WILD` for a wild battle (then `wild` holds what was met).
     pub trainer: String,
+    /// A wild battle: (species, level, section).
+    pub wild: Option<(String, u32, String)>,
+    pub caught: bool,
+    pub balls: u32,
     pub start: StartState,
     pub won: bool,
     pub turns: u32,
@@ -36,7 +41,24 @@ pub fn played_fights(log: &str) -> Vec<Played> {
     let ev: Vec<(&str, &str)> = log.lines().filter_map(log_line).collect();
     let mut out = vec![];
     let mut i = 0;
+    // The last "wild SPEAROW Lv8 in section route4: ..." line (`play::pbook::encounter`), which comes
+    // right before a wild battle's `pbstart`.
+    let mut wild: Option<(String, u32, String)> = None;
     while i < ev.len() {
+        if let ("playbook", t) = ev[i] {
+            if let Some(rest) = t.strip_prefix("wild ") {
+                let w: Vec<&str> = rest.split_whitespace().collect();
+                if let (Some(sp), Some(lv), Some(sec)) = (w.first(), w.get(1), w.get(4)) {
+                    wild = lv.strip_prefix("Lv").and_then(|l| l.parse().ok()).map(|l| {
+                        (
+                            format!("SPECIES_{sp}"),
+                            l,
+                            sec.trim_end_matches(':').to_string(),
+                        )
+                    });
+                }
+            }
+        }
         let start = match ev[i] {
             ("pbstart", t) => t
                 .strip_prefix("battle start state ")
@@ -49,6 +71,7 @@ pub fn played_fights(log: &str) -> Vec<Played> {
         };
         let mut trainer = None;
         let mut potions = 0;
+        let mut balls = 0;
         let mut j = i + 1;
         let mut end = None;
         while j < ev.len() && ev[j].0 != "pbstart" {
@@ -65,7 +88,16 @@ pub fn played_fights(log: &str) -> Vec<Played> {
             if kind == "playbook" && text.contains("Item(\"ITEM_POTION\")") {
                 potions += 1;
             }
+            if kind == "playbook" && text.contains(": Ball(") {
+                balls += 1;
+            }
             j += 1;
+        }
+        // A wild battle: no "sends out" line.
+        let this_wild = if trainer.is_none() { wild.take() } else { None };
+        let wild_line = this_wild.is_some();
+        if this_wild.is_some() {
+            trainer = Some("WILD".to_string());
         }
         // "Won after 15 turns (lead 9/59 HP)"
         if let (Some(t), Some(e)) = (trainer, end) {
@@ -77,10 +109,15 @@ pub fn played_fights(log: &str) -> Vec<Played> {
                 .map_or((0, 0), |(a, b)| {
                     (a.parse().unwrap_or(0), b.parse().unwrap_or(0))
                 });
+            let first = w.first().copied();
             out.push(Played {
                 trainer: t,
+                caught: first == Some("Caught"),
+                balls,
+                wild: this_wild,
                 start,
-                won: w.first() == Some(&"Won"),
+                // A wild battle is "won" when the lead survives it (caught, ran or knocked out).
+                won: first == Some("Won") || (wild_line && first.is_some_and(|f| f != "Lost")),
                 turns,
                 hp,
                 max_hp,
@@ -107,12 +144,22 @@ pub fn cli(args: &[String], dex: &'static Dex) {
     let plan = crate::eval::Plan::load(dex, &std::fs::read_to_string(&plan_path).expect("plan"))
         .expect("plan");
     let ctx = plan.ctx();
-    let skip: Vec<&str> = ["--playbook", "--plan", "--n", "--seed"].to_vec();
+    let cal: super::simx::Calib = serde_json::from_str(
+        &std::fs::read_to_string(flag("--calib").unwrap_or(super::simx::CALIB_JSON.into()))
+            .expect("calib"),
+    )
+    .expect("calib");
+    let wild_too = args.iter().any(|a| a == "--wild");
+    let skip: Vec<&str> = ["--playbook", "--plan", "--n", "--seed", "--calib"].to_vec();
     let mut dirs = vec![];
     let mut k = 1;
     while k < args.len() {
         if skip.contains(&args[k].as_str()) {
             k += 2;
+            continue;
+        }
+        if args[k] == "--wild" {
+            k += 1;
             continue;
         }
         dirs.push(args[k].clone());
@@ -123,6 +170,45 @@ pub fn cli(args: &[String], dex: &'static Dex) {
             continue;
         };
         for p in played_fights(&text) {
+            if let Some((sp, lv, sec)) = &p.wild {
+                if !wild_too {
+                    continue;
+                }
+                let sim =
+                    super::simx::replay_wild(&pb, dex, &ctx, &cal, &p.start, sp, *lv, sec, n, seed);
+                if sim.is_empty() {
+                    continue;
+                }
+                let m = sim.len() as f64;
+                let avg = |f: &dyn Fn(&(super::simx::FightOut, super::simx::WildOut)) -> f64| {
+                    sim.iter().map(f).sum::<f64>() / m
+                };
+                let line = json!({
+                    "dir": d,
+                    "trainer": format!("WILD {} {sec}", sp.trim_start_matches("SPECIES_")),
+                    "level": p.start.level,
+                    "foe_level": lv,
+                    "hp0": p.start.hp,
+                    "max_hp0": p.start.max_hp,
+                    "potions0": p.start.bag.iter().filter(|(i, _)| i == "ITEM_POTION").map(|x| x.1).sum::<u32>(),
+                    "moves0": p.start.moves.iter().map(|(m, _)| m.trim_start_matches("MOVE_")).collect::<Vec<_>>(),
+                    "emu": {"won": p.won, "turns": p.turns, "hp": p.hp, "max_hp": p.max_hp, "potions": p.potions,
+                            "caught": p.caught, "balls": p.balls},
+                    "sim": {
+                        "n": sim.len(),
+                        "win": avg(&|s| s.0.won as u8 as f64),
+                        "turns": avg(&|s| s.0.turns as f64),
+                        "turns_won": avg(&|s| s.0.turns as f64),
+                        "hp_won": avg(&|s| s.0.hp as f64),
+                        "potions": avg(&|s| s.0.potions as f64),
+                        "caught": avg(&|s| s.1.caught as u8 as f64),
+                        "balls": avg(&|s| s.1.balls as f64),
+                    },
+                    "notes": [],
+                });
+                println!("{line}");
+                continue;
+            }
             let (sim, notes) = replay_fight(&pb, dex, &ctx, &p.start, &p.trainer, n, seed);
             if sim.is_empty() {
                 continue;
