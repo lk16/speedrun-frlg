@@ -23,7 +23,7 @@ A loss is not a blackout: the lab battle heals after a loss (RIVAL_BATTLE_TUTORI
 Trainers, in order:
 
 - **Rival Oaks Lab Bulbasaur** (Bulbasaur Lv 5); facts at Lv 5
-  - Bulbasaur Lv 5 [outspeeds]: if its first 2 turns: Tail Whip (the rival's Defense -1 a whip: lab losses 7.3 -> 2.5 % in the simulator; Main97 whips twice when the rival Growls first, STRATEGY.md 4); else Tackle (5 hits, 95 % acc)
+  - Bulbasaur Lv 5 [outspeeds; Tackle hits up to 4, crit 8]: if its first 2 turns: Tail Whip (the rival's Defense -1 a whip: lab losses 7.3 -> 2.5 % in the simulator; Main97 whips twice when the rival Growls first, STRATEGY.md 4); else Tackle (5 hits, 95 % acc)
 
 Reset if lost to Rival Oaks Lab Bulbasaur: lost the lab rival (no exp).
 
@@ -60,11 +60,11 @@ Encounters, by rate:
 Trainers, in order:
 
 - **Bug Catcher Rick** (Weedle Lv 6, Caterpie Lv 6), optional: fight if Lv <= 0; facts at Lv 6 (exp for Bubble (Lv 7) before Sammy: with seed 51591 there is one Route 1 encounter)
-  - Weedle Lv 6 [outspeeds if Spe >= 12]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (4 hits)
-  - Caterpie Lv 6 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (5 hits)
+  - Weedle Lv 6 [outspeeds if Spe >= 12; Poison Sting hits up to 4, crit 9]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (4 hits; 3 hits in Torrent)
+  - Caterpie Lv 6 [outspeeds; Tackle hits up to 4, crit 8]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (5 hits; 3 hits in Torrent)
 - **Bug Catcher Sammy** (Weedle Lv 9); facts at Lv 7
   - before: if HP <= 14: Potion
-  - Weedle Lv 9 [slower]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (6 hits)
+  - Weedle Lv 9 [slower; Poison Sting hits up to 4, crit 9]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (6 hits; 4 hits in Torrent)
 
 
 ## 4. Pewter Gym: Liam and Brock (to `brock`)
@@ -75,15 +75,15 @@ Trainers, in order:
 
 - **Camper Liam** (Geodude Lv 10, Sandshrew Lv 11); facts at Lv 11
   - before: if HP <= 10: Potion
-  - Geodude Lv 10 [outspeeds]: if HP <= 45 % and 1+ Potion: Potion (in-battle heal); else Bubble (OHKO)
-  - Sandshrew Lv 11 [outspeeds]: if HP <= 45 % and 1+ Potion: Potion (in-battle heal); else Bubble (3 hits)
+  - Geodude Lv 10 [outspeeds; Tackle hits up to 7, crit 14]: if HP <= 45 % and 1+ Potion: Potion (in-battle heal); else Bubble (OHKO)
+  - Sandshrew Lv 11 [outspeeds; Scratch hits up to 7, crit 14]: if HP <= 45 % and 1+ Potion: Potion (in-battle heal); else Bubble (3 hits; 2 hits in Torrent)
 - **Leader Brock** (Geodude Lv 12, Onix Lv 14); facts at Lv 12
   - before: if poison: walk poisoned down to 11 HP (Torrent entry); if poison: Antidote; if HP <= 9: Potion
-  - Geodude Lv 12 [outspeeds]:
+  - Geodude Lv 12 [outspeeds; Tackle hits up to 7, crit 14]:
     - if HP <= 30 % and 1+ Potion: Potion (in-battle heal)
     - if in Torrent (HP <= 1/3): Water Gun (OHKO in Torrent)
-    - else: Bubble (2 hits)
-  - Onix Lv 14 [slower]:
+    - else: Bubble (2 hits; OHKO in Torrent)
+  - Onix Lv 14 [slower; Rock Tomb hits up to 12, crit 24]:
     - if HP <= 30 % and 1+ Potion: Potion (in-battle heal)
     - if its first turn and HP <= 0: Withdraw (Rock Tomb range)
     - if in Torrent (HP <= 1/3): Water Gun (OHKO in Torrent)
@@ -110,19 +110,19 @@ Trainers, in order:
 
 - **Bug Catcher Colton** (Caterpie Lv 10, Weedle Lv 10, Caterpie Lv 10); facts at Lv 13
   - before: if HP <= 15 %: Potion
-  - Caterpie Lv 10 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
-  - Weedle Lv 10 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
-  - Caterpie Lv 10 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Caterpie Lv 10 [outspeeds; Tackle hits up to 4, crit 8]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent if SpA >= 24)
+  - Weedle Lv 10 [outspeeds; Poison Sting hits up to 4, crit 9]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
+  - Caterpie Lv 10 [outspeeds; Tackle hits up to 4, crit 8]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent if SpA >= 24)
 - **Bug Catcher Greg** (Weedle Lv 9, Kakuna Lv 9, Caterpie Lv 9, Metapod Lv 9); facts at Lv 14
   - before: if HP <= 15 %: Potion
-  - Weedle Lv 9 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
-  - Kakuna Lv 9 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
-  - Caterpie Lv 9 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (OHKO)
-  - Metapod Lv 9 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Weedle Lv 9 [outspeeds; Poison Sting hits up to 4, crit 9]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
+  - Kakuna Lv 9 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
+  - Caterpie Lv 9 [outspeeds; Tackle hits up to 3, crit 6]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (OHKO)
+  - Metapod Lv 9 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
 - **Bug Catcher James** (Caterpie Lv 11, Metapod Lv 11); facts at Lv 15
   - before: if HP <= 15 %: Potion
-  - Caterpie Lv 11 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
-  - Metapod Lv 11 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Caterpie Lv 11 [outspeeds; Tackle hits up to 4, crit 8]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
+  - Metapod Lv 11 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
 
 Route choice `mt-moon-center`: take it if (HP <= 100 % or Water Gun PP <= 10 or poison) (the Route 4 Center at Mt. Moon's entrance: HP, PP, status).
 
@@ -152,18 +152,18 @@ Trainers, in order:
 
 - **Bug Catcher Robby** (Caterpie Lv 10, Metapod Lv 10, Caterpie Lv 10), optional: fight if Lv <= 15; facts at Lv 15 (not forced: Mt. Moon forces only the B2F Rocket and Miguel (forced-audit.md, MtMoon_1F/map.json))
   - before: if HP <= 30 %: Potion
-  - Caterpie Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
-  - Metapod Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
-  - Caterpie Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Caterpie Lv 10 [outspeeds; Tackle hits up to 4, crit 8]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
+  - Metapod Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
+  - Caterpie Lv 10 [outspeeds; Tackle hits up to 4, crit 8]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
 - **Team Rocket Grunt** (Rattata Lv 13, Zubat Lv 13); facts at Lv 16
   - before: if HP <= 30 %: Potion
-  - Rattata Lv 13 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
-  - Zubat Lv 13 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Rattata Lv 13 [outspeeds; Hyper Fang hits up to 13, crit 27]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
+  - Zubat Lv 13 [outspeeds; Astonish hits up to 4, crit 8]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
 - **Super Nerd Miguel** (Grimer Lv 12, Voltorb Lv 12, Koffing Lv 12); facts at Lv 17
   - before: if HP <= 30 %: Potion
-  - Grimer Lv 12 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (3 hits)
-  - Voltorb Lv 12: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
-  - Koffing Lv 12 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Grimer Lv 12 [outspeeds; Pound hits up to 5, crit 10]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (3 hits; 2 hits in Torrent)
+  - Voltorb Lv 12 [Tackle hits up to 3, crit 6]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Koffing Lv 12 [outspeeds; Tackle hits up to 5, crit 10]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
 
 At the end: if poison: Antidote; if HP <= 30 %: Potion.
 
@@ -195,18 +195,18 @@ Trainers, in order:
 
 - **Swimmer Male Luis** (Horsea Lv 16, Shellder Lv 16), optional: fight if Lv <= 0; facts at Lv 18 (exp for Bite (Lv 19))
   - before: if HP <= 30 %: Potion
-  - Horsea Lv 16 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Tackle (6 hits; 5 hits if Atk >= 30, 95 % acc)
-  - Shellder Lv 16 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Tackle (7 hits; 6 hits if Atk >= 33, 95 % acc)
+  - Horsea Lv 16 [outspeeds; Bubble hits up to 3, crit 6]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Tackle (6 hits; 5 hits if Atk >= 30, 95 % acc)
+  - Shellder Lv 16 [outspeeds; Tackle hits up to 6, crit 12]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Tackle (7 hits; 6 hits if Atk >= 33, 95 % acc)
 - **Picnicker Diana** (Goldeen Lv 19), optional: fight if Lv <= 0; facts at Lv 18 (exp for Bite (Lv 19))
   - before: if HP <= 30 %: Potion
-  - Goldeen Lv 19 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Mega Kick (3 hits; 2 hits if Atk >= 32, 75 % acc)
+  - Goldeen Lv 19 [outspeeds; Horn Attack hits up to 13, crit 26]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Mega Kick (3 hits; 2 hits if Atk >= 32, 75 % acc)
 - **Leader Misty** (Staryu Lv 18, Starmie Lv 21); facts at Lv 19
   - before: if HP <= 50 %: Potion
-  - Staryu Lv 18 [slower]:
+  - Staryu Lv 18 [slower; Water Pulse hits up to 9, crit 18]:
     - if HP <= 50 % and 1+ Potion: Potion (in-battle heal)
     - if Lv >= 19: Mega Kick (2 hits, 75 % acc)
-    - else: Water Gun (6 hits)
-  - Starmie Lv 21 [slower]:
+    - else: Water Gun (6 hits; 4 hits in Torrent)
+  - Starmie Lv 21 [slower; Swift hits up to 16, crit 32]:
     - if HP <= 50 % and 1+ Potion: Potion (in-battle heal)
     - if Lv >= 19: Bite (3 hits)
     - else: Mega Kick (4 hits, 75 % acc)
@@ -238,10 +238,14 @@ Reset if timer >= 36:40: Misty too slow.
 - `misty_heal_below` = 0.5
 - `misty_potion_below` = 0.5
 - `misty_reset_s` = 2200
+- `mtmoon_end_heal_below` = 0.3
+- `mtmoon_heal_below` = 0.3
+- `mtmoon_potion_below` = 0.3
 - `onix_withdraw_hp` = 0
 - `rick_if_level_le` = 0
 - `robby_if_level_le` = 15
 - `route1_fight_above` = 1.1
+- `route3_end_heal_below` = 0.3
 - `route3_heal_below` = 0.15
 - `route3_potion_below` = 0.2
 - `sammy_heal_hp` = 14

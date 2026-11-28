@@ -142,16 +142,30 @@ impl R<'_> {
             Act::Move(m) => {
                 let mut s = pretty(m);
                 if let (Some(f), Some(&mv)) = (f, self.dex.move_index(m)) {
-                    let ko = facts::ko_fact(
-                        self.dex,
-                        &self.e.pb.setup.starter,
-                        self.starter,
-                        f.level,
-                        f.badges,
-                        mv,
-                        &f.foe,
-                        f.torrent || torrent_rule,
-                    );
+                    let ko = if f.torrent || torrent_rule {
+                        facts::ko_fact(
+                            self.dex,
+                            &self.e.pb.setup.starter,
+                            self.starter,
+                            f.level,
+                            f.badges,
+                            mv,
+                            &f.foe,
+                            true,
+                        )
+                    } else {
+                        // Out of Torrent, with the Torrent count when it differs ("2 hits; OHKO in
+                        // Torrent"): the human sees his HP and knows which one applies.
+                        facts::ko_fact_both(
+                            self.dex,
+                            &self.e.pb.setup.starter,
+                            self.starter,
+                            f.level,
+                            f.badges,
+                            mv,
+                            &f.foe,
+                        )
+                    };
                     if !ko.is_empty() {
                         s.push_str(&format!(" ({ko})"));
                     }
@@ -260,7 +274,17 @@ impl R<'_> {
             let speed = fc
                 .as_ref()
                 .map(|f| {
-                    facts::speed_fact(
+                    let speed = facts::speed_fact(
+                        self.dex,
+                        &self.e.pb.setup.starter,
+                        self.starter,
+                        f.level,
+                        badges,
+                        &f.foe,
+                    );
+                    // Its hardest hit on the weakest accepted starter: the floor of the HP window
+                    // (more HP than the first number survives any non-crit hit).
+                    let hit = facts::worst_hit(
                         self.dex,
                         &self.e.pb.setup.starter,
                         self.starter,
@@ -268,6 +292,13 @@ impl R<'_> {
                         badges,
                         &f.foe,
                     )
+                    .map(|(mv, hi, crit)| format!("{} hits up to {hi}, crit {crit}", pretty(&mv)))
+                    .unwrap_or_default();
+                    [speed, hit]
+                        .into_iter()
+                        .filter(|s| !s.is_empty())
+                        .collect::<Vec<_>>()
+                        .join("; ")
                 })
                 .filter(|s| !s.is_empty())
                 .map(|s| format!(" [{s}]"))

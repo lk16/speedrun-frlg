@@ -77,7 +77,11 @@
   "spearow_potion_below": 0.25,
   "lab_tail_whips": 2,
   "route3_potion_below": 0.2,
-  "route3_heal_below": 0.15
+  "route3_heal_below": 0.15,
+  "route3_end_heal_below": 0.3,
+  "mtmoon_potion_below": 0.3,
+  "mtmoon_heal_below": 0.3,
+  "mtmoon_end_heal_below": 0.3
  },
  "sections": [
   {
@@ -941,7 +945,7 @@
     {
      "when": {
       "hp_frac_le": {
-       "param": "field_heal_below"
+       "param": "route3_end_heal_below"
       }
      },
      "then": {
@@ -991,7 +995,7 @@
           "all": [
            {
             "hp_frac_le": {
-             "param": "battle_potion_below"
+             "param": "mtmoon_potion_below"
             }
            },
            {
@@ -1019,7 +1023,7 @@
       {
        "when": {
         "hp_frac_le": {
-         "param": "trainer_heal_below"
+         "param": "mtmoon_heal_below"
         }
        },
        "then": {
@@ -1041,7 +1045,7 @@
           "all": [
            {
             "hp_frac_le": {
-             "param": "battle_potion_below"
+             "param": "mtmoon_potion_below"
             }
            },
            {
@@ -1069,7 +1073,7 @@
       {
        "when": {
         "hp_frac_le": {
-         "param": "trainer_heal_below"
+         "param": "mtmoon_heal_below"
         }
        },
        "then": {
@@ -1090,7 +1094,7 @@
           "all": [
            {
             "hp_frac_le": {
-             "param": "battle_potion_below"
+             "param": "mtmoon_potion_below"
             }
            },
            {
@@ -1118,7 +1122,7 @@
       {
        "when": {
         "hp_frac_le": {
-         "param": "trainer_heal_below"
+         "param": "mtmoon_heal_below"
         }
        },
        "then": {
@@ -1140,7 +1144,7 @@
     {
      "when": {
       "hp_frac_le": {
-       "param": "field_heal_below"
+       "param": "mtmoon_end_heal_below"
       }
      },
      "then": {

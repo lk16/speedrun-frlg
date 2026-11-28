@@ -128,6 +128,79 @@ pub fn ko_fact(
     s
 }
 
+/// The KO fact of a Water move out of Torrent, with the Torrent count after it when Torrent changes it
+/// (x1.5 Water power at HP <= max / 3, `decompiled/src/pokemon.c:2500-2501`): "2 hits; OHKO in Torrent".
+/// Other moves get the plain fact.
+#[allow(clippy::too_many_arguments)]
+pub fn ko_fact_both(
+    dex: &Dex,
+    target: &StarterTarget,
+    starter: usize,
+    level: u32,
+    badges: u8,
+    mv: usize,
+    foe: &PartyMon,
+) -> String {
+    let out = ko_fact(dex, target, starter, level, badges, mv, foe, false);
+    // Type 11 is Water (`decompiled/include/constants/pokemon.h` TYPE_WATER).
+    if out.is_empty() || dex.moves[mv].mtype != 11 {
+        return out;
+    }
+    let tor = ko_fact(dex, target, starter, level, badges, mv, foe, true);
+    // ko_fact writes "<count>[; <count> if <stat> >= n] in Torrent"; restate it as
+    // "<count> in Torrent[ if <stat> >= n]" and keep only what differs from the plain fact.
+    let tor = tor.trim_end_matches(" in Torrent");
+    if tor == out {
+        return out;
+    }
+    let in_torrent = |part: &str| match part.split_once(" if ") {
+        Some((n, cond)) => format!("{n} in Torrent if {cond}"),
+        None => format!("{part} in Torrent"),
+    };
+    let plain_worst = out.split("; ").next().unwrap_or("");
+    let parts: Vec<&str> = tor.split("; ").collect();
+    let extra: Vec<String> = if parts.len() == 2 && parts[0] == plain_worst {
+        // The same worst case: only the better Torrent count is new.
+        vec![in_torrent(parts[1])]
+    } else {
+        parts.iter().map(|p| in_torrent(p)).collect()
+    };
+    format!("{out}; {}", extra.join("; "))
+}
+
+/// The most one move of `foe` can take off any accepted starter at `level` (the max roll, the lowest
+/// Def / SpD the setup accepts): `(move name, without a crit, with a crit)`, the move with the largest
+/// non-crit hit. `None` when the foe has no damaging move. A carry with more HP than the first number
+/// survives any non-crit hit; more than the second, any hit at all.
+pub fn worst_hit(
+    dex: &Dex,
+    target: &StarterTarget,
+    starter: usize,
+    level: u32,
+    badges: u8,
+    foe: &PartyMon,
+) -> Option<(String, i32, i32)> {
+    let e = battle::enemy_mon(dex, foe);
+    let sp = species_at(dex, starter, level);
+    let mut best: Option<(String, i32, i32)> = None;
+    for n in &target.natures {
+        let Some(nat) = nature_index(n) else { continue };
+        let me = battle::make_mon(dex, sp, level, target.min_iv, [0; 6], nat, badges);
+        for &mv in &e.moves {
+            let hi = battle::damage_max(dex, &e, &me, mv, false);
+            let crit = battle::damage_max(dex, &e, &me, mv, true);
+            if hi > 0
+                && best
+                    .as_ref()
+                    .is_none_or(|b| hi > b.1 || (hi == b.1 && crit > b.2))
+            {
+                best = Some((dex.moves[mv].name.clone(), hi, crit));
+            }
+        }
+    }
+    best
+}
+
 /// Who moves first at equal priority: "outspeeds", "outspeeds if Spe >= 21", "slower", or empty
 /// when some accepted starters tie and none is faster (ties are a coin flip, `battle_main.c:3400-3499`).
 pub fn speed_fact(
@@ -194,5 +267,18 @@ mod tests {
         assert_eq!(ko_fact(&dex, &t, sq, 13, 0, withdraw, geodude, false), "");
         let sp = speed_fact(&dex, &t, sq, 13, 0, geodude);
         assert_eq!(sp, "outspeeds", "Geodude base 20 speed");
+        // Torrent (x1.5 Water power, pokemon.c:2500-2501) turns Colton's Weedle from 2 hits into 1.
+        let colton = dex.fight("TRAINER_BUG_CATCHER_COLTON");
+        let weedle = &colton.full[1];
+        let both = ko_fact_both(&dex, &t, sq, 13, 1, wg, weedle);
+        assert!(both.contains("in Torrent"), "{both}");
+        assert_eq!(
+            ko_fact_both(&dex, &t, sq, 13, 1, tackle, weedle),
+            ko_fact(&dex, &t, sq, 13, 1, tackle, weedle, false)
+        );
+        // Onix's hardest hit is Rock Tomb, and a crit does more.
+        let (mv, hi, crit) = worst_hit(&dex, &t, sq, 12, 0, &brock.full[1]).unwrap();
+        assert_eq!(mv, "MOVE_ROCK_TOMB");
+        assert!(crit > hi && hi > 0, "{hi} {crit}");
     }
 }

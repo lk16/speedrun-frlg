@@ -758,6 +758,31 @@ pub fn damage_range(dex: &Dex, att: &Mon, def: &Mon, mv: usize) -> (i32, i32) {
     (lo, hi)
 }
 
+/// The most one use of a move can do: the max roll, with or without a crit, per hit; fixed-damage moves
+/// at their fixed amount (Sonic Boom 20, Dragon Rage 40, Night Shade / Seismic Toss the user's level,
+/// `decompiled/data/battle_scripts_1.s` `BattleScript_EffectSonicboom`, `Cmd_dmgtolevel` in
+/// `decompiled/src/battle_script_commands.c:7551`). A multi-hit move
+/// counts its most hits (5 for `EFFECT_MULTI_HIT`, 2 for the double hitters). For the playbook's
+/// survival facts (`playbook/facts.rs`).
+pub fn damage_max(dex: &Dex, att: &Mon, def: &Mon, mv: usize, crit: bool) -> i32 {
+    let m = &dex.moves[mv];
+    let hits = match effect_from(&m.effect) {
+        Effect::SonicBoom => {
+            return if effectiveness(dex, m.mtype, def) > 0.0 {
+                20
+            } else {
+                0
+            }
+        }
+        Effect::DragonRage => return 40,
+        Effect::LevelDamage => return att.level as i32,
+        Effect::MultiHit => 5,
+        Effect::DoubleHit | Effect::Twineedle => 2,
+        _ => 1,
+    };
+    hits * calc_damage(dex, att, def, mv, 0, crit, &Side::default(), None)
+}
+
 /// `Some(heals)` when the defender's ability swallows a move of this type.
 fn absorbs(ab: Ability, mtype: u8) -> Option<bool> {
     match (ab, mtype) {
