@@ -6,14 +6,12 @@
  "trainers": [],
  "shops": [],
  "logistics": [
-  "As played in ext-A-smoke2-s89 (the controller, seed-specific):",
+  "As played in ext-A-post-s83 (the controller, seed-specific):",
   "Safari: Gold Teeth true, HM03 true",
   "Warden: HM04 true",
   "Blastoise forgets Water Gun for HM03",
   "taught HM03 to Blastoise",
-  "deposited Gastly Lv17 in box 1",
-  "Nidorina -> Nidoqueen: evolved (14 caught)",
-  "bought 1 Great Ball for $600"
+  "bought 6 Great Ball for $3600"
  ],
  "notes": [
   "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages cycling-road .. koga. Main97's split: Koga 1:31:42 (video-analysis/wr-3.25.25-main97.md).",

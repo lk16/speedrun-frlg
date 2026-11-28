@@ -6,15 +6,15 @@
  "trainers": [],
  "shops": [],
  "logistics": [
-  "As played in ext-A-smoke2-s89 (the controller, seed-specific):",
+  "As played in ext-A-post-s83 (the controller, seed-specific):",
   "sold Nugget",
   "sold the Nugget for $5000",
   "bought 2 X Speed for $700",
   "bought 8 X Special for $2800",
-  "gift Eevee: obtained (6 species owned)",
+  "gift Eevee: obtained (7 species owned)",
+  "Rare Candy on the carry: Lv31 -> Lv32",
   "Rare Candy on the carry: Lv32 -> Lv33",
-  "Rare Candy on the carry: Lv33 -> Lv34",
-  "Rare Candy on the carry: Lv34 -> Lv35"
+  "Rare Candy on the carry: Lv33 -> Lv34"
  ],
  "notes": [
   "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages lavender .. hideout-out. Main97's split: Giovanni 1 1:04:56 (video-analysis/wr-3.25.25-main97.md).",

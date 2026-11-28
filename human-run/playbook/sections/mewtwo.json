@@ -5,7 +5,21 @@
  "controller_fallback": true,
  "trainers": [],
  "shops": [],
- "logistics": [],
+ "logistics": [
+  "As played in ext-A-post-s83 (the controller, seed-specific):",
+  "deposited Tentacruel Lv40 in box 2",
+  "throw 1: Master Ball at Mewtwo Lv70, catch chance 1.00",
+  "Mewtwo forgets Recover for TM34",
+  "taught TM34 to Mewtwo",
+  "Mewtwo forgets Safeguard for TM26",
+  "taught TM26 to Mewtwo",
+  "Mewtwo forgets Swift for TM04",
+  "taught TM04 to Mewtwo",
+  "sold Big Pearl",
+  "sold Pearl",
+  "bought 2 Revive for $3000",
+  "bought 5 Full Restore for $15000"
+ ],
  "notes": [
   "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages mewtwo, league2-entry. Main97's split: inside Lorelei 2 3:13:59 (video-analysis/wr-3.25.25-main97.md).",
   "Mewtwo is a Lv 70 static in Cerulean Cave (decompiled/data/maps/CeruleanCave_B1F/scripts.inc:37). The controller throws the Master Ball (no encounter rule yet)."

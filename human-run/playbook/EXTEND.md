@@ -281,3 +281,87 @@ Acceptance for the base case: a section is done when 8 resumed seeds from the ch
 reach its `until` with no stuck walk or controller error. Deaths are recorded, not optimised. The whole
 plan is done when one power-on seed reaches `hall-of-fame-2`, `play-verify` passes, and the video is
 rendered. The ledger and NEXT.md then say "tier 1 only".
+
+## Phase 0 result (workstream A, 2026-11-28)
+
+Branch `worktree-agent-a4de4a5ba6b239255`; journal `human-run/journal/2026-11-28-20-00-playbook-extend-phase0.md`.
+
+**Layout (done).** `playbook.json` is now assembled, never edited by hand:
+- `playbook/p7-misty.json`: the frozen power-on-to-Misty base (sections 1-8, the simulator's scope).
+- `playbook/sections/top.json` (name `p7-ext`, the scope note), `sections/<id>.json` (one `Section`;
+  may carry `"params"`), `sections/<id>.enc.json` (optional: `sites`, `encounters`, `hunts`, `notes`,
+  `params`, appended to the section's). Ids in order: bill, rocktunnel, hideout, tower, koga, blaine,
+  sevii1, silph, giovanni3, victory, league1, postgame, mewtwo, league2.
+- `python3 human-run/playbook/tools/assemble.py` (then `frlg-human playbook-render`); `--check` says
+  whether the committed `playbook.json` is the assembly. Only A runs it.
+- `python3 human-run/playbook/tools/logistics.py <run> [--write]`: the controller's logistics per section
+  from a played run (moves taught, purchases, trades, evolutions, deposits), into `logistics`.
+
+**Schema** (all optional, p7 parses unchanged): `Section.shops [{at, mart, buy: [[ITEM, n]], sell: [ITEM],
+note}]` (an override of `shop::mart_topup` at that stage and mart: sell every `sell` item, then top the bag
+up to `buy`; `sell` sells the whole stack, as `shop::sell` does), `Section.logistics [String]` (rendered,
+never executed), `Section.controller_fallback: bool`.
+
+**`controller_fallback` (every placeholder section has it)**: a trainer the section does not list is played by
+the old controller's policy for the whole fight (`battle.rs` `pb_off`, event "no plan in section X: the old
+controller decides this fight"), and a wild species no encounter rule matches goes to the old wild path
+(`dex::wild_plan`, the dex catches, the Master Ball; event "no rule: the old controller decides"). So a
+placeholder section plays exactly as the legacy controller, and a workstream replaces it one trainer / one
+species at a time. Inside the p7 sections nothing changed. Statics (Snorlax, Mewtwo) follow the same rule.
+
+**Fixes.** Safari battles in playbook mode go to `dex::safari_battle` (catch if the decision is catch, else
+run); a run decision on Diglett/Dugtrio becomes a fight (logged `model-vs-actual`); the lead fainting from
+field poison is a death only inside the p7 sections (past them the game whites out only when every mon has
+fainted, `decompiled/src/field_poison.c:76-77`). Controller rot found by the smoke run: the Nugget sale's A
+could land before the sale started (36 soft-locks in one seed); the dex finish planner used one Eevee for
+three evolutions and one Nidorina twice ("<species> is in no box", 4 runs); dex-finish-party tried to
+withdraw the evolved Eevee.
+
+**Simulator.** `simx::sim_scope`: only sections whose `until` is a calibrated stage are simulated (the
+first 8). Test `sections_past_misty_are_not_simulated`; `pbsim --n 400 --seed 3` prints the same lines for
+`p7-misty.json` and `playbook.json`.
+
+**Debug flag** `play --pb-rollback`: in playbook mode a death rolls back as in a legacy run (and the
+section index is re-derived from the stage). The smoke runs and boundary states use it; the final runs
+must not (a death resets the attempt).
+
+### Smoke run (tier 1, `--pb-rollback`, resumed from `pbhunt-p7-s83..90 --from misty`)
+
+`runs/human-play/ext-A-smoke2-s83..90` (playbook p7-misty: no section past Misty, so the old policy
+everywhere after it; behaviour identical to p7-ext's placeholders) and `ext-A-ext-s91,93,94,95` (playbook
+p7-ext, which exercises the fallback code). Continuations: `ext-A-smoke3-s84..90` (from the smoke2 League
+checkpoint, `--retries 40`), `ext-A-post-s83,87` (from `oak-scene` with the fixed dex planner),
+`ext-A-post-s89`.
+
+- All 12 reach `sevii`; 11 reach `indigo-mart` (s95 died 12 times at celadon-shopping on the field-poison
+  rule, before its fix). Game time at the first Hall of Fame: about 3:20-3:27 (Main97 2:48:50).
+- The League with the old policy and this party is the wall: Lance and the Champion (Bulbasaur line)
+  took 100 and 111 of the 438 smoke2 rollbacks; with 40 retries per checkpoint, s85, s86, s88, s90 never
+  passed Lance / the Champion. Field poison whiteouts were 113 (most before the fix above).
+- Post-HoF: 40 owned at Oak in s83 (24 dex-fill sites hunted); with the fixed planner s83 and s87 reach
+  60, the Sevii postgame, Mewtwo (Master Ball) and the rematch League; both were dying to Agatha 2 /
+  Bruno 2 at the time of writing (see the journal for the final state).
+- Walker rot left for B: `hideout-out` bumps at Rocket Hideout B1F (20, 20)/(21, 20), "no path on the live
+  grid, one on the layout's" (70 deaths over 8 seeds, every seed passed on a later retry).
+
+### Start states per workstream boundary
+
+Resume any of them with `play --playbook human-run/playbook/playbook.json --seed S --resume
+$FRLG_ARTIFACTS/runs/human-play/<run> --from <stage> --until <stage> --out ... --states ...` (states are in
+`$FRLG_ARTIFACTS/states/human-play/<run>/`, named `<frame>-<stage>.state`; `checkpoints.jsonl` points at
+them). Seeds = the run's seed.
+
+| workstream | boundary (`--from`) | runs holding it |
+| --- | --- | --- |
+| B (bill .. tower) | `misty` | `pbhunt-p7-s82..96` (not s92), also every `ext-A-smoke2-s83..90` |
+| B, inner ends | `bill`, `rock-tunnel`, `hideout-out` | `ext-A-smoke2-s83..90`, `ext-A-ext-s91,93,94,95` |
+| C (koga .. victory) | `snorlax` | `ext-A-smoke2-s83..90`, `ext-A-ext-s91,93,94,95` |
+| C, inner ends | `koga`, `blaine`, `sevii`, `sabrina`, `giovanni` | `ext-A-smoke2-s83..90`, `ext-A-ext-s91,93,94` (s95 to `sevii`) |
+| D (all encounters) | every boundary above and below | as listed |
+| E, league1 | `indigo-mart` | `ext-A-smoke2-s83..90`, `ext-A-ext-s91,93,94` |
+| E, postgame | `hall-of-fame` | `ext-A-smoke2-s83,87,89`, `ext-A-ext-s91,93` |
+| E, mewtwo | `celio-sapphire` | `ext-A-post-s83`, `ext-A-post-s87` |
+| E, league2 | `league2-entry` | `ext-A-post-s83`, `ext-A-post-s87` |
+
+These states carry the deaths-as-rollbacks of `--pb-rollback` only in the sense that each is the state of a
+surviving branch; the input log of each run is one pure log from boot (`play-verify` applies).
