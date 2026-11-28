@@ -271,18 +271,29 @@ impl Domain {
     /// and [`Engine::field_action`] decide the same). A rule whose condition is false goes; so does
     /// one whose condition implies an earlier rule's; an always-true rule ends the list.
     pub fn rules(&self, e: &Engine, rules: &[Rule], ctx: Ctx) -> Vec<Rule> {
-        let mut out: Vec<Rule> = vec![];
-        for r in rules {
+        self.rules_idx(e, rules, ctx)
+            .into_iter()
+            .map(|(_, r)| r)
+            .collect()
+    }
+
+    /// [`Domain::rules`] with each kept rule's index in `rules` (the others are off or unreachable).
+    pub fn rules_idx(&self, e: &Engine, rules: &[Rule], ctx: Ctx) -> Vec<(usize, Rule)> {
+        let mut out: Vec<(usize, Rule)> = vec![];
+        for (i, r) in rules.iter().enumerate() {
             let when = self.cond(e, &r.when, ctx);
-            if is_false(&when) || out.iter().any(|k| self.implies(e, &when, &k.when)) {
+            if is_false(&when) || out.iter().any(|(_, k)| self.implies(e, &when, &k.when)) {
                 continue;
             }
             let end = is_true(&when);
-            out.push(Rule {
-                when,
-                then: r.then.clone(),
-                note: r.note.clone(),
-            });
+            out.push((
+                i,
+                Rule {
+                    when,
+                    then: r.then.clone(),
+                    note: r.note.clone(),
+                },
+            ));
             if end {
                 break;
             }
