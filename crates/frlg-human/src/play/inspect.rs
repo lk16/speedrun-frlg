@@ -77,6 +77,24 @@ pub fn print(rom: &Path, sym: &Path, state: &Path, _dex: &Dex) {
         );
     }
     println!("facing {}", ram.player_facing(emu));
+    // The wild-encounter LCG and its step state (`struct WildEncounterData`,
+    // `decompiled/src/wild_encounter.c:24-34`), and the state's index from the playbook seed 51591
+    // (`ISO_RANDOMIZE2`, `decompiled/include/random.h:20`; only the rate test advances it, `:302-307`).
+    if let Some(w) = obs.symbols().get("sWildEncounterData") {
+        let st = emu.read32(w.addr);
+        let mut x = 51591u32;
+        let idx = (0..4_000_000u32).find(|_| {
+            let hit = x == st;
+            x = x.wrapping_mul(1103515245).wrapping_add(12345);
+            hit
+        });
+        println!(
+            "wild rng {st:#010x} (index from 51591: {idx:?}) prev_behavior {:#x} buff {} steps {}",
+            emu.read16(w.addr + 4),
+            emu.read16(w.addr + 6),
+            emu.read8(w.addr + 8)
+        );
+    }
     // Pokédex owned & seen (`struct Pokedex` at SaveBlock2 + 0x18, owned 0x10, seen 0x44,
     // `decompiled/include/global.h:193-204`), and the PC boxes (`gPokemonStoragePtr`,
     // `decompiled/include/pokemon_storage_system.h:44-50`: currentBox, then 14 x 30 BoxPokemon).

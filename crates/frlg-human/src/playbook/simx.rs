@@ -21,7 +21,7 @@ use crate::rng::{GameRng, Rng};
 
 use super::engine::{BattleMem, EncDecision, Engine};
 use super::obs::{bar_px, status_name, BattleObs, MonObs, Obs, StarterObs, TurnObs};
-use super::schema::{Act, Playbook, Rule, Section};
+use super::schema::{Act, Hunt, Playbook, Rule, Section};
 
 const FPS: f64 = 59.7275;
 
@@ -87,6 +87,16 @@ pub struct StageCal {
     /// (the lab: the Oak tutorial controller's short turns, about 5.7 s a menu played).
     #[serde(default)]
     pub turn_s: Option<f64>,
+    /// The wild LCG's index (advances from the setup's seed) at the stage end, one per played run: the
+    /// simulator draws one. The tier-1 runs read `sWildEncounterData.rngState` at the checkpoint
+    /// (`frlg-human play-inspect`); stages before it are walked with the seed's fixed counts.
+    #[serde(default)]
+    pub wild_idx: Vec<u32>,
+    /// Rate tests the stage's walk makes (the LCG advances once per test, `wild_encounter.c:302-307`),
+    /// one per played run: the simulator draws one and adds it at the stage end (Mt. Moon under Repel:
+    /// every test, no battle).
+    #[serde(default)]
+    pub wild_rolls: Vec<u32>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
@@ -131,6 +141,10 @@ pub struct Calib {
     /// Seconds of walking to a hunt's grass and back, keyed `after:site` (charged when the hunt runs).
     #[serde(default)]
     pub hunt_detour_s: std::collections::BTreeMap<String, f64>,
+    /// Seconds per encounter check while pacing in a hunt's grass (a turn or a step; battles apart).
+    /// 8 frames when absent.
+    #[serde(default)]
+    pub hunt_check_s: Option<f64>,
 }
 
 pub const CALIB_JSON: &str = "human-run/playbook/calib.json";
@@ -162,6 +176,8 @@ pub struct AttemptRes {
     pub lost: Vec<String>,
     /// Timer seconds spent in hunts (walking and the battles in the grass).
     pub hunt_s: f64,
+    /// Encounter checks made in hunts.
+    pub hunt_checks: u32,
     /// The carry's state at the start of every trainer fight (`pbsim --fights`, the exp audit).
     pub fights: Vec<FightLog>,
 }
@@ -269,11 +285,38 @@ struct St<'a> {
     wild: u32,
     turns: u32,
     hunt_s: f64,
+    /// Encounter checks made in hunts.
+    hunt_checks: u32,
+    /// The wild-encounter LCG (`sWildEncounterData.rngState`, `decompiled/src/wild_encounter.c:661-671`):
+    /// the setup's seed advanced `wild_idx` times.
+    wild_seed: u32,
+    wild_idx: u32,
+    wild_state: u32,
     trace: bool,
     fights: Vec<FightLog>,
 }
 
 impl St<'_> {
+    /// One rate test's draw: advance the wild LCG (`ISO_RANDOMIZE2`, `decompiled/include/random.h:20`) and
+    /// return its upper half (`WildEncounterRandom`, `decompiled/src/wild_encounter.c:667-671`).
+    fn wild_roll(&mut self) -> u32 {
+        self.wild_state = self
+            .wild_state
+            .wrapping_mul(1_103_515_245)
+            .wrapping_add(12_345);
+        self.wild_idx += 1;
+        self.wild_state >> 16
+    }
+
+    /// Put the wild LCG at index `i` from the setup's seed.
+    fn set_wild_idx(&mut self, i: u32) {
+        self.wild_state = self.wild_seed;
+        self.wild_idx = 0;
+        for _ in 0..i {
+            self.wild_roll();
+        }
+    }
+
     fn have(&self, item: &str) -> u32 {
         self.bag.iter().find(|(n, _)| n == item).map_or(0, |b| b.1)
     }
@@ -871,6 +914,84 @@ fn encounters(st: &mut St, sec: &Section, enc: &EncCal, cal: &Calib) -> Result<(
     Ok(())
 }
 
+/// The hunts of `sec` that run after `key` (a stage, or a trainer fought in the stage): the field rules
+/// `pre`, the walk to the grass (`calib.json` `hunt_detour_s`, keyed `after:site`), then encounter checks
+/// until the species are owned or `max_s` of walking is spent.
+fn run_hunts(st: &mut St, sec: &Section, key: &str, cal: &Calib) -> Result<(), End> {
+    for h in sec.hunts.iter().filter(|h| h.after == key) {
+        let e = st.e;
+        if e.num(&h.max_s) <= 0.0 || (!h.full && h.species.iter().all(|s| st.owned.contains(s))) {
+            continue;
+        }
+        let pre = h.pre.clone();
+        st.field(&pre);
+        let o = st.field_obs();
+        if !e.cond(&h.when, &o) {
+            continue;
+        }
+        st.clock += cal
+            .hunt_detour_s
+            .get(&format!("{}:{}", h.after, h.site))
+            .copied()
+            .unwrap_or(0.0);
+        let h0 = st.clock;
+        let r = hunt_checks(st, sec, h, e.num(&h.max_s), cal);
+        st.hunt_s += st.clock - h0;
+        r?;
+    }
+    Ok(())
+}
+
+/// Pace in a hunt's grass: one encounter check per turn or step (the controller paces two tiles, and a
+/// turn in place checks too: `decompiled/src/field_control_avatar.c:138-142`), each check the game's
+/// (`TryStandardWildEncounter`, `decompiled/src/wild_encounter.c:707-776`): the cooldown of
+/// `8 - rate / 10` checks after a battle, passed early on `Random() % 100 < 5`; the 60 % gate on the first
+/// check (the step into the grass, `:348-353,371`); then the rate test on the private LCG from the setup's
+/// seed, `rate * 16 + buff * 16 / 200` against `WildEncounterRandom() % 1600`, the buff growing by the rate
+/// on a miss (`:302-332,778-784`); a battle resets both (`:765-768`). The species is `Random()`, here the
+/// simulator's draw. `max_s` bounds the walking (8 frames a check, the controller's step budget).
+fn hunt_checks(st: &mut St, sec: &Section, h: &Hunt, max_s: f64, cal: &Calib) -> Result<(), End> {
+    let Some((rate, _, _)) = st.dex.area(&h.site, Area::Land, true, "none") else {
+        return Ok(());
+    };
+
+    let cd = if rate >= 80 {
+        0
+    } else if rate < 10 {
+        8
+    } else {
+        8 - rate / 10
+    };
+    let check_s = cal.hunt_check_s.unwrap_or(8.0 / FPS);
+    let budget = (max_s * FPS / 8.0) as u32;
+    let (mut since, mut buff) = (0u32, 0u32);
+    for n in 0..budget {
+        if !h.full && h.species.iter().all(|s| st.owned.contains(s)) {
+            break;
+        }
+        st.clock += check_s;
+        st.hunt_checks += 1;
+        if n == 0 && !st.rng.chance(0.60) {
+            continue;
+        }
+        if since < cd {
+            since += 1;
+            if !st.rng.chance(0.05) {
+                continue;
+            }
+        }
+        let v = st.wild_roll();
+        if v % 1600 < (rate * 16 + buff * 16 / 200).min(1600) {
+            since = 0;
+            buff = 0;
+            wild_battle(st, sec, &h.site, cal)?;
+        } else {
+            buff += rate;
+        }
+    }
+    Ok(())
+}
+
 /// The trainer's party as the battle engine builds it.
 fn trainer_party(dex: &Dex, t: &str) -> (Vec<Mon>, u32, u32) {
     let f = dex.fight(t);
@@ -951,6 +1072,10 @@ pub fn attempt(
         wild: 0,
         turns: 0,
         hunt_s: 0.0,
+        hunt_checks: 0,
+        wild_seed: pb.setup.wild_seed,
+        wild_idx: 0,
+        wild_state: pb.setup.wild_seed,
         trace,
         fights: vec![],
     };
@@ -968,6 +1093,7 @@ pub fn attempt(
         turns: st.turns,
         lost: st.lost.clone(),
         hunt_s: st.hunt_s,
+        hunt_checks: st.hunt_checks,
         fights: st.fights.clone(),
     };
     let mut sec_i = 0usize;
@@ -1107,6 +1233,10 @@ pub fn attempt(
                 _ => {}
             }
             st.restat();
+            // Hunts right after this trainer (Main97's Route 3 Spearow, after James).
+            if let Err(end) = run_hunts(&mut st, sec, t, cal) {
+                return fin(&st, end, splits);
+            }
         }
         for enc in sc.enc.iter().filter(|e| e.after) {
             if let Err(end) = encounters(&mut st, sec, enc, cal) {
@@ -1144,45 +1274,20 @@ pub fn attempt(
         for _ in 0..candies {
             st.candy();
         }
+        // The wild LCG at the stage end (`calib.json`: the played index, or the rolls of the stage's walk).
+        if !sc.wild_idx.is_empty() {
+            let i = sc.wild_idx[st.rng.below(sc.wild_idx.len() as u32) as usize];
+            st.set_wild_idx(i);
+        }
+        if !sc.wild_rolls.is_empty() {
+            let n = sc.wild_rolls[st.rng.below(sc.wild_rolls.len() as u32) as usize];
+            for _ in 0..n {
+                st.wild_roll();
+            }
+        }
         // Hunts after this stage.
-        for h in sec.hunts.iter().filter(|h| h.after == sc.stage) {
-            if e.num(&h.max_s) <= 0.0 || (!h.full && h.species.iter().all(|s| st.owned.contains(s)))
-            {
-                continue;
-            }
-            let pre = h.pre.clone();
-            st.field(&pre);
-            let o = st.field_obs();
-            if !e.cond(&h.when, &o) {
-                continue;
-            }
-            // Walking to the grass and back (`calib.json` `hunt_detour_s`, keyed `after:site`).
-            st.clock += cal
-                .hunt_detour_s
-                .get(&format!("{}:{}", h.after, h.site))
-                .copied()
-                .unwrap_or(0.0);
-            // `max_s` counts walking only (the controller's hunt budget is steps: max_s at 8 frames a
-            // step); the battles in the grass add their own time.
-            let steps = (e.num(&h.max_s) * FPS / 8.0) as u32;
-            let enc = EncCal {
-                site: h.site.clone(),
-                checks: 1,
-                fixed: None,
-                after: false,
-            };
-            let h0 = st.clock;
-            for _ in 0..steps {
-                if !h.full && h.species.iter().all(|s| st.owned.contains(s)) {
-                    break;
-                }
-                st.clock += 8.0 / FPS;
-                if let Err(end) = encounters(&mut st, sec, &enc, cal) {
-                    st.hunt_s += st.clock - h0;
-                    return fin(&st, end, splits);
-                }
-            }
-            st.hunt_s += st.clock - h0;
+        if let Err(end) = run_hunts(&mut st, sec, &sc.stage, cal) {
+            return fin(&st, end, splits);
         }
         if sc.stage == sec.until {
             let fr = sec.field.clone();
@@ -1230,6 +1335,8 @@ pub struct Summary {
     pub lab_lost_done: u64,
     /// Mean hunt seconds of the attempts that beat Misty.
     pub hunt_s: f64,
+    /// (hunt seconds, encounter checks) of the attempts that beat Misty and hunted.
+    pub hunts: Vec<(f64, u32)>,
     pub death_at: std::collections::BTreeMap<String, u64>,
     pub reset_at: std::collections::BTreeMap<String, u64>,
     /// Section end times of the attempts that beat Misty, in section order.
@@ -1284,6 +1391,20 @@ impl Summary {
                 mm(q(0.9))
             ));
         }
+        if !self.hunts.is_empty() {
+            let mut v: Vec<f64> = self.hunts.iter().map(|h| h.0).collect();
+            v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+            let q = |p: f64| v[((v.len() - 1) as f64 * p).round() as usize];
+            let checks = self.hunts.iter().map(|h| h.1 as f64).sum::<f64>() / v.len() as f64;
+            t.push_str(&format!(
+                "  hunts (Misty beaters that hunted: {}): mean {:.1} s, p10 {:.1} p50 {:.1} p90 {:.1}, {checks:.1} checks\n",
+                v.len(),
+                v.iter().sum::<f64>() / v.len() as f64,
+                q(0.1),
+                q(0.5),
+                q(0.9)
+            ));
+        }
         for (k, v) in &self.death_at {
             t.push_str(&format!("  death {k}: {v}\n"));
         }
@@ -1306,6 +1427,7 @@ pub fn summarize(results: &[AttemptRes]) -> Summary {
         lab_lost: 0,
         lab_lost_done: 0,
         hunt_s: 0.0,
+        hunts: vec![],
         death_at: Default::default(),
         reset_at: Default::default(),
         sections: vec![],
@@ -1318,6 +1440,9 @@ pub fn summarize(results: &[AttemptRes]) -> Summary {
             End::Done => {
                 s.lab_lost_done += lab as u64;
                 s.hunt_s += r.hunt_s;
+                if r.hunt_s > 0.0 {
+                    s.hunts.push((r.hunt_s, r.hunt_checks));
+                }
                 for (id, t) in &r.splits {
                     match s.sections.iter_mut().find(|x| &x.0 == id) {
                         Some(x) => x.1.push(*t),
@@ -1558,6 +1683,10 @@ pub fn replay_fight(
                 wild: 0,
                 turns: 0,
                 hunt_s: 0.0,
+                hunt_checks: 0,
+                wild_seed: 0,
+                wild_idx: 0,
+                wild_state: 0,
                 trace: false,
                 fights: vec![],
             };
@@ -1655,6 +1784,10 @@ pub fn replay_wild(
                 wild: 0,
                 turns: 0,
                 hunt_s: 0.0,
+                hunt_checks: 0,
+                wild_seed: 0,
+                wild_idx: 0,
+                wild_state: 0,
                 trace: false,
                 fights: vec![],
             };
