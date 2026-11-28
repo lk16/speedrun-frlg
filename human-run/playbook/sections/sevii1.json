@@ -177,6 +177,9 @@
        "when": {
         "all": [
          {
+          "foe_turn_lt": 1
+         },
+         {
           "foe_bar_gt": 0.9
          },
          {
@@ -196,7 +199,7 @@
          }
         ]
        },
-       "note": "one X Special while Weezing is at full: a plain Surf leaves it at 0.1 (ext-C2-f2-s85), +1 one-hits it"
+       "note": "one X Special on its first turn only (Haze resets it: ext-C2-f4-s84 used three)"
       },
       {
        "then": {
@@ -260,7 +263,7 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.55
+          "hp_frac_le": 0.45
          },
          {
           "have_ge": {
@@ -279,7 +282,7 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.55
+          "hp_frac_le": 0.45
          },
          {
           "have_ge": {
@@ -372,6 +375,28 @@
         ]
        },
        "note": "cure poison once HP matters"
+      },
+      {
+       "then": {
+        "item": "ITEM_X_ACCURACY"
+       },
+       "when": {
+        "all": [
+         {
+          "foe_used": "MOVE_MINIMIZE"
+         },
+         {
+          "hp_frac_ge": 0.4
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_X_ACCURACY",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "it Minimized: one X Accuracy cancels it"
       },
       {
        "then": {

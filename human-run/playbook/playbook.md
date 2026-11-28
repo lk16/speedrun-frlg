@@ -228,7 +228,7 @@ The Warden takes the Gold Teeth for HM04. Base case: Surf on every foe. Shops: t
     - if not (Water Pulse PP <= 0): Water Pulse (2 hits; OHKO in Torrent)
     - else: Bite (2 hits)
   - Weezing Lv 43 [faster; Sludge <= 40, crit 81]:
-    - if its bar <= 45 % and HP >= 35 % and not (Surf PP <= 0): Surf (2 hits)
+    - if HP >= 35 % and not (Surf PP <= 0): Surf (2 hits)
     - if HP <= 20 %: Full Restore
     - if poisoned and HP <= 55 %: Full Heal
     - if poisoned and HP <= 55 %: Antidote
@@ -298,6 +298,7 @@ Power Plant and Cinnabar by Surf; the Mansion's Secret Key opens the gym. Blaine
     - if not (Surf PP <= 0): Surf (2 hits; OHKO in Torrent)
     - if not (Water Pulse PP <= 0): Water Pulse (2 hits)
     - else: Bite (7 hits)
+- **Mart**, Cinnabar Island Mart (cinnabar dex): buy Hyper Potion to 5, Great Ball to 30.
 - On the way:
   - As played in ext-A-post-s83 (the controller, seed-specific):
   - Mansion B1F: TM14 Blizzard
@@ -317,8 +318,8 @@ Power Plant and Cinnabar by Surf; the Mansion's Secret Key opens the gym. Blaine
 One Island with Bill; One Island visited is one of Oak's two National Dex conditions. Berry Forest: Lostelle and the Lv 30 Hypno static. Base case: Surf on the Three Island bikers and Paxton, Blizzard on Violet's grass line.
 
 - **Cue Ball Paxton** (you Lv 44). Before: if HP <= 85 %: Hyper Potion; if HP <= 85 %: Super Potion; if HP <= 90 %: Potion.
-  - Weezing Lv 39 [faster; Self Destruct <= 126, crit 252]: if its bar <= 50 % and not (Surf PP <= 0): Surf (2 hits; OHKO in Torrent); if HP <= 20 %: Full Restore; if HP <= 75 %: Hyper Potion; if HP <= 75 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if its bar > 90 % and SpA stage <= +0 and HP >= 70 %: X Special; if not (Surf PP <= 0): Surf (2 hits; OHKO in Torrent); if not (Water Pulse PP <= 0): Water Pulse (2 hits); else Bite (3 hits)
-  - Muk Lv 39 [faster; Sludge <= 37, crit 75]: if HP <= 20 %: Full Restore; if HP <= 55 %: Hyper Potion; if HP <= 55 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Surf PP <= 0): Surf (3 hits; 2 hits in Torrent); if not (Water Pulse PP <= 0): Water Pulse (4 hits; 3 hits in Torrent); else Bite (7 hits)
+  - Weezing Lv 39 [faster; Self Destruct <= 126, crit 252]: if its bar <= 50 % and not (Surf PP <= 0): Surf (2 hits; OHKO in Torrent); if HP <= 20 %: Full Restore; if HP <= 75 %: Hyper Potion; if HP <= 75 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if its first turn and its bar > 90 % and SpA stage <= +0 and HP >= 70 %: X Special; if not (Surf PP <= 0): Surf (2 hits; OHKO in Torrent); if not (Water Pulse PP <= 0): Water Pulse (2 hits); else Bite (3 hits)
+  - Muk Lv 39 [faster; Sludge <= 37, crit 75]: if HP <= 20 %: Full Restore; if HP <= 45 %: Hyper Potion; if HP <= 45 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if it used Minimize and HP >= 40 %: X Accuracy; if not (Surf PP <= 0): Surf (3 hits; 2 hits in Torrent); if not (Water Pulse PP <= 0): Water Pulse (4 hits; 3 hits in Torrent); else Bite (7 hits)
 - **Biker Goon**. In battle, first: if HP <= 20 %: Full Restore.
   - Koffing Lv 37: if HP <= 35 %: Hyper Potion; if HP <= 35 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Surf PP <= 0): Surf; if not (Water Pulse PP <= 0): Water Pulse; else Bite
   - Grimer Lv 37: if HP <= 35 %: Hyper Potion; if HP <= 35 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Surf PP <= 0): Surf; if not (Water Pulse PP <= 0): Water Pulse; else Bite
@@ -346,6 +347,8 @@ Silph Co.: the Card Key, the rival on 7F and Lapras Lv 25, Giovanni 2 and the Ma
     - if SpA stage <= +0: X Special
     - if SpA stage <= +1 and HP >= 70 %: X Special
     - if Acc stage <= +0 and HP >= 60 %: X Accuracy
+    - if HP <= 80 %: Hyper Potion
+    - if HP <= 80 %: Super Potion
     - if not (Surf PP <= 0): Surf (2 hits; OHKO in Torrent)
     - else: Water Pulse (3 hits; 2 hits in Torrent)
   - Gyarados Lv 38 [faster; Dragon Rage <= 40, crit 40]:
@@ -376,8 +379,8 @@ Silph Co.: the Card Key, the rival on 7F and Lapras Lv 25, Giovanni 2 and the Ma
     - if not (Surf PP <= 0): Surf (2 hits; OHKO in Torrent)
     - else: Bite (2 hits)
   - Venusaur Lv 40 [faster; Razor Leaf <= 66, crit 132]:
-    - if HP <= 65 %: Hyper Potion
-    - if HP <= 65 %: Super Potion
+    - if HP <= 50 %: Hyper Potion
+    - if HP <= 50 %: Super Potion
     - if sleep: Awakening
     - if sleep: Full Heal
     - if poisoned and HP <= 60 %: Full Heal
@@ -456,8 +459,8 @@ Silph Co.: the Card Key, the rival on 7F and Lapras Lv 25, Giovanni 2 and the Ma
     - else: Bite (2 hits)
   - Venomoth Lv 38 [faster; Psybeam <= 17, crit 34]:
     - if HP <= 20 %: Full Restore
-    - if HP <= 35 %: Hyper Potion
-    - if HP <= 35 %: Super Potion
+    - if HP <= 45 %: Hyper Potion
+    - if HP <= 45 %: Super Potion
     - if sleep: Awakening
     - if sleep: Full Heal
     - if poisoned and HP <= 60 %: Full Heal
@@ -478,7 +481,7 @@ Silph Co.: the Card Key, the rival on 7F and Lapras Lv 25, Giovanni 2 and the Ma
     - if not (Surf PP <= 0): Surf (2 hits; OHKO in Torrent)
     - if not (Water Pulse PP <= 0): Water Pulse (3 hits; 2 hits in Torrent)
     - else: Bite (2 hits)
-- **Mart**, Celadon City Department Store 5F (celadon shopping): sell every Tm06, Tm28, Tm39; then buy X Special to 24, X Accuracy to 5, X Speed to 5.
+- **Mart**, Celadon City Department Store 5F (celadon shopping): sell every Tm06, Tm28, Tm39; then buy X Special to 20, X Accuracy to 5, X Speed to 4.
 - **Mart**, Saffron City Mart (celadon shopping): buy Full Heal to 3, Hyper Potion to 6.
 - **Mart**, Saffron City Mart (sabrina): buy Revive to 2, Hyper Potion to 8, Great Ball to 25.
 - On the way:
@@ -614,6 +617,8 @@ The late Route 22 rival; Victory Road's boulder puzzle is the controller's. Base
     - if SpA stage <= +0: X Special
     - if SpA stage <= +1 and HP >= 70 %: X Special
     - if Acc stage <= +0 and HP >= 60 %: X Accuracy
+    - if HP <= 80 %: Hyper Potion
+    - if HP <= 80 %: Super Potion
     - if not (Surf PP <= 0): Surf (2 hits)
     - else: Water Pulse (3 hits; 2 hits in Torrent)
   - Rhyhorn Lv 45 [faster; Rock Blast <= 80, crit 165]:
@@ -653,8 +658,8 @@ The late Route 22 rival; Victory Road's boulder puzzle is the controller's. Base
     - if not (Surf PP <= 0): Surf (2 hits)
     - else: Bite (3 hits)
   - Venusaur Lv 53 [slower; Razor Leaf <= 102, crit 204]:
-    - if HP <= 60 %: Hyper Potion
-    - if HP <= 60 %: Super Potion
+    - if HP <= 45 %: Hyper Potion
+    - if HP <= 45 %: Super Potion
     - if sleep: Awakening
     - if sleep: Full Heal
     - if poisoned and HP <= 60 %: Full Heal

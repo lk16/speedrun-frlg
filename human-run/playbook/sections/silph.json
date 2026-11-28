@@ -403,6 +403,43 @@
       },
       {
        "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.8
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "top up on the weak Pidgeot before Venusaur comes in"
+      },
+      {
+       "then": {
+        "item": "ITEM_SUPER_POTION"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.8
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_SUPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       }
+      },
+      {
+       "then": {
         "move": "MOVE_SURF"
        },
        "when": {
@@ -450,7 +487,7 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.65
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -469,7 +506,7 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.65
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -2810,7 +2847,7 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.35
+          "hp_frac_le": 0.45
          },
          {
           "have_ge": {
@@ -2829,7 +2866,7 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.35
+          "hp_frac_le": 0.45
          },
          {
           "have_ge": {
@@ -3409,7 +3446,7 @@
    "buy": [
     [
      "ITEM_X_SPECIAL",
-     24
+     20
     ],
     [
      "ITEM_X_ACCURACY",
@@ -3417,10 +3454,10 @@
     ],
     [
      "ITEM_X_SPEED",
-     5
+     4
     ]
    ],
-   "note": "The League's X items (workstream E's list: X Special 20, X Accuracy 3, X Speed 4) plus what the Silph rival, Sabrina and rival 7 use on the way (Silph rival 2, Sabrina 2, rival 7 2 X Specials; one X Accuracy each; Sabrina's X Speed), so that about 20 / 3 / 4 reach the League door. Celadon 5F is the only X-item counter (decompiled/data/maps/CeladonCity_DepartmentStore_5F/scripts.inc:29-35; X Special / X Speed 350, X Accuracy 950, decompiled/src/data/items.json). Top-up targets, bought in this order as far as the money goes; first the badge TMs no move plan uses are sold (Toxic, Dig, Rock Tomb; a TM sells for half its price, decompiled/src/tm_case.c:1295), which the controller otherwise sells at Indigo. Main97 at Silph: X Special 20, X Accuracy 3, X Speed 5 (main97-route.md section 8)."
+   "note": "The League's X items (workstream E's list: X Special 20, X Accuracy 3, X Speed 4) plus what the Silph rival, Sabrina and rival 7 use on the way (Silph rival 2, Sabrina 2, rival 7 2 X Specials; one X Accuracy each; Sabrina's X Speed); 24 / 5 / 5 left too little for Hyper Potions (ext-C2-f4-s87), so the League door sees about 15 / 3 / 3. Celadon 5F is the only X-item counter (decompiled/data/maps/CeladonCity_DepartmentStore_5F/scripts.inc:29-35; X Special / X Speed 350, X Accuracy 950, decompiled/src/data/items.json). Top-up targets, bought in this order as far as the money goes; first the badge TMs no move plan uses are sold (Toxic, Dig, Rock Tomb; a TM sells for half its price, decompiled/src/tm_case.c:1295), which the controller otherwise sells at Indigo. Main97 at Silph: X Special 20, X Accuracy 3, X Speed 5 (main97-route.md section 8)."
   },
   {
    "at": "celadon-shopping",

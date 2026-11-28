@@ -926,7 +926,23 @@
    "note": "Growlithe 42, Ponyta 40, Rapidash 42, Arcanine 47, all with Fire Blast (decompiled/src/data/trainer_parties.h sParty_LeaderBlaine). Main97/A1: Surf x4, 0 damage (main97-route.md section 6). Surf resists Fire Blast; heal under 55 % (a Lv47 Arcanine killed a 67/124 carry that Surf had left at 20 %, ext-C-h-s86)."
   }
  ],
- "shops": [],
+ "shops": [
+  {
+   "at": "cinnabar-dex",
+   "mart": "MAP_CINNABAR_ISLAND_MART",
+   "buy": [
+    [
+     "ITEM_HYPER_POTION",
+     5
+    ],
+    [
+     "ITEM_GREAT_BALL",
+     30
+    ]
+   ],
+   "note": "Hyper Potions to 5 first, then the dex's Great Balls to 30 (plan 1413 marts surf-route21-s; the controller buys the balls first and ext-C2-f4-s87 had ¥248 left for no Hyper Potion, then ran out of heals at Sabrina). decompiled/data/maps/CinnabarIsland_Mart/scripts.inc:25-31."
+  }
+ ],
  "logistics": [
   "As played in ext-A-post-s83 (the controller, seed-specific):",
   "Mansion B1F: TM14 Blizzard",
