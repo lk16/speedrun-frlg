@@ -151,6 +151,9 @@ pub struct CatchPlan {
     /// The eyeballed foe HP fraction at or below which the ball is thrown.
     #[serde(default = "one")]
     pub throw_below: Num,
+    /// Checked first at every menu (a Potion when our HP is low); first match wins.
+    #[serde(default)]
+    pub rules: Vec<Rule>,
 }
 
 fn one() -> Num {

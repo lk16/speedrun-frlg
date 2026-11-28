@@ -190,6 +190,9 @@ impl<'a> Engine<'a> {
                 if mem.balls as f64 >= self.num(&c.max_balls) || o.have(&c.ball) == 0 {
                     return Act::Run;
                 }
+                if let Some(r) = self.first(&c.rules, o) {
+                    return self.resolve(r.then.clone(), o, mem);
+                }
                 if let Some(w) = &c.weaken {
                     if b.foe_bar() > self.num(&c.throw_below) + 1e-9 {
                         return self.resolve(Act::Move(w.clone()), o, mem);
@@ -469,6 +472,40 @@ mod tests {
         assert_eq!(e.reset(sec, &o), None);
         o.timer_s = 901.0;
         assert_eq!(e.reset(sec, &o), Some("slow".into()));
+    }
+
+    /// A catch's own rules come first (a Potion at low HP); a lost lab rival is a reset condition.
+    #[test]
+    fn catch_rules_and_lost_rival() {
+        let mut p = pb(BASE);
+        if let EncAct::Catch(c) = &mut p.sections[0].encounters[0].act {
+            c.rules = vec![Rule {
+                when: Cond::HpFracLe(Num::Lit(0.4)),
+                then: Act::Item("ITEM_POTION".into()),
+                note: String::new(),
+            }];
+        }
+        p.sections[0].resets.push(super::super::schema::ResetRule {
+            when: Cond::Lost("TRAINER_RIVAL_OAKS_LAB_BULBASAUR".into()),
+            reason: "lost".into(),
+        });
+        let e = Engine::new(&p, dex());
+        let sec = &p.sections[0];
+        let mut o = obs(10, "SPEAROW", 22);
+        o.battle.as_mut().unwrap().foe_species = "SPECIES_SPEAROW".into();
+        o.bag.push(("ITEM_POTION".into(), 1));
+        let d = e.encounter(sec, &o);
+        let m = BattleMem::default();
+        assert_eq!(e.wild_action(&d, &o, &m), Act::Item("ITEM_POTION".into()));
+        o.party[0].hp = 30;
+        assert_eq!(
+            e.wild_action(&d, &o, &m),
+            Act::Ball("ITEM_POKE_BALL".into())
+        );
+        o.battle = None;
+        assert_eq!(e.reset(sec, &o), None);
+        o.lost.push("TRAINER_RIVAL_OAKS_LAB_BULBASAUR".into());
+        assert_eq!(e.reset(sec, &o), Some("lost".into()));
     }
 
     /// Rules may read the last turn's battle text: who moved first, crits, misses, effectiveness.

@@ -319,6 +319,9 @@ pub fn stage_done(s: &mut Session, stage: &str) -> PResult<()> {
     };
     let e = s.pb.as_ref().unwrap().engine();
     for h in sec.hunts.iter().filter(|h| h.after == stage) {
+        if e.num(&h.max_s) <= 0.0 {
+            continue;
+        }
         let o = field_obs(s);
         if !h.full && h.species.iter().all(|sp| o.owns(sp)) {
             s.event(

@@ -127,6 +127,7 @@ pub fn validate(pb: &Playbook, dex: &Dex) -> Vec<String> {
             match &e.act {
                 EncAct::Fight { rules } => c.rules(rules),
                 EncAct::Catch(p) => {
+                    c.rules(&p.rules);
                     c.it(&p.ball);
                     c.num(&p.max_balls);
                     c.num(&p.throw_below);

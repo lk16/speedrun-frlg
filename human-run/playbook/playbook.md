@@ -1,4 +1,4 @@
-# Playbook p2-misty: Squirtle (LeafGreen)
+# Playbook p3-misty: Squirtle (LeafGreen)
 
 Generated from `playbook.json` by `frlg-human playbook-render`; do not edit by hand. Damage facts: min roll, no crit, every accepted starter at the stated level with no EVs; a condition every accepted starter meets is left out. Stats are as the summary screen shows them.
 
@@ -6,7 +6,7 @@ Scope: power-on to Misty. After Misty the old model (`plans/2013-death-resets.md
 
 Route: Main97's current LeafGreen route (`video-analysis/STRATEGY.md` 3.3-4) on the controller's walking line (`walk_grass_cost` 400). A death resets the attempt.
 
-After Brock (Main97, STRATEGY.md 4): no grind, no Spearow hunt (Spearow caught on Route 3 or 4 when it appears), no wild fights; Robby fought only at Lv 15 or below; Mega Kick on Staryu. Cerulean: with cerulean_hidden_candy = 1, take the hidden Rare Candy at (18, 7) (CeruleanCity/map.json) and eat it with the Mt. Moon one after the Center: Lv 19-20 and Bite at Misty.
+After Brock (Main97, STRATEGY.md 4): no grind, no wild fights; Robby fought only at Lv 15 or below; Mega Kick on Staryu. Spearow is required before Misty (human decision, NEXT.md): caught when it appears on Route 3 or 4, else hunted on Route 4 after the tutor; none by the end of Route 4 resets. Cerulean: with cerulean_hidden_candy = 1, take the hidden Rare Candy at (18, 7) (CeruleanCity/map.json) and eat it with the Mt. Moon one after the Center.
 
 ## 0. Setup
 
@@ -18,10 +18,14 @@ After Brock (Main97, STRATEGY.md 4): no grind, no Spearow hunt (Spearow caught o
 
 ## 1. Starter and Rival 1 (to `rival-lab`)
 
+A loss is not a blackout: the lab battle heals after a loss (RIVAL_BATTLE_TUTORIAL includes RIVAL_BATTLE_HEAL_AFTER, battle_setup.c:905-915). It costs the rival's exp and prize money.
+
 Trainers, in order:
 
 - **Rival Oaks Lab Bulbasaur** (Bulbasaur Lv 5); facts at Lv 5
   - Bulbasaur Lv 5 [outspeeds]: Tackle (5 hits, 95 % acc)
+
+Reset if lost to Rival Oaks Lab Bulbasaur and timer >= 0:00: lost the lab rival (no exp).
 
 
 ## 2. Route 1, the parcel, back north (to `tutorial`)
@@ -93,12 +97,14 @@ Reset if timer >= 17:40: Brock too slow.
 Encounters, by rate:
 
 - Route3 (rate 21):
-  - Spearow 35 %, Lv 6-8: catch: Tackle while the bar is above 50 %, then Poke Ball (up to 3) (the Farfetch'd trade)
+  - Spearow 35 %, Lv 6-8: if HP >= 0 %: catch (if HP <= 40 % and 1+ Potion: Potion (in-battle heal)): Tackle while the bar is above 50 %, then Poke Ball (up to 3) (the Farfetch'd trade (ingame_trades.h:66-80): required before Misty); if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
   - Pidgey 30 %, Lv 6-7: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
   - Nidoran F 14 %, Lv 6-7: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
   - Jigglypuff 10 %, Lv 3-7: run
   - Mankey 10 %, Lv 7: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
   - Nidoran M 1 %, Lv 6: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun; else run
+
+Hunt if 1+ Poke Ball (after `pewter-mart`): walk the Route3 grass for Spearow until caught, at most 0 s (35 % of Route 3 encounters, Lv 6-8; the Mt. Moon Center heals after). First: if HP <= 50 %: Potion.
 
 Trainers, in order:
 
@@ -162,19 +168,28 @@ Trainers, in order:
 At the end: if poison: Antidote; if HP <= 30 %: Potion.
 
 
-## 7. Route 4, Mega Kick, Cerulean, Misty (to `misty`)
+## 7. Route 4 and the Mega Kick tutor (to `mega-kick`)
+
+Spearow is required before Misty (human decision): hunt Route 4 until one is caught; with none at the end, reset.
 
 Encounters, by rate:
 
 - Route4 (rate 21):
   - Rattata 35 %, Lv 8-12: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
-  - Spearow 35 %, Lv 8-12: catch: Tackle while the bar is above 50 %, then Poke Ball (up to 3)
+  - Spearow 35 %, Lv 8-12: if HP >= 0 %: catch (if HP <= 40 % and 1+ Potion: Potion (in-battle heal)): Tackle while the bar is above 50 %, then Poke Ball (up to 3) (the Farfetch'd trade (ingame_trades.h:66-80): required before Misty); if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
   - Sandshrew 25 %, Lv 6-12: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
   - Mankey 5 %, Lv 10-12: if not poison and HP >= 110 % and Lv <= 20: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (exp); else run
 
-Hunt if HP >= 110 % (after `mega-kick`): walk the Route4 grass for Spearow until caught, at most 0 s (35 % of Route 4 encounters).
+Hunt if 1+ Poke Ball and HP >= 0 % (after `mega-kick`): walk the Route4 grass for Spearow until caught, at most 600 s (35 % of Route 4 encounters, Lv 8-12; the Cerulean Center heals after). First: if HP <= 50 %: Potion.
 
 Grind if Lv <= 0 and HP >= 110 % (after `mega-kick`): walk the Route4 grass for 60 s, encounters as above (exp for Bite (Lv 19)).
+
+At the end: if poison: Antidote; if HP <= 30 %: Potion.
+
+Reset if no Spearow yet: no Spearow.
+
+
+## 8. Cerulean, Misty (to `misty`)
 
 Trainers, in order:
 
@@ -212,19 +227,27 @@ Reset if timer >= 36:40: Misty too slow.
 - `cerulean_hidden_candy` = 1
 - `field_heal_below` = 0.3
 - `fight_until_level` = 20
+- `forest_fight_above` = 1.1
 - `grind_if_level_le` = 0
 - `grind_s` = 60
 - `gym_trainers_if_level_le` = 0
+- `lab_loss_reset_s` = 0
 - `liam_heal_hp` = 10
+- `liam_potion_below` = 0.3
 - `misty_heal_below` = 0.5
 - `misty_potion_below` = 0.5
 - `misty_reset_s` = 2200
 - `onix_withdraw_hp` = 0
 - `rick_if_level_le` = 0
 - `robby_if_level_le` = 15
+- `route1_fight_above` = 1.1
 - `sammy_heal_hp` = 14
 - `spearow_balls` = 3
-- `spearow_hunt_s` = 0
+- `spearow_catch_hp` = 0
+- `spearow_hunt3_s` = 0
+- `spearow_hunt_heal` = 0.5
+- `spearow_hunt_s` = 600
+- `spearow_potion_below` = 0.4
 - `spearow_throw_below` = 0.5
 - `staryu_kick_from_level` = 19
 - `title_hit` = 0.5

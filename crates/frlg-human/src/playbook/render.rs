@@ -313,6 +313,9 @@ impl R<'_> {
                 EncAct::Fight { rules } => format!("fight: {}", self.rules_line(rules, None)),
                 EncAct::Catch(c) => {
                     let mut s = "catch".to_string();
+                    if !c.rules.is_empty() {
+                        s.push_str(&format!(" ({})", self.rules_line(&c.rules, None)));
+                    }
                     if let Some(w) = &c.weaken {
                         s.push_str(&format!(
                             ": {} while the bar is above {}, then",

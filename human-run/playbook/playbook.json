@@ -1,11 +1,11 @@
 {
- "name": "p2-misty",
+ "name": "p3-misty",
  "version": "LG",
  "starter": "SPECIES_SQUIRTLE",
  "notes": [
   "Scope: power-on to Misty. After Misty the old model (`plans/2013-death-resets.md`) still runs the attempt.",
   "Route: Main97's current LeafGreen route (`video-analysis/STRATEGY.md` 3.3-4) on the controller's walking line (`walk_grass_cost` 400). A death resets the attempt.",
-  "After Brock (Main97, STRATEGY.md 4): no grind, no Spearow hunt (Spearow caught on Route 3 or 4 when it appears), no wild fights; Robby fought only at Lv 15 or below; Mega Kick on Staryu. Cerulean: with cerulean_hidden_candy = 1, take the hidden Rare Candy at (18, 7) (CeruleanCity/map.json) and eat it with the Mt. Moon one after the Center: Lv 19-20 and Bite at Misty."
+  "After Brock (Main97, STRATEGY.md 4): no grind, no wild fights; Robby fought only at Lv 15 or below; Mega Kick on Staryu. Spearow is required before Misty (human decision, NEXT.md): caught when it appears on Route 3 or 4, else hunted on Route 4 after the tutor; none by the end of Route 4 resets. Cerulean: with cerulean_hidden_candy = 1, take the hidden Rare Candy at (18, 7) (CeruleanCity/map.json) and eat it with the Mt. Moon one after the Center."
  ],
  "setup": {
   "options": {
@@ -44,7 +44,7 @@
   "bug_throw_below": 0.6,
   "spearow_balls": 3,
   "spearow_throw_below": 0.5,
-  "spearow_hunt_s": 0,
+  "spearow_hunt_s": 600,
   "brock_steer_hp": 11,
   "onix_withdraw_hp": 0,
   "brock_reset_s": 1060,
@@ -67,7 +67,15 @@
   "misty_potion_below": 0.5,
   "staryu_kick_from_level": 19,
   "robby_if_level_le": 15,
-  "cerulean_hidden_candy": 1
+  "cerulean_hidden_candy": 1,
+  "lab_loss_reset_s": 0,
+  "route1_fight_above": 1.1,
+  "forest_fight_above": 1.1,
+  "liam_potion_below": 0.3,
+  "spearow_catch_hp": 0.0,
+  "spearow_hunt3_s": 0,
+  "spearow_hunt_heal": 0.5,
+  "spearow_potion_below": 0.4
  },
  "sections": [
   {
@@ -91,6 +99,26 @@
       }
      ]
     }
+   ],
+   "resets": [
+    {
+     "when": {
+      "all": [
+       {
+        "lost": "TRAINER_RIVAL_OAKS_LAB_BULBASAUR"
+       },
+       {
+        "timer_ge": {
+         "param": "lab_loss_reset_s"
+        }
+       }
+      ]
+     },
+     "reason": "lost the lab rival (no exp)"
+    }
+   ],
+   "notes": [
+    "A loss is not a blackout: the lab battle heals after a loss (RIVAL_BATTLE_TUTORIAL includes RIVAL_BATTLE_HEAL_AFTER, battle_setup.c:905-915). It costs the rival's exp and prize money."
    ]
   },
   {
@@ -148,7 +176,7 @@
        },
        {
         "hp_frac_ge": {
-         "param": "wild_fight_above"
+         "param": "route1_fight_above"
         }
        }
       ]
@@ -224,7 +252,7 @@
        },
        {
         "hp_frac_ge": {
-         "param": "wild_fight_above"
+         "param": "forest_fight_above"
         }
        },
        {
@@ -388,7 +416,7 @@
           "all": [
            {
             "hp_frac_le": {
-             "param": "battle_potion_below"
+             "param": "liam_potion_below"
             }
            },
            {
@@ -419,7 +447,7 @@
           "all": [
            {
             "hp_frac_le": {
-             "param": "battle_potion_below"
+             "param": "liam_potion_below"
             }
            },
            {
@@ -610,6 +638,11 @@
    "encounters": [
     {
      "species": "SPECIES_SPEAROW",
+     "when": {
+      "hp_frac_ge": {
+       "param": "spearow_catch_hp"
+      }
+     },
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
@@ -619,10 +652,33 @@
        "weaken": "MOVE_TACKLE",
        "throw_below": {
         "param": "spearow_throw_below"
-       }
+       },
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "spearow_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        }
+       ]
       }
      },
-     "note": "the Farfetch'd trade"
+     "note": "the Farfetch'd trade (ingame_trades.h:66-80): required before Misty"
     },
     {
      "species": "SPECIES_JIGGLYPUFF",
@@ -879,6 +935,37 @@
       "item": "ITEM_POTION"
      }
     }
+   ],
+   "hunts": [
+    {
+     "after": "pewter-mart",
+     "site": "MAP_ROUTE3",
+     "species": [
+      "SPECIES_SPEAROW"
+     ],
+     "max_s": {
+      "param": "spearow_hunt3_s"
+     },
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "spearow_hunt_heal"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
+      }
+     ],
+     "note": "35 % of Route 3 encounters, Lv 6-8; the Mt. Moon Center heals after"
+    }
    ]
   },
   {
@@ -1077,15 +1164,23 @@
    ]
   },
   {
-   "id": "cerulean",
-   "title": "Route 4, Mega Kick, Cerulean, Misty",
-   "until": "misty",
+   "id": "route4",
+   "title": "Route 4 and the Mega Kick tutor",
+   "until": "mega-kick",
    "sites": [
     "MAP_ROUTE4"
+   ],
+   "notes": [
+    "Spearow is required before Misty (human decision): hunt Route 4 until one is caught; with none at the end, reset."
    ],
    "encounters": [
     {
      "species": "SPECIES_SPEAROW",
+     "when": {
+      "hp_frac_ge": {
+       "param": "spearow_catch_hp"
+      }
+     },
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
@@ -1095,9 +1190,33 @@
        "weaken": "MOVE_TACKLE",
        "throw_below": {
         "param": "spearow_throw_below"
-       }
+       },
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "spearow_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        }
+       ]
       }
-     }
+     },
+     "note": "the Farfetch'd trade (ingame_trades.h:66-80): required before Misty"
     },
     {
      "species": "*",
@@ -1168,13 +1287,35 @@
      "max_s": {
       "param": "spearow_hunt_s"
      },
-     "note": "35 % of Route 4 encounters",
+     "note": "35 % of Route 4 encounters, Lv 8-12; the Cerulean Center heals after",
      "after": "mega-kick",
      "when": {
-      "hp_frac_ge": {
-       "param": "wild_fight_above"
+      "all": [
+       {
+        "have_ge": {
+         "item": "ITEM_POKE_BALL",
+         "n": 1
+        }
+       },
+       {
+        "hp_frac_ge": {
+         "param": "spearow_catch_hp"
+        }
+       }
+      ]
+     },
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "spearow_hunt_heal"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
       }
-     }
+     ]
     },
     {
      "after": "mega-kick",
@@ -1201,6 +1342,42 @@
      "note": "exp for Bite (Lv 19)"
     }
    ],
+   "field": [
+    {
+     "when": {
+      "status": "poison"
+     },
+     "then": {
+      "item": "ITEM_ANTIDOTE"
+     }
+    },
+    {
+     "when": {
+      "hp_frac_le": {
+       "param": "field_heal_below"
+      }
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     }
+    }
+   ],
+   "resets": [
+    {
+     "when": {
+      "not": {
+       "owned": "SPECIES_SPEAROW"
+      }
+     },
+     "reason": "no Spearow"
+    }
+   ]
+  },
+  {
+   "id": "cerulean",
+   "title": "Cerulean, Misty",
+   "until": "misty",
+   "sites": [],
    "trainers": [
     {
      "trainer": "TRAINER_SWIMMER_MALE_LUIS",

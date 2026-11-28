@@ -1030,7 +1030,8 @@ pub fn attempt(
         }
         // Hunts after this stage.
         for h in sec.hunts.iter().filter(|h| h.after == sc.stage) {
-            if !h.full && h.species.iter().all(|s| st.owned.contains(s)) {
+            if e.num(&h.max_s) <= 0.0 || (!h.full && h.species.iter().all(|s| st.owned.contains(s)))
+            {
                 continue;
             }
             let pre = h.pre.clone();
