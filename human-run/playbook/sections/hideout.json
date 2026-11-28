@@ -496,6 +496,15 @@
    "pre": [
     {
      "when": {
+      "status": "paralysis"
+     },
+     "then": {
+      "item": "ITEM_PARALYZE_HEAL"
+     },
+     "note": "Grunt 17's Arbok Glare paralyses into Giovanni (fin-a-s103, fin-b-s113)"
+    },
+    {
+     "when": {
       "all": [
        {
         "hp_ge": 1
@@ -694,16 +703,6 @@
           "hp_frac_le": 0.5
          },
          {
-          "any": [
-           {
-            "foe_bar_gt": 0.3
-           },
-           {
-            "hp_frac_le": 0.25
-           }
-          ]
-         },
-         {
           "have_ge": {
            "item": "ITEM_SUPER_POTION",
            "n": 1
@@ -714,38 +713,7 @@
        "then": {
         "item": "ITEM_SUPER_POTION"
        },
-       "note": "heal while the foe is healthy"
-      },
-      {
-       "when": {
-        "all": [
-         {
-          "hp_frac_le": 0.4
-         },
-         {
-          "foe_bar_gt": 0.5
-         },
-         {
-          "have_ge": {
-           "item": "ITEM_POTION",
-           "n": 1
-          }
-         }
-        ]
-       },
-       "then": {
-        "item": "ITEM_POTION"
-       },
-       "note": "heal while the foe is healthy"
-      },
-      {
-       "when": {
-        "status": "sleep"
-       },
-       "then": {
-        "item": "ITEM_AWAKENING"
-       },
-       "note": "wake"
+       "note": "Kangaskhan is faster and Mega Punch does ~35 (~45 after Tail Whip): heal at 50 % whatever its bar. Not higher: a 70 % rule after Tail Whip healed six turns in a row (Mega Punch takes the Super Potion back, ext-R h1 fin-a-s107)"
       },
       {
        "when": {
@@ -755,6 +723,15 @@
         "item": "ITEM_PARALYZE_HEAL"
        },
        "note": "cure paralysis"
+      },
+      {
+       "when": {
+        "status": "sleep"
+       },
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "note": "wake"
       },
       {
        "then": {
@@ -847,6 +824,15 @@
    "level": 36,
    "tree": false,
    "pre": [
+    {
+     "when": {
+      "hp_le": 0
+     },
+     "then": {
+      "item": "ITEM_REVIVE"
+     },
+     "note": "the carry fainted to Giovanni's Kangaskhan: revive it before the walk-out grunt (fin-a-s103, fin-b-s114 lost this fight with Farfetch'd and Eevee)"
+    },
     {
      "when": {
       "all": [
@@ -1099,7 +1085,24 @@
    "note": "Party: Drowzee 21, Machop 21 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt8)."
   }
  ],
- "shops": [],
+ "shops": [
+  {
+   "at": "xbuy",
+   "mart": "MAP_CELADON_CITY_DEPARTMENT_STORE_2F",
+   "buy": [
+    [
+     "ITEM_PARALYZE_HEAL",
+     2
+    ],
+    [
+     "ITEM_REVIVE",
+     1
+    ]
+   ],
+   "sell": [],
+   "note": "ext-R: Paralyz Heal for Arbok's Glare before Giovanni, one Revive for a carry that faints to Kangaskhan (Grunt 12 is on the way out). CeladonCity_DepartmentStore_2F/scripts.inc:31,33."
+  }
+ ],
  "logistics": [
   "Celadon: Game Corner coins buy nothing here; the controller sells the Nugget ($5000) and buys 2 X Speed and 8 X Special at the Dept Store (as played, stage xbuy; Main97 shops there: main97-route.md section 4).",
   "Tea for the Saffron guards is picked up in Celadon Mansion (stage tea), Lift Key from the Hideout grunt, Silph Scope from Giovanni's room (decompiled/data/maps/RocketHideout_B4F/scripts.inc).",

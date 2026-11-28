@@ -149,10 +149,9 @@ The Cerulean rival is a coord-event fight north of the city. Route 24's five bri
     - if paralysis: Paralyze Heal
     - else: Water Pulse (OHKO)
   - Bulbasaur Lv 18 [faster; Vine Whip <= 18, crit 36]:
-    - if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion
-    - if HP <= 40 % and its bar > 50 %: Potion
+    - if HP <= 30 and (its bar > 30 % or Acc stage <= -1): Super Potion
     - if sleep: Awakening
-    - if paralysis: Paralyze Heal
+    - if its bar <= 30 %: Bite (3 hits)
     - else: Mega Kick (2 hits; OHKO if Atk >= 41, 75 % acc)
 - **Bug Catcher Cale** (you Lv 26). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
   - Caterpie Lv 10 [faster; Tackle <= 3, crit 6]: if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (OHKO)
@@ -184,6 +183,7 @@ The Cerulean rival is a coord-event fight north of the city. Route 24's five bri
   - Oddish Lv 13 [faster; Absorb <= 8, crit 18]: if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Bite (2 hits)
   - Pidgey Lv 13 [faster; Gust <= 6, crit 12]: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (OHKO)
   - Oddish Lv 13 [faster; Absorb <= 8, crit 18]: if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Bite (2 hits)
+- **Mart**, Cerulean City Mart (rival cerulean): buy Super Potion to 3, Awakening to 3.
 - On the way:
   - Cerulean: after Misty, Water Pulse (TM03) replaces Bubble (decompiled/data/maps/CeruleanCity_Gym/scripts.inc, TM03 reward; the controller's choice of slot).
   - Route 24: the five bridge trainers (Cale, Ali, Timmy, Reli, Ethan), then the Rocket grunt at the bridge end, who gives the Nugget when beaten (decompiled/data/maps/Route24/scripts.inc:51-57). The Nugget is sold later in Celadon (stage tea): not a purchase, an income of $5000.
@@ -316,21 +316,23 @@ Celadon: the Dept. Store, the Tea. Rocket Hideout: the Lift Key grunt, Giovanni 
   - Ekans Lv 23 [faster; Bite <= 7, crit 14]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
   - Sandshrew Lv 23 [faster; Slash <= 13, crit 26]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
   - Arbok Lv 23 [faster; Bite <= 10, crit 20]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (2 hits)
-- **Boss Giovanni** (you Lv 36). Before: if HP <= 50 %: Super Potion; if HP <= 85 %: Potion. In battle, first: if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion.
+- **Boss Giovanni** (you Lv 36). Before: if paralysis: Paralyze Heal; if HP <= 50 %: Super Potion; if HP <= 85 %: Potion.
   - Onix Lv 25 [faster; Rock Throw <= 12, crit 24]:
+    - if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion
     - if HP <= 40 % and its bar > 50 %: Potion
     - if sleep: Awakening
     - if paralysis: Paralyze Heal
     - else: Water Pulse (OHKO)
   - Rhyhorn Lv 24 [faster; Fury Attack <= 20, crit 40]:
+    - if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion
     - if HP <= 40 % and its bar > 50 %: Potion
     - if sleep: Awakening
     - if paralysis: Paralyze Heal
     - else: Water Pulse (OHKO)
   - Kangaskhan Lv 29 [faster; Mega Punch <= 33, crit 66]:
-    - if HP <= 40 % and its bar > 50 %: Potion
-    - if sleep: Awakening
+    - if HP <= 50 %: Super Potion
     - if paralysis: Paralyze Heal
+    - if sleep: Awakening
     - else: Water Pulse (4 hits; 3 hits in Torrent)
 - **Team Rocket Grunt 12** (you Lv 36). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
   - Grimer Lv 22 [faster; Sludge <= 13, crit 27]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
@@ -338,6 +340,7 @@ Celadon: the Dept. Store, the Tea. Rocket Hideout: the Lift Key grunt, Giovanni 
 - **Team Rocket Grunt 8** (you Lv 36). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
   - Drowzee Lv 21 [faster; Confusion <= 7, crit 15]: if HP <= 40 % and its bar > 50 %: Potion; else Bite (OHKO)
   - Machop Lv 21 [faster; Seismic Toss <= 21, crit 21]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
+- **Mart**, Celadon City Department Store 2F (xbuy): buy Paralyze Heal to 2, Revive to 1.
 - On the way:
   - Celadon: Game Corner coins buy nothing here; the controller sells the Nugget ($5000) and buys 2 X Speed and 8 X Special at the Dept Store (as played, stage xbuy; Main97 shops there: main97-route.md section 4).
   - Tea for the Saffron guards is picked up in Celadon Mansion (stage tea), Lift Key from the Hideout grunt, Silph Scope from Giovanni's room (decompiled/data/maps/RocketHideout_B4F/scripts.inc).

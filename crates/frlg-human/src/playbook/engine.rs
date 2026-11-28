@@ -350,7 +350,14 @@ impl<'a> Engine<'a> {
             Act::Run | Act::Switch(_) | Act::Reset(_) => a,
             Act::SwitchTo(ref sp) if self.cond(&Cond::PartyAlive(sp.clone()), o) => a,
             _ => {
-                if let Some(m) = mem.last_move.as_ref().filter(|m| usable(m)) {
+                // Only a damaging last move is repeated: after Disable took Eevee's Quick Attack the
+                // strongest-move fallback picked Growl (power 0), and repeating it played Growl for
+                // 20 turns after the Disable ended (ext-R, fin-b-s114 Grunt 12).
+                if let Some(m) = mem
+                    .last_move
+                    .as_ref()
+                    .filter(|m| usable(m) && self.power(m, o) > 0)
+                {
                     return Act::Move(m.clone());
                 }
                 me.moves
