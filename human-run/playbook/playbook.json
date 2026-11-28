@@ -3637,6 +3637,234 @@
     "The Cerulean rival is a coord-event fight north of the city (decompiled/data/maps/CeruleanCity/scripts.inc:69-77, the starter-keyed TRAINER_RIVAL_CERULEAN_*).",
     "Route 24's five bridge trainers and the Rocket's coord-event fight are forced (forced-audit.md; decompiled/data/maps/Route24/scripts.inc:51-57, the Nugget then TRAINER_TEAM_ROCKET_GRUNT_6).",
     "Bill gives the S.S. Ticket (decompiled/data/maps/Route25_SeaCottage/scripts.inc:99-102)."
+   ],
+   "sites": [
+    "MAP_ROUTE24",
+    "MAP_ROUTE25"
+   ],
+   "encounters": [
+    {
+     "species": "SPECIES_BELLSPROUT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Bellsprout L12-14, catch rate 255 (Route24 25 %, Route25 25 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_BELLSPROUT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_WEEDLE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Weedle L7-8, catch rate 255 (Route24 20 %, Route25 20 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_WEEDLE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PIDGEY",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Pidgey L11-13, catch rate 255 (Route24 15 %, Route25 15 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_PIDGEY",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_ABRA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Abra L8-13, catch rate 200 (Route24 15 %, Route25 15 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_ABRA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_CATERPIE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Caterpie L7-8, catch rate 255 (Route24 10 %, Route25 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_CATERPIE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_METAPOD",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Metapod L8-9, catch rate 120 (Route24 4 %, Route25 4 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_METAPOD",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_KAKUNA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Kakuna L8-9, catch rate 120 (Route24 1 %, Route25 1 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_KAKUNA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "*",
+     "act": "run",
+     "note": "everything else: run"
+    }
    ]
   },
   {
@@ -5784,6 +6012,408 @@
     "The Dig grunt gives TM28 (decompiled/data/maps/CeruleanCity/scripts.inc:172-187).",
     "Vermilion: the Fan Club chairman's Bike Voucher (decompiled/data/maps/VermilionCity_PokemonFanClub/scripts.inc:24), the S.S. Anne rival (decompiled/data/maps/SSAnne_2F_Corridor/scripts.inc:71) and the captain's HM01 (decompiled/data/maps/SSAnne_CaptainsOffice/scripts.inc:18).",
     "Back to Cerulean for the Bicycle (decompiled/data/maps/CeruleanCity_BikeShop/scripts.inc:35-36), then Route 9 and Rock Tunnel (10 forced fights, forced-audit.md)."
+   ],
+   "sites": [
+    "MAP_ROUTE5",
+    "MAP_ROUTE6",
+    "MAP_ROUTE9",
+    "MAP_ROUTE10",
+    "MAP_ROCK_TUNNEL_1F",
+    "MAP_ROCK_TUNNEL_B1F"
+   ],
+   "encounters": [
+    {
+     "species": "SPECIES_MEOWTH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Meowth L10-16, catch rate 255 (Route5 35 %, Route6 35 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_MEOWTH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_SPEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Spearow L13-17, catch rate 255 (Route9 35 %, Route10 35 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_SPEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PIDGEY",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Pidgey L13-16, catch rate 255 (Route5 30 %, Route6 30 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_PIDGEY",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_ZUBAT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Zubat L15-16, catch rate 255 (Rock Tunnel 1F 30 %, Rock Tunnel B1F 30 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_ZUBAT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_BELLSPROUT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Bellsprout L13-16, catch rate 255 (Route5 25 %, Route6 25 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_BELLSPROUT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_SANDSHREW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Sandshrew L11-17, catch rate 255 (Route9 25 %, Route10 25 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_SANDSHREW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_GEODUDE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Geodude L15-17, catch rate 255 (Rock Tunnel 1F 25 %, Rock Tunnel B1F 25 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_GEODUDE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_RATTATA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Rattata L14-17, catch rate 255 (Route9 30 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_RATTATA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_VOLTORB",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Voltorb L14-17, catch rate 190 (Route10 30 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_VOLTORB",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MANKEY",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Mankey L16-17, catch rate 190 (Rock Tunnel 1F 15 %, Rock Tunnel B1F 15 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_MANKEY",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MACHOP",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Machop L16-17, catch rate 180 (Rock Tunnel 1F 15 %, Rock Tunnel B1F 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_MACHOP",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_ONIX",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Onix L13-17, catch rate 45 (Rock Tunnel B1F 10 %, Rock Tunnel 1F 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_ONIX",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_ONIX",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "*",
+     "act": "run",
+     "note": "everything else: run"
+    }
    ]
   },
   {
@@ -6897,6 +7527,172 @@
     "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages lavender .. hideout-out. Main97's split: Giovanni 1 1:04:56 (video-analysis/wr-3.25.25-main97.md).",
     "Celadon: the Dept. Store (X items), the Tea (decompiled/data/maps/CeladonCity_Condominiums_1F/scripts.inc:12; it opens the Saffron gates, decompiled/data/maps/Route5_SouthEntrance/scripts.inc:39).",
     "Rocket Hideout: the Lift Key grunt (decompiled/data/maps/RocketHideout_B4F/scripts.inc:66), Giovanni (decompiled/data/maps/RocketHideout_B4F/scripts.inc:26) and the Silph Scope (decompiled/data/maps/RocketHideout_B4F/scripts.inc:43)."
+   ],
+   "sites": [
+    "MAP_ROUTE7",
+    "MAP_ROUTE8"
+   ],
+   "encounters": [
+    {
+     "species": "SPECIES_PIDGEY",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Pidgey L18-22, catch rate 255 (Route7 30 %, Route8 30 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_PIDGEY",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MEOWTH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Meowth L17-20, catch rate 255 (Route7 30 %, Route8 20 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_MEOWTH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_VULPIX",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Vulpix L15-20, catch rate 190 (Route8 20 %, Route7 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_VULPIX",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_BELLSPROUT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Bellsprout L19-22, catch rate 255 (Route7 20 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_BELLSPROUT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_SANDSHREW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Sandshrew L17-19, catch rate 255 (Route8 20 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_SANDSHREW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "*",
+     "act": "run",
+     "note": "everything else: run"
+    }
    ]
   },
   {
@@ -8798,7 +9594,256 @@
       }
      },
      "note": "Pokémon Tower 6F, the Marowak ghost (Lv 30, decompiled/data/maps/PokemonTower_6F/scripts.inc:9): it cannot be fled (the scene replays), so it is fought; Water Pulse is super effective on the Ground type. Heal at 50 %."
+    },
+    {
+     "species": "SPECIES_SNORLAX",
+     "act": "run",
+     "note": "static Lv30 (Route 12 / 16, woken with the Poke Flute; catch rate 25, asleep after the flute is not a state the battle starts in): run; no catch, the Master Ball is Mewtwo's"
+    },
+    {
+     "species": "SPECIES_GASTLY",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Gastly L13-19, catch rate 190 (Pokémon Tower 3F 80 %, Pokémon Tower 4F 76 %, Pokémon Tower 5F 76 %, Pokémon Tower 6F 75 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_GASTLY",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_CUBONE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Cubone L15-19, catch rate 190 (Pokémon Tower 3F 9 %, Pokémon Tower 4F 9 %, Pokémon Tower 5F 9 %, Pokémon Tower 6F 9 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_CUBONE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_SPEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Spearow L20-22, catch rate 255 (Route16 30 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_SPEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_RATTATA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Rattata L18-22, catch rate 255 (Route16 30 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_RATTATA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_DODUO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Doduo L18-22, catch rate 190 (Route16 25 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_DODUO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_HAUNTER",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Haunter L20-23, catch rate 90 (Pokémon Tower 6F 6 %, Pokémon Tower 4F 5 %, Pokémon Tower 5F 5 %, Pokémon Tower 3F 1 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_HAUNTER",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_HAUNTER",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_RATICATE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Raticate L23-25, catch rate 127 (Route16 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_RATICATE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "*",
+     "act": "run",
+     "note": "everything else: run"
     }
+   ],
+   "sites": [
+    "MAP_POKEMON_TOWER_3F",
+    "MAP_POKEMON_TOWER_4F",
+    "MAP_POKEMON_TOWER_5F",
+    "MAP_POKEMON_TOWER_6F",
+    "MAP_ROUTE16"
    ]
   },
   {
@@ -9916,6 +10961,750 @@
     "Base case: Surf on every foe (Juggler Kirk: Bite on the Psychic mons). Main97 enters Koga at ~33/120 HP in the Torrent window and uses no item (main97-route.md section 5, WR Lv40 -> 41); the base case enters healed and keeps potions, because the Torrent entry is an optimisation. Carry level: whatever the controller's candies give (Main97 Lv40-41 here).",
     "Shops: the Fuchsia mart stops (Full Heals before Koga, Great Balls to 15 after) are the controller's (legs.rs koga); no playbook override.",
     "Koga (decompiled/data/maps/FuchsiaCity_Gym/scripts.inc:6)."
+   ],
+   "sites": [
+    "MAP_ROUTE16",
+    "MAP_ROUTE17",
+    "MAP_ROUTE18",
+    "MAP_SAFARI_ZONE_CENTER",
+    "MAP_SAFARI_ZONE_EAST",
+    "MAP_SAFARI_ZONE_NORTH",
+    "MAP_SAFARI_ZONE_WEST"
+   ],
+   "encounters": [
+    {
+     "species": "SPECIES_DODUO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Doduo L18-28, catch rate 190 (Route16 25 %, Route17 25 %, Route18 25 %, Safari Zone West 20 %, Safari Zone East 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_DODUO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_SPEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Spearow L20-22, catch rate 255 (Route16 30 %, Route17 30 %, Route18 30 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_SPEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_EXEGGCUTE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Exeggcute L23-27, catch rate 90 (Safari Zone Center 20 %, Safari Zone East 20 %, Safari Zone North 20 %, Safari Zone West 20 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_EXEGGCUTE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_EXEGGCUTE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_NIDORAN_F",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Nidoran-F L22-30, catch rate 235 (Safari Zone East 20 %, Safari Zone Center 10 %, Safari Zone North 10 %, Safari Zone West 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_NIDORAN_F",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_RATICATE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Raticate L23-29, catch rate 127 (Route17 25 %, Route18 15 %, Route16 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_RATICATE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_RATTATA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Rattata L18-22, catch rate 255 (Route16 30 %, Route17 5 %, Route18 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_RATTATA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_RHYHORN",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Rhyhorn L25-26, catch rate 120 (Safari Zone Center 20 %, Safari Zone North 20 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_RHYHORN",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_NIDORINA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Nidorina L30-33, catch rate 120 (Safari Zone Center 10 %, Safari Zone East 10 %, Safari Zone North 10 %, Safari Zone West 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_NIDORINA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_VENONAT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Venonat L22-23, catch rate 190 (Safari Zone Center 15 %, Safari Zone West 15 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_VENONAT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PARAS",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Paras L22-23, catch rate 190 (Safari Zone East 15 %, Safari Zone North 15 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_PARAS",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_FEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Fearow L25-29, catch rate 90 (Route18 15 %, Route17 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_FEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_FEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_NIDORINO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Nidorino L30-31, catch rate 120 (Safari Zone Center 5 %, Safari Zone North 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_NIDORINO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PARASECT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Parasect L25-30, catch rate 75 (Safari Zone Center 5 %, Safari Zone East 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_PARASECT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PARASECT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_NIDORAN_M",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Nidoran-M L24-30, catch rate 235 (Safari Zone East 5 %, Safari Zone West 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_NIDORAN_M",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_VENOMOTH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Venomoth L32-32, catch rate 75 (Safari Zone North 5 %, Safari Zone West 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_VENOMOTH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_VENOMOTH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PINSIR",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Pinsir L23-28, catch rate 45 (Safari Zone Center 4 %, Safari Zone East 1 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_PINSIR",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PINSIR",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_CHANSEY",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 5
+      }
+     },
+     "note": "Chansey L23-26, catch rate 30 (Safari Zone North 4 %, Safari Zone Center 1 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_CHANSEY",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 5
+      }
+     }
+    },
+    {
+     "species": "SPECIES_CHANSEY",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 5
+      }
+     }
+    },
+    {
+     "species": "SPECIES_KANGASKHAN",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Kangaskhan L25-28, catch rate 45 (Safari Zone East 4 %, Safari Zone West 1 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_KANGASKHAN",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_KANGASKHAN",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_TAUROS",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Tauros L25-28, catch rate 45 (Safari Zone West 4 %, Safari Zone North 1 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_TAUROS",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_TAUROS",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "*",
+     "act": "run",
+     "note": "everything else: run"
+    }
+   ],
+   "hunts": [
+    {
+     "after": "cycling-road",
+     "site": "MAP_ROUTE18",
+     "species": [
+      "SPECIES_RATICATE",
+      "SPECIES_DODUO",
+      "SPECIES_RATTATA"
+     ],
+     "max_s": 45,
+     "note": "top-up for the 60 (Main97 catches these on the way): up to 1 new of 3",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 2
+      }
+     }
+    }
    ]
   },
   {
@@ -10546,6 +12335,454 @@
     "Blaine (decompiled/data/maps/CinnabarIsland_Gym/scripts.inc:50).",
     "Base case: Surf on every foe. The Blaine quiz and the Mansion switches are the controller's.",
     "Shops: Cinnabar's one mart stop (Great Balls, Hyper Potions) is the controller's; no playbook override."
+   ],
+   "sites": [
+    "MAP_POWER_PLANT",
+    "MAP_ROUTE21_NORTH",
+    "MAP_ROUTE21_SOUTH",
+    "MAP_POKEMON_MANSION_1F",
+    "MAP_POKEMON_MANSION_2F",
+    "MAP_POKEMON_MANSION_3F",
+    "MAP_POKEMON_MANSION_B1F"
+   ],
+   "encounters": [
+    {
+     "species": "SPECIES_TANGELA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Tangela L17-28, catch rate 45 (Route21 North 90 %, Route21 South 90 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_TANGELA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_TANGELA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_GRIMER",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Grimer L28-30, catch rate 190 (Pokémon Mansion 1F 30 %, Pokémon Mansion 2F 30 %, Pokémon Mansion 3F 30 %, Pokémon Mansion B1F 30 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_GRIMER",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_RATICATE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Raticate L32-38, catch rate 127 (Pokémon Mansion 1F 20 %, Pokémon Mansion 2F 20 %, Pokémon Mansion 3F 20 %, Pokémon Mansion B1F 20 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_RATICATE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_VULPIX",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Vulpix L30-32, catch rate 190 (Pokémon Mansion 1F 15 %, Pokémon Mansion 2F 15 %, Pokémon Mansion 3F 15 %, Pokémon Mansion B1F 15 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_VULPIX",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_RATTATA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Rattata L26-28, catch rate 255 (Pokémon Mansion 1F 15 %, Pokémon Mansion 2F 15 %, Pokémon Mansion 3F 15 %, Pokémon Mansion B1F 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_RATTATA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_VOLTORB",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Voltorb L22-25, catch rate 190 (Power Plant 30 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_VOLTORB",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PIKACHU",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Pikachu L22-26, catch rate 190 (Power Plant 25 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_PIKACHU",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MAGNEMITE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Magnemite L22-25, catch rate 190 (Power Plant 20 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_MAGNEMITE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_KOFFING",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Koffing L28-28, catch rate 190 (Pokémon Mansion 1F 5 %, Pokémon Mansion 2F 5 %, Pokémon Mansion 3F 5 %, Pokémon Mansion B1F 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_KOFFING",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MUK",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Muk L32-34, catch rate 75 (Pokémon Mansion 1F 5 %, Pokémon Mansion 2F 5 %, Pokémon Mansion 3F 5 %, Pokémon Mansion B1F 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_MUK",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MUK",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MAGNETON",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Magneton L31-34, catch rate 60 (Power Plant 15 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_MAGNETON",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MAGNETON",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_DITTO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 5
+      }
+     },
+     "note": "Ditto L30-30, catch rate 35 (Pokémon Mansion B1F 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_DITTO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 5
+      }
+     }
+    },
+    {
+     "species": "SPECIES_DITTO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 5
+      }
+     }
+    },
+    {
+     "species": "*",
+     "act": "run",
+     "note": "everything else: run"
+    }
    ]
   },
   {
@@ -11389,6 +13626,573 @@
     "One Island with Bill (the Tri-Pass, decompiled/data/maps/OneIsland_PokemonCenter_1F/scripts.inc:105); One Island visited is one of Oak's two National Dex conditions (decompiled/data/maps/PalletTown/scripts.inc:50-57).",
     "Berry Forest: Lostelle and the Lv 30 Hypno static (decompiled/data/maps/ThreeIsland_BerryForest/scripts.inc:22-24).",
     "Base case: Surf on the Three Island bikers and Paxton (Weezing / Muk), Blizzard on Violet's grass line. Items: Hyper Potion under 35 %, cure poison under 60 %. Levels: the controller's; Main97's carry is Lv42 at Blaine (main97-route.md section 6) and the islands give no exp worth planning on."
+   ],
+   "sites": [
+    "MAP_TWO_ISLAND_CAPE_BRINK",
+    "MAP_THREE_ISLAND_BOND_BRIDGE",
+    "MAP_THREE_ISLAND_BERRY_FOREST"
+   ],
+   "encounters": [
+    {
+     "species": "SPECIES_BELLSPROUT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Bellsprout L30-32, catch rate 255 (Two Island Cape Brink 20 %, Three Island Bond Bridge 10 %, Three Island Berry Forest 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_BELLSPROUT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PIDGEY",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Pidgey L29-32, catch rate 255 (Three Island Bond Bridge 30 %, Three Island Berry Forest 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_PIDGEY",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_WEEPINBELL",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Weepinbell L35-38, catch rate 120 (Two Island Cape Brink 15 %, Three Island Bond Bridge 10 %, Three Island Berry Forest 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_WEEPINBELL",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PIDGEOTTO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Pidgeotto L34-40, catch rate 120 (Three Island Berry Forest 20 %, Three Island Bond Bridge 15 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_PIDGEOTTO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_SPEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Spearow L31-31, catch rate 255 (Two Island Cape Brink 20 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_SPEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MEOWTH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Meowth L31-31, catch rate 255 (Two Island Cape Brink 10 %, Three Island Bond Bridge 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_MEOWTH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_SLOWPOKE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Slowpoke L31-31, catch rate 190 (Two Island Cape Brink 5 %, Three Island Bond Bridge 5 %, Three Island Berry Forest 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_SLOWPOKE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_VENONAT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Venonat L34-34, catch rate 190 (Three Island Berry Forest 10 %, Three Island Bond Bridge 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_VENONAT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_FEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Fearow L36-36, catch rate 90 (Two Island Cape Brink 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_FEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_FEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PERSIAN",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Persian L37-40, catch rate 90 (Two Island Cape Brink 5 %, Three Island Bond Bridge 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_PERSIAN",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PERSIAN",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_DROWZEE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Drowzee L34-34, catch rate 190 (Three Island Berry Forest 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_DROWZEE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_SLOWBRO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Slowbro L37-40, catch rate 75 (Two Island Cape Brink 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_SLOWBRO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_SLOWBRO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_EXEGGCUTE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Exeggcute L35-35, catch rate 90 (Three Island Berry Forest 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_EXEGGCUTE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_EXEGGCUTE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_VENOMOTH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Venomoth L37-40, catch rate 75 (Three Island Berry Forest 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_VENOMOTH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_VENOMOTH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_HYPNO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Hypno L37-40, catch rate 75 (Three Island Berry Forest 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_HYPNO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_HYPNO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "*",
+     "act": "run",
+     "note": "everything else: run"
+    }
    ]
   },
   {
@@ -13594,6 +16398,14 @@
     "Base case: bosses by decision tree, Silph grunts Surf. Main97 carries X Special x20 into the League (main97-route.md section 8); the controller's celadon-shopping buys 9 X Special, which is workstream E's list (Celadon / Indigo buys): noted here, not overridden.",
     "Shops: the Celadon department store stop at the start of this section is workstream E's; the Saffron mart after the badge (Great Balls to 25, 3 Hyper Potions) is the controller's.",
     "Silph 11F: the president's Master Ball for Mewtwo; the Lapras gift on 7F (HM04 carrier later)."
+   ],
+   "sites": [],
+   "encounters": [
+    {
+     "species": "*",
+     "act": "run",
+     "note": "everything else: run"
+    }
    ]
   },
   {
@@ -15155,6 +17967,189 @@
     "Erika (decompiled/data/maps/CeladonCity_Gym/scripts.inc:6), any two of the ring trainers (forced-audit.md); Giovanni at Viridian (decompiled/data/maps/ViridianCity_Gym/scripts.inc:6).",
     "Base case: Erika, Giovanni 3 and the Viridian gym trainers by the rules above; Giovanni 3 gives TM26 Earthquake. The Warden / Strength order is the controller's (HM04 goes to Lapras at the Viridian Center, legs2.rs strength_carrier), not Main97's (Warden after Erika).",
     "Levels: Main97 carry Lv47 at Erika and Lv49 at Giovanni 3 (main97-route.md table). Rare Candies are the controller's pickups; the run's measured levels are in the journal entry for workstream C."
+   ],
+   "sites": [
+    "MAP_DIGLETTS_CAVE_B1F"
+   ],
+   "encounters": [
+    {
+     "species": "SPECIES_DIGLETT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Diglett L15-22, catch rate 255 (Digletts Cave B1F 85 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_DIGLETT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_CATERPIE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Caterpie L3-5, catch rate 255 (Viridian Forest 40 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_CATERPIE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_WEEDLE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Weedle L3-5, catch rate 255 (Viridian Forest 30 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_WEEDLE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_DUGTRIO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Dugtrio L29-31, catch rate 50 (Digletts Cave B1F 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_DUGTRIO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_DUGTRIO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "*",
+     "act": "run",
+     "note": "everything else: run"
+    }
+   ],
+   "hunts": [
+    {
+     "after": "giovanni",
+     "site": "MAP_VIRIDIAN_FOREST",
+     "species": [
+      "SPECIES_CATERPIE",
+      "SPECIES_WEEDLE"
+     ],
+     "max_s": 45,
+     "note": "top-up for the 60 (Main97 catches these on the way): up to 2 new of 2",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 2
+      }
+     }
+    },
+    {
+     "after": "giovanni",
+     "site": "MAP_VIRIDIAN_FOREST",
+     "species": [
+      "SPECIES_CATERPIE",
+      "SPECIES_WEEDLE"
+     ],
+     "max_s": 45,
+     "note": "top-up for the 60 (Main97 catches these on the way): up to 2 new of 2",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 2
+      }
+     }
+    }
    ]
   },
   {
@@ -16023,6 +19018,559 @@
     "Main97 starts the League with 60 owned (\"Start E4R1 (60,60)\", video-analysis/wr-3.25.25-main97.md); this placeholder does not yet (workstream D).",
     "Base case: Victory Road has no trainer rules (Main97 meets none, main97-route.md section 9; the controller's puzzle walk). The Rare Candies on the way (Victory Road 1F, Warden's House) are the controller's pickups; the carry should be Lv50 entering the League (Main97, main97-route.md section 9).",
     "Shops: Indigo Plateau mart (Full Restores, Revives) is workstream E's; not overridden here."
+   ],
+   "sites": [
+    "MAP_ROUTE22",
+    "MAP_ROUTE23",
+    "MAP_VICTORY_ROAD_1F",
+    "MAP_VICTORY_ROAD_2F",
+    "MAP_VICTORY_ROAD_3F"
+   ],
+   "encounters": [
+    {
+     "species": "SPECIES_ONIX",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Onix L40-48, catch rate 45 (Victory Road 1F 30 %, Victory Road 3F 30 %, Victory Road 2F 20 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_ONIX",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_ONIX",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MANKEY",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Mankey L2-34, catch rate 190 (Route22 35 %, Route23 30 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_MANKEY",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MACHOP",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Machop L32-34, catch rate 180 (Victory Road 1F 20 %, Victory Road 2F 20 %, Victory Road 3F 20 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_MACHOP",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_RATTATA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Rattata L2-5, catch rate 255 (Route22 45 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_RATTATA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_GEODUDE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Geodude L32-34, catch rate 255 (Victory Road 1F 10 %, Victory Road 2F 10 %, Victory Road 3F 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_GEODUDE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_ZUBAT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Zubat L32-34, catch rate 255 (Victory Road 1F 10 %, Victory Road 2F 10 %, Victory Road 3F 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_ZUBAT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_SPEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Spearow L3-34, catch rate 255 (Route23 15 %, Route22 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_SPEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_SANDSHREW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Sandshrew L32-34, catch rate 255 (Route23 20 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_SANDSHREW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_SANDSLASH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Sandslash L44-46, catch rate 90 (Route23 5 %, Victory Road 1F 5 %, Victory Road 2F 5 %, Victory Road 3F 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_SANDSLASH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_SANDSLASH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_FEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Fearow L40-44, catch rate 90 (Route23 15 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_FEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_FEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PRIMEAPE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Primeape L42-42, catch rate 75 (Victory Road 2F 10 %, Route23 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_PRIMEAPE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PRIMEAPE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_GOLBAT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Golbat L44-46, catch rate 90 (Victory Road 1F 5 %, Victory Road 2F 5 %, Victory Road 3F 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_GOLBAT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_GOLBAT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MAROWAK",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Marowak L44-48, catch rate 75 (Victory Road 1F 5 %, Victory Road 2F 5 %, Victory Road 3F 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_MAROWAK",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MAROWAK",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MACHOKE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Machoke L44-48, catch rate 90 (Victory Road 1F 5 %, Victory Road 2F 5 %, Victory Road 3F 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_MACHOKE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MACHOKE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "*",
+     "act": "run",
+     "note": "everything else: run"
+    }
    ]
   },
   {
@@ -24254,6 +27802,14 @@
     "The Hall of Fame save ends round 1 (decompiled/src/hall_of_fame.c:428-468).",
     "Workstream E (2026-11-28, journal 2026-11-28-23-00-ext-E-league.md): the five fights are the playbook's (controller_fallback no longer applies to them); the between-room heals and Elixirs are each trainer's `pre` (legs2::room_prep replaces the controller's league_prep); the Indigo shopping list is `shops` below.",
     "Carry level: Blastoise Lv 51-52 at the Indigo mart in the phase-0 states (ext-A-smoke2-s83..90, ext-A-ext-s91..94), Main97 Lv 50: not underleveled. The bag is what is short: X Special 11-12 (Main97 18-20), X Accuracy 0-2 (Main97 2-3), 12-14 heals. Requested from the purchases before Indigo (workstream C, celadon-shopping / Saffron): X Special to 20, X Accuracy to 3, X Speed to 4 (350 / 950 / 350 each at Celadon 5F, decompiled/data/maps/CeladonCity_DepartmentStore_5F/scripts.inc), and Hyper Potions with the spare money (1200 at Saffron / Cinnabar, decompiled/src/data/items.json; a full heal of a carry under 200 HP)."
+   ],
+   "sites": [],
+   "encounters": [
+    {
+     "species": "*",
+     "act": "run",
+     "note": "everything else: run"
+    }
    ]
   },
   {
@@ -26593,6 +30149,555 @@
      "when": "always",
      "note": "Heal at the Five Island Center before the warehouse, always: PP too (Blizzard is the Vileplume plan). Guess: about 20 s; the old route had no heal there and lost to the first admin (ext-A-post-s89); a conditional heal (HP < 90 %) let s89 in at full HP but with the Meadow grunts still ahead."
     }
+   ],
+   "sites": [
+    "MAP_ONE_ISLAND_KINDLE_ROAD",
+    "MAP_MT_EMBER_EXTERIOR",
+    "MAP_FOUR_ISLAND_ICEFALL_CAVE_1F",
+    "MAP_FOUR_ISLAND_ICEFALL_CAVE_B1F",
+    "MAP_FIVE_ISLAND_MEADOW"
+   ],
+   "encounters": [
+    {
+     "species": "SPECIES_PONYTA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Ponyta L30-36, catch rate 190 (Mt Ember Exterior 35 %, One Island Kindle Road 20 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_PONYTA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_SPEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Spearow L30-32, catch rate 255 (One Island Kindle Road 25 %, Mt Ember Exterior 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_SPEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_GOLBAT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Golbat L45-48, catch rate 90 (Four Island Icefall Cave 1F 15 %, Four Island Icefall Cave B1F 15 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_GOLBAT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_GOLBAT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_FEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Fearow L36-40, catch rate 90 (Mt Ember Exterior 15 %, One Island Kindle Road 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_FEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_FEAROW",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_GEODUDE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Geodude L31-33, catch rate 255 (One Island Kindle Road 10 %, Mt Ember Exterior 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_GEODUDE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MEOWTH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Meowth L31-41, catch rate 255 (One Island Kindle Road 10 %, Five Island Meadow 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_MEOWTH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_SEEL",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Seel L45-45, catch rate 190 (Four Island Icefall Cave 1F 10 %, Four Island Icefall Cave B1F 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_SEEL",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_ZUBAT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Zubat L40-40, catch rate 255 (Four Island Icefall Cave 1F 10 %, Four Island Icefall Cave B1F 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_ZUBAT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PIDGEY",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 2
+      }
+     },
+     "note": "Pidgey L44-44, catch rate 255 (Five Island Meadow 20 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_PIDGEY",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 2
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PIDGEOTTO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Pidgeotto L48-50, catch rate 120 (Five Island Meadow 15 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_PIDGEOTTO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_SLOWPOKE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Slowpoke L34-41, catch rate 190 (One Island Kindle Road 5 %, Five Island Meadow 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_SLOWPOKE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_RAPIDASH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Rapidash L37-42, catch rate 60 (One Island Kindle Road 5 %, Mt Ember Exterior 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_RAPIDASH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_RAPIDASH",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PERSIAN",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Persian L37-50, catch rate 90 (One Island Kindle Road 5 %, Five Island Meadow 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_PERSIAN",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PERSIAN",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MACHOP",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Machop L35-35, catch rate 180 (Mt Ember Exterior 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_MACHOP",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MAGMAR",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Magmar L38-40, catch rate 45 (Mt Ember Exterior 5 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_MAGMAR",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MAGMAR",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    }
    ]
   },
   {
@@ -26652,6 +30757,381 @@
     "Workstream E: param mewtwo_keep_recover = 1 (legs3 mewtwo): Mewtwo keeps Recover and skips the Calm Mind TM; its moves are Recover, Shock Wave, Earthquake, Psychic. Recover is round 2's heal (league2.json heal2).",
     "Workstream E: param mewtwo_keep_recover = 1 (legs3 mewtwo): Mewtwo keeps Recover and skips the Calm Mind TM; with mewtwo_skip_earthquake = 1 the Earthquake TM is not taught: its moves are Recover, Calm Mind, Shock Wave, Psychic. Recover is round 2's heal (league2.json heal2); Calm Mind's SpD is what holds Tyranitar's Crunch (Earthquake instead of Calm Mind: Tyranitar's Crunch killed Mewtwo in ext-E-l2i-s1083, and Jynx slept and hit through 20 turns of Lorelei 2).",
     "Workstream E: param mewtwo_keep_recover = 1 (legs3 mewtwo): Mewtwo keeps Recover and skips the Calm Mind TM; with mewtwo_skip_calm_mind = 1 the Calm Mind TM is not taught: its moves are Recover, Shock Wave, Earthquake, Psychic. Recover is round 2's heal (league2.json heal2). Tried and dropped: Calm Mind instead of Earthquake (ext-E-l2j: Steelix's physical hits beat it at Bruno 2, Psychic and Shock Wave ran dry at Lance 2)."
+   ],
+   "sites": [
+    "MAP_CERULEAN_CAVE_1F",
+    "MAP_CERULEAN_CAVE_2F",
+    "MAP_CERULEAN_CAVE_B1F"
+   ],
+   "encounters": [
+    {
+     "species": "SPECIES_MEWTWO",
+     "act": {
+      "catch": {
+       "ball": "ITEM_MASTER_BALL",
+       "max_balls": 1
+      }
+     },
+     "note": "static, Lv70 (decompiled/data/maps/CeruleanCave_B1F/scripts.inc:37): the Master Ball from the Silph president, thrown on the first menu"
+    },
+    {
+     "species": "SPECIES_GOLBAT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Golbat L46-61, catch rate 90 (Cerulean Cave 2F 25 %, Cerulean Cave 1F 14 %, Cerulean Cave B1F 11 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_GOLBAT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_GOLBAT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PARASECT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Parasect L49-64, catch rate 75 (Cerulean Cave 1F 15 %, Cerulean Cave 2F 14 %, Cerulean Cave B1F 14 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_PARASECT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PARASECT",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MAGNETON",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Magneton L49-55, catch rate 60 (Cerulean Cave 1F 20 %, Cerulean Cave 2F 10 %, Cerulean Cave B1F 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_MAGNETON",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MAGNETON",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_DITTO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 5
+      }
+     },
+     "note": "Ditto L52-67, catch rate 35 (Cerulean Cave B1F 15 %, Cerulean Cave 1F 11 %, Cerulean Cave 2F 11 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_DITTO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 5
+      }
+     }
+    },
+    {
+     "species": "SPECIES_DITTO",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 5
+      }
+     }
+    },
+    {
+     "species": "SPECIES_KADABRA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 3
+      }
+     },
+     "note": "Kadabra L55-67, catch rate 100 (Cerulean Cave B1F 25 %, Cerulean Cave 2F 11 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_KADABRA",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 3
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MACHOKE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Machoke L46-52, catch rate 90 (Cerulean Cave 1F 10 %, Cerulean Cave 2F 10 %, Cerulean Cave B1F 10 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_MACHOKE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_MACHOKE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_ELECTRODE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Electrode L58-64, catch rate 60 (Cerulean Cave 1F 5 %, Cerulean Cave 2F 4 %, Cerulean Cave B1F 4 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_ELECTRODE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_ELECTRODE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PRIMEAPE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_ULTRA_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_ULTRA_BALL",
+       "max_balls": 4
+      }
+     },
+     "note": "Primeape L52-61, catch rate 75 (Cerulean Cave 1F 11 %): catch if not owned"
+    },
+    {
+     "species": "SPECIES_PRIMEAPE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_GREAT_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_GREAT_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PRIMEAPE",
+     "when": {
+      "have_ge": {
+       "item": "ITEM_POKE_BALL",
+       "n": 1
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": 4
+      }
+     }
+    },
+    {
+     "species": "*",
+     "act": "run",
+     "note": "everything else: run"
+    }
    ]
   },
   {
@@ -35095,6 +39575,14 @@
      "name": "bruno-2-blastoise-lead",
      "when": "always",
      "note": "Blastoise (Lv 61, Surf 2x on both Steelix) leads Bruno 2 and is not healed; Mewtwo (legs3::round2_lead) leads every other rematch room, revived by the room rules if it fainted."
+    }
+   ],
+   "sites": [],
+   "encounters": [
+    {
+     "species": "*",
+     "act": "run",
+     "note": "everything else: run"
     }
    ]
   }

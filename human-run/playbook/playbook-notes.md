@@ -107,6 +107,16 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - The Cerulean rival is a coord-event fight north of the city (decompiled/data/maps/CeruleanCity/scripts.inc:69-77, the starter-keyed TRAINER_RIVAL_CERULEAN_*).
 - Route 24's five bridge trainers and the Rocket's coord-event fight are forced (forced-audit.md; decompiled/data/maps/Route24/scripts.inc:51-57, the Nugget then TRAINER_TEAM_ROCKET_GRUNT_6).
 - Bill gives the S.S. Ticket (decompiled/data/maps/Route25_SeaCottage/scripts.inc:99-102).
+- Wild, Route 24: encounter rate 21 (`wild_encounters.json`).
+- Wild, Route 25: encounter rate 21 (`wild_encounters.json`).
+- Wild, Bellsprout: Bellsprout L12-14, catch rate 255 (Route24 25 %, Route25 25 %): catch if not owned
+- Wild, Weedle: Weedle L7-8, catch rate 255 (Route24 20 %, Route25 20 %): catch if not owned
+- Wild, Pidgey: Pidgey L11-13, catch rate 255 (Route24 15 %, Route25 15 %): catch if not owned
+- Wild, Abra: Abra L8-13, catch rate 200 (Route24 15 %, Route25 15 %): catch if not owned
+- Wild, Caterpie: Caterpie L7-8, catch rate 255 (Route24 10 %, Route25 10 %): catch if not owned
+- Wild, Metapod: Metapod L8-9, catch rate 120 (Route24 4 %, Route25 4 %): catch if not owned
+- Wild, Kakuna: Kakuna L8-9, catch rate 120 (Route24 1 %, Route25 1 %): catch if not owned
+- Wild, any species: everything else: run
 - Rival Cerulean Bulbasaur: Rival 2: the Bulbasaur-line rival (starter-keyed set, decompiled/data/maps/CeruleanCity/scripts.inc:69-77). Water Pulse the flyers and the Bulbasaur if Mega Kick would miss; Bite the Abra; heal at 50 % (60 % against grass). Party: Pidgeotto 17, Abra 16, Rattata 15, Bulbasaur 18 (decompiled/src/data/trainer_parties.h, sParty_RivalCeruleanBulbasaur).
 - Rival Cerulean Bulbasaur (Pidgeotto, Abra, Rattata): `if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
 - Rival Cerulean Bulbasaur (Pidgeotto, Abra, Rattata, Bulbasaur); Bug Catcher Cale (Caterpie, Weedle, Metapod, Kakuna); Lass Ali (Pidgey, Oddish, Bellsprout); Youngster Timmy (Sandshrew, Ekans); Lass Reli (Nidoran♂, Nidoran♀); Camper Ethan, Mankey; Team Rocket Grunt 6 (Ekans, Zubat); Hiker Wayne, Onix; Picnicker Kelsey (Nidoran♂, Nidoran♀); Camper Flint (Rattata, Ekans); Lass Haley (Oddish, Pidgey): `if HP <= 40 % and its bar > 50 %: Potion`: heal while the foe is healthy
@@ -132,6 +142,25 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - The Dig grunt gives TM28 (decompiled/data/maps/CeruleanCity/scripts.inc:172-187).
 - Vermilion: the Fan Club chairman's Bike Voucher (decompiled/data/maps/VermilionCity_PokemonFanClub/scripts.inc:24), the S.S. Anne rival (decompiled/data/maps/SSAnne_2F_Corridor/scripts.inc:71) and the captain's HM01 (decompiled/data/maps/SSAnne_CaptainsOffice/scripts.inc:18).
 - Back to Cerulean for the Bicycle (decompiled/data/maps/CeruleanCity_BikeShop/scripts.inc:35-36), then Route 9 and Rock Tunnel (10 forced fights, forced-audit.md).
+- Wild, Route 5: encounter rate 21 (`wild_encounters.json`).
+- Wild, Route 6: encounter rate 21 (`wild_encounters.json`).
+- Wild, Route 9: encounter rate 21 (`wild_encounters.json`).
+- Wild, Route 10: encounter rate 21 (`wild_encounters.json`).
+- Wild, Rock Tunnel 1F: encounter rate 7 (`wild_encounters.json`).
+- Wild, Rock Tunnel B1F: encounter rate 7 (`wild_encounters.json`).
+- Wild, Meowth: Meowth L10-16, catch rate 255 (Route5 35 %, Route6 35 %): catch if not owned
+- Wild, Spearow: Spearow L13-17, catch rate 255 (Route9 35 %, Route10 35 %): catch if not owned
+- Wild, Pidgey: Pidgey L13-16, catch rate 255 (Route5 30 %, Route6 30 %): catch if not owned
+- Wild, Zubat: Zubat L15-16, catch rate 255 (Rock Tunnel 1F 30 %, Rock Tunnel B1F 30 %): catch if not owned
+- Wild, Bellsprout: Bellsprout L13-16, catch rate 255 (Route5 25 %, Route6 25 %): catch if not owned
+- Wild, Sandshrew: Sandshrew L11-17, catch rate 255 (Route9 25 %, Route10 25 %): catch if not owned
+- Wild, Geodude: Geodude L15-17, catch rate 255 (Rock Tunnel 1F 25 %, Rock Tunnel B1F 25 %): catch if not owned
+- Wild, Rattata: Rattata L14-17, catch rate 255 (Route9 30 %): catch if not owned
+- Wild, Voltorb: Voltorb L14-17, catch rate 190 (Route10 30 %): catch if not owned
+- Wild, Mankey: Mankey L16-17, catch rate 190 (Rock Tunnel 1F 15 %, Rock Tunnel B1F 15 %): catch if not owned
+- Wild, Machop: Machop L16-17, catch rate 180 (Rock Tunnel 1F 15 %, Rock Tunnel B1F 10 %): catch if not owned
+- Wild, Onix: Onix L13-17, catch rate 45 (Rock Tunnel B1F 10 %, Rock Tunnel 1F 5 %): catch if not owned
+- Wild, any species: everything else: run
 - Team Rocket Grunt 5: Cerulean house Rocket (dig-grunt; TM28 Dig drop). Party: Machop 17, Drowzee 17 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt5).
 - Team Rocket Grunt 5 (Machop, Drowzee); Camper Jeff (Spearow, Raticate); Bug Catcher Conner (Caterpie, Weedle, Venonat); Pokemaniac Ashton (Cubone, Slowpoke); Pokemaniac Winston, Slowpoke; Hiker Allen, Geodude; Hiker Lenny (Geodude, Machop); Picnicker Sofia (Jigglypuff, Pidgey, Meowth); Hiker Dudley (Geodude, Graveler); Picnicker Dana (Meowth, Pidgey): `if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
 - Team Rocket Grunt 5 (Machop, Drowzee); Camper Jeff (Spearow, Raticate); Rival Ss Anne Bulbasaur (Pidgeotto, Raticate, Kadabra, Ivysaur); Picnicker Alicia (Oddish, Bellsprout); Bug Catcher Conner (Caterpie, Weedle, Venonat); Pokemaniac Ashton (Cubone, Slowpoke); Pokemaniac Winston, Slowpoke; Picnicker Martha (Oddish, Bulbasaur); Hiker Allen, Geodude; Hiker Lenny (Geodude, Machop); Picnicker Sofia (Jigglypuff, Pidgey, Meowth); Hiker Dudley (Geodude, Graveler); Picnicker Dana (Meowth, Oddish, Pidgey): `if HP <= 40 % and its bar > 50 %: Potion`: heal while the foe is healthy
@@ -160,6 +189,14 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages lavender .. hideout-out. Main97's split: Giovanni 1 1:04:56 (video-analysis/wr-3.25.25-main97.md).
 - Celadon: the Dept. Store (X items), the Tea (decompiled/data/maps/CeladonCity_Condominiums_1F/scripts.inc:12; it opens the Saffron gates, decompiled/data/maps/Route5_SouthEntrance/scripts.inc:39).
 - Rocket Hideout: the Lift Key grunt (decompiled/data/maps/RocketHideout_B4F/scripts.inc:66), Giovanni (decompiled/data/maps/RocketHideout_B4F/scripts.inc:26) and the Silph Scope (decompiled/data/maps/RocketHideout_B4F/scripts.inc:43).
+- Wild, Route 7: encounter rate 21 (`wild_encounters.json`).
+- Wild, Route 8: encounter rate 21 (`wild_encounters.json`).
+- Wild, Pidgey: Pidgey L18-22, catch rate 255 (Route7 30 %, Route8 30 %): catch if not owned
+- Wild, Meowth: Meowth L17-20, catch rate 255 (Route7 30 %, Route8 20 %): catch if not owned
+- Wild, Vulpix: Vulpix L15-20, catch rate 190 (Route8 20 %, Route7 10 %): catch if not owned
+- Wild, Bellsprout: Bellsprout L19-22, catch rate 255 (Route7 20 %): catch if not owned
+- Wild, Sandshrew: Sandshrew L17-19, catch rate 255 (Route8 20 %): catch if not owned
+- Wild, any species: everything else: run
 - Gamer Rich: Route 8, just before Celadon. Party: Growlithe 24, Vulpix 24 (decompiled/src/data/trainer_parties.h, sParty_GamerRich).
 - Gamer Rich (Growlithe, Vulpix); Team Rocket Grunt 7 (Raticate, Zubat); Team Rocket Grunt 18 (Koffing, Zubat); Team Rocket Grunt 16 (Sandshrew, Ekans, Sandslash); Team Rocket Grunt 17 (Ekans, Sandshrew, Arbok); Team Rocket Grunt 12 (Grimer, Koffing); Team Rocket Grunt 8 (Drowzee, Machop): `if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
 - Gamer Rich (Growlithe, Vulpix); Team Rocket Grunt 7 (Raticate, Zubat); Team Rocket Grunt 18 (Koffing, Zubat); Team Rocket Grunt 16 (Sandshrew, Ekans, Sandslash); Team Rocket Grunt 17 (Ekans, Sandshrew, Arbok); Boss Giovanni (Onix, Rhyhorn, Kangaskhan); Team Rocket Grunt 12 (Grimer, Koffing); Team Rocket Grunt 8 (Drowzee, Machop): `if HP <= 40 % and its bar > 50 %: Potion`: heal while the foe is healthy
@@ -182,11 +219,26 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Lt. Surge (decompiled/data/maps/VermilionCity_Gym/scripts.inc:208). The controller fights him before the Tower; Main97 after the Poké Flute (EXTEND.md, left alone in the base case).
 - Tower: the rival on 2F (decompiled/data/maps/PokemonTower_2F/scripts.inc:60), the Marowak ghost (Lv 30, decompiled/data/maps/PokemonTower_6F/scripts.inc:9), Mr. Fuji's Poké Flute (decompiled/data/maps/LavenderTown_VolunteerPokemonHouse/scripts.inc:9).
 - Snorlax is a Lv 30 static (decompiled/data/maps/Route16/scripts.inc:40; decompiled/data/maps/Route12/scripts.inc:22): a wild battle the encounter rules may answer (none yet: the controller decides).
+- Wild, Pokémon Tower 3F: encounter rate 2 (`wild_encounters.json`).
+- Wild, Pokémon Tower 4F: encounter rate 4 (`wild_encounters.json`).
+- Wild, Pokémon Tower 5F: encounter rate 6 (`wild_encounters.json`).
+- Wild, Pokémon Tower 6F: encounter rate 8 (`wild_encounters.json`).
+- Wild, Route 16: encounter rate 21 (`wild_encounters.json`).
+- Wild, Marowak: Pokémon Tower 6F, the Marowak ghost (Lv 30, decompiled/data/maps/PokemonTower_6F/scripts.inc:9): it cannot be fled (the scene replays), so it is fought; Water Pulse is super effective on the Ground type. Heal at 50 %.
+- Wild fight, Marowak; Leader Lt Surge (Voltorb, Pikachu, Raichu); Rival Pokémon Tower Bulbasaur (Pidgeotto, Gyarados, Growlithe, Kadabra): `if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
+- Wild fight, Marowak; Gentleman Tucker, Pikachu; Leader Lt Surge (Voltorb, Pikachu, Raichu); Rival Pokémon Tower Bulbasaur (Pidgeotto, Gyarados, Growlithe, Kadabra, Ivysaur); Channeler Tammy, Haunter; Channeler Jennifer, Gastly; Channeler Emilia, Gastly; Team Rocket Grunt 19 (Zubat, Golbat); Team Rocket Grunt 20 (Koffing, Drowzee); Team Rocket Grunt 21 (Zubat, Rattata, Raticate): `if HP <= 40 % and its bar > 50 %: Potion`: heal while the foe is healthy
+- Wild, Snorlax: static Lv30 (Route 12 / 16, woken with the Poke Flute; catch rate 25, asleep after the flute is not a state the battle starts in): run; no catch, the Master Ball is Mewtwo's
+- Wild, Gastly: Gastly L13-19, catch rate 190 (Pokémon Tower 3F 80 %, Pokémon Tower 4F 76 %, Pokémon Tower 5F 76 %, Pokémon Tower 6F 75 %): catch if not owned
+- Wild, Cubone: Cubone L15-19, catch rate 190 (Pokémon Tower 3F 9 %, Pokémon Tower 4F 9 %, Pokémon Tower 5F 9 %, Pokémon Tower 6F 9 %): catch if not owned
+- Wild, Spearow: Spearow L20-22, catch rate 255 (Route16 30 %): catch if not owned
+- Wild, Rattata: Rattata L18-22, catch rate 255 (Route16 30 %): catch if not owned
+- Wild, Doduo: Doduo L18-22, catch rate 190 (Route16 25 %): catch if not owned
+- Wild, Haunter: Haunter L20-23, catch rate 90 (Pokémon Tower 6F 6 %, Pokémon Tower 4F 5 %, Pokémon Tower 5F 5 %, Pokémon Tower 3F 1 %): catch if not owned
+- Wild, Raticate: Raticate L23-25, catch rate 127 (Route16 5 %): catch if not owned
+- Wild, any species: everything else: run
 - Gentleman Tucker: Party: Pikachu 23 (decompiled/src/data/trainer_parties.h, sParty_GentlemanTucker).
 - Gentleman Tucker, Pikachu; Channeler Tammy, Haunter; Channeler Jennifer, Gastly; Channeler Emilia, Gastly; Team Rocket Grunt 19 (Zubat, Golbat); Team Rocket Grunt 20 (Koffing, Drowzee); Team Rocket Grunt 21 (Zubat, Rattata, Raticate): `if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
-- Gentleman Tucker, Pikachu; Leader Lt Surge (Voltorb, Pikachu, Raichu); Rival Pokémon Tower Bulbasaur (Pidgeotto, Gyarados, Growlithe, Kadabra, Ivysaur); Channeler Tammy, Haunter; Channeler Jennifer, Gastly; Channeler Emilia, Gastly; Team Rocket Grunt 19 (Zubat, Golbat); Team Rocket Grunt 20 (Koffing, Drowzee); Team Rocket Grunt 21 (Zubat, Rattata, Raticate): `if HP <= 40 % and its bar > 50 %: Potion`: heal while the foe is healthy
 - Leader Lt Surge: Surge (decompiled/data/maps/VermilionCity_Gym/scripts.inc:208). The party is all Electric: Water Pulse and Mega Kick both land neutral; no Ground move in the set. Party: Voltorb 21, Pikachu 18, Raichu 24 (decompiled/src/data/trainer_parties.h, sParty_LeaderLtSurge).
-- Leader Lt Surge (Voltorb, Pikachu, Raichu); Rival Pokémon Tower Bulbasaur (Pidgeotto, Gyarados, Growlithe, Kadabra): `if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
 - Leader Lt Surge (Voltorb, Pikachu, Raichu); Rival Pokémon Tower Bulbasaur (Pidgeotto, Gyarados, Growlithe, Kadabra, Ivysaur): `if sleep: Awakening`: wake
 - Leader Lt Surge (Voltorb, Pikachu, Raichu); Rival Pokémon Tower Bulbasaur (Pidgeotto, Gyarados, Growlithe, Kadabra, Ivysaur): `if paralysis: Paralyze Heal`: cure paralysis
 - Rival Pokémon Tower Bulbasaur: Rival 4 on Tower 2F (decompiled/data/maps/PokemonTower_2F/scripts.inc:60). Mega Kick the Ivysaur and the Gyarados (Water Pulse is resisted by both), Bite the Kadabra, Water Pulse the Pidgeotto and the Growlithe. Party: Pidgeotto 25, Gyarados 23, Growlithe 22, Kadabra 20, Ivysaur 25 (decompiled/src/data/trainer_parties.h, sParty_RivalPokemonTowerBulbasaur).
@@ -208,6 +260,33 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Base case: Surf on every foe (Juggler Kirk: Bite on the Psychic mons). Main97 enters Koga at ~33/120 HP in the Torrent window and uses no item (main97-route.md section 5, WR Lv40 -> 41); the base case enters healed and keeps potions, because the Torrent entry is an optimisation. Carry level: whatever the controller's candies give (Main97 Lv40-41 here).
 - Shops: the Fuchsia mart stops (Full Heals before Koga, Great Balls to 15 after) are the controller's (legs.rs koga); no playbook override.
 - Koga (decompiled/data/maps/FuchsiaCity_Gym/scripts.inc:6).
+- Wild, Route 16: encounter rate 21 (`wild_encounters.json`).
+- Wild, Route 17: encounter rate 21 (`wild_encounters.json`).
+- Wild, Route 18: encounter rate 21 (`wild_encounters.json`).
+- Wild, Safari Zone Center: encounter rate 21 (`wild_encounters.json`).
+- Wild, Safari Zone East: encounter rate 21 (`wild_encounters.json`).
+- Wild, Safari Zone North: encounter rate 21 (`wild_encounters.json`).
+- Wild, Safari Zone West: encounter rate 21 (`wild_encounters.json`).
+- Wild, Doduo: Doduo L18-28, catch rate 190 (Route16 25 %, Route17 25 %, Route18 25 %, Safari Zone West 20 %, Safari Zone East 10 %): catch if not owned
+- Wild, Spearow: Spearow L20-22, catch rate 255 (Route16 30 %, Route17 30 %, Route18 30 %): catch if not owned
+- Wild, Exeggcute: Exeggcute L23-27, catch rate 90 (Safari Zone Center 20 %, Safari Zone East 20 %, Safari Zone North 20 %, Safari Zone West 20 %): catch if not owned
+- Wild, Nidoran♀: Nidoran-F L22-30, catch rate 235 (Safari Zone East 20 %, Safari Zone Center 10 %, Safari Zone North 10 %, Safari Zone West 10 %): catch if not owned
+- Wild, Raticate: Raticate L23-29, catch rate 127 (Route17 25 %, Route18 15 %, Route16 5 %): catch if not owned
+- Wild, Rattata: Rattata L18-22, catch rate 255 (Route16 30 %, Route17 5 %, Route18 5 %): catch if not owned
+- Wild, Rhyhorn: Rhyhorn L25-26, catch rate 120 (Safari Zone Center 20 %, Safari Zone North 20 %): catch if not owned
+- Wild, Nidorina: Nidorina L30-33, catch rate 120 (Safari Zone Center 10 %, Safari Zone East 10 %, Safari Zone North 10 %, Safari Zone West 10 %): catch if not owned
+- Wild, Venonat: Venonat L22-23, catch rate 190 (Safari Zone Center 15 %, Safari Zone West 15 %): catch if not owned
+- Wild, Paras: Paras L22-23, catch rate 190 (Safari Zone East 15 %, Safari Zone North 15 %): catch if not owned
+- Wild, Fearow: Fearow L25-29, catch rate 90 (Route18 15 %, Route17 5 %): catch if not owned
+- Wild, Nidorino: Nidorino L30-31, catch rate 120 (Safari Zone Center 5 %, Safari Zone North 5 %): catch if not owned
+- Wild, Parasect: Parasect L25-30, catch rate 75 (Safari Zone Center 5 %, Safari Zone East 5 %): catch if not owned
+- Wild, Nidoran♂: Nidoran-M L24-30, catch rate 235 (Safari Zone East 5 %, Safari Zone West 5 %): catch if not owned
+- Wild, Venomoth: Venomoth L32-32, catch rate 75 (Safari Zone North 5 %, Safari Zone West 5 %): catch if not owned
+- Wild, Pinsir: Pinsir L23-28, catch rate 45 (Safari Zone Center 4 %, Safari Zone East 1 %): catch if not owned
+- Wild, Chansey: Chansey L23-26, catch rate 30 (Safari Zone North 4 %, Safari Zone Center 1 %): catch if not owned
+- Wild, Kangaskhan: Kangaskhan L25-28, catch rate 45 (Safari Zone East 4 %, Safari Zone West 1 %): catch if not owned
+- Wild, Tauros: Tauros L25-28, catch rate 45 (Safari Zone West 4 %, Safari Zone North 1 %): catch if not owned
+- Wild, any species: everything else: run
 - Juggler Kirk: Psychic foes: Bite (dark, special in gen 3) is super effective
 - Juggler Kirk (Drowzee, Kadabra); Juggler Kayden, Hypno; Tamer Edgar (Arbok, Sandslash); Leader Koga (Koffing, Muk, Weezing): `if HP <= 20 %: Full Restore`: in-battle Full Restore
 - Juggler Kirk (Drowzee, Kadabra); Juggler Kayden, Hypno; Tamer Edgar (Arbok, Sandslash): `if HP <= 35 %: Hyper Potion`: in-battle Hyper Potion (200 HP beats Toxic / Sludge)
@@ -224,6 +303,7 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Leader Koga, Muk: `if its first turn: X Special`: opener: the boost stays while our carry stays in
 - Leader Koga, Muk: `if HP <= 27 %: Hyper Potion`: in-battle Hyper Potion (200 HP beats Toxic / Sludge)
 - Leader Koga, Muk: `if HP <= 27 %: Super Potion`: in-battle Super Potion
+- Hunt on Route 18: top-up for the 60 (Main97 catches these on the way): up to 1 new of 3
 - Base case (`controller_fallback`): a trainer not listed, and a wild species no rule matches, are played by the old controller's policy, logged as `fallback: controller`.
 
 ## 14. Surf, Power Plant, Mansion and Blaine (`blaine`, to `blaine`)
@@ -233,6 +313,26 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Blaine (decompiled/data/maps/CinnabarIsland_Gym/scripts.inc:50).
 - Base case: Surf on every foe. The Blaine quiz and the Mansion switches are the controller's.
 - Shops: Cinnabar's one mart stop (Great Balls, Hyper Potions) is the controller's; no playbook override.
+- Wild, Power Plant: encounter rate 7 (`wild_encounters.json`).
+- Wild, Route 21 North: encounter rate 14 (`wild_encounters.json`).
+- Wild, Route 21 South: encounter rate 14 (`wild_encounters.json`).
+- Wild, Pokémon Mansion 1F: encounter rate 7 (`wild_encounters.json`).
+- Wild, Pokémon Mansion 2F: encounter rate 7 (`wild_encounters.json`).
+- Wild, Pokémon Mansion 3F: encounter rate 7 (`wild_encounters.json`).
+- Wild, Pokémon Mansion B1F: encounter rate 5 (`wild_encounters.json`).
+- Wild, Tangela: Tangela L17-28, catch rate 45 (Route21 North 90 %, Route21 South 90 %): catch if not owned
+- Wild, Grimer: Grimer L28-30, catch rate 190 (Pokémon Mansion 1F 30 %, Pokémon Mansion 2F 30 %, Pokémon Mansion 3F 30 %, Pokémon Mansion B1F 30 %): catch if not owned
+- Wild, Raticate: Raticate L32-38, catch rate 127 (Pokémon Mansion 1F 20 %, Pokémon Mansion 2F 20 %, Pokémon Mansion 3F 20 %, Pokémon Mansion B1F 20 %): catch if not owned
+- Wild, Vulpix: Vulpix L30-32, catch rate 190 (Pokémon Mansion 1F 15 %, Pokémon Mansion 2F 15 %, Pokémon Mansion 3F 15 %, Pokémon Mansion B1F 15 %): catch if not owned
+- Wild, Rattata: Rattata L26-28, catch rate 255 (Pokémon Mansion 1F 15 %, Pokémon Mansion 2F 15 %, Pokémon Mansion 3F 15 %, Pokémon Mansion B1F 5 %): catch if not owned
+- Wild, Voltorb: Voltorb L22-25, catch rate 190 (Power Plant 30 %): catch if not owned
+- Wild, Pikachu: Pikachu L22-26, catch rate 190 (Power Plant 25 %): catch if not owned
+- Wild, Magnemite: Magnemite L22-25, catch rate 190 (Power Plant 20 %): catch if not owned
+- Wild, Koffing: Koffing L28-28, catch rate 190 (Pokémon Mansion 1F 5 %, Pokémon Mansion 2F 5 %, Pokémon Mansion 3F 5 %, Pokémon Mansion B1F 5 %): catch if not owned
+- Wild, Muk: Muk L32-34, catch rate 75 (Pokémon Mansion 1F 5 %, Pokémon Mansion 2F 5 %, Pokémon Mansion 3F 5 %, Pokémon Mansion B1F 5 %): catch if not owned
+- Wild, Magneton: Magneton L31-34, catch rate 60 (Power Plant 15 %): catch if not owned
+- Wild, Ditto: Ditto L30-30, catch rate 35 (Pokémon Mansion B1F 10 %): catch if not owned
+- Wild, any species: everything else: run
 - Leader Blaine: Growlithe 42, Ponyta 40, Rapidash 42, Arcanine 47, all with Fire Blast (decompiled/src/data/trainer_parties.h sParty_LeaderBlaine). Main97/A1: Surf x4, 0 damage (main97-route.md section 6). Surf resists Fire Blast; heal under 55 % (a Lv47 Arcanine killed a 67/124 carry that Surf had left at 20 %, ext-C-h-s86).
 - Leader Blaine, before: `if HP <= 90 %: Hyper Potion`: Hyper Potion first: one use, one turn of the walk
 - Leader Blaine, before: `if HP <= 90 %: Potion`: plain Potions top it up (the field list repeats up to 8 times)
@@ -250,6 +350,25 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - One Island with Bill (the Tri-Pass, decompiled/data/maps/OneIsland_PokemonCenter_1F/scripts.inc:105); One Island visited is one of Oak's two National Dex conditions (decompiled/data/maps/PalletTown/scripts.inc:50-57).
 - Berry Forest: Lostelle and the Lv 30 Hypno static (decompiled/data/maps/ThreeIsland_BerryForest/scripts.inc:22-24).
 - Base case: Surf on the Three Island bikers and Paxton (Weezing / Muk), Blizzard on Violet's grass line. Items: Hyper Potion under 35 %, cure poison under 60 %. Levels: the controller's; Main97's carry is Lv42 at Blaine (main97-route.md section 6) and the islands give no exp worth planning on.
+- Wild, Two Island Cape Brink: encounter rate 21 (`wild_encounters.json`).
+- Wild, Three Island Bond Bridge: encounter rate 21 (`wild_encounters.json`).
+- Wild, Three Island Berry Forest: encounter rate 21 (`wild_encounters.json`).
+- Wild, Bellsprout: Bellsprout L30-32, catch rate 255 (Two Island Cape Brink 20 %, Three Island Bond Bridge 10 %, Three Island Berry Forest 10 %): catch if not owned
+- Wild, Pidgey: Pidgey L29-32, catch rate 255 (Three Island Bond Bridge 30 %, Three Island Berry Forest 10 %): catch if not owned
+- Wild, Weepinbell: Weepinbell L35-38, catch rate 120 (Two Island Cape Brink 15 %, Three Island Bond Bridge 10 %, Three Island Berry Forest 10 %): catch if not owned
+- Wild, Pidgeotto: Pidgeotto L34-40, catch rate 120 (Three Island Berry Forest 20 %, Three Island Bond Bridge 15 %): catch if not owned
+- Wild, Spearow: Spearow L31-31, catch rate 255 (Two Island Cape Brink 20 %): catch if not owned
+- Wild, Meowth: Meowth L31-31, catch rate 255 (Two Island Cape Brink 10 %, Three Island Bond Bridge 10 %): catch if not owned
+- Wild, Slowpoke: Slowpoke L31-31, catch rate 190 (Two Island Cape Brink 5 %, Three Island Bond Bridge 5 %, Three Island Berry Forest 5 %): catch if not owned
+- Wild, Venonat: Venonat L34-34, catch rate 190 (Three Island Berry Forest 10 %, Three Island Bond Bridge 5 %): catch if not owned
+- Wild, Fearow: Fearow L36-36, catch rate 90 (Two Island Cape Brink 10 %): catch if not owned
+- Wild, Persian: Persian L37-40, catch rate 90 (Two Island Cape Brink 5 %, Three Island Bond Bridge 5 %): catch if not owned
+- Wild, Drowzee: Drowzee L34-34, catch rate 190 (Three Island Berry Forest 10 %): catch if not owned
+- Wild, Slowbro: Slowbro L37-40, catch rate 75 (Two Island Cape Brink 5 %): catch if not owned
+- Wild, Exeggcute: Exeggcute L35-35, catch rate 90 (Three Island Berry Forest 5 %): catch if not owned
+- Wild, Venomoth: Venomoth L37-40, catch rate 75 (Three Island Berry Forest 5 %): catch if not owned
+- Wild, Hypno: Hypno L37-40, catch rate 75 (Three Island Berry Forest 5 %): catch if not owned
+- Wild, any species: everything else: run
 - Cue Ball Paxton: Weezing 39, Muk 39: Surf; Weezing's Explosion / Self-Destruct took a 131 HP carry to 28 (ext-C-h-s83): enter healed, heal at 55 %
 - Cue Ball Paxton, before: `if HP <= 85 %: Hyper Potion`: Hyper Potion first: one use, one turn of the walk
 - Cue Ball Paxton, before: `if HP <= 85 %: Potion`: plain Potions top it up (the field list repeats up to 8 times)
@@ -297,6 +416,12 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Erika (decompiled/data/maps/CeladonCity_Gym/scripts.inc:6), any two of the ring trainers (forced-audit.md); Giovanni at Viridian (decompiled/data/maps/ViridianCity_Gym/scripts.inc:6).
 - Base case: Erika, Giovanni 3 and the Viridian gym trainers by the rules above; Giovanni 3 gives TM26 Earthquake. The Warden / Strength order is the controller's (HM04 goes to Lapras at the Viridian Center, legs2.rs strength_carrier), not Main97's (Warden after Erika).
 - Levels: Main97 carry Lv47 at Erika and Lv49 at Giovanni 3 (main97-route.md table). Rare Candies are the controller's pickups; the run's measured levels are in the journal entry for workstream C.
+- Wild, Digletts Cave B1F: encounter rate 5 (`wild_encounters.json`).
+- Wild, Diglett: Diglett L15-22, catch rate 255 (Digletts Cave B1F 85 %): catch if not owned
+- Wild, Caterpie: Caterpie L3-5, catch rate 255 (Viridian Forest 40 %): catch if not owned
+- Wild, Weedle: Weedle L3-5, catch rate 255 (Viridian Forest 30 %): catch if not owned
+- Wild, Dugtrio: Dugtrio L29-31, catch rate 50 (Digletts Cave B1F 5 %): catch if not owned
+- Wild, any species: everything else: run
 - Beauty Bridget (Oddish, Bellsprout); Cooltrainer Mary (Bellsprout, Oddish, Weepinbell, Gloom, Ivysaur); Leader Erika (Victreebel, Tangela, Vileplume); Cooltrainer Warren (Marowak, Rhyhorn, Nidorina, Nidoqueen); Black Belt Takashi (Machoke, Machop); Leader Giovanni (Rhyhorn, Dugtrio, Nidoqueen, Nidoking): `if HP <= 20 %: Full Restore`: in-battle Full Restore
 - Beauty Bridget (Oddish, Bellsprout); Cooltrainer Mary (Bellsprout, Oddish, Weepinbell, Gloom, Ivysaur); Leader Erika (Victreebel, Tangela, Vileplume); Cooltrainer Warren (Marowak, Rhyhorn, Nidorina, Nidoqueen); Black Belt Takashi (Machoke, Machop); Leader Giovanni (Rhyhorn, Dugtrio, Nidoqueen, Nidoking): `if HP <= 35 %: Hyper Potion`: in-battle Hyper Potion (200 HP beats Toxic / Sludge)
 - Beauty Bridget (Oddish, Bellsprout); Cooltrainer Mary (Bellsprout, Oddish, Weepinbell, Gloom, Ivysaur); Leader Erika (Victreebel, Tangela, Vileplume); Cooltrainer Warren (Marowak, Rhyhorn, Nidorina, Nidoqueen); Black Belt Takashi (Machoke, Machop); Leader Giovanni (Rhyhorn, Dugtrio, Nidoqueen, Nidoking): `if HP <= 35 %: Super Potion`: in-battle Super Potion
@@ -308,6 +433,8 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Leader Erika, before; Leader Giovanni, before: `if HP <= 90 %: Potion`: plain Potions top it up (the field list repeats up to 8 times)
 - Leader Erika, before; Leader Giovanni, before: `if HP <= 90 %: Full Restore`: last resort
 - Leader Giovanni: Rhyhorn 45, Dugtrio 42, Nidoqueen 44, Nidoking 45, Rhyhorn 50 (sParty_LeaderGiovanni, Earthquake / Rock Blast on Rhyhorn). Surf is super effective on all five; Main97 Water Pulse x5 at Lv48 (main97-route.md section 9). Heal at 30 %.
+- Hunt on Viridian Forest: top-up for the 60 (Main97 catches these on the way): up to 2 new of 2
+- Hunt on Viridian Forest: top-up for the 60 (Main97 catches these on the way): up to 2 new of 2
 - Base case (`controller_fallback`): a trainer not listed, and a wild species no rule matches, are played by the old controller's policy, logged as `fallback: controller`.
 
 ## 18. Route 22 rival, Victory Road and the Indigo mart (`victory`, to `indigo-mart`)
@@ -317,6 +444,26 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Main97 starts the League with 60 owned ("Start E4R1 (60,60)", video-analysis/wr-3.25.25-main97.md); this placeholder does not yet (workstream D).
 - Base case: Victory Road has no trainer rules (Main97 meets none, main97-route.md section 9; the controller's puzzle walk). The Rare Candies on the way (Victory Road 1F, Warden's House) are the controller's pickups; the carry should be Lv50 entering the League (Main97, main97-route.md section 9).
 - Shops: Indigo Plateau mart (Full Restores, Revives) is workstream E's; not overridden here.
+- Wild, Route 22: encounter rate 21 (`wild_encounters.json`).
+- Wild, Route 23: encounter rate 21 (`wild_encounters.json`).
+- Wild, Victory Road 1F: encounter rate 7 (`wild_encounters.json`).
+- Wild, Victory Road 2F: encounter rate 7 (`wild_encounters.json`).
+- Wild, Victory Road 3F: encounter rate 7 (`wild_encounters.json`).
+- Wild, Onix: Onix L40-48, catch rate 45 (Victory Road 1F 30 %, Victory Road 3F 30 %, Victory Road 2F 20 %): catch if not owned
+- Wild, Mankey: Mankey L2-34, catch rate 190 (Route22 35 %, Route23 30 %): catch if not owned
+- Wild, Machop: Machop L32-34, catch rate 180 (Victory Road 1F 20 %, Victory Road 2F 20 %, Victory Road 3F 20 %): catch if not owned
+- Wild, Rattata: Rattata L2-5, catch rate 255 (Route22 45 %): catch if not owned
+- Wild, Geodude: Geodude L32-34, catch rate 255 (Victory Road 1F 10 %, Victory Road 2F 10 %, Victory Road 3F 10 %): catch if not owned
+- Wild, Zubat: Zubat L32-34, catch rate 255 (Victory Road 1F 10 %, Victory Road 2F 10 %, Victory Road 3F 10 %): catch if not owned
+- Wild, Spearow: Spearow L3-34, catch rate 255 (Route23 15 %, Route22 10 %): catch if not owned
+- Wild, Sandshrew: Sandshrew L32-34, catch rate 255 (Route23 20 %): catch if not owned
+- Wild, Sandslash: Sandslash L44-46, catch rate 90 (Route23 5 %, Victory Road 1F 5 %, Victory Road 2F 5 %, Victory Road 3F 5 %): catch if not owned
+- Wild, Fearow: Fearow L40-44, catch rate 90 (Route23 15 %): catch if not owned
+- Wild, Primeape: Primeape L42-42, catch rate 75 (Victory Road 2F 10 %, Route23 5 %): catch if not owned
+- Wild, Golbat: Golbat L44-46, catch rate 90 (Victory Road 1F 5 %, Victory Road 2F 5 %, Victory Road 3F 5 %): catch if not owned
+- Wild, Marowak: Marowak L44-48, catch rate 75 (Victory Road 1F 5 %, Victory Road 2F 5 %, Victory Road 3F 5 %): catch if not owned
+- Wild, Machoke: Machoke L44-48, catch rate 90 (Victory Road 1F 5 %, Victory Road 2F 5 %, Victory Road 3F 5 %): catch if not owned
+- Wild, any species: everything else: run
 - Rival Route22 Late Bulbasaur: Pidgeot 47, Rhyhorn 45, Gyarados 45, Growlithe 45, Alakazam 47, Venusaur 53 (sParty_RivalRoute22LateBulbasaur). Main97 (WR): X Accuracy + X Special, Surf Pidgeot, Blizzard Venusaur, Bite Rhyhorn, Blizzard x2 Gyarados, Bite Growlithe, Surf Alakazam, Lv49 -> 50 (main97-route.md section 9). Heal at 55 % (Venusaur's Razor Leaf did 78 to a Lv49 carry, ext-C-a-s84 died to two of them). Base case: X Special on Pidgeot, no X Accuracy, Surf elsewhere, Blizzard on Gyarados.
 - Rival Route22 Late Bulbasaur, before: `if HP <= 90 %: Hyper Potion`: Hyper Potion first: one use, one turn of the walk
 - Rival Route22 Late Bulbasaur, before: `if HP <= 90 %: Potion`: plain Potions top it up (the field list repeats up to 8 times)
@@ -433,6 +580,26 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - The Ruby on Mt. Ember (decompiled/data/maps/MtEmber_RubyPath_B3F/scripts.inc:10), Celio's Rainbow Pass (decompiled/data/maps/OneIsland_PokemonCenter_1F/scripts.inc:319-322), Icefall Cave, the Dotted Hole, the Warehouse admins (decompiled/data/maps/FiveIsland_RocketWarehouse/scripts.inc:75,107) and the Sapphire (decompiled/data/maps/FiveIsland_RocketWarehouse/scripts.inc:60).
 - Celio's Sapphire scene sets FLAG_SYS_CAN_LINK_WITH_RS and FLAG_HIDE_CERULEAN_CAVE_GUARD (decompiled/data/maps/OneIsland_PokemonCenter_1F/scripts.inc:274-277): the rematch League and Cerulean Cave.
 - Workstream E (2026-11-28): only the warehouse admins are the playbook's; branch five-island-center heals before the warehouse (legs3 warehouse). Everything else stays with the controller (controller_fallback).
+- Wild, One Island Kindle Road: encounter rate 21 (`wild_encounters.json`).
+- Wild, Mt Ember Exterior: encounter rate 21 (`wild_encounters.json`).
+- Wild, Four Island Icefall Cave 1F: encounter rate 7 (`wild_encounters.json`).
+- Wild, Four Island Icefall Cave B1F: encounter rate 7 (`wild_encounters.json`).
+- Wild, Five Island Meadow: encounter rate 21 (`wild_encounters.json`).
+- Wild, Ponyta: Ponyta L30-36, catch rate 190 (Mt Ember Exterior 35 %, One Island Kindle Road 20 %): catch if not owned
+- Wild, Spearow: Spearow L30-32, catch rate 255 (One Island Kindle Road 25 %, Mt Ember Exterior 10 %): catch if not owned
+- Wild, Golbat: Golbat L45-48, catch rate 90 (Four Island Icefall Cave 1F 15 %, Four Island Icefall Cave B1F 15 %): catch if not owned
+- Wild, Fearow: Fearow L36-40, catch rate 90 (Mt Ember Exterior 15 %, One Island Kindle Road 10 %): catch if not owned
+- Wild, Geodude: Geodude L31-33, catch rate 255 (One Island Kindle Road 10 %, Mt Ember Exterior 10 %): catch if not owned
+- Wild, Meowth: Meowth L31-41, catch rate 255 (One Island Kindle Road 10 %, Five Island Meadow 10 %): catch if not owned
+- Wild, Seel: Seel L45-45, catch rate 190 (Four Island Icefall Cave 1F 10 %, Four Island Icefall Cave B1F 10 %): catch if not owned
+- Wild, Zubat: Zubat L40-40, catch rate 255 (Four Island Icefall Cave 1F 10 %, Four Island Icefall Cave B1F 10 %): catch if not owned
+- Wild, Pidgey: Pidgey L44-44, catch rate 255 (Five Island Meadow 20 %): catch if not owned
+- Wild, Pidgeotto: Pidgeotto L48-50, catch rate 120 (Five Island Meadow 15 %): catch if not owned
+- Wild, Slowpoke: Slowpoke L34-41, catch rate 190 (One Island Kindle Road 5 %, Five Island Meadow 5 %): catch if not owned
+- Wild, Rapidash: Rapidash L37-42, catch rate 60 (One Island Kindle Road 5 %, Mt Ember Exterior 5 %): catch if not owned
+- Wild, Persian: Persian L37-50, catch rate 90 (One Island Kindle Road 5 %, Five Island Meadow 5 %): catch if not owned
+- Wild, Machop: Machop L35-35, catch rate 180 (Mt Ember Exterior 10 %): catch if not owned
+- Wild, Magmar: Magmar L38-40, catch rate 45 (Mt Ember Exterior 5 %): catch if not owned
 - Team Rocket Admin: decompiled/src/data/trainer_parties.h sParty_TeamRocketAdmin: Muk 52 (Minimize), Arbok 53, Vileplume 54 (Sleep Powder, Stun Spore, Giga Drain; grass/poison resists Surf); one Hyper Potion (decompiled/src/data/trainers.h). Blizzard on Vileplume (2x).
 - Team Rocket Admin, before: `if not none and not (HP <= 80 %): Full Heal`: any status: Full Heal
 - Team Rocket Admin, before: `if not none: Full Restore`: any status: Full Restore
@@ -462,6 +629,19 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Workstream E: param mewtwo_keep_recover = 1 (legs3 mewtwo): Mewtwo keeps Recover and skips the Calm Mind TM; its moves are Recover, Shock Wave, Earthquake, Psychic. Recover is round 2's heal (league2.json heal2).
 - Workstream E: param mewtwo_keep_recover = 1 (legs3 mewtwo): Mewtwo keeps Recover and skips the Calm Mind TM; with mewtwo_skip_earthquake = 1 the Earthquake TM is not taught: its moves are Recover, Calm Mind, Shock Wave, Psychic. Recover is round 2's heal (league2.json heal2); Calm Mind's SpD is what holds Tyranitar's Crunch (Earthquake instead of Calm Mind: Tyranitar's Crunch killed Mewtwo in ext-E-l2i-s1083, and Jynx slept and hit through 20 turns of Lorelei 2).
 - Workstream E: param mewtwo_keep_recover = 1 (legs3 mewtwo): Mewtwo keeps Recover and skips the Calm Mind TM; with mewtwo_skip_calm_mind = 1 the Calm Mind TM is not taught: its moves are Recover, Shock Wave, Earthquake, Psychic. Recover is round 2's heal (league2.json heal2). Tried and dropped: Calm Mind instead of Earthquake (ext-E-l2j: Steelix's physical hits beat it at Bruno 2, Psychic and Shock Wave ran dry at Lance 2).
+- Wild, Cerulean Cave 1F: encounter rate 7 (`wild_encounters.json`).
+- Wild, Cerulean Cave 2F: encounter rate 7 (`wild_encounters.json`).
+- Wild, Cerulean Cave B1F: encounter rate 7 (`wild_encounters.json`).
+- Wild, Mewtwo: static, Lv70 (decompiled/data/maps/CeruleanCave_B1F/scripts.inc:37): the Master Ball from the Silph president, thrown on the first menu
+- Wild, Golbat: Golbat L46-61, catch rate 90 (Cerulean Cave 2F 25 %, Cerulean Cave 1F 14 %, Cerulean Cave B1F 11 %): catch if not owned
+- Wild, Parasect: Parasect L49-64, catch rate 75 (Cerulean Cave 1F 15 %, Cerulean Cave 2F 14 %, Cerulean Cave B1F 14 %): catch if not owned
+- Wild, Magneton: Magneton L49-55, catch rate 60 (Cerulean Cave 1F 20 %, Cerulean Cave 2F 10 %, Cerulean Cave B1F 10 %): catch if not owned
+- Wild, Ditto: Ditto L52-67, catch rate 35 (Cerulean Cave B1F 15 %, Cerulean Cave 1F 11 %, Cerulean Cave 2F 11 %): catch if not owned
+- Wild, Kadabra: Kadabra L55-67, catch rate 100 (Cerulean Cave B1F 25 %, Cerulean Cave 2F 11 %): catch if not owned
+- Wild, Machoke: Machoke L46-52, catch rate 90 (Cerulean Cave 1F 10 %, Cerulean Cave 2F 10 %, Cerulean Cave B1F 10 %): catch if not owned
+- Wild, Electrode: Electrode L58-64, catch rate 60 (Cerulean Cave 1F 5 %, Cerulean Cave 2F 4 %, Cerulean Cave B1F 4 %): catch if not owned
+- Wild, Primeape: Primeape L52-61, catch rate 75 (Cerulean Cave 1F 11 %): catch if not owned
+- Wild, any species: everything else: run
 - Mart Indigo Plateau Pokémon Center 1F: Round 2 heals (legs2::league_shop at league2-entry, after the controller's sales): TM38 (this Mewtwo learns Shock Wave, not Fire Blast) are sold; then two Revives (a fainted Mewtwo is revived between rooms), two Full Heals (Hypnosis, Thunder Wave), two Full Restores, and Max Potions (2500: a full heal of Mewtwo's ~250 HP for less than a Full Restore) to 12, as far as the money goes. Indigo sells no Hyper Potion or Max Revive (decompiled/data/maps/IndigoPlateau_PokemonCenter_1F/scripts.inc:53-61). Main97: Full Restore 5 -> 2 and one Max Elixir in round 2 (main97-route.md section 12).
 - Base case (`controller_fallback`): a trainer not listed, and a wild species no rule matches, are played by the old controller's policy, logged as `fallback: controller`.
 

@@ -123,6 +123,12 @@ Spearow is required before Misty: hunt Route 4 until one is caught; with none at
 
 The Cerulean rival is a coord-event fight north of the city. Route 24's five bridge trainers and the Rocket's coord-event fight are forced. Bill gives the S.S. Ticket.
 
+- Wild, Route 24:
+  - Bellsprout 25 % Lv 12-14, Caterpie 20 % Lv 7, Weedle 20 % Lv 7, Abra 15 % Lv 8-12, Pidgey 15 % Lv 11-13: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Metapod 4 % Lv 8, Kakuna 1 % Lv 8: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+- Wild, Route 25:
+  - Bellsprout 25 % Lv 12-14, Caterpie 20 % Lv 8, Weedle 20 % Lv 8, Abra 15 % Lv 9-13, Pidgey 15 % Lv 11-13: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Metapod 4 % Lv 9, Kakuna 1 % Lv 9: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
 - **Rival Cerulean Bulbasaur** (you Lv 25). Before: if HP <= 50 %: Super Potion; if HP <= 85 %: Potion.
   - Pidgeotto Lv 17 [faster; Gust <= 9, crit 18]:
     - if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion
@@ -189,6 +195,23 @@ The Cerulean rival is a coord-event fight north of the city. Route 24's five bri
 
 The Dig grunt gives TM28. Vermilion: the Fan Club chairman's Bike Voucher, the S.S. Anne rival and the captain's HM01. Back to Cerulean for the Bicycle, then Route 9 and Rock Tunnel.
 
+- Wild, Route 5:
+  - Pidgey 40 % Lv 13-16, Meowth 35 % Lv 10-16, Bellsprout 25 % Lv 13-16: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+- Wild, Route 6:
+  - Pidgey 40 % Lv 13-16, Meowth 35 % Lv 10-16, Bellsprout 25 % Lv 13-16: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+- Wild, Route 9:
+  - Rattata 40 % Lv 14-17, Spearow 35 % Lv 13-17, Sandshrew 25 % Lv 11-17: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+- Wild, Route 10:
+  - Voltorb 40 % Lv 14-17: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Spearow 35 % Lv 13-17, Sandshrew 25 % Lv 11-17: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+- Wild, Rock Tunnel 1F:
+  - Geodude 35 % Lv 15-17, Zubat 30 % Lv 15-16: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Machop 15 % Lv 16-17, Mankey 15 % Lv 16-17: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Onix 5 % Lv 13-15: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+- Wild, Rock Tunnel B1F:
+  - Geodude 35 % Lv 15-17, Zubat 30 % Lv 15-16: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Mankey 15 % Lv 16-17, Machop 10 % Lv 17: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Onix 10 % Lv 13-17: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
 - **Team Rocket Grunt 5** (you Lv 29). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
   - Machop Lv 17 [faster; Karate Chop <= 12, crit 24]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
   - Drowzee Lv 17 [faster; Confusion <= 7, crit 15]: if HP <= 40 % and its bar > 50 %: Potion; else Bite (2 hits)
@@ -268,6 +291,12 @@ The Dig grunt gives TM28. Vermilion: the Fan Club chairman's Bike Voucher, the S
 
 Celadon: the Dept. Store, the Tea. Rocket Hideout: the Lift Key grunt, Giovanni and the Silph Scope.
 
+- Wild, Route 7:
+  - Meowth 40 % Lv 17-20, Pidgey 30 % Lv 19-22, Bellsprout 20 % Lv 19-22: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Vulpix 10 % Lv 18-20: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+- Wild, Route 8:
+  - Meowth 30 % Lv 18-20, Pidgey 30 % Lv 18-20, Sandshrew 20 % Lv 17-19: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Vulpix 20 % Lv 15-18: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
 - **Gamer Rich** (you Lv 33). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
   - Growlithe Lv 24 [faster; Ember <= 6, crit 12]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
   - Vulpix Lv 24 [faster; Quick Attack <= 5, crit 10]: if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
@@ -317,6 +346,21 @@ Celadon: the Dept. Store, the Tea. Rocket Hideout: the Lift Key grunt, Giovanni 
 
 HM02 Fly from the Route 16 house. Lt. Surge. Tower: the rival on 2F, the Marowak ghost, Mr. Fuji's Poké Flute. Snorlax is a Lv 30 static: a wild battle the encounter rules may answer.
 
+- Wild, Pokémon Tower 3F:
+  - Gastly 90 % Lv 13-19, Cubone 9 % Lv 15-17: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Haunter 1 % Lv 20: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+- Wild, Pokémon Tower 4F:
+  - Gastly 86 % Lv 13-19, Cubone 9 % Lv 15-17: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Haunter 5 % Lv 20: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+- Wild, Pokémon Tower 5F:
+  - Gastly 86 % Lv 13-19, Cubone 9 % Lv 15-17: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Haunter 5 % Lv 20: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+- Wild, Pokémon Tower 6F:
+  - Gastly 85 % Lv 14-19, Cubone 9 % Lv 17-19: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Haunter 6 % Lv 21-23: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+- Wild, Route 16:
+  - Doduo 35 % Lv 18-22, Raticate 5 % Lv 23-25: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Rattata 30 % Lv 18-22, Spearow 30 % Lv 20-22: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
 - **Gentleman Tucker** (you Lv 36). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. Pikachu Lv 23 [faster; Slam <= 10, crit 20]: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Water Pulse (OHKO)
 - **Leader Lt Surge** (you Lv 37). Before: if HP <= 50 %: Super Potion; if HP <= 85 %: Potion. In battle, first: if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion.
   - Voltorb Lv 21 [faster; Sonic Boom <= 20, crit 20]:
@@ -392,6 +436,35 @@ HM02 Fly from the Route 16 house. Lt. Surge. Tower: the rival on 2F, the Marowak
 
 The Warden takes the Gold Teeth for HM04. Base case: Surf on every foe. Shops: the Fuchsia mart stops are the controller's; no playbook override. Koga.
 
+- Wild, Route 16:
+  - Doduo 35 % Lv 18-22, Raticate 5 % Lv 23-25: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Rattata 30 % Lv 18-22, Spearow 30 % Lv 20-22: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+- Wild, Route 17:
+  - Doduo 35 % Lv 24-28, Raticate 25 % Lv 25-29: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Spearow 30 % Lv 20-22, Rattata 5 % Lv 22: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Fearow 5 % Lv 25-27: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+- Wild, Route 18:
+  - Doduo 35 % Lv 24-28, Raticate 15 % Lv 25-29: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Spearow 30 % Lv 20-22, Rattata 5 % Lv 22: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Fearow 15 % Lv 25-29: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+- Wild, Safari Zone Center:
+  - Exeggcute 20 % Lv 24-25, Parasect 5 % Lv 30, Pinsir 4 % Lv 23: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+  - Nidoran♀ 20 % Lv 22: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Rhyhorn 20 % Lv 25, Venonat 15 % Lv 22, Nidorina 10 % Lv 31, Nidorino 5 % Lv 31: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Chansey 1 % Lv 23: if 1+ Ultra Ball and none owned: catch it (up to 5 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 5 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 5 Poké Balls); else run
+- Wild, Safari Zone East:
+  - Doduo 20 % Lv 26, Paras 15 % Lv 22, Nidorina 10 % Lv 33: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Exeggcute 20 % Lv 23-25, Parasect 5 % Lv 25, Kangaskhan 4 % Lv 25, Pinsir 1 % Lv 28: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+  - Nidoran♀ 20 % Lv 24, Nidoran♂ 5 % Lv 24: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+- Wild, Safari Zone North:
+  - Exeggcute 20 % Lv 25-27, Venomoth 5 % Lv 32, Tauros 1 % Lv 28: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+  - Nidoran♀ 20 % Lv 30: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Rhyhorn 20 % Lv 26, Paras 15 % Lv 23, Nidorina 10 % Lv 30, Nidorino 5 % Lv 30: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Chansey 4 % Lv 26: if 1+ Ultra Ball and none owned: catch it (up to 5 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 5 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 5 Poké Balls); else run
+- Wild, Safari Zone West:
+  - Doduo 20 % Lv 26, Venonat 15 % Lv 23, Nidorina 10 % Lv 30: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Exeggcute 20 % Lv 25-27, Venomoth 5 % Lv 32, Tauros 4 % Lv 25, Kangaskhan 1 % Lv 28: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+  - Nidoran♀ 20 % Lv 22, Nidoran♂ 5 % Lv 30: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
 - **Juggler Kirk** (you Lv 41). In battle, first: if HP <= 20 %: Full Restore.
   - Drowzee Lv 31 [faster; Psychic <= 16, crit 33]: if HP <= 35 %: Hyper Potion; if HP <= 35 %: Super Potion; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; else Bite (2 hits)
   - Drowzee Lv 31 [faster; Psychic <= 15, crit 30]: if HP <= 35 %: Hyper Potion; if HP <= 35 %: Super Potion; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; else Bite (2 hits)
@@ -434,6 +507,7 @@ The Warden takes the Gold Teeth for HM04. Base case: Surf on every foe. Shops: t
     - if poisoned and HP <= 60 %: Full Heal
     - if poisoned and HP <= 60 %: Antidote
     - else: Surf (2 hits)
+- **Hunt Raticate / Doduo / Rattata** after the cycling road, if 2+ Great Ball, while none owned: walk the Route 18 grass until caught, at most 45 s.
 - On the way:
   - As played in ext-A-post-s83 (the controller, seed-specific):
   - Safari: Gold Teeth true, HM03 true
@@ -447,6 +521,30 @@ The Warden takes the Gold Teeth for HM04. Base case: Surf on every foe. Shops: t
 
 Power Plant and Cinnabar by Surf; the Mansion's Secret Key opens the gym. Blaine. Base case: Surf on every foe. Shops: Cinnabar's one mart stop is the controller's; no playbook override.
 
+- Wild, Power Plant:
+  - Magnemite 30 % Lv 22-25, Voltorb 30 % Lv 22-25, Pikachu 25 % Lv 22-26: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Magneton 15 % Lv 31-34: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+- Wild, Route 21 North:
+  - Tangela 100 % Lv 17-28: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+- Wild, Route 21 South:
+  - Tangela 100 % Lv 17-28: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+- Wild, Pokémon Mansion 1F:
+  - Grimer 30 % Lv 28-30, Raticate 30 % Lv 32-36, Vulpix 15 % Lv 30-32, Koffing 5 % Lv 28: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Rattata 15 % Lv 26-28: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Muk 5 % Lv 32: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+- Wild, Pokémon Mansion 2F:
+  - Grimer 30 % Lv 28-30, Raticate 30 % Lv 32-36, Vulpix 15 % Lv 30-32, Koffing 5 % Lv 28: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Rattata 15 % Lv 26-28: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Muk 5 % Lv 32: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+- Wild, Pokémon Mansion 3F:
+  - Grimer 30 % Lv 28-30, Raticate 30 % Lv 32-36, Vulpix 15 % Lv 30-32, Koffing 5 % Lv 28: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Rattata 15 % Lv 26-28: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Muk 5 % Lv 32: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+- Wild, Pokémon Mansion B1F:
+  - Grimer 30 % Lv 28-30, Raticate 30 % Lv 34-38, Vulpix 15 % Lv 30-32, Koffing 5 % Lv 28: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Ditto 10 % Lv 30: if 1+ Ultra Ball and none owned: catch it (up to 5 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 5 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 5 Poké Balls); else run
+  - Muk 5 % Lv 34: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+  - Rattata 5 % Lv 26: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
 - **Leader Blaine** (you Lv 42). Before: if HP <= 90 %: Hyper Potion; if HP <= 90 %: Super Potion; if HP <= 90 %: Potion; if HP <= 90 %: Full Restore. In battle, first: if HP <= 20 %: Full Restore.
   - Growlithe Lv 42 [faster; Take Down <= 27, crit 54]:
     - if HP <= 55 %: Hyper Potion
@@ -491,6 +589,18 @@ Power Plant and Cinnabar by Surf; the Mansion's Secret Key opens the gym. Blaine
 One Island with Bill; One Island visited is one of Oak's two National Dex conditions. Berry Forest: Lostelle and the Lv 30 Hypno static. Base case: Surf on the Three Island bikers and Paxton, Blizzard on Violet's grass line.
 
 - In every battle, first: if HP <= 20 %: Full Restore.
+- Wild, Two Island Cape Brink:
+  - Bellsprout 30 % Lv 30-32, Spearow 20 % Lv 31, Meowth 10 % Lv 31: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Weepinbell 15 % Lv 36-38, Slowpoke 5 % Lv 31: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Fearow 10 % Lv 36, Persian 5 % Lv 37-40, Slowbro 5 % Lv 37-40: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+- Wild, Three Island Bond Bridge:
+  - Pidgey 30 % Lv 29-32, Bellsprout 20 % Lv 31, Meowth 10 % Lv 31: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Pidgeotto 15 % Lv 34-40, Weepinbell 10 % Lv 36, Slowpoke 5 % Lv 31, Venonat 5 % Lv 34: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Persian 5 % Lv 37-40: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+- Wild, Three Island Berry Forest:
+  - Pidgeotto 20 % Lv 37, Weepinbell 20 % Lv 35, Drowzee 10 % Lv 34, Venonat 10 % Lv 34, Slowpoke 5 % Lv 31: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Bellsprout 10 % Lv 30, Pidgey 10 % Lv 32: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Exeggcute 5 % Lv 35, Hypno 5 % Lv 37-40, Venomoth 5 % Lv 37-40: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
 - **Cue Ball Paxton** (you Lv 44). Before: if HP <= 85 %: Hyper Potion; if HP <= 85 %: Super Potion; if HP <= 85 %: Potion; if HP <= 85 %: Full Restore. In battle, first: if HP <= 55 %: Hyper Potion.
   - Weezing Lv 39 [faster; Self Destruct <= 126, crit 252]: if HP <= 55 %: Super Potion; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; else Surf (2 hits; OHKO in Torrent)
   - Muk Lv 39 [faster; Sludge <= 37, crit 75]: if HP <= 55 %: Super Potion; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; else Surf (3 hits; 2 hits in Torrent)
@@ -622,6 +732,9 @@ Silph Co.: the Card Key, the rival on 7F and Lapras Lv 25, Giovanni 2 and the Ma
 Erika, any two of the ring trainers; Giovanni at Viridian.
 
 - In every battle, first: if HP <= 20 %: Full Restore.
+- Wild, Digletts Cave B1F:
+  - Diglett 95 % Lv 15-22: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Dugtrio 5 % Lv 29-31: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
 - **Beauty Bridget**. In battle, first: if HP <= 35 %: Hyper Potion.
   - Oddish Lv 21: if HP <= 35 %: Super Potion; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; else Surf
   - Bellsprout Lv 21: if HP <= 35 %: Super Potion; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; else Surf
@@ -685,6 +798,8 @@ Erika, any two of the ring trainers; Giovanni at Viridian.
     - if poisoned and HP <= 60 %: Full Heal
     - if poisoned and HP <= 60 %: Antidote
     - else: Surf (OHKO)
+- **Hunt Caterpie / Weedle** after the giovanni, if 2+ Great Ball, while none owned: walk the Viridian Forest grass until caught, at most 45 s.
+- **Hunt Caterpie / Weedle** after the giovanni, if 2+ Great Ball, while none owned: walk the Viridian Forest grass until caught, at most 45 s.
 - On the way:
   - As played in ext-A-post-s83 (the controller, seed-specific):
   - deposited Electrode Lv24 in box 1
@@ -696,6 +811,25 @@ Erika, any two of the ring trainers; Giovanni at Viridian.
 
 The late Route 22 rival; Victory Road's boulder puzzle is the controller's. Base case: Victory Road has no trainer rules. Shops: Indigo Plateau mart is workstream E's; not overridden here.
 
+- Wild, Route 22:
+  - Mankey 45 % Lv 2-5: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Rattata 45 % Lv 2-5, Spearow 10 % Lv 3-5: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+- Wild, Route 23:
+  - Mankey 30 % Lv 32-34: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Fearow 25 % Lv 40-44, Primeape 5 % Lv 42, Sandslash 5 % Lv 44: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+  - Sandshrew 20 % Lv 32-34, Spearow 15 % Lv 32-34: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+- Wild, Victory Road 1F:
+  - Onix 30 % Lv 40-46, Golbat 5 % Lv 44, Machoke 5 % Lv 44-46, Marowak 5 % Lv 44-46, Sandslash 5 % Lv 44: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+  - Geodude 20 % Lv 32, Zubat 10 % Lv 32: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Machop 20 % Lv 32: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+- Wild, Victory Road 2F:
+  - Geodude 20 % Lv 34, Zubat 10 % Lv 34: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Machop 20 % Lv 34: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Onix 20 % Lv 45-48, Primeape 10 % Lv 42, Golbat 5 % Lv 46, Machoke 5 % Lv 46-48, Marowak 5 % Lv 46-48, Sandslash 5 % Lv 46: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+- Wild, Victory Road 3F:
+  - Onix 30 % Lv 40-46, Golbat 5 % Lv 44, Machoke 5 % Lv 44-46, Marowak 5 % Lv 44-46, Sandslash 5 % Lv 44: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+  - Geodude 20 % Lv 32, Zubat 10 % Lv 32: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Machop 20 % Lv 32: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
 - **Rival Route22 Late Bulbasaur** (you Lv 50). Before: if HP <= 90 %: Hyper Potion; if HP <= 90 %: Super Potion; if HP <= 90 %: Potion; if HP <= 90 %: Full Restore.
   - Pidgeot Lv 47 [slower; Wing Attack <= 36, crit 72]:
     - if its first turn: X Special
@@ -1121,6 +1255,29 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
 ## 20. National Dex, Sevii 4-7 and the Rocket Warehouse
 
 - In every battle, first: if Lv >= 40 and sleep: Awakening.
+- Wild, One Island Kindle Road:
+  - Ponyta 30 % Lv 31-34, Slowpoke 5 % Lv 34: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Spearow 25 % Lv 30-32, Geodude 10 % Lv 31, Meowth 10 % Lv 31: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Fearow 10 % Lv 36, Persian 5 % Lv 37-40, Rapidash 5 % Lv 37-40: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+- Wild, Mt Ember Exterior:
+  - Ponyta 35 % Lv 30-36, Machop 10 % Lv 35: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Fearow 25 % Lv 38-40, Magmar 5 % Lv 38-40, Rapidash 5 % Lv 39-42: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+  - Geodude 10 % Lv 33, Spearow 10 % Lv 32: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+- Wild, Four Island Icefall Cave 1F:
+  - Swinub 50 % Lv 23-31, Sneasel 5 % Lv 30: as the controller plays it
+  - Golbat 25 % Lv 45-48: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+  - Seel 10 % Lv 45: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Zubat 10 % Lv 40: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+- Wild, Four Island Icefall Cave B1F:
+  - Swinub 50 % Lv 23-31, Sneasel 5 % Lv 30: as the controller plays it
+  - Golbat 25 % Lv 45-48: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+  - Seel 10 % Lv 45: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Zubat 10 % Lv 40: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+- Wild, Five Island Meadow:
+  - Sentret 30 % Lv 10-15, Hoppip 15 % Lv 10-15: as the controller plays it
+  - Pidgey 20 % Lv 44, Meowth 10 % Lv 41: if 1+ Great Ball and none owned: catch it (up to 2 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 2 Poké Balls); else run
+  - Pidgeotto 15 % Lv 48-50, Slowpoke 5 % Lv 41: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Persian 5 % Lv 47-50: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
 - **Team Rocket Admin** (you Lv 59). Before: if not none and not (HP <= 80 %): Full Heal; if not none: Full Restore; if HP <= 80 %: Hyper Potion; if HP <= 80 %: Max Potion; if HP <= 80 %: Full Restore. In battle, first: if Lv >= 40 and sleep and not (HP <= 45 %): Full Heal.
   - Muk Lv 52 [faster; Sludge Bomb <= 60, crit 120]:
     - if Lv >= 40 and sleep: Full Restore
@@ -1229,6 +1386,20 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
 
 Mewtwo is a Lv 70 static in Cerulean Cave.
 
+- Wild, Cerulean Cave 1F:
+  - Parasect 25 % Lv 49-58, Magneton 20 % Lv 49, Golbat 14 % Lv 46-55, Primeape 11 % Lv 52-61, Machoke 10 % Lv 46, Electrode 5 % Lv 58: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+  - Ditto 11 % Lv 52-61: if 1+ Ultra Ball and none owned: catch it (up to 5 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 5 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 5 Poké Balls); else run
+  - run: Wobbuffet 4 %
+- Wild, Cerulean Cave 2F:
+  - Golbat 25 % Lv 49-58, Machoke 20 % Lv 49, Parasect 14 % Lv 52-61, Magneton 10 % Lv 52, Electrode 4 % Lv 61: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+  - Ditto 11 % Lv 55-64: if 1+ Ultra Ball and none owned: catch it (up to 5 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 5 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 5 Poké Balls); else run
+  - Kadabra 11 % Lv 55-64: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - run: Wobbuffet 5 %
+- Wild, Cerulean Cave B1F:
+  - Ditto 25 % Lv 58-67: if 1+ Ultra Ball and none owned: catch it (up to 5 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 5 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 5 Poké Balls); else run
+  - Kadabra 25 % Lv 58-67: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 3 Poké Balls); else run
+  - Parasect 14 % Lv 55-64, Golbat 11 % Lv 52-61, Machoke 10 % Lv 52, Magneton 10 % Lv 55, Electrode 4 % Lv 64: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 4 Poké Balls); else run
+  - run: Wobbuffet 1 %
 - **Mart**, Indigo Plateau Pokémon Center 1F (league2 entry): sell every Tm38, Tm04; then buy Revive to 2, Full Heal to 2, Full Restore to 2, Max Potion to 12.
 - On the way:
   - As played in ext-A-post-s83 (the controller, seed-specific):
