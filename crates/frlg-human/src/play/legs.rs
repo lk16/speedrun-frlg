@@ -496,6 +496,13 @@ fn snorlax(s: &mut Session) -> PResult<()> {
 /// "cycling-road" (374 tiles, `route.rs`): the gate, Cycling Road (Route 17) and Route 18 to
 /// Fuchsia on the bike; the "Snorlax" WR split is taken on arrival.
 fn cycling(s: &mut Session) -> PResult<()> {
+    // Workstream C2: a playbook `shops` entry for the Celadon Dept. Store 5F at this stage (X
+    // Accuracy for Koga's Minimize / Smokescreen, `sections/koga.json`) is a short ride east from
+    // the Snorlax spot; without one nothing changes.
+    const XF: &str = "MAP_CELADON_CITY_DEPARTMENT_STORE_5F";
+    if super::shop::pb_shop(s, XF).is_some() {
+        super::shop::mart_topup(s, XF, Some((1, 7)), &[], "playbook: X items before Koga")?;
+    }
     let _ = super::items::mount_bike(s)?;
     s.seg = "cycling-road".into();
     go_map(s, "MAP_FUCHSIA_CITY", &Opts::default())?;

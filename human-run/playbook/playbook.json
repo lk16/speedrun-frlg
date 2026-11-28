@@ -2983,7 +2983,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.45
+            "hp_frac_le": 0.2
            },
            {
             "have_ge": {
@@ -2993,7 +2993,7 @@
            }
           ]
          },
-         "note": "in-battle Hyper Potion"
+         "note": "Koffing dies to one Surf and is slower: heal only under 20 % (ext-C2-k4-s90 healed five times at 54 -> 17 HP)"
         },
         {
          "then": {
@@ -3002,7 +3002,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.45
+            "hp_frac_le": 0.2
            },
            {
             "have_ge": {
@@ -3012,7 +3012,7 @@
            }
           ]
          },
-         "note": "in-battle Super Potion"
+         "note": "Koffing dies to one Surf and is slower: heal only under 20 % (ext-C2-k4-s90 healed five times at 54 -> 17 HP)"
         },
         {
          "then": {
@@ -3062,7 +3062,7 @@
             "status": "poison"
            },
            {
-            "hp_frac_le": 0.6
+            "hp_frac_le": 0.25
            },
            {
             "have_ge": {
@@ -3084,7 +3084,7 @@
             "status": "poison"
            },
            {
-            "hp_frac_le": 0.6
+            "hp_frac_le": 0.25
            },
            {
             "have_ge": {
@@ -3179,6 +3179,9 @@
             "foe_bar_le": 0.45
            },
            {
+            "hp_frac_ge": 0.35
+           },
+           {
             "not": {
              "pp_le": {
               "mv": "MOVE_SURF",
@@ -3188,7 +3191,7 @@
            }
           ]
          },
-         "note": "finish it: the foe is slower and at most 45 % of its bar, one +1 Surf kills it; healing instead loops (ext-C2-f1-s90: Full Heal and five Super Potions against Muk at 0.3, then fainted)"
+         "note": "finish it while above 35 %: the foe is slower and at most 45 % of its bar, one +1 Surf kills it; healing instead looped (ext-C2-f1-s90), Surfing on at low HP into Minimize misses died (ext-C2-f3-s83)"
         },
         {
          "then": {
@@ -3208,6 +3211,50 @@
           ]
          },
          "note": "in-battle Full Restore"
+        },
+        {
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "when": {
+          "all": [
+           {
+            "status": "poison"
+           },
+           {
+            "hp_frac_le": 0.55
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "note": "Toxic first: its damage grows every turn, so a Super Potion alone loses the race"
+        },
+        {
+         "then": {
+          "item": "ITEM_ANTIDOTE"
+         },
+         "when": {
+          "all": [
+           {
+            "status": "poison"
+           },
+           {
+            "hp_frac_le": 0.55
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_ANTIDOTE",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "note": "Toxic first: its damage grows every turn, so a Super Potion alone loses the race"
         },
         {
          "then": {
@@ -3284,50 +3331,6 @@
           ]
          },
          "note": "asleep: wake it (Sleep Powder)"
-        },
-        {
-         "then": {
-          "item": "ITEM_FULL_HEAL"
-         },
-         "when": {
-          "all": [
-           {
-            "status": "poison"
-           },
-           {
-            "hp_frac_le": 0.6
-           },
-           {
-            "have_ge": {
-             "item": "ITEM_FULL_HEAL",
-             "n": 1
-            }
-           }
-          ]
-         },
-         "note": "cure poison once HP matters"
-        },
-        {
-         "then": {
-          "item": "ITEM_ANTIDOTE"
-         },
-         "when": {
-          "all": [
-           {
-            "status": "poison"
-           },
-           {
-            "hp_frac_le": 0.6
-           },
-           {
-            "have_ge": {
-             "item": "ITEM_ANTIDOTE",
-             "n": 1
-            }
-           }
-          ]
-         },
-         "note": "cure poison once HP matters"
         },
         {
          "then": {
@@ -3459,6 +3462,9 @@
             "foe_bar_le": 0.45
            },
            {
+            "hp_frac_ge": 0.35
+           },
+           {
             "not": {
              "pp_le": {
               "mv": "MOVE_SURF",
@@ -3468,7 +3474,7 @@
            }
           ]
          },
-         "note": "finish it: the foe is slower and at most 45 % of its bar, one +1 Surf kills it; healing instead loops (ext-C2-f1-s90: Full Heal and five Super Potions against Muk at 0.3, then fainted)"
+         "note": "finish it while above 35 %: the foe is slower and at most 45 % of its bar, one +1 Surf kills it; healing instead looped (ext-C2-f1-s90), Surfing on at low HP into Minimize misses died (ext-C2-f3-s83)"
         },
         {
          "then": {
@@ -3488,6 +3494,50 @@
           ]
          },
          "note": "in-battle Full Restore"
+        },
+        {
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "when": {
+          "all": [
+           {
+            "status": "poison"
+           },
+           {
+            "hp_frac_le": 0.55
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "note": "Toxic first: its damage grows every turn, so a Super Potion alone loses the race"
+        },
+        {
+         "then": {
+          "item": "ITEM_ANTIDOTE"
+         },
+         "when": {
+          "all": [
+           {
+            "status": "poison"
+           },
+           {
+            "hp_frac_le": 0.55
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_ANTIDOTE",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "note": "Toxic first: its damage grows every turn, so a Super Potion alone loses the race"
         },
         {
          "then": {
@@ -3564,50 +3614,6 @@
           ]
          },
          "note": "asleep: wake it (Sleep Powder)"
-        },
-        {
-         "then": {
-          "item": "ITEM_FULL_HEAL"
-         },
-         "when": {
-          "all": [
-           {
-            "status": "poison"
-           },
-           {
-            "hp_frac_le": 0.6
-           },
-           {
-            "have_ge": {
-             "item": "ITEM_FULL_HEAL",
-             "n": 1
-            }
-           }
-          ]
-         },
-         "note": "cure poison once HP matters"
-        },
-        {
-         "then": {
-          "item": "ITEM_ANTIDOTE"
-         },
-         "when": {
-          "all": [
-           {
-            "status": "poison"
-           },
-           {
-            "hp_frac_le": 0.6
-           },
-           {
-            "have_ge": {
-             "item": "ITEM_ANTIDOTE",
-             "n": 1
-            }
-           }
-          ]
-         },
-         "note": "cure poison once HP matters"
         },
         {
          "then": {
@@ -3957,10 +3963,45 @@
        "note": "last resort"
       }
      ],
-     "note": "Koga: Koffing 37 [Self-Destruct, Sludge, Smokescreen, Toxic], Muk 39 [Minimize, Sludge, Acid Armor, Toxic], Koffing 37, Weezing 43 [Tackle, Sludge, Smokescreen, Toxic] (decompiled/src/data/trainer_parties.h sParty_LeaderKoga); he carries 2 Hyper Potions and a Full Heal (decompiled/src/data/trainers.h TRAINER_LEADER_KOGA). Plan: Surf the first Koffing (one hit, it never acts), one X Special on Muk's first turn, then Surf. Koga's AI uses a Hyper Potion only below a quarter of max HP (200 HP heals more than Muk's max, so only the hp < maxHP / 4 test can pass: decompiled/src/battle_ai_switch_items.c:599-605 ShouldUseItem). Seen: a +2 Surf leaves Muk at 0.2 of its bar (ext-C-m-s87) and a +3 Surf at 0.1 (ext-C2-k1-s83), both then healed to full; a +1 Surf takes ~55-63 %, so the first leaves it above a quarter and the second kills (guess from those two points and the linear stage multiplier). More X Specials cost turns in which Koffing Smokescreens and Toxics: X Special to +3 on the first Koffing killed 3 of 8 (ext-C2-k1). X Accuracy is +1 accuracy stage, not a sure hit: the item adds 1 to STAT_ACC (decompiled/src/pokemon.c:4133-4139, decompiled/src/data/pokemon/item_effects.h:260) and the hit chance uses our accuracy stage minus the target's evasion stage (decompiled/src/battle_script_commands.c:1046-1067, sAccuracyStageRatios :570-585). So one X Accuracy cancels one Smokescreen (or one Minimize); it is used when our accuracy is at -1 or lower. Surf has 15 PP: Water Pulse after it. Main97: Surf x5 in the Torrent window, no items (main97-route.md section 5)."
+     "note": "Koga: Koffing 37 [Self-Destruct, Sludge, Smokescreen, Toxic], Muk 39 [Minimize, Sludge, Acid Armor, Toxic], Koffing 37, Weezing 43 [Tackle, Sludge, Smokescreen, Toxic] (decompiled/src/data/trainer_parties.h sParty_LeaderKoga); he carries 2 Hyper Potions and a Full Heal (decompiled/src/data/trainers.h TRAINER_LEADER_KOGA). Plan: Surf the first Koffing (one hit, it never acts), one X Special on Muk's first turn, then Surf. Koga's AI uses a Hyper Potion only below a quarter of max HP (200 HP heals more than Muk's max, so only the hp < maxHP / 4 test can pass: decompiled/src/battle_ai_switch_items.c:599-605 ShouldUseItem). Seen: a +2 Surf leaves Muk at 0.2 of its bar (ext-C-m-s87) and a +3 Surf at 0.1 (ext-C2-k1-s83), both then healed to full; a +1 Surf takes ~55-63 %, so the first leaves it above a quarter and the second kills (guess from those two points and the linear stage multiplier). More X Specials cost turns in which Koffing Smokescreens and Toxics: X Special to +3 on the first Koffing killed 3 of 8 (ext-C2-k1). X Accuracy is +1 accuracy stage, not a sure hit: the item adds 1 to STAT_ACC (decompiled/src/pokemon.c:4133-4139, decompiled/src/data/pokemon/item_effects.h:260) and the hit chance uses our accuracy stage minus the target's evasion stage (decompiled/src/battle_script_commands.c:1046-1067, sAccuracyStageRatios :570-585). So one X Accuracy cancels one Smokescreen (or one Minimize); it is used when our accuracy is at -1 or lower. Surf has 15 PP: Water Pulse after it. Main97: Surf x5 in the Torrent window, no items (main97-route.md section 5). C2 runs: one X Special on Muk 8 of 8 from warden (ext-C2-k2); from snorlax with the Celadon X Accuracy stop 7 of 8 (ext-C2-k4; s90 healed in a loop against the second Koffing), hence Koffing heals only under 20 % and Muk / Weezing cure Toxic before they heal."
     }
    ],
-   "shops": [],
+   "shops": [
+    {
+     "at": "koga",
+     "mart": "MAP_FUCHSIA_CITY_MART",
+     "buy": [
+      [
+       "ITEM_FULL_HEAL",
+       5
+      ],
+      [
+       "ITEM_REVIVE",
+       2
+      ],
+      [
+       "ITEM_SUPER_POTION",
+       10
+      ],
+      [
+       "ITEM_GREAT_BALL",
+       15
+      ]
+     ],
+     "note": "One Fuchsia mart stop before Koga (decompiled/data/maps/FuchsiaCity_Mart/scripts.inc: Ultra Ball, Great Ball, Super Potion, Revive, Full Heal, Max Repel): Full Heals to 5 for Koga's Toxic and the Sleep Powders of the Sevii Aroma Ladies and the Silph Venusaur (no Awakening is sold on the way), Revives to 2 (a carry that faints in a wild fight is revived on the spot), Super Potions to 10, and the dex's Great Balls to 15 (the controller's after-Koga stop, now bought here). Replaces the controller's three Fuchsia lists at this stage."
+    },
+    {
+     "at": "cycling-road",
+     "mart": "MAP_CELADON_CITY_DEPARTMENT_STORE_5F",
+     "buy": [
+      [
+       "ITEM_X_ACCURACY",
+       3
+      ]
+     ],
+     "note": "Back east into Celadon from the Snorlax spot for X Accuracy to 3 (950, decompiled/data/maps/CeladonCity_DepartmentStore_5F/scripts.inc:33): Koga's Muk Minimizes and his Koffings / Weezing Smokescreen; each X Accuracy cancels one stage (decompiled/src/battle_script_commands.c:1046-1067). Without them Surf missed four times in a row and the carry died (ext-C2-f3-s83, s89, s90). Main97's Dept. Store bag has X Accuracy before Koga (main97-route.md section 4); a power-on run would rather buy them at the first Celadon visit (xbuy), which is workstream B's section."
+    }
+   ],
    "logistics": [
     "As played in ext-A-post-s83 (the controller, seed-specific):",
     "Safari: Gold Teeth true, HM03 true",
@@ -4942,6 +4983,27 @@
        "rules": [
         {
          "then": {
+          "move": "MOVE_SURF"
+         },
+         "when": {
+          "all": [
+           {
+            "foe_bar_le": 0.5
+           },
+           {
+            "not": {
+             "pp_le": {
+              "mv": "MOVE_SURF",
+              "n": 0
+             }
+            }
+           }
+          ]
+         },
+         "note": "finish it before it Self-Destructs (its AI does it at low HP; a heal turn lets it)"
+        },
+        {
+         "then": {
           "item": "ITEM_FULL_RESTORE"
          },
          "when": {
@@ -5078,6 +5140,34 @@
           ]
          },
          "note": "cure poison once HP matters"
+        },
+        {
+         "then": {
+          "item": "ITEM_X_SPECIAL"
+         },
+         "when": {
+          "all": [
+           {
+            "foe_bar_gt": 0.9
+           },
+           {
+            "stage_le": {
+             "stat": "spa",
+             "n": 0
+            }
+           },
+           {
+            "hp_frac_ge": 0.7
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_SPECIAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "note": "one X Special while Weezing is at full: a plain Surf leaves it at 0.1 (ext-C2-f2-s85), +1 one-hits it"
         },
         {
          "then": {
@@ -5488,7 +5578,7 @@
        }
       }
      ],
-     "note": "Weezing 39, Muk 39: Surf; Weezing's Explosion / Self-Destruct took a 131 HP carry to 28 (ext-C-h-s83): enter healed, heal at 55 %"
+     "note": "Weezing 39, Muk 39: Surf; Weezing's Explosion / Self-Destruct took a 131 HP carry to 28 (ext-C-h-s83): enter healed, heal at 55 % Self-Destruct one-hit a full 130/130 carry too (ext-C2-f2-s89, after a Surf left Weezing at 0.1), so Weezing must go down in one Surf: one X Special while it is at full HP, then Surf; and no heal turn while it is at half or less."
     },
     {
      "trainer": "TRAINER_BIKER_GOON",
@@ -6206,7 +6296,42 @@
        }
       }
      ],
-     "note": "grass mons: Blizzard (a sleeping Bulbasaur takes three)"
+     "note": "grass mons: Blizzard (a sleeping Bulbasaur takes three) C2: her Bulbasaur / Ivysaur Lv36 have default moves with Sleep Powder (sVenusaurLevelUpLearnset line; decompiled/src/data/pokemon/level_up_learnsets.h); ext-C2-f2-s90 met her at 39/136 HP after the Bond Bridge hunt and slept to a blackout: the `pre` heals before the bridge.",
+     "pre": [
+      {
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "when": {
+        "hp_frac_le": 0.6
+       },
+       "note": "heal before the trainer in sight"
+      },
+      {
+       "then": {
+        "item": "ITEM_SUPER_POTION"
+       },
+       "when": {
+        "hp_frac_le": 0.8
+       }
+      },
+      {
+       "then": {
+        "item": "ITEM_POTION"
+       },
+       "when": {
+        "hp_frac_le": 0.85
+       }
+      },
+      {
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "status": "sleep"
+       }
+      }
+     ]
     }
    ],
    "shops": [],
@@ -9629,7 +9754,7 @@
      "buy": [
       [
        "ITEM_X_SPECIAL",
-       20
+       24
       ],
       [
        "ITEM_X_ACCURACY",
@@ -9637,10 +9762,10 @@
       ],
       [
        "ITEM_X_SPEED",
-       4
+       5
       ]
      ],
-     "note": "The League's X items (workstream E's list: X Special 20, X Accuracy 3, X Speed 4) plus the X Accuracy the Silph rival and rival 7 use on the way (one each; their X Specials come out of the 20). Celadon 5F is the only X-item counter (decompiled/data/maps/CeladonCity_DepartmentStore_5F/scripts.inc:29-35; X Special / X Speed 350, X Accuracy 950, decompiled/src/data/items.json). Top-up targets, bought in this order as far as the money goes; first the badge TMs no move plan uses are sold (Toxic, Dig, Rock Tomb; a TM sells for half its price, decompiled/src/tm_case.c:1295), which the controller otherwise sells at Indigo. Main97 at Silph: X Special 20, X Accuracy 3, X Speed 5 (main97-route.md section 8)."
+     "note": "The League's X items (workstream E's list: X Special 20, X Accuracy 3, X Speed 4) plus what the Silph rival, Sabrina and rival 7 use on the way (Silph rival 2, Sabrina 2, rival 7 2 X Specials; one X Accuracy each; Sabrina's X Speed), so that about 20 / 3 / 4 reach the League door. Celadon 5F is the only X-item counter (decompiled/data/maps/CeladonCity_DepartmentStore_5F/scripts.inc:29-35; X Special / X Speed 350, X Accuracy 950, decompiled/src/data/items.json). Top-up targets, bought in this order as far as the money goes; first the badge TMs no move plan uses are sold (Toxic, Dig, Rock Tomb; a TM sells for half its price, decompiled/src/tm_case.c:1295), which the controller otherwise sells at Indigo. Main97 at Silph: X Special 20, X Accuracy 3, X Speed 5 (main97-route.md section 8)."
     },
     {
      "at": "celadon-shopping",

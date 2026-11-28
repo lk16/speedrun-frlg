@@ -591,13 +591,31 @@ pub fn settle_until(
 /// `EventScript_ChooseDestFrom*`: before the Rainbow Pass, One Island lists Two, Three; Two Island
 /// lists One, Three), then ride to the destination harbor.
 fn sail(s: &mut Session, harbor: &str, row: i8, dest: &str) -> PResult<()> {
-    talk_to(s, harbor, 2)?;
-    super::menu::text_until_multichoice(s)?;
-    super::menu::choose(s, row)?;
     let d = s.graph().id(dest);
-    settle_until(s, &format!("the Seagallop to {dest}"), 6000, move |s| {
-        here(s).is_some_and(|n| n.0 == d)
-    })?;
+    let h = s.graph().id(harbor);
+    // Workstream C2: ext-C2-f1-s83 and ext-C2-f2-s83 ended the talk with no ride (the player left
+    // facing the sailor at Two Island, no text box): a human who is still on the pier asks again.
+    for attempt in 0..3 {
+        talk_to(s, harbor, 2)?;
+        super::menu::text_until_multichoice(s)?;
+        super::menu::choose(s, row)?;
+        let r = settle_until(s, &format!("the Seagallop to {dest}"), 6000, move |s| {
+            here(s).is_some_and(|n| n.0 == d)
+        });
+        match r {
+            Ok(()) => break,
+            Err(e)
+                if attempt < 2 && here(s).is_some_and(|n| n.0 == h) && super::prims::is_free(s) =>
+            {
+                s.event(
+                    "warn",
+                    format!("no Seagallop ride to {dest} after the sailor's menu: asking again"),
+                    json!({"attempt": attempt, "error": e.to_string()}),
+                );
+            }
+            Err(e) => return Err(e),
+        }
+    }
     s.event(
         "decision",
         format!(
@@ -714,8 +732,12 @@ fn three_island(s: &mut Session) -> PResult<()> {
 /// the model has it ("lostelle-hypno"), and the warp back to the Game Corner.
 fn berry_forest(s: &mut Session) -> PResult<()> {
     s.seg = "bond-bridge".into();
+    // Workstream C2: the Aroma Ladies in sight on the bridge (Sleep Powder); the playbook's Violet
+    // `pre` heals before the bridge and again after its hunt (ext-C2-f2-s90 met her at 39/136).
+    super::pbook::pre_fight(s, "TRAINER_AROMA_LADY_VIOLET")?;
     go_map(s, "MAP_THREE_ISLAND_BOND_BRIDGE", &hm_opts())?;
     dex_hook(s, "bond-bridge")?;
+    super::pbook::pre_fight(s, "TRAINER_AROMA_LADY_VIOLET")?;
     s.seg = "berry-forest".into();
     go_face(s, "MAP_THREE_ISLAND_BERRY_FOREST", 4, 8, &hm_opts())?;
     dex_hook(s, "berry-forest")?;

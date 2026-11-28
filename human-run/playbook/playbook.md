@@ -187,26 +187,26 @@ The Warden takes the Gold Teeth for HM04. Base case: Surf on every foe. Shops: t
 - **Leader Koga** (you Lv 41). Before: if HP <= 90 %: Hyper Potion; if HP <= 90 %: Super Potion; if HP <= 90 %: Potion; if HP <= 90 %: Full Restore.
   - Koffing Lv 37 [faster; Self Destruct <= 86, crit 172]:
     - if HP <= 20 %: Full Restore
-    - if HP <= 45 %: Hyper Potion
-    - if HP <= 45 %: Super Potion
+    - if HP <= 20 %: Hyper Potion
+    - if HP <= 20 %: Super Potion
     - if sleep: Awakening
     - if sleep: Full Heal
-    - if poisoned and HP <= 60 %: Full Heal
-    - if poisoned and HP <= 60 %: Antidote
+    - if poisoned and HP <= 25 %: Full Heal
+    - if poisoned and HP <= 25 %: Antidote
     - if Acc stage <= -1 and HP >= 40 %: X Accuracy
     - if Surf PP <= 0: Water Pulse (2 hits; OHKO in Torrent)
     - if not (Surf PP <= 0): Surf (OHKO)
     - if not (Water Pulse PP <= 0): Water Pulse (2 hits; OHKO in Torrent)
     - else: Bite (2 hits)
   - Muk Lv 39 [faster; Sludge <= 34, crit 69]:
-    - if its bar <= 45 % and not (Surf PP <= 0): Surf (3 hits; 2 hits in Torrent)
+    - if its bar <= 45 % and HP >= 35 % and not (Surf PP <= 0): Surf (3 hits; 2 hits in Torrent)
     - if HP <= 20 %: Full Restore
+    - if poisoned and HP <= 55 %: Full Heal
+    - if poisoned and HP <= 55 %: Antidote
     - if HP <= 30 %: Hyper Potion
     - if HP <= 30 %: Super Potion
     - if sleep: Awakening
     - if sleep: Full Heal
-    - if poisoned and HP <= 60 %: Full Heal
-    - if poisoned and HP <= 60 %: Antidote
     - if SpA stage <= +0 and HP >= 40 %: X Special
     - if it used Minimize and HP >= 40 %: X Accuracy
     - if Acc stage <= -1 and HP >= 40 %: X Accuracy
@@ -216,32 +216,34 @@ The Warden takes the Gold Teeth for HM04. Base case: Surf on every foe. Shops: t
     - else: Bite (6 hits)
   - Koffing Lv 37 [faster; Self Destruct <= 86, crit 172]:
     - if HP <= 20 %: Full Restore
-    - if HP <= 45 %: Hyper Potion
-    - if HP <= 45 %: Super Potion
+    - if HP <= 20 %: Hyper Potion
+    - if HP <= 20 %: Super Potion
     - if sleep: Awakening
     - if sleep: Full Heal
-    - if poisoned and HP <= 60 %: Full Heal
-    - if poisoned and HP <= 60 %: Antidote
+    - if poisoned and HP <= 25 %: Full Heal
+    - if poisoned and HP <= 25 %: Antidote
     - if Acc stage <= -1 and HP >= 40 %: X Accuracy
     - if Surf PP <= 0: Water Pulse (2 hits; OHKO in Torrent)
     - if not (Surf PP <= 0): Surf (OHKO)
     - if not (Water Pulse PP <= 0): Water Pulse (2 hits; OHKO in Torrent)
     - else: Bite (2 hits)
   - Weezing Lv 43 [faster; Sludge <= 40, crit 81]:
-    - if its bar <= 45 % and not (Surf PP <= 0): Surf (2 hits)
+    - if its bar <= 45 % and HP >= 35 % and not (Surf PP <= 0): Surf (2 hits)
     - if HP <= 20 %: Full Restore
+    - if poisoned and HP <= 55 %: Full Heal
+    - if poisoned and HP <= 55 %: Antidote
     - if HP <= 45 %: Hyper Potion
     - if HP <= 45 %: Super Potion
     - if sleep: Awakening
     - if sleep: Full Heal
-    - if poisoned and HP <= 60 %: Full Heal
-    - if poisoned and HP <= 60 %: Antidote
     - if SpA stage <= +0 and HP >= 40 %: X Special
     - if Acc stage <= -1 and HP >= 40 %: X Accuracy
     - if Surf PP <= 0: Water Pulse (3 hits; 2 hits in Torrent)
     - if not (Surf PP <= 0): Surf (2 hits)
     - if not (Water Pulse PP <= 0): Water Pulse (3 hits; 2 hits in Torrent)
     - else: Bite (4 hits)
+- **Mart**, Fuchsia City Mart (koga): buy Full Heal to 5, Revive to 2, Super Potion to 10, Great Ball to 15.
+- **Mart**, Celadon City Department Store 5F (cycling road): buy X Accuracy to 3.
 - On the way:
   - As played in ext-A-post-s83 (the controller, seed-specific):
   - Safari: Gold Teeth true, HM03 true
@@ -314,19 +316,18 @@ Power Plant and Cinnabar by Surf; the Mansion's Secret Key opens the gym. Blaine
 
 One Island with Bill; One Island visited is one of Oak's two National Dex conditions. Berry Forest: Lostelle and the Lv 30 Hypno static. Base case: Surf on the Three Island bikers and Paxton, Blizzard on Violet's grass line.
 
-- In every battle, first: if HP <= 20 %: Full Restore.
 - **Cue Ball Paxton** (you Lv 44). Before: if HP <= 85 %: Hyper Potion; if HP <= 85 %: Super Potion; if HP <= 90 %: Potion.
-  - Weezing Lv 39 [faster; Self Destruct <= 126, crit 252]: if HP <= 75 %: Hyper Potion; if HP <= 75 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Surf PP <= 0): Surf (2 hits; OHKO in Torrent); if not (Water Pulse PP <= 0): Water Pulse (2 hits); else Bite (3 hits)
-  - Muk Lv 39 [faster; Sludge <= 37, crit 75]: if HP <= 55 %: Hyper Potion; if HP <= 55 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Surf PP <= 0): Surf (3 hits; 2 hits in Torrent); if not (Water Pulse PP <= 0): Water Pulse (4 hits; 3 hits in Torrent); else Bite (7 hits)
-- **Biker Goon**. In battle, first: if HP <= 35 %: Hyper Potion.
-  - Koffing Lv 37: if HP <= 35 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Surf PP <= 0): Surf; if not (Water Pulse PP <= 0): Water Pulse; else Bite
-  - Grimer Lv 37: if HP <= 35 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Surf PP <= 0): Surf; if not (Water Pulse PP <= 0): Water Pulse; else Bite
-- **Biker Goon 2**: Koffing Lv 38: if HP <= 35 %: Hyper Potion; if HP <= 35 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Surf PP <= 0): Surf; if not (Water Pulse PP <= 0): Water Pulse; else Bite
-- **Biker Goon 3**: Grimer Lv 38: if HP <= 35 %: Hyper Potion; if HP <= 35 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Surf PP <= 0): Surf; if not (Water Pulse PP <= 0): Water Pulse; else Bite
-- **Aroma Lady Violet**. In battle, first: if HP <= 35 %: Hyper Potion.
-  - Bulbasaur Lv 36: if HP <= 35 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Blizzard PP <= 0): Blizzard; if not (Surf PP <= 0): Surf; if not (Water Pulse PP <= 0): Water Pulse; else Bite
-  - Ivysaur Lv 36: if HP <= 35 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Blizzard PP <= 0): Blizzard; if not (Surf PP <= 0): Surf; if not (Water Pulse PP <= 0): Water Pulse; else Bite
-  - Ivysaur Lv 36: if HP <= 35 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Blizzard PP <= 0): Blizzard; if not (Surf PP <= 0): Surf; if not (Water Pulse PP <= 0): Water Pulse; else Bite
+  - Weezing Lv 39 [faster; Self Destruct <= 126, crit 252]: if its bar <= 50 % and not (Surf PP <= 0): Surf (2 hits; OHKO in Torrent); if HP <= 20 %: Full Restore; if HP <= 75 %: Hyper Potion; if HP <= 75 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if its bar > 90 % and SpA stage <= +0 and HP >= 70 %: X Special; if not (Surf PP <= 0): Surf (2 hits; OHKO in Torrent); if not (Water Pulse PP <= 0): Water Pulse (2 hits); else Bite (3 hits)
+  - Muk Lv 39 [faster; Sludge <= 37, crit 75]: if HP <= 20 %: Full Restore; if HP <= 55 %: Hyper Potion; if HP <= 55 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Surf PP <= 0): Surf (3 hits; 2 hits in Torrent); if not (Water Pulse PP <= 0): Water Pulse (4 hits; 3 hits in Torrent); else Bite (7 hits)
+- **Biker Goon**. In battle, first: if HP <= 20 %: Full Restore.
+  - Koffing Lv 37: if HP <= 35 %: Hyper Potion; if HP <= 35 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Surf PP <= 0): Surf; if not (Water Pulse PP <= 0): Water Pulse; else Bite
+  - Grimer Lv 37: if HP <= 35 %: Hyper Potion; if HP <= 35 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Surf PP <= 0): Surf; if not (Water Pulse PP <= 0): Water Pulse; else Bite
+- **Biker Goon 2**: Koffing Lv 38: if HP <= 20 %: Full Restore; if HP <= 35 %: Hyper Potion; if HP <= 35 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Surf PP <= 0): Surf; if not (Water Pulse PP <= 0): Water Pulse; else Bite
+- **Biker Goon 3**: Grimer Lv 38: if HP <= 20 %: Full Restore; if HP <= 35 %: Hyper Potion; if HP <= 35 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Surf PP <= 0): Surf; if not (Water Pulse PP <= 0): Water Pulse; else Bite
+- **Aroma Lady Violet**. Before: if HP <= 60 %: Hyper Potion; if HP <= 80 %: Super Potion; if HP <= 85 %: Potion; if sleep: Awakening. In battle, first: if HP <= 20 %: Full Restore.
+  - Bulbasaur Lv 36: if HP <= 35 %: Hyper Potion; if HP <= 35 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Blizzard PP <= 0): Blizzard; if not (Surf PP <= 0): Surf; if not (Water Pulse PP <= 0): Water Pulse; else Bite
+  - Ivysaur Lv 36: if HP <= 35 %: Hyper Potion; if HP <= 35 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Blizzard PP <= 0): Blizzard; if not (Surf PP <= 0): Surf; if not (Water Pulse PP <= 0): Water Pulse; else Bite
+  - Ivysaur Lv 36: if HP <= 35 %: Hyper Potion; if HP <= 35 %: Super Potion; if sleep: Awakening; if sleep: Full Heal; if poisoned and HP <= 60 %: Full Heal; if poisoned and HP <= 60 %: Antidote; if not (Blizzard PP <= 0): Blizzard; if not (Surf PP <= 0): Surf; if not (Water Pulse PP <= 0): Water Pulse; else Bite
 - Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
 
 ## 16. Celadon shopping, Silph Co. and Sabrina
@@ -477,7 +478,7 @@ Silph Co.: the Card Key, the rival on 7F and Lapras Lv 25, Giovanni 2 and the Ma
     - if not (Surf PP <= 0): Surf (2 hits; OHKO in Torrent)
     - if not (Water Pulse PP <= 0): Water Pulse (3 hits; 2 hits in Torrent)
     - else: Bite (2 hits)
-- **Mart**, Celadon City Department Store 5F (celadon shopping): sell every Tm06, Tm28, Tm39; then buy X Special to 20, X Accuracy to 5, X Speed to 4.
+- **Mart**, Celadon City Department Store 5F (celadon shopping): sell every Tm06, Tm28, Tm39; then buy X Special to 24, X Accuracy to 5, X Speed to 5.
 - **Mart**, Saffron City Mart (celadon shopping): buy Full Heal to 3, Hyper Potion to 6.
 - **Mart**, Saffron City Mart (sabrina): buy Revive to 2, Hyper Potion to 8, Great Ball to 25.
 - On the way:
