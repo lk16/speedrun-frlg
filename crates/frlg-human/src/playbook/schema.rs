@@ -100,8 +100,42 @@ pub struct Section {
     /// Route choices of the section, taken when their condition holds (e.g. a Pokémon Center visit).
     #[serde(default)]
     pub branches: Vec<Branch>,
+    /// Mart stops whose shopping list the playbook sets (an override of the controller's list at that
+    /// stage and mart, `play/shop.rs` `mart_topup`).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub shops: Vec<Shop>,
+    /// What the controller does on the way (moves learned and forgotten, TMs and HMs, evolutions,
+    /// trades, PC deposits): rendered for the human, never executed.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub logistics: Vec<String>,
+    /// Base case past Misty (`playbook/EXTEND.md`): a trainer the section does not list, and a wild
+    /// species no encounter rule matches, are played by the old controller's policy (logged as such),
+    /// instead of the engine's fallback (repeat the last move; run).
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub controller_fallback: bool,
     #[serde(default)]
     pub notes: Vec<String>,
+}
+
+fn is_false(b: &bool) -> bool {
+    !*b
+}
+
+/// One mart stop: at the end of the shopping the bag holds at least `buy`'s counts (`[item, n]`, a
+/// top-up as the controller's lists are); every one of `sell`'s items is sold first.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub struct Shop {
+    /// The controller stage whose mart stop this is.
+    pub at: String,
+    /// `MAP_*` of the mart.
+    pub mart: String,
+    #[serde(default)]
+    pub buy: Vec<(String, u32)>,
+    #[serde(default)]
+    pub sell: Vec<String>,
+    #[serde(default)]
+    pub note: String,
 }
 
 /// A named route choice the executors know (`mt-moon-center`: heal at the Route 4 Center).

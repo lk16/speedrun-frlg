@@ -134,7 +134,13 @@ fn lead(note: &str) -> Option<String> {
         };
         s.replace_range(from..=close, "");
     }
-    let first = match s.find(". ") {
+    // The first sentence; "Mt. Moon", "S.S. Anne", "Lt. Surge" do not end one.
+    let abbrev = ["Mt.", "S.S.", "Lt.", "Mr.", "Dept.", "Co.", "No."];
+    let first = match s
+        .match_indices(". ")
+        .map(|(i, _)| i)
+        .find(|&i| !abbrev.iter().any(|a| s[..=i].ends_with(a)))
+    {
         Some(i) => &s[..=i],
         None => s.as_str(),
     };
@@ -795,7 +801,15 @@ impl R<'_> {
             for a in agg {
                 let name = &self.dex.species[a.0].name;
                 let chain = self.d.encounters(&self.e, &sec.encounters, name);
-                let text = self.enc_text(&chain, hoist);
+                let ruled = sec
+                    .encounters
+                    .iter()
+                    .any(|r| r.species == "*" || &r.species == name);
+                let text = if sec.controller_fallback && !ruled {
+                    "as the controller plays it".to_string()
+                } else {
+                    self.enc_text(&chain, hoist)
+                };
                 match groups.iter_mut().find(|g| g.0 == text) {
                     Some(g) => g.1.push(a),
                     None => groups.push((text, vec![a])),
@@ -982,6 +996,52 @@ impl R<'_> {
                 },
                 note(&b.note)
             ));
+        }
+        for sh in &sec.shops {
+            let mut what: Vec<String> = vec![];
+            if !sh.sell.is_empty() {
+                let s: Vec<String> = sh.sell.iter().map(|i| game_name(i)).collect();
+                what.push(format!("sell every {}", s.join(", ")));
+            }
+            if !sh.buy.is_empty() {
+                let b: Vec<String> = sh
+                    .buy
+                    .iter()
+                    .map(|(i, k)| format!("{} to {k}", game_name(i)))
+                    .collect();
+                what.push(format!("buy {}", b.join(", ")));
+            }
+            if what.is_empty() {
+                what.push("nothing".into());
+            }
+            let _ = writeln!(
+                out,
+                "- **Mart**, {} ({}): {}.",
+                game_name(&sh.mart),
+                sh.at.replace('-', " "),
+                what.join("; then ")
+            );
+            if !sh.note.is_empty() {
+                n.push(format!("Mart {}: {}", game_name(&sh.mart), sh.note));
+            }
+        }
+        if !sec.logistics.is_empty() {
+            let _ = writeln!(out, "- On the way:");
+            for l in &sec.logistics {
+                let _ = writeln!(out, "  - {l}");
+            }
+        }
+        if sec.controller_fallback {
+            let _ = writeln!(
+                out,
+                "- Trainers and wild Pokémon without a line here: as the controller plays them (not yet \
+                 written down)."
+            );
+            n.push(
+                "Base case (`controller_fallback`): a trainer not listed, and a wild species no rule \
+                 matches, are played by the old controller's policy, logged as `fallback: controller`."
+                    .into(),
+            );
         }
         let field = self.d.rules(&self.e, &sec.field, Ctx::Field);
         let mut end: Vec<String> = vec![];

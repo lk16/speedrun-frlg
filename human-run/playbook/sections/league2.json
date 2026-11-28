@@ -1,0 +1,13 @@
+{
+ "id": "league2",
+ "title": "Elite Four, round 2",
+ "until": "hall-of-fame-2",
+ "controller_fallback": true,
+ "trainers": [],
+ "shops": [],
+ "logistics": [],
+ "notes": [
+  "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages lorelei-2 .. hall-of-fame-2. Main97's split: Champ 2 3:24:12, End 3:25:25 (video-analysis/wr-3.25.25-main97.md).",
+  "The rematch trainers (FLAG_SYS_CAN_LINK_WITH_RS, decompiled/data/maps/PokemonLeague_LoreleisRoom/scripts.inc:57-62,80; decompiled/data/maps/PokemonLeague_ChampionsRoom/scripts.inc:136). The second Hall of Fame ends the run."
+ ]
+}

@@ -1,0 +1,4 @@
+{
+ "name": "p7-ext",
+ "scope_note": "Scope: power-on to the second Hall of Fame. Sections 1-8 (to Misty) are p7-misty, the simulator's scope; the sections after Misty are the base case of playbook/EXTEND.md (fragments in playbook/sections/, assembled by playbook/tools/assemble.py): the controller's stages, with its policy for every trainer and wild species the section does not list."
+}

@@ -64,6 +64,13 @@ valid, but its plans, rankings and next steps are not.
   s). The naming-screen gap is TID_hw = TM1_mGBA - about 220 cycles (sd 25-30), which is irrelevant for the
   table.
 
+**EXTEND (2026-11-28, workstream A phase 0 done).** `playbook.json` is now ASSEMBLED (`p7-ext`): the frozen
+`playbook/p7-misty.json` plus the placeholder fragments `playbook/sections/*.json` from Misty to `hall-of-fame-2`
+(`python3 human-run/playbook/tools/assemble.py`, then `frlg-human playbook-render`; never edit `playbook.json` by
+hand). Sections 1-8 and pbsim are unchanged. The placeholders hand every unlisted trainer and wild species to the
+old controller (`controller_fallback`). Smoke-run results, fixes and the start state of every workstream boundary:
+`playbook/EXTEND.md` "Phase 0 result".
+
 **START HERE (2026-12-02, end of session).** The human answered question 22: losing about 12 s at Misty is
 worse than about 1 percentage point more death before Misty, so speed wins. `playbook.json` is back to
 **`p7-misty`** (the p7 file as of 3fa177b8, with the budget params at their p7 values); `p8-misty.json` and

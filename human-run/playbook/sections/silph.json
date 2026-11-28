@@ -1,0 +1,23 @@
+{
+ "id": "silph",
+ "title": "Celadon shopping, Silph Co. and Sabrina",
+ "until": "sabrina",
+ "controller_fallback": true,
+ "trainers": [],
+ "shops": [],
+ "logistics": [
+  "As played in ext-A-post-s83 (the controller, seed-specific):",
+  "bought 1 X Speed for $350",
+  "bought 9 X Special for $3150",
+  "bought 1 Guard Spec for $700",
+  "bought 4 Hyper Potion for $4800",
+  "Silph 11F: the president's Master Ball",
+  "gift Lapras: obtained (30 species owned)",
+  "bought 3 Hyper Potion for $3600"
+ ],
+ "notes": [
+  "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages celadon-shopping .. sabrina. Main97's split: Sabrina 2:11:54 (video-analysis/wr-3.25.25-main97.md).",
+  "Silph Co.: the Card Key, the rival on 7F (decompiled/data/maps/SilphCo_7F/scripts.inc:71) and Lapras Lv 25 (decompiled/data/maps/SilphCo_7F/scripts.inc:121), Giovanni 2 (decompiled/data/maps/SilphCo_11F/scripts.inc:68) and the Master Ball (decompiled/data/maps/SilphCo_11F/scripts.inc:16).",
+  "Sabrina (decompiled/data/maps/SaffronCity_Gym/scripts.inc:6)."
+ ]
+}

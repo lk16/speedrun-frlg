@@ -1,0 +1,22 @@
+{
+ "id": "koga",
+ "title": "Cycling Road, Safari Zone, Warden and Koga",
+ "until": "koga",
+ "controller_fallback": true,
+ "trainers": [],
+ "shops": [],
+ "logistics": [
+  "As played in ext-A-post-s83 (the controller, seed-specific):",
+  "Safari: Gold Teeth true, HM03 true",
+  "Warden: HM04 true",
+  "Blastoise forgets Water Gun for HM03",
+  "taught HM03 to Blastoise",
+  "bought 6 Great Ball for $3600"
+ ],
+ "notes": [
+  "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages cycling-road .. koga. Main97's split: Koga 1:31:42 (video-analysis/wr-3.25.25-main97.md).",
+  "Safari Zone: HM03 Surf from the secret house (decompiled/data/maps/SafariZone_SecretHouse/scripts.inc:9) and the Gold Teeth; Safari battles are the controller's Safari driver (BALL / BAIT / ROCK / RUN), the playbook says only catch or run.",
+  "The Warden takes the Gold Teeth for HM04 (decompiled/data/maps/FuchsiaCity_WardensHouse/scripts.inc:26-28). The controller visits him before Koga; Main97 after Erika (EXTEND.md).",
+  "Koga (decompiled/data/maps/FuchsiaCity_Gym/scripts.inc:6)."
+ ]
+}

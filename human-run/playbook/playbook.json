@@ -1,9 +1,9 @@
 {
- "name": "p7-misty",
+ "name": "p7-ext",
  "version": "LG",
  "starter": "SPECIES_SQUIRTLE",
  "notes": [
-  "Scope: power-on to Misty. After Misty the old model (`plans/2013-death-resets.md`) still runs the attempt.",
+  "Scope: power-on to the second Hall of Fame. Sections 1-8 (to Misty) are p7-misty, the simulator's scope; the sections after Misty are the base case of playbook/EXTEND.md (fragments in playbook/sections/, assembled by playbook/tools/assemble.py): the controller's stages, with its policy for every trainer and wild species the section does not list.",
   "Route: Main97's current LeafGreen route (`video-analysis/STRATEGY.md` 3.3-4) on the controller's walking line (`walk_grass_cost` 400). A death resets the attempt.",
   "After Brock (Main97, STRATEGY.md 4): no grind, no wild fights; Robby fought only at Lv 15 or below; Mega Kick on Staryu. Spearow is required before Misty (human decision, NEXT.md): caught when it appears on Route 3 or 4, else hunted on Route 4 after the tutor; none by the end of Route 4 resets. Cerulean: with cerulean_hidden_candy = 1, take the hidden Rare Candy at (18, 7) (CeruleanCity/map.json) and eat it with the Mt. Moon one after the Center."
  ],
@@ -2027,6 +2027,313 @@
    ],
    "notes": [
     "With cerulean_mart = 0: no Cerulean mart before Misty (Main97 walks from the Center to the gym, video-analysis/main97-torrent.md); the Awakenings and 2 Antidotes are bought at the Pewter mart (PewterCity_Mart/scripts.inc:27,29)."
+   ]
+  },
+  {
+   "id": "bill",
+   "title": "Rival 2, Nugget Bridge and Bill",
+   "until": "bill",
+   "controller_fallback": true,
+   "trainers": [],
+   "shops": [],
+   "logistics": [],
+   "notes": [
+    "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages rival-cerulean .. bill. Main97's split: Bill 38:10 (video-analysis/wr-3.25.25-main97.md).",
+    "The Cerulean rival is a coord-event fight north of the city (decompiled/data/maps/CeruleanCity/scripts.inc:69-77, the starter-keyed TRAINER_RIVAL_CERULEAN_*).",
+    "Route 24's five bridge trainers and the Rocket's coord-event fight are forced (forced-audit.md; decompiled/data/maps/Route24/scripts.inc:51-57, the Nugget then TRAINER_TEAM_ROCKET_GRUNT_6).",
+    "Bill gives the S.S. Ticket (decompiled/data/maps/Route25_SeaCottage/scripts.inc:99-102)."
+   ]
+  },
+  {
+   "id": "rocktunnel",
+   "title": "Dig grunt, S.S. Anne, Bicycle and Rock Tunnel",
+   "until": "rock-tunnel",
+   "controller_fallback": true,
+   "trainers": [],
+   "shops": [],
+   "logistics": [
+    "As played in ext-A-post-s83 (the controller, seed-specific):",
+    "Cerulean Rocket beaten: TM28 x1 (picked up, not taught: no_dig)",
+    "hidden Rare Candy at Route6 (19, 5): 34 extra tiles, picked up",
+    "trade Farfetchd: obtained (6 species owned)",
+    "bought 5 Super Potion for $3500",
+    "taught HM01 to Farfetchd",
+    "bought 5 Repel for $1750",
+    "bought 3 Super Potion for $2100",
+    "hidden Rare Candy at Route9 (63, 2): 0 extra tiles, picked up"
+   ],
+   "notes": [
+    "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages dig-grunt .. rock-tunnel. Main97's split: Bike 46:14, Rock Tunnel 55:39 (video-analysis/wr-3.25.25-main97.md).",
+    "The Dig grunt gives TM28 (decompiled/data/maps/CeruleanCity/scripts.inc:172-187).",
+    "Vermilion: the Fan Club chairman's Bike Voucher (decompiled/data/maps/VermilionCity_PokemonFanClub/scripts.inc:24), the S.S. Anne rival (decompiled/data/maps/SSAnne_2F_Corridor/scripts.inc:71) and the captain's HM01 (decompiled/data/maps/SSAnne_CaptainsOffice/scripts.inc:18).",
+    "Back to Cerulean for the Bicycle (decompiled/data/maps/CeruleanCity_BikeShop/scripts.inc:35-36), then Route 9 and Rock Tunnel (10 forced fights, forced-audit.md)."
+   ]
+  },
+  {
+   "id": "hideout",
+   "title": "Lavender, Celadon and the Rocket Hideout",
+   "until": "hideout-out",
+   "controller_fallback": true,
+   "trainers": [],
+   "shops": [],
+   "logistics": [
+    "As played in ext-A-post-s83 (the controller, seed-specific):",
+    "sold Nugget",
+    "sold the Nugget for $5000",
+    "bought 2 X Speed for $700",
+    "bought 8 X Special for $2800",
+    "gift Eevee: obtained (7 species owned)",
+    "Rare Candy on the carry: Lv31 -> Lv32",
+    "Rare Candy on the carry: Lv32 -> Lv33",
+    "Rare Candy on the carry: Lv33 -> Lv34"
+   ],
+   "notes": [
+    "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages lavender .. hideout-out. Main97's split: Giovanni 1 1:04:56 (video-analysis/wr-3.25.25-main97.md).",
+    "Celadon: the Dept. Store (X items), the Tea (decompiled/data/maps/CeladonCity_Condominiums_1F/scripts.inc:12; it opens the Saffron gates, decompiled/data/maps/Route5_SouthEntrance/scripts.inc:39).",
+    "Rocket Hideout: the Lift Key grunt (decompiled/data/maps/RocketHideout_B4F/scripts.inc:66), Giovanni (decompiled/data/maps/RocketHideout_B4F/scripts.inc:26) and the Silph Scope (decompiled/data/maps/RocketHideout_B4F/scripts.inc:43)."
+   ]
+  },
+  {
+   "id": "tower",
+   "title": "HM02, Surge, Pokémon Tower and Snorlax",
+   "until": "snorlax",
+   "controller_fallback": true,
+   "trainers": [],
+   "shops": [],
+   "logistics": [
+    "As played in ext-A-post-s83 (the controller, seed-specific):",
+    "got HM02 (Fly) in the Route 16 house",
+    "Pidgey forgets Sand Attack for HM02",
+    "taught HM02 to Pidgey",
+    "bought 15 Great Ball for $9000",
+    "bought 2 Antidote for $200"
+   ],
+   "notes": [
+    "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages hm02-trip .. snorlax. Main97's split: Snorlax 1:19:47 (video-analysis/wr-3.25.25-main97.md).",
+    "HM02 Fly from the Route 16 house (decompiled/data/maps/Route16_House/scripts.inc:9).",
+    "Lt. Surge (decompiled/data/maps/VermilionCity_Gym/scripts.inc:208). The controller fights him before the Tower; Main97 after the Poké Flute (EXTEND.md, left alone in the base case).",
+    "Tower: the rival on 2F (decompiled/data/maps/PokemonTower_2F/scripts.inc:60), the Marowak ghost (Lv 30, decompiled/data/maps/PokemonTower_6F/scripts.inc:9), Mr. Fuji's Poké Flute (decompiled/data/maps/LavenderTown_VolunteerPokemonHouse/scripts.inc:9).",
+    "Snorlax is a Lv 30 static (decompiled/data/maps/Route16/scripts.inc:40; decompiled/data/maps/Route12/scripts.inc:22): a wild battle the encounter rules may answer (none yet: the controller decides)."
+   ]
+  },
+  {
+   "id": "koga",
+   "title": "Cycling Road, Safari Zone, Warden and Koga",
+   "until": "koga",
+   "controller_fallback": true,
+   "trainers": [],
+   "shops": [],
+   "logistics": [
+    "As played in ext-A-post-s83 (the controller, seed-specific):",
+    "Safari: Gold Teeth true, HM03 true",
+    "Warden: HM04 true",
+    "Blastoise forgets Water Gun for HM03",
+    "taught HM03 to Blastoise",
+    "bought 6 Great Ball for $3600"
+   ],
+   "notes": [
+    "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages cycling-road .. koga. Main97's split: Koga 1:31:42 (video-analysis/wr-3.25.25-main97.md).",
+    "Safari Zone: HM03 Surf from the secret house (decompiled/data/maps/SafariZone_SecretHouse/scripts.inc:9) and the Gold Teeth; Safari battles are the controller's Safari driver (BALL / BAIT / ROCK / RUN), the playbook says only catch or run.",
+    "The Warden takes the Gold Teeth for HM04 (decompiled/data/maps/FuchsiaCity_WardensHouse/scripts.inc:26-28). The controller visits him before Koga; Main97 after Erika (EXTEND.md).",
+    "Koga (decompiled/data/maps/FuchsiaCity_Gym/scripts.inc:6)."
+   ]
+  },
+  {
+   "id": "blaine",
+   "title": "Surf, Power Plant, Mansion and Blaine",
+   "until": "blaine",
+   "controller_fallback": true,
+   "trainers": [],
+   "shops": [],
+   "logistics": [
+    "As played in ext-A-post-s83 (the controller, seed-specific):",
+    "Mansion B1F: TM14 Blizzard",
+    "Mansion B1F: hidden Elixir",
+    "Mansion B1F: Secret Key",
+    "bought 28 Great Ball for $16800",
+    "bought 2 Hyper Potion for $2400",
+    "deposited Gastly Lv17 in box 1",
+    "Pikachu -> Raichu: evolved (25 caught)",
+    "trade Electrode: obtained (27 species owned)",
+    "Blastoise forgets Mega Kick for TM14",
+    "taught TM14 to Blastoise"
+   ],
+   "notes": [
+    "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages teach-surf .. blaine. Main97's split: Blaine 1:42:54 (video-analysis/wr-3.25.25-main97.md).",
+    "Power Plant and Cinnabar by Surf; the Mansion's Secret Key opens the gym (Mansion switches, forced-audit.md).",
+    "Blaine (decompiled/data/maps/CinnabarIsland_Gym/scripts.inc:50)."
+   ]
+  },
+  {
+   "id": "sevii1",
+   "title": "Sevii Islands 1-3",
+   "until": "sevii",
+   "controller_fallback": true,
+   "trainers": [],
+   "shops": [],
+   "logistics": [],
+   "notes": [
+    "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages sevii-boat .. sevii. Main97's split: Sevii 1:58:07 (video-analysis/wr-3.25.25-main97.md).",
+    "One Island with Bill (the Tri-Pass, decompiled/data/maps/OneIsland_PokemonCenter_1F/scripts.inc:105); One Island visited is one of Oak's two National Dex conditions (decompiled/data/maps/PalletTown/scripts.inc:50-57).",
+    "Berry Forest: Lostelle and the Lv 30 Hypno static (decompiled/data/maps/ThreeIsland_BerryForest/scripts.inc:22-24)."
+   ]
+  },
+  {
+   "id": "silph",
+   "title": "Celadon shopping, Silph Co. and Sabrina",
+   "until": "sabrina",
+   "controller_fallback": true,
+   "trainers": [],
+   "shops": [],
+   "logistics": [
+    "As played in ext-A-post-s83 (the controller, seed-specific):",
+    "bought 1 X Speed for $350",
+    "bought 9 X Special for $3150",
+    "bought 1 Guard Spec for $700",
+    "bought 4 Hyper Potion for $4800",
+    "Silph 11F: the president's Master Ball",
+    "gift Lapras: obtained (30 species owned)",
+    "bought 3 Hyper Potion for $3600"
+   ],
+   "notes": [
+    "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages celadon-shopping .. sabrina. Main97's split: Sabrina 2:11:54 (video-analysis/wr-3.25.25-main97.md).",
+    "Silph Co.: the Card Key, the rival on 7F (decompiled/data/maps/SilphCo_7F/scripts.inc:71) and Lapras Lv 25 (decompiled/data/maps/SilphCo_7F/scripts.inc:121), Giovanni 2 (decompiled/data/maps/SilphCo_11F/scripts.inc:68) and the Master Ball (decompiled/data/maps/SilphCo_11F/scripts.inc:16).",
+    "Sabrina (decompiled/data/maps/SaffronCity_Gym/scripts.inc:6)."
+   ]
+  },
+  {
+   "id": "giovanni3",
+   "title": "Erika and Giovanni",
+   "until": "giovanni",
+   "controller_fallback": true,
+   "trainers": [],
+   "shops": [],
+   "logistics": [
+    "As played in ext-A-post-s83 (the controller, seed-specific):",
+    "deposited Electrode Lv24 in box 1",
+    "Lapras forgets Mist for HM04",
+    "taught HM04 to Lapras"
+   ],
+   "notes": [
+    "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages erika, giovanni. Main97's split: Erika 2:14:50, Giovanni 3 2:23:53 (video-analysis/wr-3.25.25-main97.md).",
+    "Erika (decompiled/data/maps/CeladonCity_Gym/scripts.inc:6), any two of the ring trainers (forced-audit.md); Giovanni at Viridian (decompiled/data/maps/ViridianCity_Gym/scripts.inc:6)."
+   ]
+  },
+  {
+   "id": "victory",
+   "title": "Route 22 rival, Victory Road and the Indigo mart",
+   "until": "indigo-mart",
+   "controller_fallback": true,
+   "trainers": [],
+   "shops": [],
+   "logistics": [
+    "As played in ext-A-post-s83 (the controller, seed-specific):",
+    "sold Potion",
+    "sold Super Potion",
+    "sold TM06 from the TM Case",
+    "sold TM19 from the TM Case",
+    "sold TM28 from the TM Case",
+    "sold TM39 from the TM Case",
+    "bought 9 Full Restore for $27000"
+   ],
+   "notes": [
+    "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages route22 .. indigo-mart. Main97's split: Start E4R1 2:36:05 (video-analysis/wr-3.25.25-main97.md).",
+    "The late Route 22 rival (decompiled/data/maps/Route22/scripts.inc:211); Victory Road's boulder puzzle is the controller's.",
+    "Main97 starts the League with 60 owned (\"Start E4R1 (60,60)\", video-analysis/wr-3.25.25-main97.md); this placeholder does not yet (workstream D)."
+   ]
+  },
+  {
+   "id": "league1",
+   "title": "Elite Four, round 1",
+   "until": "hall-of-fame",
+   "controller_fallback": true,
+   "trainers": [],
+   "shops": [],
+   "logistics": [],
+   "notes": [
+    "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages lorelei .. hall-of-fame. Main97's split: Champ 1 2:48:50 (video-analysis/wr-3.25.25-main97.md).",
+    "Lorelei, Bruno, Agatha, Lance, the Champion (decompiled/data/maps/PokemonLeague_LoreleisRoom/scripts.inc:76, decompiled/data/maps/PokemonLeague_BrunosRoom/scripts.inc:71, decompiled/data/maps/PokemonLeague_AgathasRoom/scripts.inc:72, decompiled/data/maps/PokemonLeague_LancesRoom/scripts.inc:125, decompiled/data/maps/PokemonLeague_ChampionsRoom/scripts.inc:124). A death here resets the attempt.",
+    "The Hall of Fame save ends round 1 (decompiled/src/hall_of_fame.c:428-468)."
+   ]
+  },
+  {
+   "id": "postgame",
+   "title": "National Dex, Sevii 4-7 and the Rocket Warehouse",
+   "until": "celio-sapphire",
+   "controller_fallback": true,
+   "trainers": [],
+   "shops": [],
+   "logistics": [
+    "As played in ext-A-post-s83 (the controller, seed-specific):",
+    "bought 15 Great Ball for $9000",
+    "bought 18 Great Ball for $10800",
+    "bought 11 Great Ball for $6600",
+    "gift Magikarp: obtained (54 species owned)",
+    "deposited Bellsprout Lv13 in box 2",
+    "trade Nidorino: obtained (55 species owned)",
+    "Nidorino -> Nidoking: evolved (56 caught)",
+    "bought 1 Thunder Stone for $2100",
+    "Eevee -> Jolteon: evolved (57 caught)",
+    "bought 1 Leaf Stone for $2100",
+    "deposited Nidoking Lv31 in box 2",
+    "Exeggcute -> Exeggutor: evolved (58 caught)",
+    "bought 1 Fire Stone for $2100",
+    "deposited Exeggutor Lv25 in box 1",
+    "Vulpix -> Ninetales: evolved (59 caught)",
+    "bought 1 Leaf Stone for $2100",
+    "deposited Ninetales Lv30 in box 1",
+    "Weepinbell -> Victreebel: evolved (60 caught)",
+    "deposited Victreebel Lv35 in box 1",
+    "deposited Jolteon Lv25 in box 2",
+    "bought 4 Escape Rope for $2200",
+    "Lapras forgets Confuse Ray for HM07",
+    "taught HM07 to Lapras"
+   ],
+   "notes": [
+    "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages hof1-reset .. celio-sapphire. Main97's split: Icefall 2:58:24, Warehouse 3:07:48 (video-analysis/wr-3.25.25-main97.md).",
+    "Oak's National Dex needs One Island visited and 60 owned (decompiled/data/maps/PalletTown/scripts.inc:50-57); with fewer, the controller inserts dex-fill stages.",
+    "The Ruby on Mt. Ember (decompiled/data/maps/MtEmber_RubyPath_B3F/scripts.inc:10), Celio's Rainbow Pass (decompiled/data/maps/OneIsland_PokemonCenter_1F/scripts.inc:319-322), Icefall Cave, the Dotted Hole, the Warehouse admins (decompiled/data/maps/FiveIsland_RocketWarehouse/scripts.inc:75,107) and the Sapphire (decompiled/data/maps/FiveIsland_RocketWarehouse/scripts.inc:60).",
+    "Celio's Sapphire scene sets FLAG_SYS_CAN_LINK_WITH_RS and FLAG_HIDE_CERULEAN_CAVE_GUARD (decompiled/data/maps/OneIsland_PokemonCenter_1F/scripts.inc:274-277): the rematch League and Cerulean Cave."
+   ]
+  },
+  {
+   "id": "mewtwo",
+   "title": "Mewtwo",
+   "until": "league2-entry",
+   "controller_fallback": true,
+   "trainers": [],
+   "shops": [],
+   "logistics": [
+    "As played in ext-A-post-s83 (the controller, seed-specific):",
+    "deposited Tentacruel Lv40 in box 2",
+    "throw 1: Master Ball at Mewtwo Lv70, catch chance 1.00",
+    "Mewtwo forgets Recover for TM34",
+    "taught TM34 to Mewtwo",
+    "Mewtwo forgets Safeguard for TM26",
+    "taught TM26 to Mewtwo",
+    "Mewtwo forgets Swift for TM04",
+    "taught TM04 to Mewtwo",
+    "sold Big Pearl",
+    "sold Pearl",
+    "bought 2 Revive for $3000",
+    "bought 5 Full Restore for $15000"
+   ],
+   "notes": [
+    "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages mewtwo, league2-entry. Main97's split: inside Lorelei 2 3:13:59 (video-analysis/wr-3.25.25-main97.md).",
+    "Mewtwo is a Lv 70 static in Cerulean Cave (decompiled/data/maps/CeruleanCave_B1F/scripts.inc:37). The controller throws the Master Ball (no encounter rule yet)."
+   ]
+  },
+  {
+   "id": "league2",
+   "title": "Elite Four, round 2",
+   "until": "hall-of-fame-2",
+   "controller_fallback": true,
+   "trainers": [],
+   "shops": [],
+   "logistics": [],
+   "notes": [
+    "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages lorelei-2 .. hall-of-fame-2. Main97's split: Champ 2 3:24:12, End 3:25:25 (video-analysis/wr-3.25.25-main97.md).",
+    "The rematch trainers (FLAG_SYS_CAN_LINK_WITH_RS, decompiled/data/maps/PokemonLeague_LoreleisRoom/scripts.inc:57-62,80; decompiled/data/maps/PokemonLeague_ChampionsRoom/scripts.inc:136). The second Hall of Fame ends the run."
    ]
   }
  ]

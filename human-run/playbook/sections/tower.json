@@ -1,0 +1,23 @@
+{
+ "id": "tower",
+ "title": "HM02, Surge, Pokémon Tower and Snorlax",
+ "until": "snorlax",
+ "controller_fallback": true,
+ "trainers": [],
+ "shops": [],
+ "logistics": [
+  "As played in ext-A-post-s83 (the controller, seed-specific):",
+  "got HM02 (Fly) in the Route 16 house",
+  "Pidgey forgets Sand Attack for HM02",
+  "taught HM02 to Pidgey",
+  "bought 15 Great Ball for $9000",
+  "bought 2 Antidote for $200"
+ ],
+ "notes": [
+  "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages hm02-trip .. snorlax. Main97's split: Snorlax 1:19:47 (video-analysis/wr-3.25.25-main97.md).",
+  "HM02 Fly from the Route 16 house (decompiled/data/maps/Route16_House/scripts.inc:9).",
+  "Lt. Surge (decompiled/data/maps/VermilionCity_Gym/scripts.inc:208). The controller fights him before the Tower; Main97 after the Poké Flute (EXTEND.md, left alone in the base case).",
+  "Tower: the rival on 2F (decompiled/data/maps/PokemonTower_2F/scripts.inc:60), the Marowak ghost (Lv 30, decompiled/data/maps/PokemonTower_6F/scripts.inc:9), Mr. Fuji's Poké Flute (decompiled/data/maps/LavenderTown_VolunteerPokemonHouse/scripts.inc:9).",
+  "Snorlax is a Lv 30 static (decompiled/data/maps/Route16/scripts.inc:40; decompiled/data/maps/Route12/scripts.inc:22): a wild battle the encounter rules may answer (none yet: the controller decides)."
+ ]
+}

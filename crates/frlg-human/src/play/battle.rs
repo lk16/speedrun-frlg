@@ -787,6 +787,9 @@ struct Ctl<'a, 'b> {
     /// Playbook mode: the human's memory of the battle, and (foe slot, turns it has been out).
     pb_mem: crate::playbook::BattleMem,
     pb_foe: (usize, u32),
+    /// Playbook mode, but this trainer has no plan in a section with `controller_fallback`: the old
+    /// controller's policy plays the whole fight (the base case past Misty, `playbook/EXTEND.md`).
+    pb_off: bool,
     /// The battle text as it plays (`play/battle_turn.rs`): the turn being watched, the last
     /// finished turn, and the text lines not yet written to the log (frame, line).
     turn_ram: super::battle_turn::TurnRam,
@@ -976,6 +979,7 @@ pub fn fight(
         last_foe: None,
         pb_mem: Default::default(),
         pb_foe: (usize::MAX, 0),
+        pb_off: false,
         turn_ram,
         watch: Default::default(),
         last_facts: Default::default(),
@@ -998,6 +1002,23 @@ pub fn fight(
         // The game decides the real item use; for the model's predictions a Full Heal is no HP heal
         // (`Params::ai_cure_items`, `battle_ai_switch_items.c:606-638`).
         c.ai_heals = fight.heals.saturating_sub(fight.cures);
+        if let Some(pb) = c.cfg.pb.as_ref() {
+            if pb.section.controller_fallback
+                && pb.section.trainers.iter().all(|t| t.trainer != name)
+            {
+                c.pb_off = true;
+                log.push(
+                    f.frame(),
+                    "playbook",
+                    format!(
+                        "{}: no plan in section {}: the old controller decides this fight",
+                        name.trim_start_matches("TRAINER_"),
+                        pb.section.id
+                    ),
+                    json!({"trainer": name, "section": pb.section.id, "fallback": "controller"}),
+                );
+            }
+        }
         c.trainer = Some(name);
     }
     if !battle_ram::battle_style_set(obs, f.emu()) && trainer {
@@ -1209,7 +1230,7 @@ fn turn(f: &mut HumanFeed, c: &mut Ctl, log: &mut EventLog) -> Result<(), RouteE
     if surprise.is_some() {
         f.react()?;
     }
-    if c.cfg.pb.is_some() {
+    if c.cfg.pb.is_some() && !c.pb_off {
         c.last = Some(now);
         return pb_turn(f, c, log, &sc);
     }

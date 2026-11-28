@@ -143,6 +143,8 @@ pub struct Session<'p> {
     prefix_rollbacks: u32,
     /// Index of the stage being played.
     pub stage: usize,
+    /// Name of the stage being played (the playbook's `shops` are keyed by it).
+    pub stage_name: &'static str,
     pub retry: u32,
     forced_done: Vec<String>,
     /// Added to the human key after a rollback past a dead-end checkpoint, so the earlier stage is
@@ -154,6 +156,10 @@ pub struct Session<'p> {
     /// The playbook this attempt follows (`--playbook`): its decisions replace the old plan's
     /// battle, encounter and pre-fight choices (`play/pbook.rs`), and a death ends the attempt.
     pub pb: Option<super::pbook::PbRun>,
+    /// `--pb-rollback` (debug, the phase-0 smoke run of `playbook/EXTEND.md`): in playbook mode a death
+    /// rolls back to the last checkpoint as in a legacy run, instead of ending the attempt, and the
+    /// section index is re-derived from the stage after every rollback. Deaths stay in the log as data.
+    pub pb_rollback: bool,
 }
 
 pub(crate) fn read_ilog(path: &Path) -> Result<InputLog, String> {
@@ -369,12 +375,14 @@ impl<'p> Session<'p> {
             rollbacks: 0,
             prefix_rollbacks,
             stage: 0,
+            stage_name: "",
             retry: 0,
             forced_done: vec![],
             key_offset: 0,
             deep_until: 0,
             deep: 0,
             pb: None,
+            pb_rollback: false,
         })
     }
 
@@ -483,6 +491,16 @@ impl<'p> Session<'p> {
             self.hf
                 .rekey(i as u64 * 1000 + self.retry as u64 + self.key_offset);
             let st = &stages[i];
+            self.stage_name = st.name;
+            if self.pb_rollback {
+                let order: Vec<&str> = stages.iter().map(|s| s.name).collect();
+                if let Some(r) = self.pb.as_mut() {
+                    r.sec = r
+                        .engine()
+                        .section_index_for(&order, st.name)
+                        .unwrap_or(r.pb.sections.len());
+                }
+            }
             eprintln!(
                 "== stage {i} {} (retry {}) at frame {}",
                 st.name,
@@ -517,7 +535,7 @@ impl<'p> Session<'p> {
                     }
                     i += 1;
                 }
-                Err(PlayError::Death(cause)) if self.pb.is_some() => {
+                Err(PlayError::Death(cause)) if self.pb.is_some() && !self.pb_rollback => {
                     // Playbook mode: a death resets the attempt (no rollback).
                     self.event(
                         "playbook",

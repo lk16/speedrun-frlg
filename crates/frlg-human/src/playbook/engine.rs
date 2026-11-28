@@ -157,22 +157,26 @@ impl<'a> Engine<'a> {
 
     /// A wild encounter appeared (its species and level are in `o.battle`).
     pub fn encounter(&self, sec: &Section, o: &Obs) -> EncDecision {
-        let Some(b) = o.battle.as_ref() else {
-            return EncDecision::Run;
-        };
+        self.encounter_rule(sec, o).unwrap_or(EncDecision::Run)
+    }
+
+    /// [`Self::encounter`], with `None` when no rule matches (the species is run from, or, in a
+    /// `controller_fallback` section, left to the old controller).
+    pub fn encounter_rule(&self, sec: &Section, o: &Obs) -> Option<EncDecision> {
+        let b = o.battle.as_ref()?;
         for r in &sec.encounters {
             if !matches(&r.species, &b.foe_species) || !self.cond(&r.when, o) {
                 continue;
             }
-            return match &r.act {
+            return Some(match &r.act {
                 EncAct::Run => EncDecision::Run,
                 EncAct::Fight { rules } => EncDecision::Fight(rules.clone()),
                 // "Catch if we don't have one": an owned species falls through to the next rule.
                 EncAct::Catch(c) if !o.owns(&b.foe_species) => EncDecision::Catch(c.clone()),
                 EncAct::Catch(_) => continue,
-            };
+            });
         }
-        EncDecision::Run
+        None
     }
 
     /// One action menu of a wild battle.
@@ -337,6 +341,49 @@ impl<'a> Engine<'a> {
 mod tests {
     use super::super::obs::{BattleObs, MonObs, TurnObs};
     use super::*;
+
+    /// Every stage of the controller's route belongs to exactly the section whose `until` is the
+    /// first at or after it, and the committed playbook's sections end in route order up to the
+    /// last stage (`playbook/EXTEND.md`, the sections table).
+    #[test]
+    fn sections_cover_the_route_in_order() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let pb = crate::playbook::parse(
+            &std::fs::read_to_string(root.join(crate::playbook::PLAYBOOK_JSON)).unwrap(),
+        )
+        .unwrap();
+        let dex = Dex::load();
+        let e = Engine::new(&pb, &dex);
+        let stages = crate::play::legs::stages();
+        let order: Vec<&str> = stages.iter().map(|s| s.name).collect();
+        let ends: Vec<usize> =
+            pb.sections
+                .iter()
+                .map(|s| {
+                    order.iter().position(|n| *n == s.until).unwrap_or_else(|| {
+                        panic!("section {}: until {} is no stage", s.id, s.until)
+                    })
+                })
+                .collect();
+        assert!(ends.windows(2).all(|w| w[0] < w[1]), "{ends:?}");
+        assert_eq!(pb.sections.last().unwrap().until, "hall-of-fame-2");
+        let at = |st: &str| {
+            pb.sections[e.section_index_for(&order, st).unwrap()]
+                .id
+                .as_str()
+        };
+        assert_eq!(at("misty"), "cerulean");
+        assert_eq!(at("rival-cerulean"), "bill");
+        assert_eq!(at("giovanni1"), "hideout");
+        assert_eq!(at("surge"), "tower");
+        assert_eq!(at("safari-walk"), "koga");
+        assert_eq!(at("erika"), "giovanni3");
+        assert_eq!(at("hall-of-fame"), "league1");
+        assert_eq!(at("hof1-reset"), "postgame");
+        assert_eq!(at("mewtwo"), "mewtwo");
+        assert_eq!(at("champion-2"), "league2");
+        assert_eq!(at("hall-of-fame-2"), "league2");
+    }
 
     fn dex() -> &'static Dex {
         static D: std::sync::OnceLock<Dex> = std::sync::OnceLock::new();
