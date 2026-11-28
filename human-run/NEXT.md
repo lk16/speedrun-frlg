@@ -64,6 +64,16 @@ valid, but its plans, rankings and next steps are not.
   s). The naming-screen gap is TID_hw = TM1_mGBA - about 220 cycles (sd 25-30), which is irrelevant for the
   table.
 
+**Status 2026-11-29 late (p5-misty, journal `2026-11-29-14-00-playbook-torrent.md`).** Main97's Torrent from the
+WR and stream run 18417 (`video-analysis/main97-torrent.md`): no Potion and no Center heal from Sammy's poison to the
+Cerulean Center, every fight Liam -> Miguel in Torrent at 4-13 HP, Route 3 + Mt. Moon in 19-20 menus. Encoded as
+optimiser switches (stall into Torrent, Center skip, per-fight heals, Liam poison walk); the simulator keeps the Mt.
+Moon Center heal and drops the stall (our carry is a level behind his; Rocket / Miguel deaths). Kept: per-fight
+heals, the Cerulean mart moved to Pewter, calib v7 (lab). `playbook.md` shows Torrent facts and each foe's worst hit.
+Sim (b) 2 535 -> 2 491 s, (a) 224.4 -> 205.4 h (same calib); played 12 of 12 beat Misty (`pbtor-p5-s81..92`), Misty
+battle end median 29:24 (was 30:02), gap to the WR +82 s. Next: DESIGN.md Open 000 (exp before Liam, then re-try the
+Center skip and the stall).
+
 **Status 2026-11-29 (p4-misty, journal `2026-11-29-10-00-playbook-gap-main97.md`).** Gap table against
 Main97's WR VOD in `playbook/DESIGN.md` ("Gap to Main97"; `playbook/tools/gap.py`). His splits are at the battle-end
 fade and his timer is video - 4.8 s; like for like p3 was +144 s at the Misty battle end, all of it after Brock and

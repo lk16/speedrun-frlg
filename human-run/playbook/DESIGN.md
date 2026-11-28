@@ -311,6 +311,71 @@ Half honest: the post-Misty part is the old full-knowledge model.
   whiteout that had been logged as a "Robin detour", the lab battle under the playbook (Tail Whip), Route 3
   Potion thresholds. Journal `2026-11-29-10-00-playbook-gap-main97.md`.
 
+- **Phase 9 (2026-11-29)**: `p5-misty`: Main97's Torrent and HP management from the videos
+  (`video-analysis/main97-torrent.md`), Torrent damage facts and each foe's worst hit in `playbook.md`, per-fight
+  heal params (Route 3 end, Mt. Moon, Rocket, Miguel, Brock), stall and Center-skip rules optimised (the simulator
+  rejects them at our level), the Cerulean mart moved to Pewter, calib v6 / v7 (mart, lab). Journal
+  `2026-11-29-14-00-playbook-torrent.md`.
+
+## Torrent (phase 9, 2026-11-29, `p5-misty`)
+
+**What Main97 does** (`video-analysis/main97-torrent.md`, external evidence: the WR and the 2026-11-12 stream's
+run 18417, every fight from Liam to Misty read off the video). From Sammy's poison (walked down to 4-6 HP, Antidote
+before Liam) to the Cerulean Center he uses **no Potion and no Center heal**: the Route 4 Center is entered for the
+PC or the Magikarp only. Every trainer fight from Liam to Miguel starts in Torrent (19 of 19 over both runs), at
+4-13 HP; Water Gun (x1.5 at HP <= max / 3, `decompiled/src/pokemon.c:2500-2501`) one-shots every Route 3 and Mt. Moon
+mon but Grimer and Voltorb, so Route 3 + Mt. Moon take 19-20 menus. The HP stays in the window by itself: the foe
+rarely acts, the hits he does take are 2-5 HP, and a level-up raises HP and the threshold together. Once in S18417 he
+stalls a turn with Tackle to take a Caterpie's hit before a level-up would push him out.
+
+**Rules tried** (`playbook.json`, each a parameter so `pbsim --opt` can turn it off):
+
+| rule | parameter(s) | optimiser (n 5000, seed 31, (b) s per Misty) | kept |
+| --- | --- | --- | --- |
+| skip the Route 4 Center heal (Magikarp only) | `center_below` 0 | 2 771-2 781 against 2 481-2 524 with the heal (best Torrent-tuned settings: 2 599 against 2 524; Misty beaten 83.2 against 86.2 %, p50 12 s faster) | no |
+| stall into Torrent on a Caterpie (Tackle while out of Torrent, at most `stall_below` of max HP, at least `stall_floor_hp`) | `stall_below` 0 / 0.4 / 0.5 / 0.6 | helps only without the Center heal (2 599 against 2 690 at 0); with the heal 2 505 at 0 against 2 512-2 524 | off (0) |
+| no heal between Route 3 and Mt. Moon | `route3_end_heal_below` | 0.15 (was the shared 0.3) | 0.15 |
+| Mt. Moon pre-heals / in-battle Potion | `mtmoon_heal_below`, `rocket_heal_below`, `miguel_heal_below`, `mtmoon_potion_below` | Robby 0, Rocket 0.6, Miguel 0.9, Potion 0.3 | yes |
+| a Potion on poison at Miguel | `miguel_poison_hp` | no gain (0, 12, 20 equal) | off |
+| Torrent entry before Liam (poison walk, Antidote) | `liam_steer_hp` | no change (the simulator's carries rarely reach Liam poisoned) | off (99) |
+| lower Liam / Brock heals (Brock in Torrent) | `liam_heal_hp`, `liam_potion_below`, `brock_heal_hp`, `brock_potion_below`, `brock_steer_hp`, `sammy_heal_hp` | flat or worse (2 481-2 515) | unchanged |
+| the Cerulean mart's Awakenings and Antidotes at the Pewter mart, no Cerulean mart | `cerulean_mart` 0 (controller `early::pewter_mart`, `early2::cerulean`; calib v6) | -22 s at Cerulean, +5 s at Pewter; Main97 skips that mart too | yes |
+
+**Why the simulator says no to Main97's Mt. Moon** (the decision the gap table pointed at). Our carry is a level
+behind his from Liam on (Lv 7 at Liam against his 8: he fights the Route 1 encounters, which the simulator rejects
+because they cost Potions with Tackle only, phase 7), so it reaches Colton at Lv 12 without Water Gun and Mt. Moon a
+level lower. Without the heal it enters the Rocket and Miguel at 20-30 % HP: Rattata's Quick Attack moves first and
+Hyper Fang hits up to 13 (crit 27), Grimer survives Torrent Water Gun and can Poison Gas (max HP / 8 a turn,
+`decompiled/src/battle_util.c:805-813`) or Disable it. In the old engine's single-fight check (`frlg-human battle
+TRAINER_SUPER_NERD_MIGUEL 16`, no Potions) a Lv 16 Wartortle beats Miguel 71 % of the time from 21 % HP and 99 %
+from full. Main97 survived it 2 of 2 at 10 and 12 HP. The time the Torrent Mt. Moon saves (about 12 s at the p50
+here, fewer than his because fewer of our fights start in Torrent) is less than 3 points of deaths at 23 minutes
+cost. That is a statement about our carry and our objective, not a claim that Main97 is wrong.
+
+**Rendered** (`playbook.md`): every Water move fact now says what Torrent changes ("Water Gun (2 hits; OHKO in
+Torrent)", `facts::ko_fact_both`), every foe mon carries its worst hit on the weakest accepted starter ("Tackle hits
+up to 4, crit 8", `facts::worst_hit`, `battle::damage_max`): the floor of the HP window. Route 3's notes give the
+window (in Torrent, above the foe's worst hit) and its target HP at the end (>= 15 %).
+
+**Results** (simulator n 10 000 seed 21, both playbooks under calib v7 and the same binary; played from power-on):
+
+| | p4-misty | **p5-misty** |
+| --- | --- | --- |
+| simulator Misty beaten / deaths / resets | 87.5 / 9.3 / 3.2 % | 88.5 / 8.4 / 3.1 % |
+| simulator section end p10 / p50 / p90 | 30:01 / 31:33 / 33:28 | 29:46 / 31:16 / 33:11 |
+| (b) wall s per Misty beaten | 2 535 | **2 491** |
+| (a) EHT at WR+20m | 224.4 h (72 successes) | **205.4 h** (79) |
+| played | 11 of 12 beat Misty (`pbgap-p4-s61..72`) | **12 of 12** (`pbtor-p5-s81..92`) |
+| played Misty battle end, median (min-max) | 30:02 (28:16-32:34) | **29:24** (27:48-30:26) |
+| played section end (Water Pulse taught), median | 30:39 | **30:01** |
+| played Colton-Greg-James, median | 216 s (16 menus) | 200 s (15) |
+| played Route 4 and Cerulean to Misty, median | 235 s | 173 s (no mart; the hunt varies) |
+| gap to the WR at the Misty battle end | +120 s | **+82 s** |
+
+The (a) and (b) differences are within the simulator's noise for (a) (about 10 %); (b) is paired (same seeds). The
+played medians move more than the simulator's p50 (-38 s against -16 s): 12 attempts a side, the Spearow hunt
+dominates the spread.
+
 ## Gap to Main97, power-on to Misty (2026-11-29)
 
 Reproduce: `python3 human-run/playbook/tools/gap.py <run dirs>` (stdlib). WR landmarks:
@@ -544,6 +609,18 @@ the old model's.
 
 ## Open (next steps)
 
+000. New in phase 9 (2026-11-29):
+   - Torrent through Mt. Moon needs Main97's level: our carry is Lv 7 at Liam and Lv 12 at Colton (his 8 and 13).
+     The cheapest exp before Liam is the lever (the Route 1 fight with Bubble, not Tackle; Rick; a forest fight after
+     Bubble); then re-run the Center skip and the stall (`center_below`, `stall_below`).
+   - The level-up push out of Torrent (Main97 stalls before a level-up) is not observable in `Obs` (no exp bar);
+     add the exp bar if the stall comes back.
+   - Played p5 Route 4 + Cerulean is 173 s median against the simulator's; recalibrate `cerulean` (mart skipped)
+     and `pewter-mart` (+5 s was a guess) from `pbtor-p5-s81..92`.
+   - Done in phase 9: the Cerulean mart (moved to Pewter), the lab stage (calib v7), Mt. Moon thresholds and the
+     Center skip (kept: heal), a Torrent Brock (no gain). The hidden second Rare Candy stays: Main97 takes it too
+     (both runs eat two candies in the Cerulean Center). The Route 3 Spearow hunt before the Center was not built:
+     without the Center skip it only moves the hunt (same rate, Lv 6-8 against 8-12, both catchable from half HP).
 00. New in phase 8 (2026-11-29), ranked by the gap table:
    - Fights after Brock in Torrent (Main97's way): 20 more menus than the WR from Brock to Misty. Next levers in
      the simulator: Mt. Moon trainers' own Potion thresholds (they share `battle_potion_below` /
