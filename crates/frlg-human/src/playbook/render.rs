@@ -305,6 +305,8 @@ impl R<'_> {
             Cond::IvGe { stat, v } => format!("{} IV >= {}", stat_label(stat), self.num(v)),
             Cond::Nature(v) => v.join("/"),
             Cond::PpLe { mv, n } => format!("{} PP <= {n}", game_name(mv)),
+            Cond::StageGe { stat, n } => format!("{} stage >= {n:+}", stat_label(stat)),
+            Cond::StageLe { stat, n } => format!("{} stage <= {n:+}", stat_label(stat)),
             Cond::Trainer(t) => game_name(t),
             Cond::Lost(t) => format!("lost to {}", game_name(t)),
         }
@@ -1165,6 +1167,8 @@ fn stat_label(s: &str) -> &'static str {
         "spe" => "Spe",
         "spa" => "SpA",
         "spd" => "SpD",
+        "acc" => "Acc",
+        "eva" => "Eva",
         _ => "?",
     }
 }

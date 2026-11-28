@@ -1,0 +1,454 @@
+"""Generate the rules of sections league1, postgame, mewtwo, league2 (workstream E, playbook/EXTEND.md). Rewrites
+human-run/playbook/sections/{league1,postgame,mewtwo,league2}.json (trainers, shops, branches, notes), keeping every other field.
+import json
+import os
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+SEC = os.path.join(REPO, 'human-run/playbook/sections')
+
+FR, HYPER, MAXP = 'ITEM_FULL_RESTORE', 'ITEM_HYPER_POTION', 'ITEM_MAX_POTION'
+AWAKE, ELIXIR, MAXEL, REVIVE = 'ITEM_AWAKENING', 'ITEM_ELIXIR', 'ITEM_MAX_ELIXIR', 'ITEM_REVIVE'
+XSPA, XSPE, XACC, GUARD = 'ITEM_X_SPECIAL', 'ITEM_X_SPEED', 'ITEM_X_ACCURACY', 'ITEM_GUARD_SPEC'
+
+
+def have(i, n=1):
+    return {'have_ge': {'item': i, 'n': n}}
+
+
+def all_(*c):
+    c = [x for x in c if x is not None]
+    return c[0] if len(c) == 1 else {'all': list(c)}
+
+
+def any_(*c):
+    return {'any': list(c)}
+
+
+def not_(c):
+    return {'not': c}
+
+
+def hp_le(f):
+    return {'hp_frac_le': f}
+
+
+def hp_ge(f):
+    return {'hp_frac_ge': f}
+
+
+def status(s):
+    return {'status': s}
+
+
+def stage_le(st, n):
+    return {'stage_le': {'stat': st, 'n': n}}
+
+
+def stage_ge(st, n):
+    return {'stage_ge': {'stat': st, 'n': n}}
+
+
+def pp_le(mv, n):
+    return {'pp_le': {'mv': mv, 'n': n}}
+
+
+def carry(lv=40):
+    # Rules for the carry only: a fodder mon dragged in (Whirlwind / Roar) or sent out after a faint
+    # does not spend the carry's items.
+    return {'level_ge': lv}
+
+
+def rule(when, then, note=''):
+    r = {'then': then}
+    if when is not None:
+        r = {'when': when, 'then': then}
+    if note:
+        r['note'] = note
+    return r
+
+
+def item(i):
+    return {'item': i}
+
+
+def move(m):
+    return {'move': 'MOVE_' + m}
+
+
+def heal(th, sleep_fr=True, poison_at=None, para_fr=True, note=''):
+    """In-battle heals of the carry: status first (Awakening, then Full Restore), then HP at or below
+    `th` of max: a Hyper Potion (200 HP, a full heal at the carry's 150-190 max HP; `decompiled/src/data/
+    items.h`), else a Full Restore, else a Max Potion."""
+    c = carry()
+    out = [rule(all_(c, status('sleep'), have(AWAKE)), item(AWAKE), 'asleep: Awakening')]
+    if sleep_fr:
+        out.append(rule(all_(c, status('sleep'), have(FR)), item(FR), 'asleep: Full Restore'))
+    if para_fr:
+        out.append(rule(all_(c, status('paralysis'), have(FR)), item(FR), 'paralysed: Full Restore'))
+    out.append(rule(all_(c, status('freeze'), have(FR)), item(FR), 'frozen: Full Restore'))
+    if poison_at is not None:
+        out.append(rule(all_(c, status('poison'), hp_le(poison_at), have(FR)), item(FR), 'poisoned and low'))
+    out.append(rule(all_(c, hp_le(th), have(HYPER)), item(HYPER), note or f'HP <= {int(th*100)} %'))
+    out.append(rule(all_(c, hp_le(th), have(MAXP)), item(MAXP), note or f'HP <= {int(th*100)} %'))
+    out.append(rule(all_(c, hp_le(th), have(FR)), item(FR), note or f'HP <= {int(th*100)} %'))
+    return out
+
+
+def xitem(it, st, upto, keep=0, min_hp=0.5, note=''):
+    """Use `it` while the stage `st` is below `upto` and the bag keeps `keep` for later fights."""
+    return rule(all_(carry(), stage_le(st, upto - 1), have(it, keep + 1), hp_ge(min_hp)), item(it), note)
+
+
+def attack(*moves):
+    out = []
+    for m in moves[:-1]:
+        out.append(rule(not_(pp_le('MOVE_' + m, 0)), move(m)))
+    out.append(rule(None, move(moves[-1])))
+    return out
+
+
+def refill(mv_low):
+    """In battle: an Elixir (10 PP to each move), else a Max Elixir, when the move the fight needs
+    is out of PP (`decompiled/src/data/items.h`)."""
+    c = all_(carry(), pp_le('MOVE_' + mv_low, 0))
+    return [rule(all_(c, have(ELIXIR)), item(ELIXIR), f'{mv_low.title()} out of PP'),
+            rule(all_(c, have(MAXEL)), item(MAXEL), f'{mv_low.title()} out of PP')]
+
+
+def finish(mv, faster=None, min_hp=0.3):
+    """The foe is in KO range (its bar at 30-50 %, so its trainer's Full Restore, used below a quarter of
+    max HP, does not come first: decompiled/src/battle_ai_switch_items.c ShouldUseItem) and the carry
+    moves first: attack instead of healing. `faster`: when the carry is faster (an X Speed stage); None
+    when it always is (base speeds, decompiled/src/data/pokemon/species_info.h)."""
+    return rule(all_(carry(), {'foe_bar_le': 0.5}, {'foe_bar_gt': 0.3}, hp_ge(min_hp), faster,
+                     not_(pp_le('MOVE_' + mv, 0))), move(mv), 'in KO range and faster: finish it')
+
+
+def mon(species, rules):
+    return {'species': 'SPECIES_' + species, 'rules': rules}
+
+
+def pre(th=0.8, extra=()):
+    """Between rooms (field, on the lead): any status -> Full Restore; HP <= th -> Hyper Potion, else
+    Full Restore, else Max Potion; then `extra` (PP)."""
+    return ([rule(all_(not_(status('none')), have(FR)), item(FR), 'any status: Full Restore')]
+            + [rule(hp_le(th), item(HYPER), f'HP <= {int(th*100)} %'),
+               rule(hp_le(th), item(MAXP), f'HP <= {int(th*100)} %'),
+               rule(hp_le(th), item(FR), f'HP <= {int(th*100)} %')]
+            + list(extra))
+
+
+# ------------------------------------------------------------------------------------- round 1
+# The Blastoise carry alone (Main97, main97-route.md section 10). Moves Bite / Surf / Water Pulse /
+# Blizzard. X Special budget at the door: 11-12 (ext-A-smoke2 indigo-mart states); Main97 18-20.
+# Per-room X Special reserves (bag counts left for later rooms): Lorelei keeps 8, Bruno 6, Agatha 5,
+# Lance 3, the Champion 0.
+league1 = [
+    {
+        'trainer': 'TRAINER_ELITE_FOUR_LORELEI', 'level': 52, 'tree': True,
+        'pre': pre(0.7),
+        'note': 'decompiled/src/data/trainer_parties.h sParty_EliteFourLorelei: Dewgong 52, Cloyster 51, Slowbro 52, '
+                'Jynx 54, Lapras 54; every damaging move is Ice or Water (resisted), so the heals wait for 30 % and a '
+                'status is left alone (Body Slam paralysis; Lovely Kiss: an Awakening only). X Specials on Dewgong '
+                '(Main97: 4), then Bite (Dark, 2x on Slowbro and Jynx), Surf on Jynx and Lapras.',
+        'mons': [
+            mon('DEWGONG', heal(0.3, sleep_fr=False, para_fr=False) + [xitem(XSPA, 'spa', 3, keep=8)] + attack('BITE', 'SURF')),
+            mon('CLOYSTER', heal(0.3, sleep_fr=False, para_fr=False) + attack('BITE', 'SURF')),
+            mon('SLOWBRO', heal(0.3, sleep_fr=False, para_fr=False) + attack('BITE', 'SURF')),
+            mon('JYNX', heal(0.3, sleep_fr=False, para_fr=False) + attack('SURF', 'BITE')),
+            # Water Absorb (decompiled/src/data/pokemon/species_info.h, SPECIES_LAPRAS): no water move.
+            mon('LAPRAS', heal(0.3, sleep_fr=False, para_fr=False) + attack('BITE')),
+        ],
+        'default': heal(0.3, sleep_fr=False, para_fr=False) + attack('BITE', 'SURF'),
+    },
+    {
+        'trainer': 'TRAINER_ELITE_FOUR_BRUNO', 'level': 53, 'tree': True,
+        'pre': pre(0.7),
+        'note': 'sParty_EliteFourBruno: Onix 51, Hitmonchan 53, Hitmonlee 53, Onix 54, Machamp 56. Main97: 2 X Special + '
+                'X Speed on the lead Onix (Earthquake / Rock Tomb), Surf each. Water Pulse on the Onix (4x). Machamp '
+                '(Cross Chop, Bulk Up) is slower: in KO range it is attacked, not healed against (a heal-hit loop cost '
+                'ext-E-l1a-s84 seven heals). Roar is discouraged below +3 (decompiled/data/battle_ai_scripts.s '
+                'AI_CV_Roar), so the setup stops at +2.',
+        'mons': [
+            mon('ONIX', [finish('WATER_PULSE')] + heal(0.4) + [xitem(XSPA, 'spa', 2, keep=6), xitem(XSPE, 'spe', 1, keep=2)]
+                + attack('WATER_PULSE', 'SURF', 'BITE')),
+            mon('HITMONCHAN', [finish('SURF', stage_ge('spe', 1))] + heal(0.45) + attack('SURF', 'WATER_PULSE', 'BITE')),
+            mon('HITMONLEE', [finish('SURF', stage_ge('spe', 1))] + heal(0.45) + attack('SURF', 'WATER_PULSE', 'BITE')),
+            mon('MACHAMP', [finish('SURF')] + heal(0.65) + attack('SURF', 'WATER_PULSE', 'BITE')),
+        ],
+        'default': heal(0.5) + attack('SURF', 'WATER_PULSE', 'BITE'),
+    },
+    {
+        'trainer': 'TRAINER_ELITE_FOUR_AGATHA', 'level': 54, 'tree': True,
+        'pre': pre(0.75),
+        'note': 'sParty_EliteFourAgatha: Gengar 54, Golbat 54, Haunter 53, Arbok 56, Gengar 58; Hypnosis, Toxic, '
+                'Confuse Ray, Curse, Nightmare, Dream Eater. Every one of them outspeeds the carry: X Speed first, '
+                'then one X Special (Main97: X Speed, X Special, 5 Surf). Bite (2x) on the ghosts keeps Surf\'s PP for '
+                'Golbat and Arbok. Sleep is cured at once.',
+        'mons': [
+            # Surf, not Bite: Gengar's Double Team makes a two-hit plan miss (ext-E-l1b-s85: five Bites missed).
+            mon('GENGAR', [finish('SURF', stage_ge('spe', 1), min_hp=0.45)] + heal(0.45, poison_at=0.5)
+                + [xitem(XSPE, 'spe', 1, keep=1), xitem(XSPA, 'spa', 2, keep=5)] + attack('SURF', 'BITE', 'WATER_PULSE')),
+            mon('GOLBAT', [finish('SURF', stage_ge('spe', 1))] + heal(0.45, poison_at=0.5)
+                + attack('SURF', 'WATER_PULSE', 'BITE')),
+            mon('HAUNTER', [finish('BITE', stage_ge('spe', 1))] + heal(0.45, poison_at=0.5)
+                + attack('BITE', 'SURF', 'WATER_PULSE')),
+            mon('ARBOK', [finish('SURF', stage_ge('spe', 1))] + heal(0.45, poison_at=0.5)
+                + attack('SURF', 'WATER_PULSE', 'BITE')),
+        ],
+        'default': heal(0.45, poison_at=0.5) + attack('SURF', 'WATER_PULSE', 'BITE'),
+    },
+    {
+        'trainer': 'TRAINER_ELITE_FOUR_LANCE', 'level': 55, 'tree': True,
+        'pre': pre(0.85, [
+            rule(any_(pp_le('MOVE_BLIZZARD', 3), pp_le('MOVE_SURF', 6)), item(ELIXIR), 'Blizzard <= 3 or Surf <= 6 PP'),
+            rule(any_(pp_le('MOVE_BLIZZARD', 2), pp_le('MOVE_SURF', 4)), item(MAXEL), 'Blizzard <= 2 or Surf <= 4 PP'),
+        ]),
+        'note': 'sParty_EliteFourLance: Gyarados 56, Dragonair 54, Dragonair 54 (Thunder Wave), Aerodactyl 58, Dragonite 60; '
+                'Hyper Beam on all five (Dragonite\'s does up to ~120 to a Lv 55 carry, guess from the gen-3 formula). '
+                'Main97: X Accuracy + X Special on Gyarados, Blizzard on the dragons (4x on Dragonite), Surf on Aerodactyl.',
+        'mons': [
+            mon('GYARADOS', heal(0.55) + [xitem(XSPA, 'spa', 2, keep=3, min_hp=0.55), xitem(XACC, 'acc', 1, keep=0, min_hp=0.55)]
+                + [rule(not_(pp_le('MOVE_BLIZZARD', 2)), move('BLIZZARD'))] + attack('BITE', 'SURF')),
+            mon('DRAGONAIR', heal(0.45) + [rule(not_(pp_le('MOVE_BLIZZARD', 1)), move('BLIZZARD'))]
+                + attack('BITE', 'SURF')),
+            mon('AERODACTYL', heal(0.6) + attack('SURF', 'WATER_PULSE', 'BITE')),
+            mon('DRAGONITE', heal(0.5) + refill('BLIZZARD') + attack('BLIZZARD', 'BITE', 'SURF')),
+        ],
+        'default': heal(0.6) + attack('BLIZZARD', 'BITE', 'SURF'),
+    },
+    {
+        'trainer': 'TRAINER_CHAMPION_FIRST_BULBASAUR', 'level': 56, 'tree': True,
+        'pre': pre(0.9, [
+            rule(any_(pp_le('MOVE_BLIZZARD', 2), pp_le('MOVE_SURF', 5)), item(MAXEL), 'Blizzard <= 2 or Surf <= 5 PP'),
+            rule(any_(pp_le('MOVE_BLIZZARD', 2), pp_le('MOVE_SURF', 5)), item(ELIXIR), 'Blizzard <= 2 or Surf <= 5 PP'),
+        ]),
+        'note': 'sParty_ChampionFirstBulbasaur: Pidgeot 59 (Sand Attack, Whirlwind), Alakazam 57, Rhydon 59, Gyarados 59, '
+                'Arcanine 61 (Roar), Venusaur 63 (Solar Beam, Sunny Day: a one-hit KO of the carry, guess). Main97: Guard Spec, '
+                'X Speed, 3 X Special on Pidgeot, Surf; X Accuracy, Blizzard on Venusaur. Here the setup stops at +2 SpA: '
+                'at +3 Whirlwind is encouraged (decompiled/data/battle_ai_scripts.s AI_CV_Roar, stat level > 8) and it '
+                'dragged a fodder in (ext-E-l1d-s84), losing the stages. Venusaur charges Solar Beam on its first turn '
+                '(no sun), so X Speed gives two Blizzards before it fires; two X Accuracies make Blizzard (70) sure.',
+        'mons': [
+            mon('PIDGEOT', heal(0.35)
+                + [rule(all_(carry(), {'foe_turn_lt': 1}, have(GUARD)), item(GUARD), 'Guard Spec first (Sand Attack)'),
+                   xitem(XSPE, 'spe', 1, keep=0, min_hp=0.35), xitem(XSPA, 'spa', 2, keep=0, min_hp=0.35),
+                   xitem(XACC, 'acc', 2, keep=0, min_hp=0.35)]
+                + attack('SURF', 'WATER_PULSE', 'BITE')),
+            mon('VENUSAUR', heal(0.5) + refill('BLIZZARD') + attack('BLIZZARD', 'BITE')),
+            mon('ALAKAZAM', heal(0.5) + attack('SURF', 'WATER_PULSE', 'BITE')),
+            mon('RHYDON', heal(0.3) + attack('SURF', 'WATER_PULSE', 'BITE')),
+            mon('GYARADOS', heal(0.45) + attack('BLIZZARD', 'BITE', 'SURF')),
+            mon('ARCANINE', heal(0.4) + attack('SURF', 'WATER_PULSE', 'BITE')),
+        ],
+        'default': heal(0.5) + attack('SURF', 'WATER_PULSE', 'BITE'),
+    },
+]
+
+
+# ------------------------------------------------------------------------------------- round 2
+# Mewtwo alone (Main97 section 12). Moves Calm Mind / Shock Wave / Earthquake / Psychic (12 PP after
+# the PP Up) as the controller teaches them (no Fire Blast, sections/mewtwo.json logistics). Calm Mind is
+# +1 SpA +1 SpD (decompiled/src/data/battle_moves.h EFFECT_CALM_MIND); the stages stay for the whole fight.
+def cm(upto, min_hp=0.6):
+    return rule(all_(carry(60), stage_le('spa', upto - 1), hp_ge(min_hp), not_(pp_le('MOVE_CALM_MIND', 0))),
+                move('CALM_MIND'), f'Calm Mind to +{upto}')
+
+
+def pre2(th=0.75, extra=()):
+    return ([rule(all_({'hp_le': 0}, have(REVIVE)), item(REVIVE), 'lead fainted: Revive')]
+            + pre(th, extra))
+
+
+league2 = [
+    {
+        'trainer': 'TRAINER_ELITE_FOUR_LORELEI_2', 'tree': True,
+        'pre': pre2(),
+        'note': 'sParty_EliteFourLorelei2: Dewgong 64, Cloyster 63, Piloswine 63, Jynx 66 (Lovely Kiss), Lapras 66. Calm '
+                'Mind twice on Dewgong, then Shock Wave on the water types, Psychic on Piloswine. A Lovely Kiss sleep is waited out (Jynx hits for little; two Full Restores went on it in ext-E-l2c-s1083).',
+        'mons': [
+            mon('DEWGONG', heal(0.45, sleep_fr=False) + [cm(2)] + attack('SHOCK_WAVE', 'PSYCHIC')),
+            mon('CLOYSTER', heal(0.45, sleep_fr=False) + attack('SHOCK_WAVE', 'PSYCHIC')),
+            mon('PILOSWINE', heal(0.45, sleep_fr=False) + attack('PSYCHIC', 'SHOCK_WAVE')),
+            mon('JYNX', heal(0.45, sleep_fr=False) + attack('SHOCK_WAVE', 'EARTHQUAKE')),
+            mon('LAPRAS', heal(0.45, sleep_fr=False) + attack('SHOCK_WAVE', 'PSYCHIC')),
+        ],
+        'default': heal(0.45, sleep_fr=False) + attack('SHOCK_WAVE', 'PSYCHIC', 'EARTHQUAKE'),
+    },
+    {
+        'trainer': 'TRAINER_ELITE_FOUR_BRUNO_2', 'tree': True,
+        'pre': pre2(),
+        'note': 'sParty_EliteFourBruno2: Steelix 65 (Crunch, Earthquake), Hitmonchan 65, Hitmonlee 65 (Mega Kick), '
+                'Steelix 66, Machamp 68. Earthquake on both Steelix (2x; Steelix is Ground, immune to Shock Wave: ext-E-l2a lost three seeds to that), Psychic on the fighters '
+                '(Main97: Fire Blast on Steelix; this Mewtwo has no Fire Blast).',
+        'mons': [
+            mon('STEELIX', heal(0.45) + attack('EARTHQUAKE', 'PSYCHIC')),
+            mon('HITMONCHAN', heal(0.45) + attack('PSYCHIC', 'SHOCK_WAVE')),
+            mon('HITMONLEE', heal(0.45) + attack('PSYCHIC', 'SHOCK_WAVE')),
+            mon('MACHAMP', heal(0.45) + attack('PSYCHIC', 'SHOCK_WAVE')),
+        ],
+        'default': heal(0.45) + attack('PSYCHIC', 'SHOCK_WAVE', 'EARTHQUAKE'),
+    },
+    {
+        'trainer': 'TRAINER_ELITE_FOUR_AGATHA_2', 'tree': True,
+        'pre': pre2(0.8),
+        'note': 'sParty_EliteFourAgatha2: Gengar 66, Crobat 66, Misdreavus 65, Arbok 68, Gengar 70; Shadow Ball (2x on '
+                'Mewtwo), Hypnosis, Confuse Ray. Psychic on all (2x on the poison types); Gengar has Levitate '
+                '(no Earthquake). Main97: one X Special on Misdreavus, then one hit each.',
+        'mons': [
+            mon('GENGAR', heal(0.5) + attack('PSYCHIC', 'SHOCK_WAVE')),
+            mon('CROBAT', heal(0.5) + attack('PSYCHIC', 'SHOCK_WAVE')),
+            mon('MISDREAVUS', heal(0.5) + attack('PSYCHIC', 'SHOCK_WAVE')),
+            mon('ARBOK', heal(0.5) + attack('PSYCHIC', 'SHOCK_WAVE', 'EARTHQUAKE')),
+        ],
+        'default': heal(0.5) + attack('PSYCHIC', 'SHOCK_WAVE'),
+    },
+    {
+        'trainer': 'TRAINER_ELITE_FOUR_LANCE_2', 'tree': True,
+        'pre': pre2(0.8, [
+            rule(any_(pp_le('MOVE_PSYCHIC', 5), pp_le('MOVE_SHOCK_WAVE', 5)), item(MAXEL), 'Psychic or Shock Wave <= 5 PP'),
+            rule(any_(pp_le('MOVE_PSYCHIC', 5), pp_le('MOVE_SHOCK_WAVE', 5)), item(ELIXIR), 'Psychic or Shock Wave <= 5 PP'),
+        ]),
+        'note': 'sParty_EliteFourLance2: Gyarados 68 (Dragon Dance, Thunder Wave), Dragonite 66, Kingdra 66, Aerodactyl 70, '
+                'Dragonite 72; Hyper Beam on all five. Shock Wave on Gyarados at once (4x; it falls below a quarter, so Lance spends his Full Restore instead of attacking: decompiled/src/battle_ai_switch_items.c ShouldUseItem; two Calm Minds first cost two Hyper Beams in ext-E-l2b), Shock '
+                'Wave on Aerodactyl (2x), Psychic on the dragons.',
+        'mons': [
+            mon('GYARADOS', heal(0.55) + attack('SHOCK_WAVE', 'PSYCHIC')),
+            mon('DRAGONITE', heal(0.58) + attack('PSYCHIC', 'SHOCK_WAVE')),
+            mon('KINGDRA', heal(0.5) + attack('PSYCHIC', 'SHOCK_WAVE')),
+            mon('AERODACTYL', heal(0.55) + attack('SHOCK_WAVE', 'PSYCHIC')),
+        ],
+        'default': heal(0.55) + attack('PSYCHIC', 'SHOCK_WAVE'),
+    },
+    {
+        'trainer': 'TRAINER_CHAMPION_REMATCH_BULBASAUR', 'tree': True,
+        'pre': pre2(0.9, [
+            rule(any_(pp_le('MOVE_PSYCHIC', 3), pp_le('MOVE_SHOCK_WAVE', 3)), item(MAXEL), 'Psychic or Shock Wave <= 3 PP'),
+            rule(any_(pp_le('MOVE_PSYCHIC', 3), pp_le('MOVE_SHOCK_WAVE', 3)), item(ELIXIR), 'Psychic or Shock Wave <= 3 PP'),
+        ]),
+        'note': 'sParty_ChampionRematchBulbasaur: Heracross 72 (Megahorn: a one-hit KO of Mewtwo, guess), Alakazam 73, '
+                'Tyranitar 72, Gyarados 73, Arcanine 73 (Overheat), Venusaur 75. Psychic Heracross at once (Mewtwo is faster); '
+                'Calm Mind twice on Alakazam; Earthquake Tyranitar; Shock Wave Gyarados (4x).',
+        'mons': [
+            mon('HERACROSS', heal(0.3) + attack('PSYCHIC', 'SHOCK_WAVE')),
+            mon('ALAKAZAM', heal(0.5) + [cm(2, 0.55)] + attack('SHOCK_WAVE', 'EARTHQUAKE')),
+            mon('TYRANITAR', heal(0.55) + attack('EARTHQUAKE', 'SHOCK_WAVE')),
+            mon('GYARADOS', heal(0.5) + attack('SHOCK_WAVE', 'PSYCHIC')),
+            mon('ARCANINE', heal(0.55) + [rule(stage_ge('spa', 2), move('PSYCHIC'))] + attack('EARTHQUAKE', 'PSYCHIC', 'SHOCK_WAVE')),
+            mon('VENUSAUR', heal(0.5) + attack('PSYCHIC', 'SHOCK_WAVE')),
+        ],
+        'default': heal(0.5) + attack('PSYCHIC', 'SHOCK_WAVE', 'EARTHQUAKE'),
+    },
+]
+
+
+# ------------------------------------------------------------------------------------- postgame
+# The Blastoise carry (Lv 57-61) after the first Hall of Fame. Only the Rocket Warehouse admins are the
+# playbook's (ext-A-post-s89 died 20 times to the first admin's Vileplume, which resists Surf); the grunts,
+# ruin maniacs and Gideon stay with the controller (controller_fallback).
+postgame = [
+    {
+        'trainer': 'TRAINER_TEAM_ROCKET_ADMIN', 'level': 59, 'tree': True,
+        'pre': pre(0.8),
+        'note': 'decompiled/src/data/trainer_parties.h sParty_TeamRocketAdmin: Muk 52 (Minimize), Arbok 53, Vileplume 54 '
+                '(Sleep Powder, Stun Spore, Giga Drain; grass/poison resists Surf); one Hyper Potion '
+                '(decompiled/src/data/trainers.h). Blizzard on Vileplume (2x).',
+        'mons': [
+            mon('MUK', heal(0.45) + attack('SURF', 'WATER_PULSE', 'BITE')),
+            mon('ARBOK', heal(0.45) + attack('SURF', 'WATER_PULSE', 'BITE')),
+            mon('VILEPLUME', heal(0.45) + attack('BLIZZARD', 'SURF', 'BITE')),
+        ],
+        'default': heal(0.45) + attack('SURF', 'WATER_PULSE', 'BITE'),
+    },
+    {
+        'trainer': 'TRAINER_TEAM_ROCKET_ADMIN_2', 'level': 59, 'tree': True,
+        'note': 'sParty_TeamRocketAdmin2: Golbat 53, Weezing 54 (Explosion), Houndoom 55 (Crunch, Flamethrower); one '
+                'Hyper Potion. Blizzard on Golbat (2x) while it has PP, Surf on the rest (2x on Houndoom).',
+        'mons': [
+            mon('GOLBAT', heal(0.45) + [rule(not_(pp_le('MOVE_BLIZZARD', 1)), move('BLIZZARD'))]
+                + attack('SURF', 'WATER_PULSE', 'BITE')),
+            mon('WEEZING', heal(0.45) + attack('SURF', 'WATER_PULSE', 'BITE')),
+            mon('HOUNDOOM', heal(0.45) + attack('SURF', 'WATER_PULSE', 'BITE')),
+        ],
+        'default': heal(0.45) + attack('SURF', 'WATER_PULSE', 'BITE'),
+    },
+]
+postgame_branches = [
+    {'name': 'five-island-center',
+     'when': any_(hp_le(0.9), pp_le('MOVE_SURF', 8), pp_le('MOVE_BLIZZARD', 2)),
+     'note': 'Heal at the Five Island Center before the warehouse when the lead is below 90 % HP, or Surf <= 8 PP, '
+             'or Blizzard <= 2 PP (after Icefall and the Dotted Hole). Guess: about 20 s; the old route had no heal '
+             'there and lost to the first admin (ext-A-post-s89).'},
+]
+
+
+E_NOTES = {
+    'league1': [
+        'Workstream E (2026-11-28, journal 2026-11-28-23-00-ext-E-league.md): the five fights are the playbook\'s '
+        '(controller_fallback no longer applies to them); the between-room heals and Elixirs are each trainer\'s `pre` '
+        '(legs2::room_prep replaces the controller\'s league_prep); the Indigo shopping list is `shops` below.',
+        'Carry level: Blastoise Lv 51-52 at the Indigo mart in the phase-0 states (ext-A-smoke2-s83..90, ext-A-ext-s91..94), '
+        'Main97 Lv 50: not underleveled. The bag is what is short: X Special 11-12 (Main97 18-20), X Accuracy 0-2 (Main97 '
+        '2-3), 12-14 heals. Requested from the purchases before Indigo (workstream C, celadon-shopping / Saffron): X Special '
+        'to 20, X Accuracy to 3, X Speed to 4 (350 / 950 / 350 each at Celadon 5F, decompiled/data/maps/'
+        'CeladonCity_DepartmentStore_5F/scripts.inc), and Hyper Potions with the spare money (1200 at Saffron / '
+        'Cinnabar, decompiled/src/data/items.json; a full heal of a carry under 200 HP).',
+    ],
+    'league2': [
+        'Workstream E (2026-11-28): Mewtwo leads every rematch room (legs3 round2_planned skips the controller\'s '
+        'Blastoise-first lead choice and PP swaps). Moves as taught by the controller: Calm Mind, Shock Wave, '
+        'Earthquake, Psychic (12 PP).',
+    ],
+    'postgame': [
+        'Workstream E (2026-11-28): only the warehouse admins are the playbook\'s; branch five-island-center heals '
+        'before the warehouse (legs3 warehouse). Everything else stays with the controller (controller_fallback).',
+    ],
+    'mewtwo': [
+        'Workstream E (2026-11-28): the Mewtwo encounter (Master Ball) is left to workstream D\'s encounter rules '
+        '(mewtwo.enc.json); without one the controller throws the Master Ball (controller_fallback). The rematch '
+        'shopping at league2-entry is `shops` below.',
+    ],
+}
+
+
+def write(sec_id, trainers, notes=None, extra=None):
+    p = os.path.join(SEC, sec_id + '.json')
+    d = json.load(open(p))
+    d['trainers'] = trainers
+    if notes is not None:
+        d['notes'] = notes
+    for k, v in (extra or {}).items():
+        d[k] = v
+    for n in E_NOTES.get(sec_id, []):
+        if n not in d['notes']:
+            d['notes'].append(n)
+    with open(p, 'w') as f:
+        json.dump(d, f, indent=1, ensure_ascii=False)
+        f.write('\n')
+
+
+if __name__ == '__main__':
+    write('league1', league1, extra={'shops': [{
+        'at': 'indigo-mart', 'mart': 'MAP_INDIGO_PLATEAU_POKEMON_CENTER_1F',
+        'buy': [[FR, 5], [MAXP, 14]],
+        'note': 'Round 1 heals (applied by legs2::league_shop at the indigo-mart stage, after the controller sells the '
+                'valuables and the unused TMs): Full Restores to 5 for the status cures (sleep at Agatha, Thunder Wave '
+                'at Lance), then Max Potions (2500, every HP heal of a carry under 200 HP) to 14, as far as the money '
+                'goes. The Hyper Potions bought before (1200 at Celadon / Saffron) come on top. Main97: Full Restore x5 '
+                'used in round 1, about 9 at the door (main97-route.md section 10).'}]})
+    write('league2', league2)
+    write('mewtwo', [], extra={'shops': [{
+        'at': 'league2-entry', 'mart': 'MAP_INDIGO_PLATEAU_POKEMON_CENTER_1F',
+        'buy': [[REVIVE, 2], [FR, 5], [MAXP, 10]],
+        'note': 'Round 2 heals (legs2::league_shop at league2-entry): two Revives first (a fainted Mewtwo is revived '
+                'between rooms by the room rules), Full Restores to 5, Max Potions to 10, as far as the money goes. '
+                'Main97: Full Restore 5 -> 2 and one Max Elixir in round 2 (main97-route.md section 12).'}]})
+    write('postgame', postgame, extra={'branches': postgame_branches, 'shops': [{
+        'at': 'icefall', 'mart': 'MAP_FOUR_ISLAND_MART',
+        'buy': [['ITEM_ESCAPE_ROPE', 4], [MAXP, 4], ['ITEM_FULL_HEAL', 1]],
+        'note': 'Four Island Mart (decompiled/data/maps/FourIsland_Mart/scripts.inc: Ultra Ball, Full Restore, Max Potion, '
+                'Revive, Ice Heal, Full Heal, Escape Rope, Max Repel): the controller\'s 4 Escape Ropes, plus 4 Max Potions '
+                'and a Full Heal for the warehouse (the first round leaves the bag nearly empty; ext-E-pga lost 3 of 4 '
+                'seeds to the admins with no heal left).'}]})
+    print('written')

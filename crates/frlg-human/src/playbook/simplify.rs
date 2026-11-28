@@ -480,6 +480,7 @@ mod tests {
                 foe_not_very_effective: r.coin(),
             }),
             balls_thrown: r.range(0, 3) as u32,
+            stages: [0; 7],
         });
         Obs {
             timer_s: r.range(0, 3000) as f64,
