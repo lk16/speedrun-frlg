@@ -456,22 +456,22 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Team Rocket Admin, Vileplume: `if Lv >= 40 and HP <= 55 %: Hyper Potion`: HP <= 55 %
 - Team Rocket Admin, Vileplume: `if Lv >= 40 and HP <= 55 %: Max Potion`: HP <= 55 %
 - Team Rocket Admin, Vileplume: `if Lv >= 40 and HP <= 55 %: Full Restore`: HP <= 55 %
-- Team Rocket Admin 2: sParty_TeamRocketAdmin2: Golbat 53, Weezing 54 (Explosion), Houndoom 55 (Crunch, Flamethrower); one Hyper Potion. Both warehouse deaths in ext-E-pgd were here: Blastoise came in unhealed (no room prep: 51/181 HP in s89) and Weezing's Explosion took the last 105 HP (s87). Now the prep heals above 90 %; Explosion does up to 167 to a Lv 58-59 Blastoise (frlg-human dmg TRAINER_TEAM_ROCKET_ADMIN_2 59 --incoming: 334 with a crit), so against Weezing Blastoise heals at HP <= 170 and finishes it with Surf at its bar <= 50 % (Surf 97-115 of its 147 HP; Blastoise 123-126 Spe, Weezing 73). Blizzard is a sure KO of Golbat (70 % accuracy), Surf of Houndoom.
+- Team Rocket Admin 2: sParty_TeamRocketAdmin2: Golbat 53, Weezing 54 (Explosion), Houndoom 55 (Crunch, Flamethrower); one Hyper Potion. Both warehouse deaths in ext-E-pgd were here: Blastoise came in unhealed (no room prep: 51/181 HP in s89) and Weezing's Explosion took the last 105 HP (s87). Now the prep heals above 90 %; Explosion does up to 167 to a Lv 58-59 Blastoise (frlg-human dmg TRAINER_TEAM_ROCKET_ADMIN_2 59 --incoming: 334 with a crit), so against Weezing Blastoise heals at HP <= 170 and finishes it with Surf at its bar <= 50 % (Surf 97-115 of its 147 HP; Blastoise 123-126 Spe, Weezing 73). Blizzard is a sure KO of Golbat (70 % accuracy), Surf of Houndoom. The Explosion heal is for its first turn only: a heal line of 170 under Thunderbolt (70) healed every turn and emptied the bag (ext-E2-wb-s87-s1087).
 - Team Rocket Admin 2, before: `if not none and not (HP <= 90 %): Full Heal`: any status: Full Heal
 - Team Rocket Admin 2, before: `if HP <= 90 %: Hyper Potion`: HP <= 90 %
 - Team Rocket Admin 2, before: `if HP <= 90 %: Max Potion`: HP <= 90 %
 - Team Rocket Admin 2, before: `if HP <= 90 %: Full Restore`: HP <= 90 %
 - Team Rocket Admin 2, before: `if Blizzard PP <= 0: Elixir`: Blizzard out of PP (Golbat)
-- Team Rocket Admin 2, Weezing: `if Lv >= 40 and its bar <= 50 % and not (Surf PP <= 0): Surf`: its bar <= 50 %: Surf is a sure KO
+- Team Rocket Admin 2, Weezing: `if Lv >= 40 and its bar <= 50 % and not paralysis and not (Surf PP <= 0): Surf`: its bar <= 50 % and faster: Surf is a sure KO
 - Team Rocket Admin 2 (Weezing, Houndoom): `if Lv >= 40 and sleep and not (HP <= 30 %): Full Heal`: sleep: Full Heal
 - Team Rocket Admin 2 (Weezing, Houndoom): `if Lv >= 40 and paralysis and not (HP <= 30 %): Full Heal`: paralysis: Full Heal
 - Team Rocket Admin 2 (Weezing, Houndoom): `if Lv >= 40 and freeze and not (HP <= 30 %): Full Heal`: freeze: Full Heal
 - Team Rocket Admin 2 (Weezing, Houndoom): `if Lv >= 40 and HP <= 30 %: Hyper Potion`: HP <= 30 %
 - Team Rocket Admin 2 (Weezing, Houndoom): `if Lv >= 40 and HP <= 30 %: Max Potion`: HP <= 30 %
 - Team Rocket Admin 2 (Weezing, Houndoom): `if Lv >= 40 and HP <= 30 %: Full Restore`: HP <= 30 %
-- Team Rocket Admin 2, Weezing: `if Lv >= 40 and HP <= 170: Hyper Potion`: HP <= 170: Explosion range
-- Team Rocket Admin 2, Weezing: `if Lv >= 40 and HP <= 170: Max Potion`: HP <= 170: Explosion range
-- Team Rocket Admin 2, Weezing: `if Lv >= 40 and HP <= 170: Full Restore`: HP <= 170: Explosion range
+- Team Rocket Admin 2, Weezing: `if Lv >= 40 and HP <= 170 and (its first turn or paralysis): Hyper Potion`: HP <= 170 on its first turn (or slower): Explosion range
+- Team Rocket Admin 2, Weezing: `if Lv >= 40 and HP <= 170 and (its first turn or paralysis): Max Potion`: HP <= 170 on its first turn (or slower): Explosion range
+- Team Rocket Admin 2, Weezing: `if Lv >= 40 and HP <= 170 and (its first turn or paralysis): Full Restore`: HP <= 170 on its first turn (or slower): Explosion range
 - Team Rocket Admin 2, Houndoom: `if Lv >= 40 and HP >= 40 and not (Surf PP <= 0): Surf`: Surf is a sure KO
 - Five Island Center (`five-island-center`): `always` (Heal at the Five Island Center before the warehouse, always: PP too (Blizzard is the Vileplume plan). Guess: about 20 s; the old route had no heal there and lost to the first admin (ext-A-post-s89); a conditional heal (HP < 90 %) let s89 in at full HP but with the Meadow grunts still ahead.)
 - Mart Four Island Mart: Four Island Mart (decompiled/data/maps/FourIsland_Mart/scripts.inc: Ultra Ball, Full Restore, Max Potion, Revive, Ice Heal, Full Heal, Escape Rope, Max Repel). TM38 and TM04 are sold (this Mewtwo learns Shock Wave and keeps Recover, no Calm Mind; selling the Great Balls soft-locked shop::sell in the Poke Balls pocket, ext-E-l2f). Then 3 Escape Ropes (Icefall, the Dotted Hole; the fourth was left over in every run), Max Potions to 4, then a Full Heal (Stun Spore, Sleep Powder): ext-E2-wa-s89 had ¥5.5 k, spent it on ropes and Full Heals and met admin 2 at 22 HP with no heal. ext-E-pga/pgb/pgc: 2 of 4 seeds lost to the admins, each with no heal or cure left (no money after the post-HoF Great Balls).
@@ -494,7 +494,7 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages lorelei-2 .. hall-of-fame-2. Main97's split: Champ 2 3:24:12, End 3:25:25 (video-analysis/wr-3.25.25-main97.md).
 - The rematch trainers (FLAG_SYS_CAN_LINK_WITH_RS, decompiled/data/maps/PokemonLeague_LoreleisRoom/scripts.inc:57-62,80; decompiled/data/maps/PokemonLeague_ChampionsRoom/scripts.inc:136). The second Hall of Fame ends the run.
 - Workstream E (2026-11-28): Mewtwo leads every rematch room (legs3 round2_planned skips the controller's Blastoise-first lead choice and PP swaps). Moves as taught by the controller: Calm Mind, Shock Wave, Earthquake, Psychic (12 PP).
-- Elite Four Lorelei 2: sParty_EliteFourLorelei2: Dewgong 64, Cloyster 63, Piloswine 63, Jynx 66 (Lovely Kiss), Lapras 66. Shock Wave on the water types (Cloyster: a sure KO), Psychic on Piloswine, Earthquake on Jynx (Def base 35). Their worst hits on Mewtwo are 63-90 (frlg-human dmg --incoming): Recover is the heal.
+- Elite Four Lorelei 2: sParty_EliteFourLorelei2: Dewgong 64, Cloyster 63, Piloswine 63, Jynx 66 (Lovely Kiss), Lapras 66. Shock Wave on the water types (Cloyster: a sure KO), Psychic on Piloswine, Earthquake on Jynx (Def base 35). Lapras (268 HP, Shock Wave 0.40 at the min roll) took five hits through Lorelei's Full Restore and killed Mewtwo in 2 of 8 (ext-E2-f): one X Special first (0.60, two hits). Their worst hits on Mewtwo are 63-90 (frlg-human dmg --incoming): Recover is the heal.
 - Elite Four Lorelei 2, before; Elite Four Bruno 2, before; Elite Four Agatha 2, before; Elite Four Lance 2, before; Champion Rematch Bulbasaur, before: `if HP <= 0 and 1+ Revive: Revive`: off (never applies) (lead fainted: Revive)
 - Elite Four Lorelei 2, before; Elite Four Bruno 2, before; Elite Four Agatha 2, before: `if not none and not (HP <= 60 %): Full Heal`: any status: Full Heal
 - Elite Four Lorelei 2, before; Elite Four Bruno 2, before; Elite Four Agatha 2, before; Elite Four Lance 2, before; Champion Rematch Bulbasaur, before: `if not none: Full Restore`: any status: Full Restore
@@ -532,13 +532,17 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Elite Four Lorelei 2, Jynx: `if Lv >= 65 and (HP <= 65 or paralysis or Recover PP <= 0) and HP <= 90: Max Potion`: HP <= 90: Max Potion
 - Elite Four Lorelei 2, Jynx: `if Lv >= 65 and (HP <= 65 or paralysis or Recover PP <= 0) and HP <= 90: Full Restore`: HP <= 90: Full Restore
 - Elite Four Lorelei 2, Jynx: `if Lv >= 65 and HP <= 90 and not (Recover PP <= 0): Recover`: HP <= 90: Recover
+- Elite Four Lorelei 2, Lapras: `if Lv >= 65 and not paralysis and SpA stage >= +1 and its bar <= 50 % and not (Shock Wave PP <= 0): Shock Wave`: a sure KO at this stage and faster
 - Elite Four Lorelei 2, Lapras: `if Lv >= 65 and not paralysis and its bar <= 30 % and not (Shock Wave PP <= 0): Shock Wave`: its bar <= 30 % and faster: the KO
-- Elite Four Lorelei 2, Lapras; Elite Four Bruno 2, Machamp; Elite Four Lance 2, Kingdra: `if Lv >= 65 and it used Hyper Beam and not (after its move missed) and HP <= 86 and not (Recover PP <= 0): Recover`: it must recharge: a free Recover
-- Elite Four Lorelei 2, Lapras; Elite Four Bruno 2, Machamp: `if Lv >= 65 and (HP <= 57 or paralysis or Recover PP <= 0) and HP <= 86: Max Potion`: HP <= 86: Max Potion
-- Elite Four Lorelei 2, Lapras; Elite Four Bruno 2, Machamp: `if Lv >= 65 and (HP <= 57 or paralysis or Recover PP <= 0) and HP <= 86: Full Restore`: HP <= 86: Full Restore
-- Elite Four Lorelei 2, Lapras; Elite Four Bruno 2, Machamp; Elite Four Lance 2, Kingdra: `if Lv >= 65 and HP <= 86 and not (Recover PP <= 0): Recover`: HP <= 86: Recover
+- Elite Four Lorelei 2, Lapras: `if Lv >= 65 and it used Hyper Beam and not (after its move missed) and HP <= 100 and not (Recover PP <= 0): Recover`: it must recharge: a free Recover
+- Elite Four Lorelei 2, Lapras: `if Lv >= 65 and (HP <= 85 or paralysis or Recover PP <= 0) and HP <= 100: Max Potion`: HP <= 100: Max Potion
+- Elite Four Lorelei 2, Lapras: `if Lv >= 65 and (HP <= 85 or paralysis or Recover PP <= 0) and HP <= 100: Full Restore`: HP <= 100: Full Restore
+- Elite Four Lorelei 2, Lapras: `if Lv >= 65 and HP <= 100 and not (Recover PP <= 0): Recover`: HP <= 100: Recover
+- Elite Four Lorelei 2, Lapras; Champion Rematch Bulbasaur, Venusaur: `if Lv >= 65 and SpA stage <= +0 and HP >= 60 %: X Special`: X Special to +1
 - Elite Four Bruno 2: sParty_EliteFourBruno2: Steelix 65, Hitmonchan 65, Hitmonlee 65, Steelix 66, Machamp 68. Blastoise leads (branch bruno-2-blastoise-lead) and takes both Steelix: Surf is a sure KO of the first and 193-228 of the second's 195 HP; Steelix hits Blastoise for at most 78 and Mewtwo for 93 while Mewtwo's Earthquake needs three hits. Mewtwo takes the fighters: Psychic is a sure KO of all three (Machamp 0.95 of its HP at the min roll). Each side switches to the other (the switch-in takes one hit). Without Blastoise, Earthquake on Steelix with Recover (its worst hit 93 < half of max HP).
-- Elite Four Bruno 2, Steelix: `if Lv >= 65 and Blastoise not fainted: switch to Blastoise`: Blastoise takes this one: switch
+- Elite Four Bruno 2, Steelix: `if Lv >= 65 and HP <= 50 % and Blastoise not fainted: Max Potion`: heal before leaving: the switch back in takes a hit
+- Elite Four Bruno 2, Steelix: `if Lv >= 65 and HP <= 50 % and Blastoise not fainted: Full Restore`: heal before leaving: the switch back in takes a hit
+- Elite Four Bruno 2, Steelix: `if Lv >= 65 and HP >= 50 % and Blastoise not fainted: switch to Blastoise`: Blastoise takes Steelix: switch
 - Elite Four Bruno 2, Steelix: `if Lv >= 65 and not paralysis and its bar <= 20 % and not (Earthquake PP <= 0): Earthquake`: its bar <= 20 % and faster: the KO
 - Elite Four Bruno 2, Steelix: `if Lv >= 65 and it used Hyper Beam and not (after its move missed) and HP <= 102 and not (Recover PP <= 0): Recover`: it must recharge: a free Recover
 - Elite Four Bruno 2, Steelix: `if Lv >= 65 and HP <= 102: Max Potion`: HP <= 102: Max Potion
@@ -555,6 +559,10 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Elite Four Bruno 2, Hitmonlee: `if Lv >= 65 and HP <= 108: Full Restore`: HP <= 108: Full Restore
 - Elite Four Bruno 2, Hitmonlee: `if Lv >= 65 and HP <= 108 and not (Recover PP <= 0): Recover`: HP <= 108: Recover
 - Elite Four Bruno 2, Machamp: `if Lv >= 65 and not paralysis and its bar <= 80 % and not (Psychic PP <= 0): Psychic`: its bar <= 80 % and faster: the KO
+- Elite Four Bruno 2, Machamp; Elite Four Lance 2, Kingdra: `if Lv >= 65 and it used Hyper Beam and not (after its move missed) and HP <= 86 and not (Recover PP <= 0): Recover`: it must recharge: a free Recover
+- Elite Four Bruno 2, Machamp: `if Lv >= 65 and (HP <= 57 or paralysis or Recover PP <= 0) and HP <= 86: Max Potion`: HP <= 86: Max Potion
+- Elite Four Bruno 2, Machamp: `if Lv >= 65 and (HP <= 57 or paralysis or Recover PP <= 0) and HP <= 86: Full Restore`: HP <= 86: Full Restore
+- Elite Four Bruno 2, Machamp; Elite Four Lance 2, Kingdra: `if Lv >= 65 and HP <= 86 and not (Recover PP <= 0): Recover`: HP <= 86: Recover
 - Elite Four Agatha 2: sParty_EliteFourAgatha2: Gengar 66, Crobat 66, Misdreavus 65, Arbok 68, Gengar 70. Psychic is a sure KO of all but Misdreavus (0.69 at the min roll: two hits) and Mewtwo is faster than all of them (Gengar 70: 180), so Mewtwo attacks unless paralysed or asleep. Shadow Ball hits Mewtwo for up to 114: no Recover here (it would not net HP), the bag at HP <= W. Gengar and Misdreavus have Levitate (no Earthquake). Arbok takes Earthquake (0.88 of its HP at the min roll) to keep Psychic's 12 PP for Lance (ext-E2-d-s87 met Kingdra with none).
 - Elite Four Agatha 2, Gengar: `if Lv >= 65 and it used Hyper Beam and not (after its move missed) and HP <= 126 and not (Recover PP <= 0): Recover`: it must recharge: a free Recover
 - Elite Four Agatha 2, Gengar: `if Lv >= 65 and HP <= 126: Max Potion`: HP <= 126: Max Potion
@@ -612,7 +620,7 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Elite Four Lance 2, Aerodactyl: `if Lv >= 65 and (HP <= 55 or not (not paralysis and (Spe >= 209 or Spe stage >= +1)) or Recover PP <= 0) and HP <= 85: Max Potion`: HP <= 85: Max Potion
 - Elite Four Lance 2, Aerodactyl: `if Lv >= 65 and (HP <= 55 or not (not paralysis and (Spe >= 209 or Spe stage >= +1)) or Recover PP <= 0) and HP <= 85: Full Restore`: HP <= 85: Full Restore
 - Elite Four Lance 2, Aerodactyl: `if Lv >= 65 and HP <= 85 and not (Recover PP <= 0): Recover`: HP <= 85: Recover
-- Champion Rematch Bulbasaur: sParty_ChampionRematchBulbasaur: Heracross 72 (Megahorn: up to 330 on Mewtwo, a one-hit KO; Psychic is 0.90-1.13 of its HP, so one Psychic in four or five fails to KO), Alakazam 73 (181), Tyranitar 72 (Crunch up to 138 plus sandstorm), Gyarados 73, Arcanine 73 (Overheat 145), Venusaur 75. Blastoise leads (branch champion-2-blastoise-lead, revived and healed by the room prep): it outlasts one Megahorn (136 at most) and Surfs, and Mewtwo comes in free when it faints and finishes Heracross (Blastoise is never switched out: a switch gave a free Sludge Bomb on Mewtwo in ext-E2-d). Earthquake on Alakazam (Def base 45), Tyranitar and Arcanine, Shock Wave on Gyarados, Psychic on Venusaur. Recover nets nothing against Tyranitar: without the X Attacks Mewtwo attacks rather than loop on Recover (20 Recovers in ext-E2-d-s2083).
+- Champion Rematch Bulbasaur: sParty_ChampionRematchBulbasaur: Heracross 72 (Megahorn: up to 330 on Mewtwo, a one-hit KO; Psychic is 0.90-1.13 of its HP, so one Psychic in four or five fails to KO), Alakazam 73 (181), Tyranitar 72 (Crunch up to 138 plus sandstorm), Gyarados 73, Arcanine 73 (Overheat 145), Venusaur 75. Blastoise leads (branch champion-2-blastoise-lead, revived and healed by the room prep): it outlasts one Megahorn (136 at most) and Surfs, and Mewtwo comes in free when it faints and finishes Heracross (Blastoise is never switched out: a switch gave a free Sludge Bomb on Mewtwo in ext-E2-d). Earthquake on Alakazam (Def base 45), Tyranitar and Arcanine; one X Special before Shock Wave on Gyarados (0.70 of its HP at the min roll, 1.05 at +1: a hit that leaves it under a quarter brings the Champion's Full Restore, decompiled/src/battle_ai_switch_items.c ShouldUseItem, and Gyarados Dragon Danced through four of them in ext-E2-e-s87) and Psychic on Venusaur (0.80, 1.20 at +1). Recover nets nothing against Tyranitar: without the X Attacks Mewtwo attacks rather than loop on Recover (20 Recovers in ext-E2-d-s2083).
 - Champion Rematch Bulbasaur, before: `if not none and not (HP <= 90 %): Full Heal`: any status: Full Heal
 - Champion Rematch Bulbasaur, before: `if HP <= 90 %: Hyper Potion`: HP <= 90 %
 - Champion Rematch Bulbasaur, before: `if HP <= 90 %: Max Potion`: HP <= 90 %
@@ -635,12 +643,13 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and (HP <= 49 or paralysis or Recover PP <= 0) and HP <= 82: Max Potion`: HP <= 82: Max Potion
 - Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and (HP <= 49 or paralysis or Recover PP <= 0) and HP <= 82: Full Restore`: HP <= 82: Full Restore
 - Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and HP <= 82 and not (Recover PP <= 0): Recover`: HP <= 82: Recover
-- Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and Atk stage <= +2 and HP >= 55 %: X Attack`: X Attack to +3
+- Champion Rematch Bulbasaur, Alakazam: `if Lv >= 65 and Atk stage <= +2 and HP >= 40 % and not (its SpA stage >= +2): X Attack`: X Attack to +3
 - Champion Rematch Bulbasaur, Tyranitar: `if Lv >= 65 and not paralysis and Atk stage >= +2 and its bar <= 70 % and not (Earthquake PP <= 0): Earthquake`: a sure KO at this stage and faster
 - Champion Rematch Bulbasaur, Tyranitar: `if Lv >= 65 and not paralysis and its bar <= 30 % and not (Earthquake PP <= 0): Earthquake`: its bar <= 30 % and faster: the KO
 - Champion Rematch Bulbasaur, Tyranitar: `if Lv >= 65 and it used Hyper Beam and not (after its move missed) and HP <= 166 and not (Recover PP <= 0): Recover`: it must recharge: a free Recover
 - Champion Rematch Bulbasaur, Tyranitar: `if Lv >= 65 and HP <= 166: Max Potion`: HP <= 166: Max Potion
 - Champion Rematch Bulbasaur, Tyranitar: `if Lv >= 65 and HP <= 166: Full Restore`: HP <= 166: Full Restore
+- Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and not paralysis and SpA stage >= +1 and not (Shock Wave PP <= 0): Shock Wave`: a sure KO at this stage and faster
 - Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and not paralysis and its bar <= 60 % and not (Shock Wave PP <= 0): Shock Wave`: its bar <= 60 % and faster: the KO
 - Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and its Atk stage >= +3: Max Potion`: its atk at +3: HP <= 265
 - Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and its Atk stage >= +3: Full Restore`: its atk at +3: HP <= 265
@@ -650,11 +659,13 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and its Atk stage >= +1 and HP <= 159: Full Restore`: its atk at +1: HP <= 159
 - Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and (HP <= 97 or paralysis or Recover PP <= 0) and HP <= 106: Max Potion`: HP <= 106: Max Potion
 - Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and (HP <= 97 or paralysis or Recover PP <= 0) and HP <= 106: Full Restore`: HP <= 106: Full Restore
+- Champion Rematch Bulbasaur, Gyarados: `if Lv >= 65 and SpA stage <= +0 and HP >= 50 %: X Special`: X Special to +1
 - Champion Rematch Bulbasaur, Arcanine: `if Lv >= 65 and not paralysis and Atk stage >= +2 and not (Earthquake PP <= 0): Earthquake`: a sure KO at this stage and faster
 - Champion Rematch Bulbasaur, Arcanine: `if Lv >= 65 and it used Hyper Beam and not (after its move missed) and HP <= 160 and not (Recover PP <= 0): Recover`: it must recharge: a free Recover
 - Champion Rematch Bulbasaur, Arcanine: `if Lv >= 65 and HP <= 160: Max Potion`: HP <= 160: Max Potion
 - Champion Rematch Bulbasaur, Arcanine: `if Lv >= 65 and HP <= 160: Full Restore`: HP <= 160: Full Restore
 - Champion Rematch Bulbasaur, Arcanine: `if Lv >= 65 and HP <= 160 and not (Recover PP <= 0): Recover`: HP <= 160: Recover
+- Champion Rematch Bulbasaur, Venusaur: `if Lv >= 65 and not paralysis and SpA stage >= +1 and not (Psychic PP <= 0): Psychic`: a sure KO at this stage and faster
 - Champion Rematch Bulbasaur, Venusaur: `if Lv >= 65 and not paralysis and its bar <= 70 % and not (Psychic PP <= 0): Psychic`: its bar <= 70 % and faster: the KO
 - Champion Rematch Bulbasaur, Venusaur: `if Lv >= 65 and it used Hyper Beam and not (after its move missed) and HP <= 145 and not (Recover PP <= 0): Recover`: it must recharge: a free Recover
 - Champion Rematch Bulbasaur, Venusaur: `if Lv >= 65 and HP <= 145: Max Potion`: HP <= 145: Max Potion

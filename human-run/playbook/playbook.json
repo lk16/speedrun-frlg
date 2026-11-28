@@ -25531,7 +25531,7 @@
        "note": "Blizzard out of PP (Golbat)"
       }
      ],
-     "note": "sParty_TeamRocketAdmin2: Golbat 53, Weezing 54 (Explosion), Houndoom 55 (Crunch, Flamethrower); one Hyper Potion. Both warehouse deaths in ext-E-pgd were here: Blastoise came in unhealed (no room prep: 51/181 HP in s89) and Weezing's Explosion took the last 105 HP (s87). Now the prep heals above 90 %; Explosion does up to 167 to a Lv 58-59 Blastoise (frlg-human dmg TRAINER_TEAM_ROCKET_ADMIN_2 59 --incoming: 334 with a crit), so against Weezing Blastoise heals at HP <= 170 and finishes it with Surf at its bar <= 50 % (Surf 97-115 of its 147 HP; Blastoise 123-126 Spe, Weezing 73). Blizzard is a sure KO of Golbat (70 % accuracy), Surf of Houndoom.",
+     "note": "sParty_TeamRocketAdmin2: Golbat 53, Weezing 54 (Explosion), Houndoom 55 (Crunch, Flamethrower); one Hyper Potion. Both warehouse deaths in ext-E-pgd were here: Blastoise came in unhealed (no room prep: 51/181 HP in s89) and Weezing's Explosion took the last 105 HP (s87). Now the prep heals above 90 %; Explosion does up to 167 to a Lv 58-59 Blastoise (frlg-human dmg TRAINER_TEAM_ROCKET_ADMIN_2 59 --incoming: 334 with a crit), so against Weezing Blastoise heals at HP <= 170 and finishes it with Surf at its bar <= 50 % (Surf 97-115 of its 147 HP; Blastoise 123-126 Spe, Weezing 73). Blizzard is a sure KO of Golbat (70 % accuracy), Surf of Houndoom. The Explosion heal is for its first turn only: a heal line of 170 under Thunderbolt (70) healed every turn and emptied the bag (ext-E2-wb-s87-s1087).",
      "mons": [
       {
        "species": "SPECIES_GOLBAT",
@@ -25831,6 +25831,11 @@
            },
            {
             "not": {
+             "status": "paralysis"
+            }
+           },
+           {
+            "not": {
              "pp_le": {
               "mv": "MOVE_SURF",
               "n": 0
@@ -25842,7 +25847,7 @@
          "then": {
           "move": "MOVE_SURF"
          },
-         "note": "its bar <= 50 %: Surf is a sure KO"
+         "note": "its bar <= 50 % and faster: Surf is a sure KO"
         },
         {
          "when": {
@@ -26089,6 +26094,16 @@
             "hp_le": 170
            },
            {
+            "any": [
+             {
+              "foe_turn_lt": 1
+             },
+             {
+              "status": "paralysis"
+             }
+            ]
+           },
+           {
             "have_ge": {
              "item": "ITEM_HYPER_POTION",
              "n": 1
@@ -26099,7 +26114,7 @@
          "then": {
           "item": "ITEM_HYPER_POTION"
          },
-         "note": "HP <= 170: Explosion range"
+         "note": "HP <= 170 on its first turn (or slower): Explosion range"
         },
         {
          "when": {
@@ -26109,6 +26124,16 @@
            },
            {
             "hp_le": 170
+           },
+           {
+            "any": [
+             {
+              "foe_turn_lt": 1
+             },
+             {
+              "status": "paralysis"
+             }
+            ]
            },
            {
             "have_ge": {
@@ -26121,7 +26146,7 @@
          "then": {
           "item": "ITEM_MAX_POTION"
          },
-         "note": "HP <= 170: Explosion range"
+         "note": "HP <= 170 on its first turn (or slower): Explosion range"
         },
         {
          "when": {
@@ -26131,6 +26156,16 @@
            },
            {
             "hp_le": 170
+           },
+           {
+            "any": [
+             {
+              "foe_turn_lt": 1
+             },
+             {
+              "status": "paralysis"
+             }
+            ]
            },
            {
             "have_ge": {
@@ -26143,7 +26178,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "HP <= 170: Explosion range"
+         "note": "HP <= 170 on its first turn (or slower): Explosion range"
         },
         {
          "when": {
@@ -26827,7 +26862,7 @@
       ],
       [
        "ITEM_X_SPECIAL",
-       3
+       5
       ]
      ],
      "note": "After Mewtwo (legs3 mewtwo): fly from Cerulean to Celadon, store 5F (X Attack 500, X Special 350, decompiled/src/data/items.json; CeladonCity_DepartmentStore_5F/scripts.inc). Indigo sells no X items. X Attack x3 on the Champion's Alakazam make Earthquake a sure KO of Alakazam, Tyranitar and Arcanine (Main97: X Attack 3 -> 1 / 3 -> 0 in round 2); without them Tyranitar (Crunch 138 per hit, two Earthquakes leave it under a quarter and the Champion's four Full Restores bring it back) beat all six Champion fights of ext-E2-a."
@@ -27007,7 +27042,7 @@
        "note": "Psychic <= 2 PP"
       }
      ],
-     "note": "sParty_EliteFourLorelei2: Dewgong 64, Cloyster 63, Piloswine 63, Jynx 66 (Lovely Kiss), Lapras 66. Shock Wave on the water types (Cloyster: a sure KO), Psychic on Piloswine, Earthquake on Jynx (Def base 35). Their worst hits on Mewtwo are 63-90 (frlg-human dmg --incoming): Recover is the heal.",
+     "note": "sParty_EliteFourLorelei2: Dewgong 64, Cloyster 63, Piloswine 63, Jynx 66 (Lovely Kiss), Lapras 66. Shock Wave on the water types (Cloyster: a sure KO), Psychic on Piloswine, Earthquake on Jynx (Def base 35). Lapras (268 HP, Shock Wave 0.40 at the min roll) took five hits through Lorelei's Full Restore and killed Mewtwo in 2 of 8 (ext-E2-f): one X Special first (0.60, two hits). Their worst hits on Mewtwo are 63-90 (frlg-human dmg --incoming): Recover is the heal.",
      "mons": [
       {
        "species": "SPECIES_DEWGONG",
@@ -28736,6 +28771,45 @@
             }
            },
            {
+            "all": [
+             {
+              "stage_ge": {
+               "stat": "spa",
+               "n": 1
+              }
+             },
+             {
+              "foe_bar_le": 0.5
+             }
+            ]
+           },
+           {
+            "not": {
+             "pp_le": {
+              "mv": "MOVE_SHOCK_WAVE",
+              "n": 0
+             }
+            }
+           }
+          ]
+         },
+         "then": {
+          "move": "MOVE_SHOCK_WAVE"
+         },
+         "note": "a sure KO at this stage and faster"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
+           },
+           {
+            "not": {
+             "status": "paralysis"
+            }
+           },
+           {
             "foe_bar_le": 0.3
            },
            {
@@ -28770,7 +28844,7 @@
             ]
            },
            {
-            "hp_le": 86
+            "hp_le": 100
            },
            {
             "not": {
@@ -28829,7 +28903,7 @@
              {
               "any": [
                {
-                "hp_le": 57
+                "hp_le": 85
                },
                {
                 "not": {
@@ -28847,7 +28921,7 @@
               ]
              },
              {
-              "hp_le": 86
+              "hp_le": 100
              }
             ]
            },
@@ -28862,7 +28936,7 @@
          "then": {
           "item": "ITEM_MAX_POTION"
          },
-         "note": "HP <= 86: Max Potion"
+         "note": "HP <= 100: Max Potion"
         },
         {
          "when": {
@@ -28875,7 +28949,7 @@
              {
               "any": [
                {
-                "hp_le": 57
+                "hp_le": 85
                },
                {
                 "not": {
@@ -28893,7 +28967,7 @@
               ]
              },
              {
-              "hp_le": 86
+              "hp_le": 100
              }
             ]
            },
@@ -28908,7 +28982,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "HP <= 86: Full Restore"
+         "note": "HP <= 100: Full Restore"
         },
         {
          "when": {
@@ -28917,7 +28991,7 @@
             "level_ge": 65
            },
            {
-            "hp_le": 86
+            "hp_le": 100
            },
            {
             "not": {
@@ -28932,7 +29006,35 @@
          "then": {
           "move": "MOVE_RECOVER"
          },
-         "note": "HP <= 86: Recover"
+         "note": "HP <= 100: Recover"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
+           },
+           {
+            "stage_le": {
+             "stat": "spa",
+             "n": 0
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_SPECIAL",
+             "n": 1
+            }
+           },
+           {
+            "hp_frac_ge": 0.6
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_X_SPECIAL"
+         },
+         "note": "X Special to +1"
         },
         {
          "when": {
@@ -29469,6 +29571,59 @@
             "level_ge": 65
            },
            {
+            "hp_frac_le": 0.5
+           },
+           {
+            "party_alive": "SPECIES_BLASTOISE"
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_MAX_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_MAX_POTION"
+         },
+         "note": "heal before leaving: the switch back in takes a hit"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
+           },
+           {
+            "hp_frac_le": 0.5
+           },
+           {
+            "party_alive": "SPECIES_BLASTOISE"
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_RESTORE",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_RESTORE"
+         },
+         "note": "heal before leaving: the switch back in takes a hit"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
+           },
+           {
+            "hp_frac_ge": 0.5
+           },
+           {
             "party_alive": "SPECIES_BLASTOISE"
            }
           ]
@@ -29476,7 +29631,7 @@
          "then": {
           "switch_to": "SPECIES_BLASTOISE"
          },
-         "note": "Blastoise takes this one: switch"
+         "note": "Blastoise takes Steelix: switch"
         },
         {
          "when": {
@@ -36208,7 +36363,7 @@
        "note": "Psychic <= 2 PP"
       }
      ],
-     "note": "sParty_ChampionRematchBulbasaur: Heracross 72 (Megahorn: up to 330 on Mewtwo, a one-hit KO; Psychic is 0.90-1.13 of its HP, so one Psychic in four or five fails to KO), Alakazam 73 (181), Tyranitar 72 (Crunch up to 138 plus sandstorm), Gyarados 73, Arcanine 73 (Overheat 145), Venusaur 75. Blastoise leads (branch champion-2-blastoise-lead, revived and healed by the room prep): it outlasts one Megahorn (136 at most) and Surfs, and Mewtwo comes in free when it faints and finishes Heracross (Blastoise is never switched out: a switch gave a free Sludge Bomb on Mewtwo in ext-E2-d). Earthquake on Alakazam (Def base 45), Tyranitar and Arcanine, Shock Wave on Gyarados, Psychic on Venusaur. Recover nets nothing against Tyranitar: without the X Attacks Mewtwo attacks rather than loop on Recover (20 Recovers in ext-E2-d-s2083).",
+     "note": "sParty_ChampionRematchBulbasaur: Heracross 72 (Megahorn: up to 330 on Mewtwo, a one-hit KO; Psychic is 0.90-1.13 of its HP, so one Psychic in four or five fails to KO), Alakazam 73 (181), Tyranitar 72 (Crunch up to 138 plus sandstorm), Gyarados 73, Arcanine 73 (Overheat 145), Venusaur 75. Blastoise leads (branch champion-2-blastoise-lead, revived and healed by the room prep): it outlasts one Megahorn (136 at most) and Surfs, and Mewtwo comes in free when it faints and finishes Heracross (Blastoise is never switched out: a switch gave a free Sludge Bomb on Mewtwo in ext-E2-d). Earthquake on Alakazam (Def base 45), Tyranitar and Arcanine; one X Special before Shock Wave on Gyarados (0.70 of its HP at the min roll, 1.05 at +1: a hit that leaves it under a quarter brings the Champion's Full Restore, decompiled/src/battle_ai_switch_items.c ShouldUseItem, and Gyarados Dragon Danced through four of them in ext-E2-e-s87) and Psychic on Venusaur (0.80, 1.20 at +1). Recover nets nothing against Tyranitar: without the X Attacks Mewtwo attacks rather than loop on Recover (20 Recovers in ext-E2-d-s2083).",
      "mons": [
       {
        "species": "SPECIES_HERACROSS",
@@ -37140,7 +37295,19 @@
             }
            },
            {
-            "hp_frac_ge": 0.55
+            "all": [
+             {
+              "hp_frac_ge": 0.4
+             },
+             {
+              "not": {
+               "foe_stage_ge": {
+                "stat": "spa",
+                "n": 2
+               }
+              }
+             }
+            ]
            }
           ]
          },
@@ -37745,6 +37912,38 @@
             }
            },
            {
+            "stage_ge": {
+             "stat": "spa",
+             "n": 1
+            }
+           },
+           {
+            "not": {
+             "pp_le": {
+              "mv": "MOVE_SHOCK_WAVE",
+              "n": 0
+             }
+            }
+           }
+          ]
+         },
+         "then": {
+          "move": "MOVE_SHOCK_WAVE"
+         },
+         "note": "a sure KO at this stage and faster"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
+           },
+           {
+            "not": {
+             "status": "paralysis"
+            }
+           },
+           {
             "foe_bar_le": 0.6
            },
            {
@@ -38110,6 +38309,34 @@
           "move": "MOVE_RECOVER"
          },
          "note": "HP <= 106: Recover"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
+           },
+           {
+            "stage_le": {
+             "stat": "spa",
+             "n": 0
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_SPECIAL",
+             "n": 1
+            }
+           },
+           {
+            "hp_frac_ge": 0.5
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_X_SPECIAL"
+         },
+         "note": "X Special to +1"
         },
         {
          "when": {
@@ -38692,6 +38919,38 @@
             }
            },
            {
+            "stage_ge": {
+             "stat": "spa",
+             "n": 1
+            }
+           },
+           {
+            "not": {
+             "pp_le": {
+              "mv": "MOVE_PSYCHIC",
+              "n": 0
+             }
+            }
+           }
+          ]
+         },
+         "then": {
+          "move": "MOVE_PSYCHIC"
+         },
+         "note": "a sure KO at this stage and faster"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
+           },
+           {
+            "not": {
+             "status": "paralysis"
+            }
+           },
+           {
             "foe_bar_le": 0.7
            },
            {
@@ -38849,6 +39108,34 @@
           "move": "MOVE_RECOVER"
          },
          "note": "HP <= 145: Recover"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
+           },
+           {
+            "stage_le": {
+             "stat": "spa",
+             "n": 0
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_SPECIAL",
+             "n": 1
+            }
+           },
+           {
+            "hp_frac_ge": 0.6
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_X_SPECIAL"
+         },
+         "note": "X Special to +1"
         },
         {
          "when": {

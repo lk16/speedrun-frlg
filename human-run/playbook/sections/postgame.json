@@ -1273,7 +1273,7 @@
      "note": "Blizzard out of PP (Golbat)"
     }
    ],
-   "note": "sParty_TeamRocketAdmin2: Golbat 53, Weezing 54 (Explosion), Houndoom 55 (Crunch, Flamethrower); one Hyper Potion. Both warehouse deaths in ext-E-pgd were here: Blastoise came in unhealed (no room prep: 51/181 HP in s89) and Weezing's Explosion took the last 105 HP (s87). Now the prep heals above 90 %; Explosion does up to 167 to a Lv 58-59 Blastoise (frlg-human dmg TRAINER_TEAM_ROCKET_ADMIN_2 59 --incoming: 334 with a crit), so against Weezing Blastoise heals at HP <= 170 and finishes it with Surf at its bar <= 50 % (Surf 97-115 of its 147 HP; Blastoise 123-126 Spe, Weezing 73). Blizzard is a sure KO of Golbat (70 % accuracy), Surf of Houndoom.",
+   "note": "sParty_TeamRocketAdmin2: Golbat 53, Weezing 54 (Explosion), Houndoom 55 (Crunch, Flamethrower); one Hyper Potion. Both warehouse deaths in ext-E-pgd were here: Blastoise came in unhealed (no room prep: 51/181 HP in s89) and Weezing's Explosion took the last 105 HP (s87). Now the prep heals above 90 %; Explosion does up to 167 to a Lv 58-59 Blastoise (frlg-human dmg TRAINER_TEAM_ROCKET_ADMIN_2 59 --incoming: 334 with a crit), so against Weezing Blastoise heals at HP <= 170 and finishes it with Surf at its bar <= 50 % (Surf 97-115 of its 147 HP; Blastoise 123-126 Spe, Weezing 73). Blizzard is a sure KO of Golbat (70 % accuracy), Surf of Houndoom. The Explosion heal is for its first turn only: a heal line of 170 under Thunderbolt (70) healed every turn and emptied the bag (ext-E2-wb-s87-s1087).",
    "mons": [
     {
      "species": "SPECIES_GOLBAT",
@@ -1573,6 +1573,11 @@
          },
          {
           "not": {
+           "status": "paralysis"
+          }
+         },
+         {
+          "not": {
            "pp_le": {
             "mv": "MOVE_SURF",
             "n": 0
@@ -1584,7 +1589,7 @@
        "then": {
         "move": "MOVE_SURF"
        },
-       "note": "its bar <= 50 %: Surf is a sure KO"
+       "note": "its bar <= 50 % and faster: Surf is a sure KO"
       },
       {
        "when": {
@@ -1831,6 +1836,16 @@
           "hp_le": 170
          },
          {
+          "any": [
+           {
+            "foe_turn_lt": 1
+           },
+           {
+            "status": "paralysis"
+           }
+          ]
+         },
+         {
           "have_ge": {
            "item": "ITEM_HYPER_POTION",
            "n": 1
@@ -1841,7 +1856,7 @@
        "then": {
         "item": "ITEM_HYPER_POTION"
        },
-       "note": "HP <= 170: Explosion range"
+       "note": "HP <= 170 on its first turn (or slower): Explosion range"
       },
       {
        "when": {
@@ -1851,6 +1866,16 @@
          },
          {
           "hp_le": 170
+         },
+         {
+          "any": [
+           {
+            "foe_turn_lt": 1
+           },
+           {
+            "status": "paralysis"
+           }
+          ]
          },
          {
           "have_ge": {
@@ -1863,7 +1888,7 @@
        "then": {
         "item": "ITEM_MAX_POTION"
        },
-       "note": "HP <= 170: Explosion range"
+       "note": "HP <= 170 on its first turn (or slower): Explosion range"
       },
       {
        "when": {
@@ -1873,6 +1898,16 @@
          },
          {
           "hp_le": 170
+         },
+         {
+          "any": [
+           {
+            "foe_turn_lt": 1
+           },
+           {
+            "status": "paralysis"
+           }
+          ]
          },
          {
           "have_ge": {
@@ -1885,7 +1920,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "HP <= 170: Explosion range"
+       "note": "HP <= 170 on its first turn (or slower): Explosion range"
       },
       {
        "when": {
