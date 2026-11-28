@@ -317,6 +317,27 @@ pub fn buy_keeping(
     Ok(out)
 }
 
+/// The playbook `shops` entry for the current stage and this mart, if the live section has one.
+pub fn pb_shop(s: &Session, map: &str) -> Option<&'static crate::playbook::schema::Shop> {
+    s.pb.as_ref().and_then(|r| r.section()).and_then(|sec| {
+        sec.shops
+            .iter()
+            .find(|sh| sh.at == s.stage_name && sh.mart == map)
+    })
+}
+
+/// The cost of what a playbook `shops` entry still has to buy (its top-up deficits at the prices
+/// in `gItems`), so an earlier stop can keep that money back.
+pub fn pb_shop_cost(s: &mut Session, map: &str) -> Option<u32> {
+    let sh = pb_shop(s, map)?;
+    let mut cost = 0;
+    for (it, n) in &sh.buy {
+        let k = (*n).saturating_sub(Ram::new(&s.obs).count(s.hf.rec.emu(), id(it)) as u32);
+        cost += k * price(s, id(it));
+    }
+    Some(cost)
+}
+
 /// v3 mart stop: top the bag up to `targets` (item, count wanted in the bag) at the mart on `map`
 /// (nothing bought when every count is reached). The stops and counts are model-honesty-2's plan
 /// 1413 `marts` (`human-run/plans/1413-potion-bag-small.md`: Great Balls to 15 at Lavender
@@ -332,11 +353,7 @@ pub fn mart_topup(
 ) -> PResult<()> {
     // Playbook `shops` (`playbook::schema::Shop`): an entry for this stage and mart replaces the
     // controller's targets, and sells its `sell` items first.
-    let shop = s.pb.as_ref().and_then(|r| r.section()).and_then(|sec| {
-        sec.shops
-            .iter()
-            .find(|sh| sh.at == s.stage_name && sh.mart == map)
-    });
+    let shop = pb_shop(s, map);
     let over: Vec<(&str, u16)>;
     let targets: &[(&str, u16)] = match shop {
         Some(sh) => {
@@ -474,10 +491,30 @@ pub fn sell(s: &mut Session, map: &str, clerk: Option<(i16, i16)>, items: &[&str
             if confirmed && super::items::bag_input(s) {
                 break;
             }
+            // Workstream C2: the whole stack is gone, so the sale went through even if this loop
+            // missed its boxes; a spare A may have opened the next row's "I can't buy that"
+            // (ext-C2-f5-s85, Indigo: 10 Super Potions sold, then the Moon Stone). Back to the list.
+            if s.hf.fed() - start > 30 && super::items::pocket_of(s, item).is_none() {
+                press_until(
+                    s,
+                    "the sell bag after the sale",
+                    keys::B,
+                    600,
+                    super::items::bag_input,
+                )?;
+                break;
+            }
             // The A that should start the sale can land while the list still moves (the bag takes
             // input again with the item untouched: 2026-11-28 ext-A-smoke2-s87, 36 soft-locks at
             // the Celadon Nugget sale). Press it again.
             if !confirmed && super::items::bag_input(s) && s.hf.fed() - start > 30 {
+                // Workstream C2: the sale can finish without this loop seeing its last box (ext-C2-f5-s85,
+                // Indigo: all 10 Super Potions sold, then this A landed on the Moon Stone that took
+                // their row: "MOON STONE? Oh, no. I can't buy that."). Gone from the bag = sold.
+                match super::items::pocket_of(s, item) {
+                    None => break,
+                    Some((_, i)) => list_goto(s, i as u16)?,
+                }
                 s.hf.press(keys::A)?;
                 s.hf.idle(2)?;
                 continue;

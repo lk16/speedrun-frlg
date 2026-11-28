@@ -67,6 +67,44 @@
     },
     {
      "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
       "item": "ITEM_FULL_HEAL"
      },
      "when": {
@@ -112,6 +150,32 @@
     {
      "then": {
       "move": "MOVE_SURF"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_SURF",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_PULSE"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_WATER_PULSE",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_BITE"
      }
     }
    ]
@@ -176,6 +240,44 @@
       ]
      },
      "note": "in-battle Super Potion"
+    },
+    {
+     "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
     },
     {
      "then": {
@@ -294,6 +396,44 @@
       },
       {
        "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
         "item": "ITEM_FULL_HEAL"
        },
        "when": {
@@ -339,6 +479,45 @@
       {
        "then": {
         "move": "MOVE_BLIZZARD"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_BLIZZARD",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_SURF"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SURF",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_WATER_PULSE",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_BITE"
        }
       }
      ]
@@ -402,6 +581,44 @@
         ]
        },
        "note": "in-battle Super Potion"
+      },
+      {
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
       },
       {
        "then": {
@@ -516,6 +733,44 @@
       },
       {
        "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
         "item": "ITEM_FULL_HEAL"
        },
        "when": {
@@ -561,6 +816,45 @@
       {
        "then": {
         "move": "MOVE_BLIZZARD"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_BLIZZARD",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_SURF"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SURF",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_WATER_PULSE",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_BITE"
        }
       }
      ]
@@ -626,6 +920,44 @@
     },
     {
      "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
       "item": "ITEM_FULL_HEAL"
      },
      "when": {
@@ -671,6 +1003,45 @@
     {
      "then": {
       "move": "MOVE_BLIZZARD"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_BLIZZARD",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_SURF"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_SURF",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_PULSE"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_WATER_PULSE",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_BITE"
      }
     }
    ],
@@ -782,6 +1153,44 @@
     },
     {
      "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
       "item": "ITEM_FULL_HEAL"
      },
      "when": {
@@ -827,6 +1236,32 @@
     {
      "then": {
       "move": "MOVE_SURF"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_SURF",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_PULSE"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_WATER_PULSE",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_BITE"
      }
     }
    ]
@@ -894,6 +1329,44 @@
     },
     {
      "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
       "item": "ITEM_FULL_HEAL"
      },
      "when": {
@@ -939,6 +1412,32 @@
     {
      "then": {
       "move": "MOVE_SURF"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_SURF",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_PULSE"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_WATER_PULSE",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_BITE"
      }
     }
    ]
@@ -1008,6 +1507,44 @@
       },
       {
        "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
         "item": "ITEM_FULL_HEAL"
        },
        "when": {
@@ -1053,6 +1590,32 @@
       {
        "then": {
         "move": "MOVE_SURF"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SURF",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_WATER_PULSE",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_BITE"
        }
       }
      ]
@@ -1119,6 +1682,44 @@
       },
       {
        "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
         "item": "ITEM_FULL_HEAL"
        },
        "when": {
@@ -1164,6 +1765,32 @@
       {
        "then": {
         "move": "MOVE_SURF"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SURF",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_WATER_PULSE",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_BITE"
        }
       }
      ]
@@ -1230,6 +1857,44 @@
       },
       {
        "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
         "item": "ITEM_FULL_HEAL"
        },
        "when": {
@@ -1275,6 +1940,32 @@
       {
        "then": {
         "move": "MOVE_SURF"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SURF",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_WATER_PULSE",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_BITE"
        }
       }
      ]
@@ -1341,6 +2032,44 @@
       },
       {
        "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
         "item": "ITEM_FULL_HEAL"
        },
        "when": {
@@ -1386,6 +2115,32 @@
       {
        "then": {
         "move": "MOVE_SURF"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SURF",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_WATER_PULSE",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_BITE"
        }
       }
      ]
@@ -1451,6 +2206,44 @@
     },
     {
      "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
       "item": "ITEM_FULL_HEAL"
      },
      "when": {
@@ -1496,6 +2289,32 @@
     {
      "then": {
       "move": "MOVE_SURF"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_SURF",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_PULSE"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_WATER_PULSE",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_BITE"
      }
     }
    ],

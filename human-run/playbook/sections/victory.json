@@ -12,25 +12,6 @@
      "rules": [
       {
        "then": {
-        "item": "ITEM_X_SPECIAL"
-       },
-       "when": {
-        "all": [
-         {
-          "foe_turn_lt": 1
-         },
-         {
-          "have_ge": {
-           "item": "ITEM_X_SPECIAL",
-           "n": 1
-          }
-         }
-        ]
-       },
-       "note": "opener: the boost stays while our carry stays in"
-      },
-      {
-       "then": {
         "item": "ITEM_FULL_RESTORE"
        },
        "when": {
@@ -55,7 +36,7 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.55
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -65,7 +46,7 @@
          }
         ]
        },
-       "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+       "note": "in-battle Hyper Potion"
       },
       {
        "then": {
@@ -74,7 +55,7 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.55
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -85,6 +66,44 @@
         ]
        },
        "note": "in-battle Super Potion"
+      },
+      {
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
       },
       {
        "then": {
@@ -132,7 +151,132 @@
       },
       {
        "then": {
+        "item": "ITEM_X_SPECIAL"
+       },
+       "when": {
+        "all": [
+         {
+          "stage_le": {
+           "stat": "spa",
+           "n": 0
+          }
+         },
+         {
+          "hp_frac_ge": 0.0
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_X_SPECIAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "X Special to +1 on the opener"
+      },
+      {
+       "then": {
+        "item": "ITEM_X_SPECIAL"
+       },
+       "when": {
+        "all": [
+         {
+          "stage_le": {
+           "stat": "spa",
+           "n": 1
+          }
+         },
+         {
+          "hp_frac_ge": 0.7
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_X_SPECIAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "X Special to +2 on the opener"
+      },
+      {
+       "then": {
+        "item": "ITEM_X_ACCURACY"
+       },
+       "when": {
+        "all": [
+         {
+          "stage_le": {
+           "stat": "acc",
+           "n": 0
+          }
+         },
+         {
+          "hp_frac_ge": 0.6
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_X_ACCURACY",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "X Accuracy (+1 stage): Blizzard 70 -> 93 % on Venusaur"
+      },
+      {
+       "then": {
+        "item": "ITEM_HYPER_POTION"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.8
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_HYPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "top up on the weak Pidgeot before Venusaur comes in"
+      },
+      {
+       "then": {
+        "item": "ITEM_SUPER_POTION"
+       },
+       "when": {
+        "all": [
+         {
+          "hp_frac_le": 0.8
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_SUPER_POTION",
+           "n": 1
+          }
+         }
+        ]
+       }
+      },
+      {
+       "then": {
         "move": "MOVE_SURF"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SURF",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
        }
       }
      ]
@@ -176,7 +320,7 @@
          }
         ]
        },
-       "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+       "note": "in-battle Hyper Potion"
       },
       {
        "then": {
@@ -196,6 +340,44 @@
         ]
        },
        "note": "in-battle Super Potion"
+      },
+      {
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
       },
       {
        "then": {
@@ -244,6 +426,19 @@
       {
        "then": {
         "move": "MOVE_SURF"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SURF",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
        }
       }
      ]
@@ -287,7 +482,7 @@
          }
         ]
        },
-       "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+       "note": "in-battle Hyper Potion"
       },
       {
        "then": {
@@ -307,6 +502,44 @@
         ]
        },
        "note": "in-battle Super Potion"
+      },
+      {
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
       },
       {
        "then": {
@@ -355,6 +588,19 @@
       {
        "then": {
         "move": "MOVE_BLIZZARD"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_BLIZZARD",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_BITE"
        }
       }
      ]
@@ -398,7 +644,7 @@
          }
         ]
        },
-       "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+       "note": "in-battle Hyper Potion"
       },
       {
        "then": {
@@ -418,6 +664,44 @@
         ]
        },
        "note": "in-battle Super Potion"
+      },
+      {
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
       },
       {
        "then": {
@@ -466,6 +750,19 @@
       {
        "then": {
         "move": "MOVE_SURF"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SURF",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
        }
       }
      ]
@@ -499,7 +796,7 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.55
+          "hp_frac_le": 0.6
          },
          {
           "have_ge": {
@@ -509,7 +806,7 @@
          }
         ]
        },
-       "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+       "note": "in-battle Hyper Potion"
       },
       {
        "then": {
@@ -518,7 +815,7 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.55
+          "hp_frac_le": 0.6
          },
          {
           "have_ge": {
@@ -529,6 +826,44 @@
         ]
        },
        "note": "in-battle Super Potion"
+      },
+      {
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
       },
       {
        "then": {
@@ -577,6 +912,19 @@
       {
        "then": {
         "move": "MOVE_SURF"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SURF",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_BITE"
        }
       }
      ]
@@ -610,7 +958,7 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.55
+          "hp_frac_le": 0.45
          },
          {
           "have_ge": {
@@ -620,7 +968,7 @@
          }
         ]
        },
-       "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+       "note": "in-battle Hyper Potion"
       },
       {
        "then": {
@@ -629,7 +977,7 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.55
+          "hp_frac_le": 0.45
          },
          {
           "have_ge": {
@@ -640,6 +988,44 @@
         ]
        },
        "note": "in-battle Super Potion"
+      },
+      {
+       "then": {
+        "item": "ITEM_AWAKENING"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_AWAKENING",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
+      },
+      {
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "when": {
+        "all": [
+         {
+          "status": "sleep"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "asleep: wake it (Sleep Powder)"
       },
       {
        "then": {
@@ -688,6 +1074,19 @@
       {
        "then": {
         "move": "MOVE_BLIZZARD"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_BLIZZARD",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_BITE"
        }
       }
      ]
@@ -720,7 +1119,7 @@
      "when": {
       "all": [
        {
-        "hp_frac_le": 0.35
+        "hp_frac_le": 0.4
        },
        {
         "have_ge": {
@@ -730,7 +1129,7 @@
        }
       ]
      },
-     "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+     "note": "in-battle Hyper Potion"
     },
     {
      "then": {
@@ -739,7 +1138,7 @@
      "when": {
       "all": [
        {
-        "hp_frac_le": 0.35
+        "hp_frac_le": 0.4
        },
        {
         "have_ge": {
@@ -750,6 +1149,44 @@
       ]
      },
      "note": "in-battle Super Potion"
+    },
+    {
+     "then": {
+      "item": "ITEM_AWAKENING"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_AWAKENING",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
+    },
+    {
+     "then": {
+      "item": "ITEM_FULL_HEAL"
+     },
+     "when": {
+      "all": [
+       {
+        "status": "sleep"
+       },
+       {
+        "have_ge": {
+         "item": "ITEM_FULL_HEAL",
+         "n": 1
+        }
+       }
+      ]
+     },
+     "note": "asleep: wake it (Sleep Powder)"
     },
     {
      "then": {
@@ -798,6 +1235,19 @@
     {
      "then": {
       "move": "MOVE_SURF"
+     },
+     "when": {
+      "not": {
+       "pp_le": {
+        "mv": "MOVE_SURF",
+        "n": 0
+       }
+      }
+     }
+    },
+    {
+     "then": {
+      "move": "MOVE_WATER_PULSE"
      }
     }
    ],
@@ -844,7 +1294,7 @@
      "note": "last resort"
     }
    ],
-   "note": "Pidgeot 47, Rhyhorn 45, Gyarados 45, Growlithe 45, Alakazam 47, Venusaur 53 (sParty_RivalRoute22LateBulbasaur). Main97 (WR): X Accuracy + X Special, Surf Pidgeot, Blizzard Venusaur, Bite Rhyhorn, Blizzard x2 Gyarados, Bite Growlithe, Surf Alakazam, Lv49 -> 50 (main97-route.md section 9). Heal at 55 % (Venusaur's Razor Leaf did 78 to a Lv49 carry, ext-C-a-s84 died to two of them). Base case: X Special on Pidgeot, no X Accuracy, Surf elsewhere, Blizzard on Gyarados."
+   "note": "Rival 7: Pidgeot 47 [Feather Dance, Wing Attack, Gust, Quick Attack], Rhyhorn 45, Gyarados 45, Growlithe 45, Alakazam 47, Venusaur 53 [Razor Leaf, Sweet Scent, Growth, Synthesis] (decompiled/src/data/trainer_parties.h sParty_RivalRoute22LateBulbasaur; no items). Venusaur comes second and Razor Leaf hits ~80 (ext-C-a-s84: 136 -> 58); a +1 Blizzard left it at 0.1 of its bar (ext-C-q-s85) and Blizzard is 70 % accurate. So on Pidgeot: X Special to +2, X Accuracy (+1 stage: 93 %), then Surf; top up above 80 % on Pidgeot, then on Venusaur heal only under 45 % (its Razor Leaf after Growth takes ~75: a 60 % line healed seven times in a row, ext-C2-f4-s86, s88), then Blizzard. Rhyhorn's Horn Drill fails against a higher level (decompiled/src/battle_script_commands.c:7139-7140, Cmd_tryKO). Main97: X Accuracy + X Special, Surf Pidgeot, Blizzard Venusaur, Bite Rhyhorn, Blizzard Gyarados, Bite Growlithe, Surf Alakazam (main97-route.md section 9)."
   }
  ],
  "shops": [],

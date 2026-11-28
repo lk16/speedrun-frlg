@@ -591,13 +591,31 @@ pub fn settle_until(
 /// `EventScript_ChooseDestFrom*`: before the Rainbow Pass, One Island lists Two, Three; Two Island
 /// lists One, Three), then ride to the destination harbor.
 fn sail(s: &mut Session, harbor: &str, row: i8, dest: &str) -> PResult<()> {
-    talk_to(s, harbor, 2)?;
-    super::menu::text_until_multichoice(s)?;
-    super::menu::choose(s, row)?;
     let d = s.graph().id(dest);
-    settle_until(s, &format!("the Seagallop to {dest}"), 6000, move |s| {
-        here(s).is_some_and(|n| n.0 == d)
-    })?;
+    let h = s.graph().id(harbor);
+    // Workstream C2: ext-C2-f1-s83 and ext-C2-f2-s83 ended the talk with no ride (the player left
+    // facing the sailor at Two Island, no text box): a human who is still on the pier asks again.
+    for attempt in 0..3 {
+        talk_to(s, harbor, 2)?;
+        super::menu::text_until_multichoice(s)?;
+        super::menu::choose(s, row)?;
+        let r = settle_until(s, &format!("the Seagallop to {dest}"), 6000, move |s| {
+            here(s).is_some_and(|n| n.0 == d)
+        });
+        match r {
+            Ok(()) => break,
+            Err(e)
+                if attempt < 2 && here(s).is_some_and(|n| n.0 == h) && super::prims::is_free(s) =>
+            {
+                s.event(
+                    "warn",
+                    format!("no Seagallop ride to {dest} after the sailor's menu: asking again"),
+                    json!({"attempt": attempt, "error": e.to_string()}),
+                );
+            }
+            Err(e) => return Err(e),
+        }
+    }
     s.event(
         "decision",
         format!(
@@ -637,6 +655,22 @@ fn sevii_boat(s: &mut Session) -> PResult<()> {
     if pass == 0 {
         return Err(PlayError::Fatal("no Tri-Pass after Celio's scene".into()));
     }
+    // Workstream C2: Celio's scene leaves the player in the One Island Center, a few tiles from the
+    // nurse. The carry comes from Blaine with Surf at 1-8 PP and Blizzard at 0-1 (ext-A-smoke2-s83,
+    // ext-C-a-s89 `sevii` states), and Paxton's Weezing / Muk then outlasted it on Water Pulse
+    // (ext-C-q-s83, ext-C-h-s83). Playbook runs past Misty heal here when the carry is under 90 %
+    // or Surf is under 10 PP (a guess at what a human standing next to the nurse does).
+    let ext =
+        s.pb.as_ref()
+            .and_then(|r| r.section())
+            .is_some_and(|sec| sec.controller_fallback);
+    let lead = Ram::new(&s.obs).party(s.hf.rec.emu())[0].clone();
+    let surf_pp = lead
+        .knows(super::names::id("MOVE_SURF"))
+        .map_or(0, |i| lead.pp[i]);
+    if ext && ((lead.hp as f64) < 0.9 * lead.max_hp as f64 || surf_pp < 10) {
+        center_heal(s, "MAP_ONE_ISLAND_POKEMON_CENTER_1F")?;
+    }
     Ok(())
 }
 
@@ -667,6 +701,12 @@ fn three_island(s: &mut Session) -> PResult<()> {
         if var(s, "VAR_MAP_SCENE_THREE_ISLAND") >= want {
             continue;
         }
+        if want == 4 {
+            // Workstream C2: the bikers and Paxton come in one scene with no break (the row 26
+            // trigger); the playbook's Paxton `pre` heals before the step onto it (his Weezing's
+            // Self-Destruct took a 95/130 carry, ext-C2-f1-s89).
+            super::pbook::pre_fight(s, "TRAINER_CUE_BALL_PAXTON")?;
+        }
         let mid = s.graph().id("MAP_THREE_ISLAND");
         go_to(
             s,
@@ -692,8 +732,12 @@ fn three_island(s: &mut Session) -> PResult<()> {
 /// the model has it ("lostelle-hypno"), and the warp back to the Game Corner.
 fn berry_forest(s: &mut Session) -> PResult<()> {
     s.seg = "bond-bridge".into();
+    // Workstream C2: the Aroma Ladies in sight on the bridge (Sleep Powder); the playbook's Violet
+    // `pre` heals before the bridge and again after its hunt (ext-C2-f2-s90 met her at 39/136).
+    super::pbook::pre_fight(s, "TRAINER_AROMA_LADY_VIOLET")?;
     go_map(s, "MAP_THREE_ISLAND_BOND_BRIDGE", &hm_opts())?;
     dex_hook(s, "bond-bridge")?;
+    super::pbook::pre_fight(s, "TRAINER_AROMA_LADY_VIOLET")?;
     s.seg = "berry-forest".into();
     go_face(s, "MAP_THREE_ISLAND_BERRY_FOREST", 4, 8, &hm_opts())?;
     dex_hook(s, "berry-forest")?;
@@ -807,11 +851,19 @@ fn celadon_shopping(s: &mut Session) -> PResult<()> {
     // and again after Sabrina (`SaffronCity_Mart/scripts.inc:25` sells them); the full2 run spent
     // 5400 of its 10757 on them here and had 107 left for the Hyper Potions.
     let hyper_price = super::shop::price(s, super::names::id("ITEM_HYPER_POTION"));
-    let hyper_cost = heals * hyper_price;
+    // Playbook `shops` entries at this stage (workstream C): the 5F X items and the Saffron Hyper
+    // Potions are top-up targets in the section, not the plan's `xbuys` counts; the stones keep
+    // their cost back as they keep the plan's.
+    const XF: &str = "MAP_CELADON_CITY_DEPARTMENT_STORE_5F";
+    const SAFFRON: &str = "MAP_SAFFRON_CITY_MART";
+    let pb_x = super::shop::pb_shop_cost(s, XF);
+    let pb_saffron = super::shop::pb_shop_cost(s, SAFFRON);
+    let hyper_cost = pb_saffron.unwrap_or(heals * hyper_price);
     let mut x_cost = 0;
     for &(it, n) in &x_items {
         x_cost += n as u32 * super::shop::price(s, super::names::id(it));
     }
+    let x_cost = pb_x.unwrap_or(x_cost);
     let mut stones: Vec<String> = vec![];
     for e in &s.plan.params.evolutions {
         if e.via == "stone" && e.buy && !e.item.is_empty() {
@@ -832,14 +884,16 @@ fn celadon_shopping(s: &mut Session) -> PResult<()> {
             x_cost + hyper_cost,
         )?;
     }
-    if !x_items.is_empty() {
-        let _ = super::shop::buy_keeping(
+    if pb_x.is_some() {
+        super::shop::mart_topup(
             s,
-            "MAP_CELADON_CITY_DEPARTMENT_STORE_5F",
+            XF,
             Some((1, 7)),
             &x_items,
-            hyper_cost,
+            "plan xbuys after fly-celadon-2",
         )?;
+    } else if !x_items.is_empty() {
+        let _ = super::shop::buy_keeping(s, XF, Some((1, 7)), &x_items, hyper_cost)?;
     }
     // v3: the dex errands of Celadon: stones bought at 4F for party and boxed mons (Leaf:
     // Weepinbell, Exeggcute; Fire: Vulpix; ...), keeping the League's money in hand.
@@ -863,6 +917,10 @@ fn celadon_shopping(s: &mut Session) -> PResult<()> {
     }
     // The League's Hyper Potions first (`xbuys` heals, plan 2010), then plan 1413's silph-walk 4;
     // the Great Balls and sabrina-badge's 3 potions wait for the stop after Sabrina.
+    if pb_saffron.is_some() {
+        let _ = super::items::mount_bike(s)?;
+        return super::shop::mart_topup(s, SAFFRON, None, &[], "plan xbuys heals + silph-walk");
+    }
     let mut saffron: Vec<(&str, u16)> = vec![];
     let heals = heals + 4;
     if heals > 0 {
@@ -1125,6 +1183,17 @@ fn sabrina(s: &mut Session) -> PResult<()> {
     // skipped this stop: ¥107 left at Celadon). Saffron's mart sells both
     // (`SaffronCity_Mart/scripts.inc:25-26`); the Silph trainers' prizes paid for it.
     let _ = super::items::mount_bike(s)?;
+    if super::shop::pb_shop(s, "MAP_SAFFRON_CITY_MART").is_some() {
+        let hyper = have(s, "ITEM_HYPER_POTION") + 3;
+        super::shop::mart_topup(
+            s,
+            "MAP_SAFFRON_CITY_MART",
+            None,
+            &[("ITEM_GREAT_BALL", 25), ("ITEM_HYPER_POTION", hyper)],
+            "plan 1413 marts sabrina-badge",
+        )?;
+        return dex_hook(s, "sabrina-badge");
+    }
     let balls = 25u16.saturating_sub(have(s, "ITEM_GREAT_BALL") as u16);
     let mut want: Vec<(&str, u16)> = vec![];
     if balls > 0 {
