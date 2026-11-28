@@ -1,5 +1,5 @@
 {
- "name": "p3-misty",
+ "name": "p4-misty",
  "version": "LG",
  "starter": "SPECIES_SQUIRTLE",
  "notes": [
@@ -75,7 +75,9 @@
   "spearow_catch_hp": 0.0,
   "spearow_hunt_heal": 0.3,
   "spearow_potion_below": 0.25,
-  "lab_tail_whips": 0
+  "lab_tail_whips": 2,
+  "route3_potion_below": 0.2,
+  "route3_heal_below": 0.15
  },
  "sections": [
   {
@@ -99,7 +101,7 @@
          "then": {
           "move": "MOVE_TAIL_WHIP"
          },
-         "note": "Defense -1 a whip; Main97 whips when the rival Growls first (STRATEGY.md 4)"
+         "note": "the rival's Defense -1 a whip: lab losses 7.3 -> 2.5 % in the simulator; Main97 whips twice when the rival Growls first, STRATEGY.md 4"
         },
         {
          "then": {
@@ -767,7 +769,7 @@
           "all": [
            {
             "hp_frac_le": {
-             "param": "battle_potion_below"
+             "param": "route3_potion_below"
             }
            },
            {
@@ -795,7 +797,7 @@
       {
        "when": {
         "hp_frac_le": {
-         "param": "trainer_heal_below"
+         "param": "route3_heal_below"
         }
        },
        "then": {
@@ -816,7 +818,7 @@
           "all": [
            {
             "hp_frac_le": {
-             "param": "battle_potion_below"
+             "param": "route3_potion_below"
             }
            },
            {
@@ -844,7 +846,7 @@
       {
        "when": {
         "hp_frac_le": {
-         "param": "trainer_heal_below"
+         "param": "route3_heal_below"
         }
        },
        "then": {
@@ -865,7 +867,7 @@
           "all": [
            {
             "hp_frac_le": {
-             "param": "battle_potion_below"
+             "param": "route3_potion_below"
             }
            },
            {
@@ -893,7 +895,7 @@
       {
        "when": {
         "hp_frac_le": {
-         "param": "trainer_heal_below"
+         "param": "route3_heal_below"
         }
        },
        "then": {

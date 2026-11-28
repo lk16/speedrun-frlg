@@ -1,4 +1,4 @@
-# Playbook p3-misty: Squirtle (LeafGreen)
+# Playbook p4-misty: Squirtle (LeafGreen)
 
 Generated from `playbook.json` by `frlg-human playbook-render`; do not edit by hand. Damage facts: min roll, no crit, every accepted starter at the stated level with no EVs; a condition every accepted starter meets is left out. Stats are as the summary screen shows them.
 
@@ -23,7 +23,7 @@ A loss is not a blackout: the lab battle heals after a loss (RIVAL_BATTLE_TUTORI
 Trainers, in order:
 
 - **Rival Oaks Lab Bulbasaur** (Bulbasaur Lv 5); facts at Lv 5
-  - Bulbasaur Lv 5 [outspeeds]: Tackle (5 hits, 95 % acc)
+  - Bulbasaur Lv 5 [outspeeds]: if its first 2 turns: Tail Whip (the rival's Defense -1 a whip: lab losses 7.3 -> 2.5 % in the simulator; Main97 whips twice when the rival Growls first, STRATEGY.md 4); else Tackle (5 hits, 95 % acc)
 
 Reset if lost to Rival Oaks Lab Bulbasaur: lost the lab rival (no exp).
 
@@ -109,20 +109,20 @@ Encounters, by rate:
 Trainers, in order:
 
 - **Bug Catcher Colton** (Caterpie Lv 10, Weedle Lv 10, Caterpie Lv 10); facts at Lv 13
-  - before: if HP <= 30 %: Potion
-  - Caterpie Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
-  - Weedle Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
-  - Caterpie Lv 10 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - before: if HP <= 15 %: Potion
+  - Caterpie Lv 10 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Weedle Lv 10 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Caterpie Lv 10 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
 - **Bug Catcher Greg** (Weedle Lv 9, Kakuna Lv 9, Caterpie Lv 9, Metapod Lv 9); facts at Lv 14
-  - before: if HP <= 30 %: Potion
-  - Weedle Lv 9 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
-  - Kakuna Lv 9 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
-  - Caterpie Lv 9 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (OHKO)
-  - Metapod Lv 9 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - before: if HP <= 15 %: Potion
+  - Weedle Lv 9 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Kakuna Lv 9 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Caterpie Lv 9 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (OHKO)
+  - Metapod Lv 9 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
 - **Bug Catcher James** (Caterpie Lv 11, Metapod Lv 11); facts at Lv 15
-  - before: if HP <= 30 %: Potion
-  - Caterpie Lv 11 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
-  - Metapod Lv 11 [outspeeds]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - before: if HP <= 15 %: Potion
+  - Caterpie Lv 11 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Metapod Lv 11 [outspeeds]: if HP <= 20 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
 
 Route choice `mt-moon-center`: take it if (HP <= 100 % or Water Gun PP <= 10 or poison) (the Route 4 Center at Mt. Moon's entrance: HP, PP, status).
 
@@ -232,7 +232,7 @@ Reset if timer >= 36:40: Misty too slow.
 - `grind_s` = 60
 - `gym_trainers_if_level_le` = 0
 - `lab_loss_reset_s` = 0
-- `lab_tail_whips` = 0
+- `lab_tail_whips` = 2
 - `liam_heal_hp` = 10
 - `liam_potion_below` = 0.45
 - `misty_heal_below` = 0.5
@@ -242,6 +242,8 @@ Reset if timer >= 36:40: Misty too slow.
 - `rick_if_level_le` = 0
 - `robby_if_level_le` = 15
 - `route1_fight_above` = 1.1
+- `route3_heal_below` = 0.15
+- `route3_potion_below` = 0.2
 - `sammy_heal_hp` = 14
 - `spearow_balls` = 5
 - `spearow_catch_hp` = 0
