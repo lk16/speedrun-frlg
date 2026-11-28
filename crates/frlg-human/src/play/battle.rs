@@ -2114,15 +2114,20 @@ fn pb_turn(
         f.frame(),
         "playbook",
         format!(
-            "turn {}: {} ({}/{} HP vs {} Lv{} bar {:.1} {})",
+            "turn {}: {} ({}/{} HP {} vs {} Lv{} bar {:.1} {}; its last move {})",
             c.turns,
             crate::playbook::render::act_label(&e, &act),
             sc.me.hp,
             sc.me.max_hp,
+            o.me().map_or("", |m| m.status.as_str()),
             crate::playbook::render::game_name(&b.foe_species),
             b.foe_level,
             b.foe_bar(),
-            b.foe_color().name()
+            b.foe_color().name(),
+            b.last
+                .as_ref()
+                .and_then(|l| l.foe_move.as_deref())
+                .map_or("-".to_string(), crate::playbook::render::game_name)
         ),
         json!({"turn": c.turns, "action": format!("{act:?}"), "my_hp": sc.me.hp, "my_max_hp": sc.me.max_hp,
                "foe": b.foe_species, "foe_hp": sc.foe.hp, "foe_max_hp": sc.foe.max_hp,

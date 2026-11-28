@@ -2150,8 +2150,42 @@ fn mewtwo(s: &mut Session) -> PResult<()> {
         }
         escape_rope(s, "MAP_CERULEAN_CITY")?;
     }
+    // Playbook param `mewtwo_keep_recover` (`sections/mewtwo.json`): Mewtwo keeps Recover (level-up move
+    // at 44, `decompiled/src/data/pokemon/level_up_learnsets.h:2130`; it knows it when caught at 70) as the
+    // round's heal; the TM a `mewtwo_skip_<move>` param names is not taught (the others replace Swift and
+    // Safeguard).
+    let keep_recover = s.pb.as_ref().is_some_and(|r| {
+        r.pb.params
+            .get("mewtwo_keep_recover")
+            .is_some_and(|v| *v > 0.0)
+    });
+    let recover = s.ctx.dex.move_index("MOVE_RECOVER").copied();
+    let pushed = match (keep_recover, recover) {
+        (true, Some(k)) if !s.ctx.keep_ids.contains(&k) => {
+            s.ctx.keep_ids.insert(0, k);
+            true
+        }
+        _ => false,
+    };
     for tm in s.plan.params.tms.clone() {
         if !tm.mewtwo {
+            continue;
+        }
+        // `mewtwo_skip_<move>` (e.g. `mewtwo_skip_earthquake`): that TM is not taught, so Recover keeps
+        // its slot.
+        let skip = format!(
+            "mewtwo_skip_{}",
+            tm.mv.trim_start_matches("MOVE_").to_ascii_lowercase()
+        );
+        let skipped =
+            s.pb.as_ref()
+                .is_some_and(|r| r.pb.params.get(&skip).is_some_and(|v| *v > 0.0));
+        if keep_recover && skipped {
+            s.event(
+                "playbook",
+                format!("Mewtwo keeps Recover: {} not taught ({skip})", tm.mv),
+                json!({"skipped": tm.mv}),
+            );
             continue;
         }
         // Shock Wave (TM34, in the bag since Surge) instead of the plan's Fire Blast: 20 PP of a
@@ -2194,6 +2228,9 @@ fn mewtwo(s: &mut Session) -> PResult<()> {
             continue;
         }
         super::items::teach_tmhm(s, &item, slot)?;
+    }
+    if pushed {
+        s.ctx.keep_ids.remove(0);
     }
     // PP Ups on Psychic (its main attack: +2 PP each, `ItemUseCB_PPUp`).
     while have(s, "ITEM_PP_UP") > 0 {
