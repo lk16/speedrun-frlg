@@ -233,7 +233,44 @@ pub fn encounter(s: &mut Session) -> Option<EncDecision> {
         foe_bar_px: crate::playbook::obs::BAR_PX,
         ..Default::default()
     });
-    let d = e.encounter(sec, &o);
+    let Some(d) = e.encounter_rule(sec, &o) else {
+        if sec.controller_fallback {
+            s.event(
+                "playbook",
+                format!(
+                    "wild {} Lv{} in section {}: no rule: the old controller decides",
+                    n.species(foe.species).trim_start_matches("SPECIES_"),
+                    foe.level,
+                    sec.id
+                ),
+                json!({"section": sec.id, "species": n.species(foe.species), "level": foe.level, "fallback": "controller"}),
+            );
+            return None;
+        }
+        return Some(log_encounter(
+            s,
+            sec,
+            foe.species,
+            foe.level,
+            EncDecision::Run,
+        ));
+    };
+    Some(log_encounter(s, sec, foe.species, foe.level, d))
+}
+
+fn log_encounter(
+    s: &mut Session,
+    sec: &Section,
+    species: u16,
+    level: u8,
+    d: EncDecision,
+) -> EncDecision {
+    let n = names();
+    struct Foe {
+        species: u16,
+        level: u8,
+    }
+    let foe = Foe { species, level };
     s.event(
         "playbook",
         format!(
@@ -253,7 +290,7 @@ pub fn encounter(s: &mut Session) -> Option<EncDecision> {
         ),
         json!({"section": sec.id, "species": n.species(foe.species), "level": foe.level}),
     );
-    Some(d)
+    d
 }
 
 /// Apply field rules until none matches (at most 8 actions): items on the lead, the poison walk.

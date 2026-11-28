@@ -1,0 +1,14 @@
+{
+ "id": "sevii1",
+ "title": "Sevii Islands 1-3",
+ "until": "sevii",
+ "controller_fallback": true,
+ "trainers": [],
+ "shops": [],
+ "logistics": [],
+ "notes": [
+  "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages sevii-boat .. sevii. Main97's split: Sevii 1:58:07 (video-analysis/wr-3.25.25-main97.md).",
+  "One Island with Bill (the Tri-Pass, decompiled/data/maps/OneIsland_PokemonCenter_1F/scripts.inc:105); One Island visited is one of Oak's two National Dex conditions (decompiled/data/maps/PalletTown/scripts.inc:50-57).",
+  "Berry Forest: Lostelle and the Lv 30 Hypno static (decompiled/data/maps/ThreeIsland_BerryForest/scripts.inc:22-24)."
+ ]
+}

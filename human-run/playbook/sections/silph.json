@@ -1,0 +1,14 @@
+{
+ "id": "silph",
+ "title": "Celadon shopping, Silph Co. and Sabrina",
+ "until": "sabrina",
+ "controller_fallback": true,
+ "trainers": [],
+ "shops": [],
+ "logistics": [],
+ "notes": [
+  "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages celadon-shopping .. sabrina. Main97's split: Sabrina 2:11:54 (video-analysis/wr-3.25.25-main97.md).",
+  "Silph Co.: the Card Key, the rival on 7F (decompiled/data/maps/SilphCo_7F/scripts.inc:71) and Lapras Lv 25 (decompiled/data/maps/SilphCo_7F/scripts.inc:121), Giovanni 2 (decompiled/data/maps/SilphCo_11F/scripts.inc:68) and the Master Ball (decompiled/data/maps/SilphCo_11F/scripts.inc:16).",
+  "Sabrina (decompiled/data/maps/SaffronCity_Gym/scripts.inc:6)."
+ ]
+}

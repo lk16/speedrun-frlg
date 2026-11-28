@@ -1,0 +1,13 @@
+{
+ "id": "giovanni3",
+ "title": "Erika and Giovanni",
+ "until": "giovanni",
+ "controller_fallback": true,
+ "trainers": [],
+ "shops": [],
+ "logistics": [],
+ "notes": [
+  "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages erika, giovanni. Main97's split: Erika 2:14:50, Giovanni 3 2:23:53 (video-analysis/wr-3.25.25-main97.md).",
+  "Erika (decompiled/data/maps/CeladonCity_Gym/scripts.inc:6), any two of the ring trainers (forced-audit.md); Giovanni at Viridian (decompiled/data/maps/ViridianCity_Gym/scripts.inc:6)."
+ ]
+}

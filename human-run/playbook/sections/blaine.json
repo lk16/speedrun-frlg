@@ -1,0 +1,14 @@
+{
+ "id": "blaine",
+ "title": "Surf, Power Plant, Mansion and Blaine",
+ "until": "blaine",
+ "controller_fallback": true,
+ "trainers": [],
+ "shops": [],
+ "logistics": [],
+ "notes": [
+  "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages teach-surf .. blaine. Main97's split: Blaine 1:42:54 (video-analysis/wr-3.25.25-main97.md).",
+  "Power Plant and Cinnabar by Surf; the Mansion's Secret Key opens the gym (Mansion switches, forced-audit.md).",
+  "Blaine (decompiled/data/maps/CinnabarIsland_Gym/scripts.inc:50)."
+ ]
+}

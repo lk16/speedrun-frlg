@@ -1,0 +1,15 @@
+{
+ "id": "postgame",
+ "title": "National Dex, Sevii 4-7 and the Rocket Warehouse",
+ "until": "celio-sapphire",
+ "controller_fallback": true,
+ "trainers": [],
+ "shops": [],
+ "logistics": [],
+ "notes": [
+  "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages hof1-reset .. celio-sapphire. Main97's split: Icefall 2:58:24, Warehouse 3:07:48 (video-analysis/wr-3.25.25-main97.md).",
+  "Oak's National Dex needs One Island visited and 60 owned (decompiled/data/maps/PalletTown/scripts.inc:50-57); with fewer, the controller inserts dex-fill stages.",
+  "The Ruby on Mt. Ember (decompiled/data/maps/MtEmber_RubyPath_B3F/scripts.inc:10), Celio's Rainbow Pass (decompiled/data/maps/OneIsland_PokemonCenter_1F/scripts.inc:319-322), Icefall Cave, the Dotted Hole, the Warehouse admins (decompiled/data/maps/FiveIsland_RocketWarehouse/scripts.inc:75,107) and the Sapphire (decompiled/data/maps/FiveIsland_RocketWarehouse/scripts.inc:60).",
+  "Celio's Sapphire scene sets FLAG_SYS_CAN_LINK_WITH_RS and FLAG_HIDE_CERULEAN_CAVE_GUARD (decompiled/data/maps/OneIsland_PokemonCenter_1F/scripts.inc:274-277): the rematch League and Cerulean Cave."
+ ]
+}

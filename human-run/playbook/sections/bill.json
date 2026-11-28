@@ -1,0 +1,15 @@
+{
+ "id": "bill",
+ "title": "Rival 2, Nugget Bridge and Bill",
+ "until": "bill",
+ "controller_fallback": true,
+ "trainers": [],
+ "shops": [],
+ "logistics": [],
+ "notes": [
+  "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages rival-cerulean .. bill. Main97's split: Bill 38:10 (video-analysis/wr-3.25.25-main97.md).",
+  "The Cerulean rival is a coord-event fight north of the city (decompiled/data/maps/CeruleanCity/scripts.inc:69-77, the starter-keyed TRAINER_RIVAL_CERULEAN_*).",
+  "Route 24's five bridge trainers and the Rocket's coord-event fight are forced (forced-audit.md; decompiled/data/maps/Route24/scripts.inc:51-57, the Nugget then TRAINER_TEAM_ROCKET_GRUNT_6).",
+  "Bill gives the S.S. Ticket (decompiled/data/maps/Route25_SeaCottage/scripts.inc:99-102)."
+ ]
+}

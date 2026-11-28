@@ -1,10 +1,10 @@
-# Playbook p7-misty: Squirtle, LeafGreen
+# Playbook p7-ext: Squirtle, LeafGreen
 
 What to do, stretch by stretch. Why each rule is there (sources, simulator numbers, the parameters) is in `playbook-notes.md`. Generated from `playbook.json` by `frlg-human playbook-render`: do not edit by hand.
 
 Reading it: rules apply left to right, the first that fits wins; HP is your lead's; a Potion rule needs one in the bag. Damage facts hold for every accepted starter at the stated level (min roll, no crit); "[faster; Tackle <= 7, crit 14]" is who moves first and the foe's hardest hit.
 
-- Scope: power-on to Misty.
+- Scope: power-on to the second Hall of Fame.
 - After Brock: no grind, no wild fights; Robby fought only at Lv 15 or below; Mega Kick on Staryu.
 
 ## Setup
@@ -118,3 +118,85 @@ Spearow is required before Misty: hunt Route 4 until one is caught; with none at
   - Staryu Lv 18 [slower; Water Pulse <= 9, crit 18]: if Lv >= 19: Mega Kick (2 hits, 75 % acc); else Water Gun (6 hits; 4 hits in Torrent)
   - Starmie Lv 21 [slower; Swift <= 16, crit 32]: if Lv >= 19: Bite (3 hits); else Mega Kick (4 hits, 75 % acc)
 - **Reset** if timer >= 36:40.
+
+## 9. Rival 2, Nugget Bridge and Bill
+
+The Cerulean rival is a coord-event fight north of the city. Route 24's five bridge trainers and the Rocket's coord-event fight are forced. Bill gives the S.S. Ticket.
+
+- Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
+
+## 10. Dig grunt, S.S. Anne, Bicycle and Rock Tunnel
+
+The Dig grunt in the robbed house's back yard gives TM28. Vermilion: the Fan Club chairman's Bike Voucher, the S.S. Anne rival and the captain's HM01. Back to Cerulean for the Bicycle, then Route 9 and Rock Tunnel.
+
+- Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
+
+## 11. Lavender, Celadon and the Rocket Hideout
+
+Celadon: the Dept. Store, the Tea. Rocket Hideout: the Lift Key grunt, Giovanni and the Silph Scope.
+
+- Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
+
+## 12. HM02, Surge, Pokémon Tower and Snorlax
+
+HM02 Fly from the Route 16 house. Lt. Surge. Tower: the rival on 2F, the Marowak ghost, Mr. Fuji's Poké Flute. Snorlax is a Lv 30 static: a wild battle the encounter rules may answer.
+
+- Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
+
+## 13. Cycling Road, Safari Zone, Warden and Koga
+
+The Warden takes the Gold Teeth for HM04. Koga.
+
+- Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
+
+## 14. Surf, Power Plant, Mansion and Blaine
+
+Power Plant and Cinnabar by Surf; the Mansion's Secret Key opens the gym. Blaine.
+
+- Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
+
+## 15. Sevii Islands 1-3
+
+One Island with Bill; One Island visited is one of Oak's two National Dex conditions. Berry Forest: Lostelle and the Lv 30 Hypno static.
+
+- Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
+
+## 16. Celadon shopping, Silph Co. and Sabrina
+
+Silph Co.: the Card Key, the rival on 7F and Lapras Lv 25, Giovanni 2 and the Master Ball. Sabrina.
+
+- Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
+
+## 17. Erika and Giovanni
+
+Erika, any two of the ring trainers; Giovanni at Viridian.
+
+- Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
+
+## 18. Route 22 rival, Victory Road and the Indigo mart
+
+The late Route 22 rival; Victory Road's boulder puzzle is the controller's.
+
+- Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
+
+## 19. Elite Four, round 1
+
+Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
+
+- Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
+
+## 20. National Dex, Sevii 4-7 and the Rocket Warehouse
+
+- Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
+
+## 21. Mewtwo
+
+Mewtwo is a Lv 70 static in Cerulean Cave.
+
+- Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
+
+## 22. Elite Four, round 2
+
+The rematch trainers.
+
+- Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).

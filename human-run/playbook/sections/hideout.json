@@ -1,0 +1,14 @@
+{
+ "id": "hideout",
+ "title": "Lavender, Celadon and the Rocket Hideout",
+ "until": "hideout-out",
+ "controller_fallback": true,
+ "trainers": [],
+ "shops": [],
+ "logistics": [],
+ "notes": [
+  "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages lavender .. hideout-out. Main97's split: Giovanni 1 1:04:56 (video-analysis/wr-3.25.25-main97.md).",
+  "Celadon: the Dept. Store (X items), the Tea (decompiled/data/maps/CeladonCity_Condominiums_1F/scripts.inc:12; it opens the Saffron gates, decompiled/data/maps/Route5_SouthEntrance/scripts.inc:39).",
+  "Rocket Hideout: the Lift Key grunt (decompiled/data/maps/RocketHideout_B4F/scripts.inc:66), Giovanni (decompiled/data/maps/RocketHideout_B4F/scripts.inc:26) and the Silph Scope (decompiled/data/maps/RocketHideout_B4F/scripts.inc:43)."
+ ]
+}

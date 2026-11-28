@@ -330,6 +330,38 @@ pub fn mart_topup(
     targets: &[(&str, u16)],
     why: &str,
 ) -> PResult<()> {
+    // Playbook `shops` (`playbook::schema::Shop`): an entry for this stage and mart replaces the
+    // controller's targets, and sells its `sell` items first.
+    let shop = s.pb.as_ref().and_then(|r| r.section()).and_then(|sec| {
+        sec.shops
+            .iter()
+            .find(|sh| sh.at == s.stage_name && sh.mart == map)
+    });
+    let over: Vec<(&str, u16)>;
+    let targets: &[(&str, u16)] = match shop {
+        Some(sh) => {
+            s.event(
+                "playbook",
+                format!(
+                    "mart {} at {}: the playbook's list replaces the controller's",
+                    map.trim_start_matches("MAP_"),
+                    sh.at
+                ),
+                json!({"map": map, "buy": sh.buy, "sell": sh.sell, "controller": targets.iter().map(|(a, b)| json!([a, b])).collect::<Vec<_>>()}),
+            );
+            if !sh.sell.is_empty() {
+                let items: Vec<&str> = sh.sell.iter().map(String::as_str).collect();
+                sell(s, map, clerk, &items)?;
+            }
+            over = sh
+                .buy
+                .iter()
+                .map(|(i, n)| (i.as_str(), *n as u16))
+                .collect();
+            &over
+        }
+        None => targets,
+    };
     let want: Vec<(&str, u16)> = targets
         .iter()
         .map(|&(it, n)| {

@@ -1,0 +1,14 @@
+{
+ "id": "league1",
+ "title": "Elite Four, round 1",
+ "until": "hall-of-fame",
+ "controller_fallback": true,
+ "trainers": [],
+ "shops": [],
+ "logistics": [],
+ "notes": [
+  "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages lorelei .. hall-of-fame. Main97's split: Champ 1 2:48:50 (video-analysis/wr-3.25.25-main97.md).",
+  "Lorelei, Bruno, Agatha, Lance, the Champion (decompiled/data/maps/PokemonLeague_LoreleisRoom/scripts.inc:76, decompiled/data/maps/PokemonLeague_BrunosRoom/scripts.inc:71, decompiled/data/maps/PokemonLeague_AgathasRoom/scripts.inc:72, decompiled/data/maps/PokemonLeague_LancesRoom/scripts.inc:125, decompiled/data/maps/PokemonLeague_ChampionsRoom/scripts.inc:124). A death here resets the attempt.",
+  "The Hall of Fame save ends round 1 (decompiled/src/hall_of_fame.c:428-468)."
+ ]
+}

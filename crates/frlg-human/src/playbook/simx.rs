@@ -1136,8 +1136,9 @@ pub fn attempt(
         fights: st.fights.clone(),
     };
     let mut sec_i = 0usize;
+    let scope = &pb.sections[..sim_scope(pb, cal)];
     for sc in &cal.stages {
-        let Some(sec) = pb.sections.get(sec_i) else {
+        let Some(sec) = scope.get(sec_i) else {
             break;
         };
         if e.section_index_for(&order, &sc.stage) != Some(sec_i) {
@@ -1348,6 +1349,16 @@ pub fn attempt(
         }
     }
     fin(&st, End::Done, splits)
+}
+
+/// How many leading sections the simulator plays: those whose `until` is a calibrated stage
+/// (`calib.json` ends at Misty). Sections past it (`playbook/EXTEND.md`, the base case to the second
+/// Hall of Fame) are tier-1 only, so (a) and (b) stay those of the sections up to Misty.
+pub fn sim_scope(pb: &Playbook, cal: &Calib) -> usize {
+    pb.sections
+        .iter()
+        .position(|sec| !cal.stages.iter().any(|s| s.stage == sec.until))
+        .unwrap_or(pb.sections.len())
 }
 
 /// Many attempts: the (b) numbers.
@@ -2061,5 +2072,27 @@ mod tests {
         let med = offs[offs.len() / 2];
         assert!((0.03..0.065).contains(&dead_p), "dead {dead_p}");
         assert!((700..870).contains(&med), "median {med}");
+    }
+
+    /// The sections past Misty (`playbook/EXTEND.md`) are outside the simulator: the committed
+    /// playbook simulates exactly as its power-on-to-Misty base `p7-misty.json` does.
+    #[test]
+    fn sections_past_misty_are_not_simulated() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let read = |p: &str| std::fs::read_to_string(root.join(p)).unwrap();
+        let dex: &'static Dex = Box::leak(Box::new(Dex::load()));
+        let full = super::super::parse(&read(super::super::PLAYBOOK_JSON)).unwrap();
+        let base = super::super::parse(&read("human-run/playbook/p7-misty.json")).unwrap();
+        let cal: Calib = serde_json::from_str(&read(CALIB_JSON)).unwrap();
+        assert_eq!(sim_scope(&full, &cal), base.sections.len());
+        assert_eq!(full.sections[..base.sections.len()], base.sections[..]);
+        let plan =
+            crate::eval::Plan::load(dex, &read("human-run/plans/2013-death-resets.md")).unwrap();
+        let ctx = plan.ctx();
+        for k in 0..40 {
+            let a = attempt(&full, dex, &ctx, &cal, 7, k, false);
+            let b = attempt(&base, dex, &ctx, &cal, 7, k, false);
+            assert_eq!(format!("{a:?}"), format!("{b:?}"), "attempt {k}");
+        }
     }
 }

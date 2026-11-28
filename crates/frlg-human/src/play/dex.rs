@@ -408,7 +408,41 @@ pub fn wild_battle(s: &mut Session) -> Option<PResult<()>> {
     }
     let (species, _) = wild_mon(s);
     // Playbook mode: the engine decides (catch / fight / run) and plays every turn.
-    if let Some(d) = super::pbook::encounter(s) {
+    if let Some(mut d) = super::pbook::encounter(s) {
+        // A Safari battle has no Fight menu (BALL / BAIT / ROCK / RUN,
+        // `decompiled/src/battle_controller_safari.c`; `BATTLE_TYPE_SAFARI`,
+        // `decompiled/include/constants/battle.h:54`): the controller's Safari driver plays it, catching
+        // when the playbook says catch and running otherwise. Before 2026-11-28 the playbook branch sent it
+        // to `battle::fight`, which waits for a Fight menu that never comes.
+        if flags & (1 << 7) != 0 {
+            let catch = matches!(d, crate::playbook::EncDecision::Catch(_));
+            s.event(
+                "playbook",
+                format!(
+                    "Safari {}: the Safari driver {}",
+                    short(names().species(species)),
+                    if catch { "catches" } else { "runs" }
+                ),
+                json!({"species": names().species(species), "catch": catch}),
+            );
+            return Some(safari_battle(s, catch));
+        }
+        // Arena Trap (`decompiled/src/battle_main.c:3031,3203`): Diglett and Dugtrio block RUN, so a run
+        // rule would answer "Can't escape!" forever. The human knocks it out instead.
+        let name = names().species(species);
+        if matches!(d, crate::playbook::EncDecision::Run)
+            && (name == "SPECIES_DIGLETT" || name == "SPECIES_DUGTRIO")
+        {
+            s.event(
+                "model-vs-actual",
+                format!(
+                    "wild {}: the playbook says run, but Arena Trap blocks it: fighting",
+                    short(name)
+                ),
+                json!({"species": name}),
+            );
+            d = crate::playbook::EncDecision::Fight(vec![]);
+        }
         let plan = match &d {
             crate::playbook::EncDecision::Run => WildPlan::Flee,
             crate::playbook::EncDecision::Fight(_) => WildPlan::Fight,

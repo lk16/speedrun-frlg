@@ -41,6 +41,7 @@ fn load_plan(dex: &'static Dex, path: &str) -> Plan {
 pub fn usage() -> &'static str {
     "  play --plan <plan.md> --seed S (--power-on | --resume <dir>) [--until <stage>] [--out <dir>]\n\
      \x20      [--playbook <playbook.json>]  the playbook decides (plan = route skeleton)\n\
+     \x20      [--pb-rollback]               playbook mode: a death rolls back as in a legacy run\n\
      \x20      [--force-rollback <stage>[,<stage>]] [--retries n] [--model-R n]\n\
      \x20                                      continue a played attempt from its last checkpoint\n\
      \x20 play-verify --plan <plan.md> <dir>    replay <dir>/run.ilog from boot, check checkpoint RAM hashes\n\
@@ -119,6 +120,7 @@ pub fn main(cmd: &str, args: &[String], dex: &'static Dex) {
                 std::process::exit(1)
             });
             s.fallback = args.iter().any(|a| a == "--fallback-battle");
+            s.pb_rollback = args.iter().any(|a| a == "--pb-rollback");
             let until = flag(args, "--until");
             let stages = super::legs::stages();
             if let Some(pb) = playbook {
