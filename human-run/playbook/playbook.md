@@ -149,9 +149,9 @@ The Cerulean rival is a coord-event fight north of the city. Route 24's five bri
     - if paralysis: Paralyze Heal
     - else: Water Pulse (OHKO)
   - Bulbasaur Lv 18 [faster; Vine Whip <= 18, crit 36]:
-    - if HP <= 40 % and (its bar > 20 % or HP <= 20 %): Super Potion
+    - if HP <= 30 and (its bar > 30 % or Acc stage <= -1): Super Potion
     - if sleep: Awakening
-    - if its bar <= 50 %: Bite (3 hits)
+    - if its bar <= 30 %: Bite (3 hits)
     - else: Mega Kick (2 hits; OHKO if Atk >= 41, 75 % acc)
 - **Bug Catcher Cale** (you Lv 26). Before: if HP <= 50 %: Super Potion; if HP <= 60 %: Potion. In battle, first: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion.
   - Caterpie Lv 10 [faster; Tackle <= 3, crit 6]: if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (OHKO)
@@ -183,7 +183,7 @@ The Cerulean rival is a coord-event fight north of the city. Route 24's five bri
   - Oddish Lv 13 [faster; Absorb <= 8, crit 18]: if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Bite (2 hits)
   - Pidgey Lv 13 [faster; Gust <= 6, crit 12]: if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Water Gun (OHKO)
   - Oddish Lv 13 [faster; Absorb <= 8, crit 18]: if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion; if HP <= 40 % and its bar > 50 %: Potion; else Bite (2 hits)
-- **Mart**, Cerulean City Mart (rival cerulean): buy Super Potion to 2, Awakening to 3.
+- **Mart**, Cerulean City Mart (rival cerulean): buy Super Potion to 3, Awakening to 3.
 - On the way:
   - Cerulean: after Misty, Water Pulse (TM03) replaces Bubble (decompiled/data/maps/CeruleanCity_Gym/scripts.inc, TM03 reward; the controller's choice of slot).
   - Route 24: the five bridge trainers (Cale, Ali, Timmy, Reli, Ethan), then the Rocket grunt at the bridge end, who gives the Nugget when beaten (decompiled/data/maps/Route24/scripts.inc:51-57). The Nugget is sold later in Celadon (stage tea): not a purchase, an income of $5000.

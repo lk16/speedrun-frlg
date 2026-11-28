@@ -122,9 +122,9 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Rival Cerulean Bulbasaur (Pidgeotto, Abra, Rattata); Bug Catcher Cale (Caterpie, Weedle, Metapod, Kakuna); Lass Ali (Pidgey, Oddish, Bellsprout); Youngster Timmy (Sandshrew, Ekans); Lass Reli (Nidoran♂, Nidoran♀); Camper Ethan, Mankey; Team Rocket Grunt 6 (Ekans, Zubat); Hiker Wayne, Onix; Picnicker Kelsey (Nidoran♂, Nidoran♀); Camper Flint (Rattata, Ekans); Lass Haley (Oddish, Pidgey): `if HP <= 40 % and its bar > 50 %: Potion`: heal while the foe is healthy
 - Rival Cerulean Bulbasaur (Pidgeotto, Abra, Rattata): `if sleep: Awakening`: wake
 - Rival Cerulean Bulbasaur (Pidgeotto, Abra, Rattata): `if paralysis: Paralyze Heal`: cure paralysis
-- Rival Cerulean Bulbasaur, Bulbasaur: `if HP <= 40 % and (its bar > 20 % or HP <= 20 %): Super Potion`: Super Potion at 40 % (Vine Whip ~24, crit ~46; we move first, so a red bar is attacked)
+- Rival Cerulean Bulbasaur, Bulbasaur: `if HP <= 30 and (its bar > 30 % or Acc stage <= -1): Super Potion`: Super Potion at 30 HP or less (one Vine Whip does up to ~30, a crit ~50); a red bar is finished with Bite only while our accuracy is untouched: after Sand-Attack Bite misses 1 in 4 and the miss was the death in ext-R f1 s85, s88, s89
 - Rival Cerulean Bulbasaur, Bulbasaur: `if sleep: Awakening`: wake (Sleep Powder)
-- Rival Cerulean Bulbasaur, Bulbasaur: `if its bar <= 50 %: Bite`: finish with Bite: 100 % accurate (75 % after Sand-Attack, against Mega Kick's 56 %), flinches; one Mega Kick leaves it at or below half
+- Rival Cerulean Bulbasaur, Bulbasaur: `if its bar <= 30 %: Bite`: finish with Bite at a 30 % bar: Bite does ~15 (Mega Kick ~32, ext-R foe_hp), so it KOs only at 14 HP or less, and Leech Seed heals the Bulbasaur 1/8 of our max HP a turn; Bite is 100 % accurate (75 % after Sand-Attack, Mega Kick 56 %)
 - Rival Cerulean Bulbasaur, Bulbasaur: `Mega Kick`: opener: two Mega Kicks or one and a Bite KO it
 - Rival Cerulean Bulbasaur, Bulbasaur: `Bite`: never reached (an earlier rule covers it)
 - Bug Catcher Cale: Party: Caterpie 10, Weedle 10, Metapod 10, Kakuna 10 (decompiled/src/data/trainer_parties.h, sParty_BugCatcherCale).

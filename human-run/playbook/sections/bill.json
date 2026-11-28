@@ -285,15 +285,18 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.4
+          "hp_le": 30
          },
          {
           "any": [
            {
-            "foe_bar_gt": 0.2
+            "foe_bar_gt": 0.3
            },
            {
-            "hp_frac_le": 0.2
+            "stage_le": {
+             "stat": "acc",
+             "n": -1
+            }
            }
           ]
          },
@@ -308,7 +311,7 @@
        "then": {
         "item": "ITEM_SUPER_POTION"
        },
-       "note": "Super Potion at 40 % (Vine Whip ~24, crit ~46; we move first, so a red bar is attacked)"
+       "note": "Super Potion at 30 HP or less (one Vine Whip does up to ~30, a crit ~50); a red bar is finished with Bite only while our accuracy is untouched: after Sand-Attack Bite misses 1 in 4 and the miss was the death in ext-R f1 s85, s88, s89"
       },
       {
        "when": {
@@ -321,12 +324,12 @@
       },
       {
        "when": {
-        "foe_bar_le": 0.5
+        "foe_bar_le": 0.3
        },
        "then": {
         "move": "MOVE_BITE"
        },
-       "note": "finish with Bite: 100 % accurate (75 % after Sand-Attack, against Mega Kick's 56 %), flinches; one Mega Kick leaves it at or below half"
+       "note": "finish with Bite at a 30 % bar: Bite does ~15 (Mega Kick ~32, ext-R foe_hp), so it KOs only at 14 HP or less, and Leech Seed heals the Bulbasaur 1/8 of our max HP a turn; Bite is 100 % accurate (75 % after Sand-Attack, Mega Kick 56 %)"
       },
       {
        "then": {
@@ -1583,7 +1586,7 @@
    "buy": [
     [
      "ITEM_SUPER_POTION",
-     2
+     3
     ],
     [
      "ITEM_AWAKENING",
