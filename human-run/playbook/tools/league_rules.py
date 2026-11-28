@@ -150,7 +150,7 @@ def pre(th=0.8, extra=()):
 # ------------------------------------------------------------------------------------- round 1
 # The Blastoise carry alone (Main97, main97-route.md section 10). Moves Bite / Surf / Water Pulse /
 # Blizzard. X Special budget at the door: 14 (ext-C2-f5, fin-b/fin-c indigo-mart states); Main97 18-20.
-# Per-room X Special reserves (bag counts left for later rooms): Lorelei keeps 7 (+4 on Dewgong, Main97 4), Bruno 6, Agatha 5,
+# Per-room X Special reserves (bag counts left for later rooms): Lorelei keeps 8, Bruno 6, Agatha 5,
 # Lance 3, the Champion 0.
 league1 = [
     {
@@ -161,14 +161,16 @@ league1 = [
                 'status is left alone (Body Slam paralysis; Lovely Kiss: an Awakening only). X Specials on Dewgong '
                 '(Main97: 4), then Bite (Dark, 2x on Slowbro and Jynx), Surf on Jynx and Lapras.',
         'mons': [
-            mon('DEWGONG', heal(0.3, sleep_fr=False, para_fr=False) + [xitem(XSPA, 'spa', 4, keep=7)] + attack('BITE', 'SURF')),
+            mon('DEWGONG', heal(0.3, sleep_fr=False, para_fr=False) + [xitem(XSPA, 'spa', 3, keep=8)] + attack('BITE', 'SURF')),
             mon('CLOYSTER', heal(0.3, sleep_fr=False, para_fr=False) + attack('BITE', 'SURF')),
             mon('SLOWBRO', heal(0.3, sleep_fr=False, para_fr=False) + attack('BITE', 'SURF')),
             mon('JYNX', heal(0.3, sleep_fr=False, para_fr=False) + attack('SURF', 'BITE')),
             # Water Absorb (decompiled/src/data/pokemon/species_info.h, SPECIES_LAPRAS): no water move.
             # Body Slam is physical: a max non-crit roll is ~48 on a Def-105 carry (guess, gen-3 formula; fin-b-s116), so the
             # 30 % line (44 of 148) left it in one-hit range; 40 % heals above it (ext-L1).
-            mon('LAPRAS', heal(0.4, sleep_fr=False, para_fr=False) + attack('BITE')),
+            # Paralysis cured here (Body Slam, 30 %): a paralysed carry lost two of eight turns to Lapras and its
+            # Sitrus Berry + Lorelei's Full Restore outlasted it (ext-L1-c-s1163: four Hyper Potions).
+            mon('LAPRAS', heal(0.4, sleep_fr=False) + attack('BITE')),
         ],
         'default': heal(0.3, sleep_fr=False, para_fr=False) + attack('BITE', 'SURF'),
     },
@@ -179,13 +181,33 @@ league1 = [
                 'X Speed on the lead Onix (Earthquake / Rock Tomb), Surf each. Water Pulse on the Onix (4x). Machamp '
                 '(Cross Chop, Bulk Up) is slower: in KO range it is attacked, not healed against (a heal-hit loop cost '
                 'ext-E-l1a-s84 seven heals). Roar is discouraged below +3 (decompiled/data/battle_ai_scripts.s '
-                'AI_CV_Roar), so the setup stops at +2.',
+                'AI_CV_Roar), so the setup stops at +2 on the lead Onix (Roar); one more on Hitmonchan\'s first turn '
+                '(no Roar after the lead, sParty_EliteFourBruno) makes Surf one-hit the fighters (ext-L1).',
         'mons': [
-            mon('ONIX', [finish('WATER_PULSE')] + heal(0.4) + [xitem(XSPA, 'spa', 2, keep=6), xitem(XSPE, 'spe', 1, keep=2)]
+            mon('ONIX', [finish('WATER_PULSE')] + heal(0.5)
+                + [xitem(XSPA, 'spa', 2, keep=6), xitem(XSPE, 'spe', 1, keep=2)]
                 + attack('WATER_PULSE', 'SURF', 'BITE')),
-            mon('HITMONCHAN', [finish('SURF', stage_ge('spe', 1))] + heal(0.45) + attack('SURF', 'WATER_PULSE', 'BITE')),
-            mon('HITMONLEE', [finish('SURF', stage_ge('spe', 1))] + heal(0.45) + attack('SURF', 'WATER_PULSE', 'BITE')),
-            mon('MACHAMP', [finish('SURF')] + heal(0.65) + attack('SURF', 'WATER_PULSE', 'BITE')),
+            # A third X Special on Hitmonchan's first turn (no Roar in its moves; the lead Onix has Roar, so +3 waits
+            # for it to be gone): at +2 Surf left Hitmonchan / Hitmonlee at 10 % and Machamp at 30 % (ext-L1-b, -c);
+            # +3 (x2.5 for x2, decompiled/src/pokemon.c:1442 gStatStageRatios) makes them one-hit. Bruno's order was
+            # Onix 51, Hitmonchan, Hitmonlee, Machamp, Onix 54 in all 8 ext-L1-d runs. Was: +4 on the second Onix,
+            # which comes last.
+            mon('HITMONCHAN', [finish('SURF', stage_ge('spe', 1)),
+                               rule(all_(carry(), {'foe_turn_lt': 1}, stage_le('spa', 2), have(XSPA, 6), hp_ge(0.6)),
+                                    item(XSPA), 'X Special to +3 (no Roar left)')]
+                + heal(0.5) + attack('SURF', 'WATER_PULSE', 'BITE')),
+            mon('HITMONLEE', [finish('SURF', stage_ge('spe', 1))] + heal(0.5) + attack('SURF', 'WATER_PULSE', 'BITE')),
+            # Machamp comes last or next to last. A carry of 154 max HP is under the line after every Cross Chop (79-82
+            # in ext-L1-c), so once it meets Machamp at a full bar while under 50 % it heals every turn until Cross Chop
+            # misses (ext-L1-c-s1165: five Hyper Potions). Hence the 50 % lines on the mons before it (were 40-45 %):
+            # the carry meets Machamp above one Cross Chop and Surfs first.
+            # The carry is always faster (base 78 vs 55, species_info.h), so a Surf that kills comes first: at +2-4 one
+            # Surf takes 60-95 % of Machamp's bar (ext-L1 runs), so at <= 60 % it is attacked down to 20 % HP. The heal
+            # line is 50 %: Cross Chop hit 70-80 per turn on every carry in ext-L1-b, and the old 65 % line healed after
+            # every hit (4-6 Hyper Potions per Machamp, 162-166 HP carries too).
+            mon('MACHAMP', [rule(all_(carry(), {'foe_bar_le': 0.6}, hp_ge(0.2), not_(status('paralysis')),
+                                      not_(pp_le('MOVE_SURF', 0))), move('SURF'), 'one Surf kills, and the carry moves first')]
+                + heal(0.5) + attack('SURF', 'WATER_PULSE', 'BITE')),
         ],
         'default': heal(0.5) + attack('SURF', 'WATER_PULSE', 'BITE'),
     },
@@ -219,12 +241,16 @@ league1 = [
                 'Hyper Beam on all five (Dragonite\'s does up to ~120 to a Lv 55 carry, guess from the gen-3 formula). '
                 'Main97: X Accuracy + X Special on Gyarados, Blizzard on the dragons (4x on Dragonite), Surf on Aerodactyl.',
         'mons': [
-            mon('GYARADOS', heal(0.55) + [xitem(XSPA, 'spa', 2, keep=3, min_hp=0.55), xitem(XACC, 'acc', 1, keep=0, min_hp=0.55)]
+            # 50 %, was 55 %: Dragon Rage (a fixed 40) and Bite took a 156-167 HP carry to 87 and back after each heal
+            # (2-3 heals on Gyarados in ext-L1-a/b).
+            mon('GYARADOS', heal(0.5) + [xitem(XSPA, 'spa', 2, keep=3, min_hp=0.5), xitem(XACC, 'acc', 1, keep=0, min_hp=0.5)]
                 + [rule(not_(pp_le('MOVE_BLIZZARD', 2)), move('BLIZZARD'))] + attack('BITE', 'SURF')),
             mon('DRAGONAIR', heal(0.45) + [rule(not_(pp_le('MOVE_BLIZZARD', 1)), move('BLIZZARD'))]
                 + attack('BITE', 'SURF')),
             mon('AERODACTYL', heal(0.6) + attack('SURF', 'WATER_PULSE', 'BITE')),
-            mon('DRAGONITE', heal(0.5) + refill('BLIZZARD') + attack('BLIZZARD', 'BITE', 'SURF')),
+            # 80 %, was 50 %: Dragonite (base Speed 80 > 78, species_info.h) moves first and its Hyper Beam one-hit a
+            # 99/159 carry (ext-L1-e-s1163); one Blizzard (4x) kills it, so the heal comes before the Blizzard.
+            mon('DRAGONITE', heal(0.8) + refill('BLIZZARD') + attack('BLIZZARD', 'BITE', 'SURF')),
         ],
         'default': heal(0.6) + attack('BLIZZARD', 'BITE', 'SURF'),
     },
@@ -239,12 +265,12 @@ league1 = [
                 'X Speed, 3 X Special on Pidgeot, Surf; X Accuracy, Blizzard on Venusaur. Here the setup stops at +2 SpA: '
                 'at +3 Whirlwind is encouraged (decompiled/data/battle_ai_scripts.s AI_CV_Roar, stat level > 8) and it '
                 'dragged a fodder in (ext-E-l1d-s84), losing the stages. Venusaur charges Solar Beam on its first turn '
-                '(no sun), so X Speed gives two Blizzards before it fires; two X Accuracies make Blizzard (70) sure.',
+                '(no sun), so X Speed gives two Blizzards before it fires; one X Accuracy (Main97: 1) makes Blizzard 70 -> 93 % (ext-L1: the second one was a fifth setup turn under Aerial Ace).',
         'mons': [
             mon('PIDGEOT', heal(0.35)
                 + [rule(all_(carry(), {'foe_turn_lt': 1}, have(GUARD)), item(GUARD), 'Guard Spec first (Sand Attack)'),
                    xitem(XSPE, 'spe', 1, keep=0, min_hp=0.35), xitem(XSPA, 'spa', 2, keep=0, min_hp=0.35),
-                   xitem(XACC, 'acc', 2, keep=0, min_hp=0.35)]
+                   xitem(XACC, 'acc', 1, keep=1, min_hp=0.35)]
                 + attack('SURF', 'WATER_PULSE', 'BITE')),
             mon('VENUSAUR', heal(0.5) + refill('BLIZZARD') + attack('BLIZZARD', 'BITE')),
             mon('ALAKAZAM', heal(0.5) + attack('SURF', 'WATER_PULSE', 'BITE')),
@@ -610,9 +636,9 @@ def write(sec_id, trainers, notes=None, extra=None):
 if __name__ == '__main__':
     write('league1', league1, extra={'shops': [{
         'at': 'indigo-mart', 'mart': 'MAP_INDIGO_PLATEAU_POKEMON_CENTER_1F',
-        'buy': [[FR, 2], [MAXP, 14]],
+        'buy': [[FR, 1], [MAXP, 14]],
         'note': 'Round 1 heals (applied by legs2::league_shop at the indigo-mart stage, after the controller sells the '
-                'valuables and the unused TMs): Full Restores to 2 for a status on a low carry (the bag also has 3-5 Full '
+                'valuables and the unused TMs): one Full Restore for a status on a low carry (the bag also has 3-5 Full '
                 'Heals and 1-2 Awakenings for sleep at Agatha, Thunder Wave at Lance), then Max Potions (2500, every HP heal '
                 'of a carry under 200 HP) to 14, as far as the money goes. ext-L1: was Full Restores to 5 (15000 of ¥17 k, '
                 'the rest unspent); the Hyper Potions bought at Saffron after Giovanni 3 (victory.json shops, 1200) are '

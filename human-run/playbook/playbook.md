@@ -1020,7 +1020,7 @@ The late Route 22 rival; Victory Road's boulder puzzle is the controller's. Base
     - if poisoned and HP <= 60 %: Antidote
     - if not (Blizzard PP <= 0): Blizzard (3 hits, 70 % acc)
     - else: Bite (9 hits)
-- **Mart**, Saffron City Mart (route22): buy Hyper Potion to 14.
+- **Mart**, Saffron City Mart (route22): buy Hyper Potion to 18.
 - On the way:
   - As played in ext-A-post-s83 (the controller, seed-specific):
   - sold Potion
@@ -1043,7 +1043,7 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
     - if Lv >= 40 and HP <= 30 %: Hyper Potion
     - if Lv >= 40 and HP <= 30 %: Max Potion
     - if Lv >= 40 and HP <= 30 %: Full Restore
-    - if Lv >= 40 and SpA stage <= +3 and 8+ X Special and HP >= 50 %: X Special
+    - if Lv >= 40 and SpA stage <= +2 and 9+ X Special and HP >= 50 %: X Special
     - if not (Bite PP <= 0): Bite (8 hits)
     - else: Surf (7 hits; 5 hits in Torrent)
   - Cloyster Lv 51 [faster; Dive <= 19, crit 39]:
@@ -1071,6 +1071,8 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
     - if not (Surf PP <= 0): Surf (4 hits; 3 hits in Torrent)
     - else: Bite (4 hits)
   - Lapras Lv 54 [faster; Body Slam <= 46, crit 92]:
+    - if Lv >= 40 and paralysis and not (HP <= 40 %): Full Heal
+    - if Lv >= 40 and paralysis: Full Restore
     - if Lv >= 40 and freeze and not (HP <= 40 %): Full Heal
     - if Lv >= 40 and freeze: Full Restore
     - if Lv >= 40 and HP <= 40 %: Hyper Potion
@@ -1081,15 +1083,15 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
   - Onix Lv 51 [faster; Earthquake <= 45, crit 90]:
     - if Lv >= 40 and its bar <= 50 % and its bar > 30 % and HP >= 30 % and not (Water Pulse PP <= 0): Water Pulse (OHKO)
     - if Lv >= 40 and sleep: Awakening
-    - if Lv >= 40 and sleep and not (HP <= 40 %): Full Heal
+    - if Lv >= 40 and sleep and not (HP <= 50 %): Full Heal
     - if Lv >= 40 and sleep: Full Restore
-    - if Lv >= 40 and paralysis and not (HP <= 40 %): Full Heal
+    - if Lv >= 40 and paralysis and not (HP <= 50 %): Full Heal
     - if Lv >= 40 and paralysis: Full Restore
-    - if Lv >= 40 and freeze and not (HP <= 40 %): Full Heal
+    - if Lv >= 40 and freeze and not (HP <= 50 %): Full Heal
     - if Lv >= 40 and freeze: Full Restore
-    - if Lv >= 40 and HP <= 40 %: Hyper Potion
-    - if Lv >= 40 and HP <= 40 %: Max Potion
-    - if Lv >= 40 and HP <= 40 %: Full Restore
+    - if Lv >= 40 and HP <= 50 %: Hyper Potion
+    - if Lv >= 40 and HP <= 50 %: Max Potion
+    - if Lv >= 40 and HP <= 50 %: Full Restore
     - if Lv >= 40 and SpA stage <= +1 and 7+ X Special and HP >= 50 %: X Special
     - if Lv >= 40 and Spe stage <= +0 and 3+ X Speed and HP >= 50 %: X Speed
     - if not (Water Pulse PP <= 0): Water Pulse (OHKO)
@@ -1097,63 +1099,64 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
     - else: Bite (3 hits)
   - Hitmonchan Lv 53 [faster if Spe >= 102; Sky Uppercut <= 79, crit 159]:
     - if Lv >= 40 and its bar <= 50 % and its bar > 30 % and HP >= 30 % and Spe stage >= +1 and not (Surf PP <= 0): Surf (3 hits; 2 hits in Torrent)
+    - if Lv >= 40 and its first turn and SpA stage <= +2 and 6+ X Special and HP >= 60 %: X Special
     - if Lv >= 40 and sleep: Awakening
-    - if Lv >= 40 and sleep and not (HP <= 45 %): Full Heal
+    - if Lv >= 40 and sleep and not (HP <= 50 %): Full Heal
     - if Lv >= 40 and sleep: Full Restore
-    - if Lv >= 40 and paralysis and not (HP <= 45 %): Full Heal
+    - if Lv >= 40 and paralysis and not (HP <= 50 %): Full Heal
     - if Lv >= 40 and paralysis: Full Restore
-    - if Lv >= 40 and freeze and not (HP <= 45 %): Full Heal
+    - if Lv >= 40 and freeze and not (HP <= 50 %): Full Heal
     - if Lv >= 40 and freeze: Full Restore
-    - if Lv >= 40 and HP <= 45 %: Hyper Potion
-    - if Lv >= 40 and HP <= 45 %: Max Potion
-    - if Lv >= 40 and HP <= 45 %: Full Restore
+    - if Lv >= 40 and HP <= 50 %: Hyper Potion
+    - if Lv >= 40 and HP <= 50 %: Max Potion
+    - if Lv >= 40 and HP <= 50 %: Full Restore
     - if not (Surf PP <= 0): Surf (3 hits; 2 hits in Torrent)
     - if not (Water Pulse PP <= 0): Water Pulse (4 hits; 3 hits in Torrent)
     - else: Bite (12 hits)
   - Hitmonlee Lv 53 [slower; Mega Kick <= 82, crit 164]:
     - if Lv >= 40 and its bar <= 50 % and its bar > 30 % and HP >= 30 % and Spe stage >= +1 and not (Surf PP <= 0): Surf (3 hits; 2 hits in Torrent)
     - if Lv >= 40 and sleep: Awakening
-    - if Lv >= 40 and sleep and not (HP <= 45 %): Full Heal
+    - if Lv >= 40 and sleep and not (HP <= 50 %): Full Heal
     - if Lv >= 40 and sleep: Full Restore
-    - if Lv >= 40 and paralysis and not (HP <= 45 %): Full Heal
+    - if Lv >= 40 and paralysis and not (HP <= 50 %): Full Heal
     - if Lv >= 40 and paralysis: Full Restore
-    - if Lv >= 40 and freeze and not (HP <= 45 %): Full Heal
+    - if Lv >= 40 and freeze and not (HP <= 50 %): Full Heal
     - if Lv >= 40 and freeze: Full Restore
-    - if Lv >= 40 and HP <= 45 %: Hyper Potion
-    - if Lv >= 40 and HP <= 45 %: Max Potion
-    - if Lv >= 40 and HP <= 45 %: Full Restore
+    - if Lv >= 40 and HP <= 50 %: Hyper Potion
+    - if Lv >= 40 and HP <= 50 %: Max Potion
+    - if Lv >= 40 and HP <= 50 %: Full Restore
     - if not (Surf PP <= 0): Surf (3 hits; 2 hits in Torrent)
     - if not (Water Pulse PP <= 0): Water Pulse (4 hits; 3 hits in Torrent)
     - else: Bite (12 hits)
   - Onix Lv 54 [faster; Earthquake <= 49, crit 99]:
     - if Lv >= 40 and its bar <= 50 % and its bar > 30 % and HP >= 30 % and not (Water Pulse PP <= 0): Water Pulse (OHKO)
     - if Lv >= 40 and sleep: Awakening
-    - if Lv >= 40 and sleep and not (HP <= 40 %): Full Heal
+    - if Lv >= 40 and sleep and not (HP <= 50 %): Full Heal
     - if Lv >= 40 and sleep: Full Restore
-    - if Lv >= 40 and paralysis and not (HP <= 40 %): Full Heal
+    - if Lv >= 40 and paralysis and not (HP <= 50 %): Full Heal
     - if Lv >= 40 and paralysis: Full Restore
-    - if Lv >= 40 and freeze and not (HP <= 40 %): Full Heal
+    - if Lv >= 40 and freeze and not (HP <= 50 %): Full Heal
     - if Lv >= 40 and freeze: Full Restore
-    - if Lv >= 40 and HP <= 40 %: Hyper Potion
-    - if Lv >= 40 and HP <= 40 %: Max Potion
-    - if Lv >= 40 and HP <= 40 %: Full Restore
+    - if Lv >= 40 and HP <= 50 %: Hyper Potion
+    - if Lv >= 40 and HP <= 50 %: Max Potion
+    - if Lv >= 40 and HP <= 50 %: Full Restore
     - if Lv >= 40 and SpA stage <= +1 and 7+ X Special and HP >= 50 %: X Special
     - if Lv >= 40 and Spe stage <= +0 and 3+ X Speed and HP >= 50 %: X Speed
     - if not (Water Pulse PP <= 0): Water Pulse (OHKO)
     - if not (Surf PP <= 0): Surf (OHKO)
     - else: Bite (4 hits)
   - Machamp Lv 56 [faster; Cross Chop <= 109, crit 219]:
-    - if Lv >= 40 and its bar <= 50 % and its bar > 30 % and HP >= 30 % and not (Surf PP <= 0): Surf (4 hits; 3 hits in Torrent)
+    - if Lv >= 40 and its bar <= 60 % and HP >= 20 % and not paralysis and not (Surf PP <= 0): Surf (4 hits; 3 hits in Torrent)
     - if Lv >= 40 and sleep: Awakening
-    - if Lv >= 40 and sleep and not (HP <= 65 %): Full Heal
+    - if Lv >= 40 and sleep and not (HP <= 50 %): Full Heal
     - if Lv >= 40 and sleep: Full Restore
-    - if Lv >= 40 and paralysis and not (HP <= 65 %): Full Heal
+    - if Lv >= 40 and paralysis and not (HP <= 50 %): Full Heal
     - if Lv >= 40 and paralysis: Full Restore
-    - if Lv >= 40 and freeze and not (HP <= 65 %): Full Heal
+    - if Lv >= 40 and freeze and not (HP <= 50 %): Full Heal
     - if Lv >= 40 and freeze: Full Restore
-    - if Lv >= 40 and HP <= 65 %: Hyper Potion
-    - if Lv >= 40 and HP <= 65 %: Max Potion
-    - if Lv >= 40 and HP <= 65 %: Full Restore
+    - if Lv >= 40 and HP <= 50 %: Hyper Potion
+    - if Lv >= 40 and HP <= 50 %: Max Potion
+    - if Lv >= 40 and HP <= 50 %: Full Restore
     - if not (Surf PP <= 0): Surf (4 hits; 3 hits in Torrent)
     - if not (Water Pulse PP <= 0): Water Pulse (5 hits; 4 hits in Torrent)
     - else: Bite (16 hits)
@@ -1244,17 +1247,17 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
     - else: Water Pulse (4 hits; 3 hits in Torrent)
 - **Elite Four Lance** (you Lv 55). Before: if not none and not (HP <= 85 %): Full Heal; if not none: Full Restore; if HP <= 85 %: Hyper Potion; if HP <= 85 %: Max Potion; if HP <= 85 %: Full Restore; if (Blizzard PP <= 3 or Surf PP <= 6): Elixir; if (Blizzard PP <= 2 or Surf PP <= 4): Max Elixir. In battle, first: if Lv >= 40 and sleep: Awakening.
   - Gyarados Lv 56 [slower; Hyper Beam <= 112, crit 224]:
-    - if Lv >= 40 and sleep and not (HP <= 55 %): Full Heal
+    - if Lv >= 40 and sleep and not (HP <= 50 %): Full Heal
     - if Lv >= 40 and sleep: Full Restore
-    - if Lv >= 40 and paralysis and not (HP <= 55 %): Full Heal
+    - if Lv >= 40 and paralysis and not (HP <= 50 %): Full Heal
     - if Lv >= 40 and paralysis: Full Restore
-    - if Lv >= 40 and freeze and not (HP <= 55 %): Full Heal
+    - if Lv >= 40 and freeze and not (HP <= 50 %): Full Heal
     - if Lv >= 40 and freeze: Full Restore
-    - if Lv >= 40 and HP <= 55 %: Hyper Potion
-    - if Lv >= 40 and HP <= 55 %: Max Potion
-    - if Lv >= 40 and HP <= 55 %: Full Restore
-    - if Lv >= 40 and SpA stage <= +1 and 4+ X Special and HP >= 55 %: X Special
-    - if Lv >= 40 and Acc stage <= +0 and HP >= 55 %: X Accuracy
+    - if Lv >= 40 and HP <= 50 %: Hyper Potion
+    - if Lv >= 40 and HP <= 50 %: Max Potion
+    - if Lv >= 40 and HP <= 50 %: Full Restore
+    - if Lv >= 40 and SpA stage <= +1 and 4+ X Special and HP >= 50 %: X Special
+    - if Lv >= 40 and Acc stage <= +0 and HP >= 50 %: X Accuracy
     - if not (Blizzard PP <= 2): Blizzard (4 hits, 70 % acc)
     - if not (Bite PP <= 0): Bite (7 hits)
     - else: Surf (7 hits; 5 hits in Torrent)
@@ -1298,15 +1301,15 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
     - if not (Water Pulse PP <= 0): Water Pulse (3 hits; 2 hits in Torrent)
     - else: Bite (7 hits)
   - Dragonite Lv 60 [Hyper Beam <= 137, crit 274]:
-    - if Lv >= 40 and sleep and not (HP <= 50 %): Full Heal
+    - if Lv >= 40 and sleep and not (HP <= 80 %): Full Heal
     - if Lv >= 40 and sleep: Full Restore
-    - if Lv >= 40 and paralysis and not (HP <= 50 %): Full Heal
+    - if Lv >= 40 and paralysis and not (HP <= 80 %): Full Heal
     - if Lv >= 40 and paralysis: Full Restore
-    - if Lv >= 40 and freeze and not (HP <= 50 %): Full Heal
+    - if Lv >= 40 and freeze and not (HP <= 80 %): Full Heal
     - if Lv >= 40 and freeze: Full Restore
-    - if Lv >= 40 and HP <= 50 %: Hyper Potion
-    - if Lv >= 40 and HP <= 50 %: Max Potion
-    - if Lv >= 40 and HP <= 50 %: Full Restore
+    - if Lv >= 40 and HP <= 80 %: Hyper Potion
+    - if Lv >= 40 and HP <= 80 %: Max Potion
+    - if Lv >= 40 and HP <= 80 %: Full Restore
     - if Lv >= 40 and Blizzard PP <= 0: Elixir
     - if Lv >= 40 and Blizzard PP <= 0: Max Elixir
     - if not (Blizzard PP <= 0): Blizzard (2 hits, 70 % acc)
@@ -1326,7 +1329,7 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
     - if Lv >= 40 and its first turn: Guard Spec
     - if Lv >= 40 and Spe stage <= +0 and HP >= 35 %: X Speed
     - if Lv >= 40 and SpA stage <= +1 and HP >= 35 %: X Special
-    - if Lv >= 40 and Acc stage <= +1 and HP >= 35 %: X Accuracy
+    - if Lv >= 40 and Acc stage <= +0 and 2+ X Accuracy and HP >= 35 %: X Accuracy
     - if not (Surf PP <= 0): Surf (3 hits; 2 hits in Torrent)
     - if not (Water Pulse PP <= 0): Water Pulse (5 hits; 3 hits in Torrent)
     - else: Bite (6 hits)
@@ -1396,7 +1399,7 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
     - if Lv >= 40 and Blizzard PP <= 0: Max Elixir
     - if not (Blizzard PP <= 0): Blizzard (3 hits, 70 % acc)
     - else: Bite (9 hits)
-- **Mart**, Indigo Plateau Pokémon Center 1F (indigo mart): buy Full Restore to 2, Max Potion to 14.
+- **Mart**, Indigo Plateau Pokémon Center 1F (indigo mart): buy Full Restore to 1, Max Potion to 14.
 - Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
 
 ## 20. National Dex, Sevii 4-7 and the Rocket Warehouse

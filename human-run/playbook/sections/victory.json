@@ -1304,10 +1304,10 @@
    "buy": [
     [
      "ITEM_HYPER_POTION",
-     14
+     18
     ]
    ],
-   "note": "ext-L1: League round 1 heals bought with Giovanni 3's prize (the route22 stage flies Viridian -> Saffron -> Viridian first, legs2::route22). Hyper Potions (1200, 200 HP: a full heal of a carry under 200 HP) to 14, as far as the money goes; Indigo sells only Full Restores (3000) and Max Potions (2500) (decompiled/data/maps/SaffronCity_Mart/scripts.inc, IndigoPlateau_PokemonCenter_1F/scripts.inc:53-61, prices decompiled/src/data/items.json). The power-on run fin-b-s116 met the League with 5 Full Restores + 6 Hyper Potions and no Max Potion, and ran out of heals at Lance / the Champion (fin-d-s116, fin-d-s1161)."
+   "note": "ext-L1: League round 1 heals bought with Giovanni 3's prize (the route22 stage flies Viridian -> Saffron -> Viridian first, legs2::route22). Hyper Potions (1200, 200 HP: a full heal of a carry under 200 HP) to 18, as far as the money goes (all of it: ¥12.5 k buys 10; the Indigo list then buys one Full Restore and Max Potions with the rival's prize and the valuables); Indigo sells only Full Restores (3000) and Max Potions (2500) (decompiled/data/maps/SaffronCity_Mart/scripts.inc, IndigoPlateau_PokemonCenter_1F/scripts.inc:53-61, prices decompiled/src/data/items.json). The power-on run fin-b-s116 met the League with 5 Full Restores + 6 Hyper Potions and no Max Potion, and ran out of heals at Lance / the Champion (fin-d-s116, fin-d-s1161)."
   }
  ],
  "logistics": [

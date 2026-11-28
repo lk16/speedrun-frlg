@@ -235,13 +235,13 @@
          {
           "stage_le": {
            "stat": "spa",
-           "n": 3
+           "n": 2
           }
          },
          {
           "have_ge": {
            "item": "ITEM_X_SPECIAL",
-           "n": 8
+           "n": 9
           }
          },
          {
@@ -785,6 +785,55 @@
           "level_ge": 40
          },
          {
+          "status": "paralysis"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.4
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "paralysis: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_RESTORE",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_RESTORE"
+       },
+       "note": "paralysis: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
           "status": "freeze"
          },
          {
@@ -1139,7 +1188,7 @@
      "note": "HP <= 70 %"
     }
    ],
-   "note": "sParty_EliteFourBruno: Onix 51, Hitmonchan 53, Hitmonlee 53, Onix 54, Machamp 56. Main97: 2 X Special + X Speed on the lead Onix (Earthquake / Rock Tomb), Surf each. Water Pulse on the Onix (4x). Machamp (Cross Chop, Bulk Up) is slower: in KO range it is attacked, not healed against (a heal-hit loop cost ext-E-l1a-s84 seven heals). Roar is discouraged below +3 (decompiled/data/battle_ai_scripts.s AI_CV_Roar), so the setup stops at +2.",
+   "note": "sParty_EliteFourBruno: Onix 51, Hitmonchan 53, Hitmonlee 53, Onix 54, Machamp 56. Main97: 2 X Special + X Speed on the lead Onix (Earthquake / Rock Tomb), Surf each. Water Pulse on the Onix (4x). Machamp (Cross Chop, Bulk Up) is slower: in KO range it is attacked, not healed against (a heal-hit loop cost ext-E-l1a-s84 seven heals). Roar is discouraged below +3 (decompiled/data/battle_ai_scripts.s AI_CV_Roar), so the setup stops at +2 on the lead Onix (Roar); one more on Hitmonchan's first turn (no Roar after the lead, sParty_EliteFourBruno) makes Surf one-hit the fighters (ext-L1).",
    "mons": [
     {
      "species": "SPECIES_ONIX",
@@ -1207,7 +1256,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.4
+           "hp_frac_le": 0.5
           }
          },
          {
@@ -1256,7 +1305,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.4
+           "hp_frac_le": 0.5
           }
          },
          {
@@ -1305,7 +1354,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.4
+           "hp_frac_le": 0.5
           }
          },
          {
@@ -1350,7 +1399,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.4
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -1363,7 +1412,7 @@
        "then": {
         "item": "ITEM_HYPER_POTION"
        },
-       "note": "HP <= 40 %"
+       "note": "HP <= 50 %"
       },
       {
        "when": {
@@ -1372,7 +1421,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.4
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -1385,7 +1434,7 @@
        "then": {
         "item": "ITEM_MAX_POTION"
        },
-       "note": "HP <= 40 %"
+       "note": "HP <= 50 %"
       },
       {
        "when": {
@@ -1394,7 +1443,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.4
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -1407,7 +1456,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "HP <= 40 %"
+       "note": "HP <= 50 %"
       },
       {
        "when": {
@@ -1542,6 +1591,37 @@
           "level_ge": 40
          },
          {
+          "foe_turn_lt": 1
+         },
+         {
+          "stage_le": {
+           "stat": "spa",
+           "n": 2
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_X_SPECIAL",
+           "n": 6
+          }
+         },
+         {
+          "hp_frac_ge": 0.6
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_X_SPECIAL"
+       },
+       "note": "X Special to +3 (no Roar left)"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
           "status": "sleep"
          },
          {
@@ -1568,7 +1648,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.45
+           "hp_frac_le": 0.5
           }
          },
          {
@@ -1617,7 +1697,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.45
+           "hp_frac_le": 0.5
           }
          },
          {
@@ -1666,7 +1746,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.45
+           "hp_frac_le": 0.5
           }
          },
          {
@@ -1711,7 +1791,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.45
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -1724,7 +1804,7 @@
        "then": {
         "item": "ITEM_HYPER_POTION"
        },
-       "note": "HP <= 45 %"
+       "note": "HP <= 50 %"
       },
       {
        "when": {
@@ -1733,7 +1813,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.45
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -1746,7 +1826,7 @@
        "then": {
         "item": "ITEM_MAX_POTION"
        },
-       "note": "HP <= 45 %"
+       "note": "HP <= 50 %"
       },
       {
        "when": {
@@ -1755,7 +1835,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.45
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -1768,7 +1848,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "HP <= 45 %"
+       "note": "HP <= 50 %"
       },
       {
        "when": {
@@ -1875,7 +1955,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.45
+           "hp_frac_le": 0.5
           }
          },
          {
@@ -1924,7 +2004,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.45
+           "hp_frac_le": 0.5
           }
          },
          {
@@ -1973,7 +2053,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.45
+           "hp_frac_le": 0.5
           }
          },
          {
@@ -2018,7 +2098,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.45
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -2031,7 +2111,7 @@
        "then": {
         "item": "ITEM_HYPER_POTION"
        },
-       "note": "HP <= 45 %"
+       "note": "HP <= 50 %"
       },
       {
        "when": {
@@ -2040,7 +2120,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.45
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -2053,7 +2133,7 @@
        "then": {
         "item": "ITEM_MAX_POTION"
        },
-       "note": "HP <= 45 %"
+       "note": "HP <= 50 %"
       },
       {
        "when": {
@@ -2062,7 +2142,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.45
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -2075,7 +2155,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "HP <= 45 %"
+       "note": "HP <= 50 %"
       },
       {
        "when": {
@@ -2120,13 +2200,15 @@
           "level_ge": 40
          },
          {
-          "foe_bar_le": 0.5
+          "foe_bar_le": 0.6
          },
          {
-          "foe_bar_gt": 0.3
+          "hp_frac_ge": 0.2
          },
          {
-          "hp_frac_ge": 0.3
+          "not": {
+           "status": "paralysis"
+          }
          },
          {
           "not": {
@@ -2141,7 +2223,7 @@
        "then": {
         "move": "MOVE_SURF"
        },
-       "note": "in KO range and faster: finish it"
+       "note": "one Surf kills, and the carry moves first"
       },
       {
        "when": {
@@ -2176,7 +2258,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.65
+           "hp_frac_le": 0.5
           }
          },
          {
@@ -2225,7 +2307,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.65
+           "hp_frac_le": 0.5
           }
          },
          {
@@ -2274,7 +2356,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.65
+           "hp_frac_le": 0.5
           }
          },
          {
@@ -2319,7 +2401,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.65
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -2332,7 +2414,7 @@
        "then": {
         "item": "ITEM_HYPER_POTION"
        },
-       "note": "HP <= 65 %"
+       "note": "HP <= 50 %"
       },
       {
        "when": {
@@ -2341,7 +2423,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.65
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -2354,7 +2436,7 @@
        "then": {
         "item": "ITEM_MAX_POTION"
        },
-       "note": "HP <= 65 %"
+       "note": "HP <= 50 %"
       },
       {
        "when": {
@@ -2363,7 +2445,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.65
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -2376,7 +2458,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "HP <= 65 %"
+       "note": "HP <= 50 %"
       },
       {
        "when": {
@@ -4602,7 +4684,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.55
+           "hp_frac_le": 0.5
           }
          },
          {
@@ -4651,7 +4733,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.55
+           "hp_frac_le": 0.5
           }
          },
          {
@@ -4700,7 +4782,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.55
+           "hp_frac_le": 0.5
           }
          },
          {
@@ -4745,7 +4827,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.55
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -4758,7 +4840,7 @@
        "then": {
         "item": "ITEM_HYPER_POTION"
        },
-       "note": "HP <= 55 %"
+       "note": "HP <= 50 %"
       },
       {
        "when": {
@@ -4767,7 +4849,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.55
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -4780,7 +4862,7 @@
        "then": {
         "item": "ITEM_MAX_POTION"
        },
-       "note": "HP <= 55 %"
+       "note": "HP <= 50 %"
       },
       {
        "when": {
@@ -4789,7 +4871,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.55
+          "hp_frac_le": 0.5
          },
          {
           "have_ge": {
@@ -4802,7 +4884,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "HP <= 55 %"
+       "note": "HP <= 50 %"
       },
       {
        "when": {
@@ -4823,7 +4905,7 @@
           }
          },
          {
-          "hp_frac_ge": 0.55
+          "hp_frac_ge": 0.5
          }
         ]
        },
@@ -4850,7 +4932,7 @@
           }
          },
          {
-          "hp_frac_ge": 0.55
+          "hp_frac_ge": 0.5
          }
         ]
        },
@@ -5469,7 +5551,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.5
+           "hp_frac_le": 0.8
           }
          },
          {
@@ -5518,7 +5600,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.5
+           "hp_frac_le": 0.8
           }
          },
          {
@@ -5567,7 +5649,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.5
+           "hp_frac_le": 0.8
           }
          },
          {
@@ -5612,7 +5694,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.5
+          "hp_frac_le": 0.8
          },
          {
           "have_ge": {
@@ -5625,7 +5707,7 @@
        "then": {
         "item": "ITEM_HYPER_POTION"
        },
-       "note": "HP <= 50 %"
+       "note": "HP <= 80 %"
       },
       {
        "when": {
@@ -5634,7 +5716,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.5
+          "hp_frac_le": 0.8
          },
          {
           "have_ge": {
@@ -5647,7 +5729,7 @@
        "then": {
         "item": "ITEM_MAX_POTION"
        },
-       "note": "HP <= 50 %"
+       "note": "HP <= 80 %"
       },
       {
        "when": {
@@ -5656,7 +5738,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.5
+          "hp_frac_le": 0.8
          },
          {
           "have_ge": {
@@ -5669,7 +5751,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "HP <= 50 %"
+       "note": "HP <= 80 %"
       },
       {
        "when": {
@@ -6156,7 +6238,7 @@
      "note": "Blizzard <= 2 or Surf <= 5 PP"
     }
    ],
-   "note": "sParty_ChampionFirstBulbasaur: Pidgeot 59 (Sand Attack, Whirlwind), Alakazam 57, Rhydon 59, Gyarados 59, Arcanine 61 (Roar), Venusaur 63 (Solar Beam, Sunny Day: a one-hit KO of the carry, guess). Main97: Guard Spec, X Speed, 3 X Special on Pidgeot, Surf; X Accuracy, Blizzard on Venusaur. Here the setup stops at +2 SpA: at +3 Whirlwind is encouraged (decompiled/data/battle_ai_scripts.s AI_CV_Roar, stat level > 8) and it dragged a fodder in (ext-E-l1d-s84), losing the stages. Venusaur charges Solar Beam on its first turn (no sun), so X Speed gives two Blizzards before it fires; two X Accuracies make Blizzard (70) sure.",
+   "note": "sParty_ChampionFirstBulbasaur: Pidgeot 59 (Sand Attack, Whirlwind), Alakazam 57, Rhydon 59, Gyarados 59, Arcanine 61 (Roar), Venusaur 63 (Solar Beam, Sunny Day: a one-hit KO of the carry, guess). Main97: Guard Spec, X Speed, 3 X Special on Pidgeot, Surf; X Accuracy, Blizzard on Venusaur. Here the setup stops at +2 SpA: at +3 Whirlwind is encouraged (decompiled/data/battle_ai_scripts.s AI_CV_Roar, stat level > 8) and it dragged a fodder in (ext-E-l1d-s84), losing the stages. Venusaur charges Solar Beam on its first turn (no sun), so X Speed gives two Blizzards before it fires; one X Accuracy (Main97: 1) makes Blizzard 70 -> 93 % (ext-L1: the second one was a fifth setup turn under Aerial Ace).",
    "mons": [
     {
      "species": "SPECIES_PIDGEOT",
@@ -6481,13 +6563,13 @@
          {
           "stage_le": {
            "stat": "acc",
-           "n": 1
+           "n": 0
           }
          },
          {
           "have_ge": {
            "item": "ITEM_X_ACCURACY",
-           "n": 1
+           "n": 2
           }
          },
          {
@@ -8210,14 +8292,14 @@
    "buy": [
     [
      "ITEM_FULL_RESTORE",
-     2
+     1
     ],
     [
      "ITEM_MAX_POTION",
      14
     ]
    ],
-   "note": "Round 1 heals (applied by legs2::league_shop at the indigo-mart stage, after the controller sells the valuables and the unused TMs): Full Restores to 2 for a status on a low carry (the bag also has 3-5 Full Heals and 1-2 Awakenings for sleep at Agatha, Thunder Wave at Lance), then Max Potions (2500, every HP heal of a carry under 200 HP) to 14, as far as the money goes. ext-L1: was Full Restores to 5 (15000 of ¥17 k, the rest unspent); the Hyper Potions bought at Saffron after Giovanni 3 (victory.json shops, 1200) are most of the heals. Main97: Full Restore x5 used in round 1, about 9 at the door (main97-route.md section 10)."
+   "note": "Round 1 heals (applied by legs2::league_shop at the indigo-mart stage, after the controller sells the valuables and the unused TMs): one Full Restore for a status on a low carry (the bag also has 3-5 Full Heals and 1-2 Awakenings for sleep at Agatha, Thunder Wave at Lance), then Max Potions (2500, every HP heal of a carry under 200 HP) to 14, as far as the money goes. ext-L1: was Full Restores to 5 (15000 of ¥17 k, the rest unspent); the Hyper Potions bought at Saffron after Giovanni 3 (victory.json shops, 1200) are most of the heals. Main97: Full Restore x5 used in round 1, about 9 at the door (main97-route.md section 10)."
   }
  ],
  "logistics": [],
