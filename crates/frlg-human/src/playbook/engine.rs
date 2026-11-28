@@ -30,6 +30,16 @@ pub struct BattleMem {
     pub balls: u32,
 }
 
+/// The stage names of [`Cond::StageGe`] / [`Cond::StageLe`], in `BattleObs::stages` order.
+pub const STAGES: [&str; 7] = ["atk", "def", "spe", "spa", "spd", "acc", "eva"];
+
+fn stage_index(stat: &str) -> usize {
+    STAGES
+        .iter()
+        .position(|s| *s == stat)
+        .unwrap_or_else(|| panic!("playbook: unknown stage {stat}"))
+}
+
 impl BattleMem {
     /// Record the action taken (call after every choice).
     pub fn note(&mut self, a: &Act) {
@@ -129,6 +139,12 @@ impl<'a> Engine<'a> {
                     .find(|(x, _)| x == mv)
                     .is_none_or(|(_, pp)| pp <= n)
             }),
+            Cond::StageGe { stat, n } => {
+                b.is_some_and(|b| b.stages[stage_index(stat)] as i32 >= *n)
+            }
+            Cond::StageLe { stat, n } => {
+                b.is_some_and(|b| b.stages[stage_index(stat)] as i32 <= *n)
+            }
             Cond::Trainer(t) => b.is_some_and(|b| b.trainer.as_deref() == Some(t)),
             Cond::Lost(t) => o.lost.iter().any(|x| x == t),
         }

@@ -1592,7 +1592,7 @@ pub fn e4_member(
     // In through the door; the room's entry scene walks the player in (`EnterRoom`, the entrance
     // row is wall in the layout until then).
     let mid = s.graph().id(map);
-    league_prep(s)?;
+    room_prep(s, &e4_trainer(who))?;
     e4_door(s)?;
     go_to(s, map, &move |n: &Node| n.0 == mid, &Opts::default())?;
     settle(s)?;
@@ -1614,6 +1614,50 @@ pub fn e4_member(
         json!({"actual": t, "p50": p50, "name": who, "seg": who}),
     );
     Ok(())
+}
+
+/// `lorelei` -> `TRAINER_ELITE_FOUR_LORELEI`, `lorelei-2` -> `TRAINER_ELITE_FOUR_LORELEI_2` (the room's
+/// trainer, `decompiled/data/maps/PokemonLeague_LoreleisRoom/scripts.inc:57-62,76,80`).
+pub fn e4_trainer(who: &str) -> String {
+    let (name, round2) = match who.strip_suffix("-2") {
+        Some(n) => (n, true),
+        None => (who, false),
+    };
+    format!(
+        "TRAINER_ELITE_FOUR_{}{}",
+        name.to_ascii_uppercase(),
+        if round2 { "_2" } else { "" }
+    )
+}
+
+/// The current playbook section's plan for a trainer whose constant starts with `prefix` (the
+/// Champion's constant names the rival's starter, `TRAINER_CHAMPION_FIRST_BULBASAUR`).
+pub fn pb_trainer(s: &Session, prefix: &str) -> Option<String> {
+    let sec = s.pb.as_ref().and_then(|r| r.section())?;
+    sec.trainers
+        .iter()
+        .find(|t| t.trainer.starts_with(prefix))
+        .map(|t| t.trainer.clone())
+}
+
+/// Between League rooms: the playbook's `pre` rules of the room's trainer when the section plans it
+/// (heals and Elixirs on the lead, `play/pbook.rs` `pre_fight`), else the controller's
+/// [`league_prep`].
+pub fn room_prep(s: &mut Session, trainer: &str) -> PResult<()> {
+    match pb_trainer(s, trainer) {
+        Some(t) => {
+            s.event(
+                "playbook",
+                format!(
+                    "{}: the playbook's room prep (the controller's League prep is off)",
+                    t.trim_start_matches("TRAINER_")
+                ),
+                json!({"trainer": t}),
+            );
+            super::pbook::pre_fight(s, &t)
+        }
+        None => league_prep(s),
+    }
 }
 
 fn lorelei(s: &mut Session) -> PResult<()> {
@@ -1669,7 +1713,7 @@ fn champion(s: &mut Session) -> PResult<()> {
     s.seg = "champion".into();
     let room = s.graph().id("MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM");
     let hof = s.graph().id("MAP_POKEMON_LEAGUE_HALL_OF_FAME");
-    league_prep(s)?;
+    room_prep(s, "TRAINER_CHAMPION_FIRST")?;
     e4_door(s)?;
     go_to(
         s,
@@ -1928,6 +1972,11 @@ pub fn indigo_mart(s: &mut Session) -> PResult<()> {
             json!({"money": got}),
         );
     }
+    // The playbook's League shopping list (`sections/league1.json` / `mewtwo.json` `shops`, at this
+    // stage), else the controller's `league_heals`.
+    if league_shop(s)? {
+        return Ok(());
+    }
     let want = s.plan.params.league_heals as u16;
     let have_now =
         have(s, "ITEM_HYPER_POTION") + have(s, "ITEM_MAX_POTION") + have(s, "ITEM_FULL_RESTORE");
@@ -1941,6 +1990,42 @@ pub fn indigo_mart(s: &mut Session) -> PResult<()> {
         )?;
     }
     Ok(())
+}
+
+/// The playbook's shop entry for the Indigo Plateau mart at the stage being played
+/// (`IndigoPlateau_PokemonCenter_1F_Items`: Ultra Ball, Great Ball, Full Restore, Max Potion, Revive,
+/// Full Heal, Max Repel; `decompiled/data/maps/IndigoPlateau_PokemonCenter_1F/scripts.inc:53-61`). It
+/// is looked up in every section, not only the current one: the League sections own the League's
+/// shopping, while the stage that walks into the mart (`indigo-mart`, `league2-entry`) ends the
+/// section before. Applied as a top-up in list order, each item as far as the money goes. `true`
+/// when an entry was found.
+pub fn league_shop(s: &mut Session) -> PResult<bool> {
+    const MART: &str = "MAP_INDIGO_PLATEAU_POKEMON_CENTER_1F";
+    let Some(sh) = s.pb.as_ref().and_then(|r| {
+        r.pb.sections
+            .iter()
+            .flat_map(|sec| sec.shops.iter())
+            .find(|sh| sh.at == s.stage_name && sh.mart == MART)
+            .cloned()
+    }) else {
+        return Ok(false);
+    };
+    s.event(
+        "playbook",
+        format!("Indigo mart at {}: the playbook's list", sh.at),
+        json!({"buy": sh.buy, "sell": sh.sell}),
+    );
+    if !sh.sell.is_empty() {
+        let items: Vec<&str> = sh.sell.iter().map(String::as_str).collect();
+        super::shop::sell(s, MART, Some((0, 7)), &items)?;
+    }
+    for (it, n) in &sh.buy {
+        let k = (*n as u16).saturating_sub(have(s, it));
+        if k > 0 {
+            super::shop::buy(s, MART, Some((0, 7)), &[(it.as_str(), k)])?;
+        }
+    }
+    Ok(true)
 }
 
 /// Between League rooms (no center): the human tops the carry up from the bag. An Elixir when a

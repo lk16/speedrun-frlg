@@ -129,6 +129,10 @@ pub struct BattleObs {
     pub active: usize,
     pub last: Option<TurnObs>,
     pub balls_thrown: u32,
+    /// Our active mon's stat stages, Atk, Def, Spe, SpA, SpD, Acc, Eva (-6..=6, 0 = neutral): the human
+    /// counts the battle text ("BLASTOISE's SP. ATK rose!", "... fell!"). The League rules stack X items
+    /// up to a stage.
+    pub stages: [i8; 7],
 }
 
 impl BattleObs {
