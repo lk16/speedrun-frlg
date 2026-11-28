@@ -1229,7 +1229,7 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
 
 Mewtwo is a Lv 70 static in Cerulean Cave.
 
-- **Mart**, Indigo Plateau Pokémon Center 1F (league2 entry): sell every Tm38; then buy Revive to 2, Full Heal to 2, Full Restore to 2, Max Potion to 12.
+- **Mart**, Indigo Plateau Pokémon Center 1F (league2 entry): sell every Tm38, Tm04; then buy Revive to 2, Full Heal to 2, Full Restore to 2, Max Potion to 12.
 - On the way:
   - As played in ext-A-post-s83 (the controller, seed-specific):
   - deposited Tentacruel Lv40 in box 2
@@ -1250,16 +1250,19 @@ Mewtwo is a Lv 70 static in Cerulean Cave.
 
 The rematch trainers. Workstream E: Mewtwo leads every rematch room.
 
-- **Elite Four Lorelei 2**. Before: if not none and not (HP <= 75 %): Full Heal; if not none: Full Restore; if HP <= 75 %: Hyper Potion; if HP <= 75 %: Max Potion; if HP <= 75 %: Full Restore.
+- **Elite Four Lorelei 2**. Before: if not none and not (HP <= 50 %): Full Heal; if not none: Full Restore; if HP <= 50 %: Hyper Potion; if HP <= 50 %: Max Potion; if HP <= 50 %: Full Restore.
   - Dewgong Lv 64:
     - if Lv >= 60 and SpA stage <= +1 and HP >= 60 % and not (Calm Mind PP <= 0): Calm Mind
     - if not (Shock Wave PP <= 0): Shock Wave
     - else: Psychic
   - Cloyster Lv 63: if not (Shock Wave PP <= 0): Shock Wave; else Psychic
   - Piloswine Lv 63: if not (Psychic PP <= 0): Psychic; else Shock Wave
-  - Jynx Lv 66: if not (Shock Wave PP <= 0): Shock Wave; else Earthquake
+  - Jynx Lv 66:
+    - if not (Earthquake PP <= 0): Earthquake
+    - if not (Shock Wave PP <= 0): Shock Wave
+    - else: Psychic
   - Lapras Lv 66: if not (Shock Wave PP <= 0): Shock Wave; else Psychic
-- **Elite Four Bruno 2**. Before: if not none and not (HP <= 75 %): Full Heal; if not none: Full Restore; if HP <= 75 %: Hyper Potion; if HP <= 75 %: Max Potion; if HP <= 75 %: Full Restore.
+- **Elite Four Bruno 2**. Before: if not none and not (HP <= 50 %): Full Heal; if not none: Full Restore; if HP <= 50 %: Hyper Potion; if HP <= 50 %: Max Potion; if HP <= 50 %: Full Restore.
   - Steelix Lv 65:
     - if not (Surf PP <= 0): Surf
     - if not (Earthquake PP <= 0): Earthquake
@@ -1280,7 +1283,7 @@ The rematch trainers. Workstream E: Mewtwo leads every rematch room.
     - if not (Psychic PP <= 0): Psychic
     - if not (Surf PP <= 0): Surf
     - else: Shock Wave
-- **Elite Four Agatha 2**. Before: if not none and not (HP <= 80 %): Full Heal; if not none: Full Restore; if HP <= 80 %: Hyper Potion; if HP <= 80 %: Max Potion; if HP <= 80 %: Full Restore.
+- **Elite Four Agatha 2**. Before: if not none and not (HP <= 50 %): Full Heal; if not none: Full Restore; if HP <= 50 %: Hyper Potion; if HP <= 50 %: Max Potion; if HP <= 50 %: Full Restore.
   - Gengar Lv 66: if not (Psychic PP <= 0): Psychic; else Shock Wave
   - Crobat Lv 66: if not (Psychic PP <= 0): Psychic; else Shock Wave
   - Misdreavus Lv 65: if not (Shock Wave PP <= 0): Shock Wave; else Psychic
@@ -1289,19 +1292,22 @@ The rematch trainers. Workstream E: Mewtwo leads every rematch room.
     - if not (Psychic PP <= 0): Psychic
     - else: Shock Wave
   - Gengar Lv 70: if not (Psychic PP <= 0): Psychic; else Shock Wave
-- **Elite Four Lance 2**. Before: if not none and not (HP <= 80 %): Full Heal; if not none: Full Restore; if HP <= 80 %: Hyper Potion; if HP <= 80 %: Max Potion; if HP <= 80 %: Full Restore; if (Psychic PP <= 5 or Shock Wave PP <= 5): Max Elixir; if (Psychic PP <= 5 or Shock Wave PP <= 5): Elixir.
+- **Elite Four Lance 2**. Before: if not none and not (HP <= 50 %): Full Heal; if not none: Full Restore; if HP <= 50 %: Hyper Potion; if HP <= 50 %: Max Potion; if HP <= 50 %: Full Restore; if (Psychic PP <= 5 or Shock Wave PP <= 5): Max Elixir; if (Psychic PP <= 5 or Shock Wave PP <= 5): Elixir.
   - Gyarados Lv 68: if not (Shock Wave PP <= 0): Shock Wave; else Psychic
   - Dragonite Lv 66: if not (Psychic PP <= 0): Psychic; else Shock Wave
   - Kingdra Lv 66: if not (Psychic PP <= 0): Psychic; else Shock Wave
   - Aerodactyl Lv 70: if not (Shock Wave PP <= 0): Shock Wave; else Psychic
   - Dragonite Lv 72: if not (Psychic PP <= 0): Psychic; else Shock Wave
-- **Champion Rematch Bulbasaur**. Before: if not none and not (HP <= 90 %): Full Heal; if not none: Full Restore; if HP <= 90 %: Hyper Potion; if HP <= 90 %: Max Potion; if HP <= 90 %: Full Restore; if (Psychic PP <= 3 or Shock Wave PP <= 3): Max Elixir; if (Psychic PP <= 3 or Shock Wave PP <= 3): Elixir.
+- **Champion Rematch Bulbasaur**. Before: if not none and not (HP <= 60 %): Full Heal; if not none: Full Restore; if HP <= 60 %: Hyper Potion; if HP <= 60 %: Max Potion; if HP <= 60 %: Full Restore; if (Psychic PP <= 3 or Shock Wave PP <= 3): Max Elixir; if (Psychic PP <= 3 or Shock Wave PP <= 3): Elixir.
   - Heracross Lv 72: if not (Psychic PP <= 0): Psychic; else Shock Wave
-  - Alakazam Lv 73: if not (Earthquake PP <= 0): Earthquake; else Shock Wave
+  - Alakazam Lv 73:
+    - if Lv >= 40 and Spe stage <= +0 and HP >= 60 %: X Speed
+    - if Lv >= 40 and SpA stage <= +1 and HP >= 60 %: X Special
+    - if not (Earthquake PP <= 0): Earthquake
+    - else: Shock Wave
   - Tyranitar Lv 72: if not (Earthquake PP <= 0): Earthquake; else Shock Wave
   - Gyarados Lv 73: if not (Shock Wave PP <= 0): Shock Wave; else Psychic
   - Arcanine Lv 73:
-    - if SpA stage >= +2: Psychic
     - if not (Earthquake PP <= 0): Earthquake
     - if not (Psychic PP <= 0): Psychic
     - else: Shock Wave
