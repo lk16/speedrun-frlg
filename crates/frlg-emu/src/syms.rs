@@ -20,6 +20,9 @@ pub struct SymbolTable {
     by_name: HashMap<String, Symbol>,
     /// `(addr, size, name)`, sorted by address, for the reverse lookup.
     by_addr: Vec<(u32, u32, String)>,
+    /// Every entry of a name that occurs more than once (static functions of the same name in
+    /// several files: four `HandleInputChooseAction`s), in file order.
+    dups: HashMap<String, Vec<Symbol>>,
 }
 
 /// An address and a byte length to read there.
@@ -32,6 +35,7 @@ pub struct Target {
 impl SymbolTable {
     pub fn parse(text: &str) -> Self {
         let mut by_name = HashMap::new();
+        let mut every: HashMap<String, Vec<Symbol>> = HashMap::new();
         for line in text.lines() {
             let fields: Vec<&str> = line.split_whitespace().collect();
             if fields.len() != 4 {
@@ -48,7 +52,12 @@ impl SymbolTable {
             by_name
                 .entry(fields[3].to_string())
                 .or_insert(Symbol { addr, size });
+            let v = every.entry(fields[3].to_string()).or_default();
+            if !v.iter().any(|s| s.addr == addr) {
+                v.push(Symbol { addr, size });
+            }
         }
+        every.retain(|_, v| v.len() > 1);
         let mut by_addr: Vec<(u32, u32, String)> = by_name
             .iter()
             .map(|(name, sym)| (sym.addr, sym.size, name.clone()))
@@ -57,7 +66,20 @@ impl SymbolTable {
         // reverse lookup is deterministic where several names share an address
         // (the sym file has plenty: a function and the label at its entry).
         by_addr.sort_by(|a, b| a.0.cmp(&b.0).then(b.1.cmp(&a.1)).then(a.2.cmp(&b.2)));
-        Self { by_name, by_addr }
+        Self {
+            by_name,
+            by_addr,
+            dups: every,
+        }
+    }
+
+    /// Every address a name has (several for a static function defined in more than one file);
+    /// one entry for an ordinary symbol, none for an unknown name.
+    pub fn all(&self, name: &str) -> Vec<Symbol> {
+        match self.dups.get(name) {
+            Some(v) => v.clone(),
+            None => self.get(name).into_iter().collect(),
+        }
     }
 
     pub fn load(path: &Path) -> std::io::Result<Self> {
@@ -270,6 +292,25 @@ garbage line
         assert_eq!(t.describe(0x0800_c2d5), "CB2_MainMenu");
         assert_eq!(t.describe(0x0800_c2db), "CB2_MainMenu+0x6");
         assert_eq!(t.describe(0x0800_0000), "0x08000000");
+    }
+
+    #[test]
+    fn all_lists_every_static_of_a_name() {
+        // The LeafGreen sym file: the player's and the Oak controller's action handlers.
+        let t = SymbolTable::parse(
+            "0802e438 l 00000206 HandleInputChooseAction\n\
+             080e7614 l 00000206 HandleInputChooseAction\n\
+             080e7960 g 00000030 OakOldManHandleInputChooseMove\n",
+        );
+        let a: Vec<u32> = t
+            .all("HandleInputChooseAction")
+            .iter()
+            .map(|s| s.addr)
+            .collect();
+        assert_eq!(a, vec![0x0802_e438, 0x080e_7614]);
+        assert_eq!(t.get("HandleInputChooseAction").unwrap().addr, 0x0802_e438);
+        assert_eq!(t.all("OakOldManHandleInputChooseMove").len(), 1);
+        assert!(t.all("nothing").is_empty());
     }
 
     #[test]

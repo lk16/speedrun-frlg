@@ -792,10 +792,48 @@ struct Ctl<'a, 'b> {
     turn_ram: super::battle_turn::TurnRam,
     watch: std::cell::RefCell<sim_battle::TurnFacts>,
     last_facts: sim_battle::TurnFacts,
+    /// The Oak tutorial controller's own action menu (`HandleInputChooseAction` of
+    /// `decompiled/src/battle_controller_oak_old_man.c:184`, a static function the symbol table's
+    /// reverse lookup cannot name, since the player's has the same name): the lab rival's battle,
+    /// `BATTLE_TYPE_FIRST_BATTLE` (`:1799-1810`). 0 when the sym file has none.
+    oak_action: u32,
+    func_addr: u32,
     texts: std::cell::RefCell<(String, Vec<(u64, String)>)>,
 }
 
+/// The Oak / old man controller's `HandleInputChooseAction`: the one of that name between
+/// `SetControllerToOakOrOldMan` and `OakOldManHandleInputChooseMove` (the same object file).
+fn oak_action(syms: &frlg_emu::syms::SymbolTable) -> u32 {
+    let (Some(lo), Some(hi)) = (
+        syms.get("SetControllerToOakOrOldMan"),
+        syms.get("OakOldManHandleInputChooseMove"),
+    ) else {
+        return 0;
+    };
+    syms.all("HandleInputChooseAction")
+        .iter()
+        .find(|s| s.addr > lo.addr && s.addr < hi.addr)
+        .map_or(0, |s| s.addr)
+}
+
 impl Ctl<'_, '_> {
+    /// Battler 0's action menu takes input: the player's controller, or Oak's in the lab battle.
+    fn at_action(&self, emu: &mut frlg_emu::Emu) -> bool {
+        self.obs
+            .battle_controller_is(emu, 0, "HandleInputChooseAction")
+            || (self.oak_action != 0 && emu.read32(self.func_addr) & !1 == self.oak_action)
+    }
+
+    /// Battler 0's move menu takes input (Oak's controller wraps the player's handler,
+    /// `OakOldManHandleInputChooseMove`, `battle_controller_oak_old_man.c:338-343`).
+    fn at_move(&self, emu: &mut frlg_emu::Emu) -> bool {
+        self.obs
+            .battle_controller_is(emu, 0, "HandleInputChooseMove")
+            || self
+                .obs
+                .battle_controller_is(emu, 0, "OakOldManHandleInputChooseMove")
+    }
+
     fn point(&self, emu: &mut frlg_emu::Emu) -> Option<Point> {
         let obs = self.obs;
         // `gBattleOutcome` is stale from the last battle until `BattleStartClearSetData` zeroes it
@@ -806,7 +844,7 @@ impl Ctl<'_, '_> {
         } else if self.armed.get() {
             return Some(Point::Over);
         }
-        if obs.battle_controller_is(emu, 0, "HandleInputChooseAction") {
+        if self.at_action(emu) {
             return Some(Point::Action);
         }
         if obs.callback2_is(emu, "CB2_UpdatePartyMenu")
@@ -941,6 +979,11 @@ pub fn fight(
         turn_ram,
         watch: Default::default(),
         last_facts: Default::default(),
+        oak_action: oak_action(obs.symbols()),
+        func_addr: obs
+            .symbols()
+            .get("gBattlerControllerFuncs")
+            .map_or(0, |s| s.addr),
         texts: Default::default(),
     };
     if trainer {
@@ -1533,16 +1576,13 @@ fn use_move(f: &mut HumanFeed, c: &Ctl, sc: &Scene, mv: usize) -> Result<(), Rou
     // chose slot 0, so every BUBBLE of the forest was a TACKLE and Liam met a Tackle with 0 PP.
     let struggle = (0..sc.me.moves.len()).all(|i| !usable(i));
     press_until(f, "the move menu", keys::A, 4, 30, |e| {
-        obs.battle_controller_is(e, 0, "HandleInputChooseMove")
-            || (struggle && !obs.battle_controller_is(e, 0, "HandleInputChooseAction"))
+        c.at_move(e) || (struggle && !c.at_action(e))
     })?;
-    if !obs.battle_controller_is(f.emu(), 0, "HandleInputChooseMove") {
+    if !c.at_move(f.emu()) {
         return Ok(());
     }
     nav_2x2(f, "move cursor", slot, |e| obs.move_cursor(e, 0))?;
-    press_until(f, "the move chosen", keys::A, 4, 30, |e| {
-        !obs.battle_controller_is(e, 0, "HandleInputChooseMove")
-    })
+    press_until(f, "the move chosen", keys::A, 4, 30, |e| !c.at_move(e))
 }
 
 /// BAG, pocket, row, A, USE (and the party slot for a potion).
@@ -1814,9 +1854,7 @@ fn flee(f: &mut HumanFeed, c: &mut Ctl, log: &mut EventLog, sc: &Scene) -> Resul
     }
     // Run (`TryRunFromBattle`, `decompiled/src/battle_main.c`); a failed escape gives a new menu.
     nav_2x2(f, "action cursor on RUN", 3, |e| obs.action_cursor(e, 0))?;
-    press_until(f, "RUN chosen", keys::A, 4, 30, |e| {
-        !obs.battle_controller_is(e, 0, "HandleInputChooseAction")
-    })
+    press_until(f, "RUN chosen", keys::A, 4, 30, |e| !c.at_action(e))
 }
 
 /// The party menu took input: a send-out after a faint (the sim's fighter never faints and

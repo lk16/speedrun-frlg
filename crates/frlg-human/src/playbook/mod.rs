@@ -82,7 +82,8 @@ impl Check<'_> {
                 | Cond::TimerGe(n)
                 | Cond::TimerLe(n)
                 | Cond::LevelGe(n)
-                | Cond::LevelLe(n) => self.num(n),
+                | Cond::LevelLe(n)
+                | Cond::FoeTurnLt(n) => self.num(n),
                 Cond::StatGe { v, .. } | Cond::IvGe { v, .. } => self.num(v),
                 Cond::FoeUsed(m) | Cond::PpLe { mv: m, .. } => self.mv(m),
                 Cond::HaveGe { item, .. } => self.it(item),

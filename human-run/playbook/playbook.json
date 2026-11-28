@@ -74,7 +74,8 @@
   "liam_potion_below": 0.45,
   "spearow_catch_hp": 0.0,
   "spearow_hunt_heal": 0.3,
-  "spearow_potion_below": 0.25
+  "spearow_potion_below": 0.25,
+  "lab_tail_whips": 0
  },
  "sections": [
   {
@@ -89,6 +90,17 @@
       {
        "species": "SPECIES_BULBASAUR",
        "rules": [
+        {
+         "when": {
+          "foe_turn_lt": {
+           "param": "lab_tail_whips"
+          }
+         },
+         "then": {
+          "move": "MOVE_TAIL_WHIP"
+         },
+         "note": "Defense -1 a whip; Main97 whips when the rival Growls first (STRATEGY.md 4)"
+        },
         {
          "then": {
           "move": "MOVE_TACKLE"

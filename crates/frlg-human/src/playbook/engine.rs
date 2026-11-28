@@ -91,6 +91,7 @@ impl<'a> Engine<'a> {
             Cond::FoeStatus(s) => b.is_some_and(|b| &b.foe_status == s),
             Cond::FoeLevelGe(l) => b.is_some_and(|b| b.foe_level >= *l),
             Cond::FoeTurnGe(t) => b.is_some_and(|b| b.foe_turns >= *t),
+            Cond::FoeTurnLt(n) => b.is_some_and(|b| (b.foe_turns as f64) < self.num(n)),
             Cond::FoeUsed(m) => last.is_some_and(|l| l.foe_move.as_deref() == Some(m)),
             Cond::MovedFirst => last.is_some_and(|l| l.moved_first),
             Cond::CritTaken => last.is_some_and(|l| l.crit_taken),

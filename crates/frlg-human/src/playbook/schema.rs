@@ -304,6 +304,9 @@ pub enum Cond {
     FoeLevelGe(u32),
     /// Turns this foe mon has been on the field (the human counts them).
     FoeTurnGe(u32),
+    /// This foe mon has been out fewer than n turns (its first n turns; a parameter, so the
+    /// optimiser can set how many openers a rule plays).
+    FoeTurnLt(Num),
     /// The foe used this move last turn (the battle text says so).
     FoeUsed(String),
     /// Last turn: we moved first (our move came before the foe's, or the foe did not move).

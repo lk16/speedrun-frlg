@@ -2120,6 +2120,16 @@ fn follow(
         if here(s) != Some(from) {
             return Ok(Follow::Replan);
         }
+        // Field poison takes 1 HP every 4 steps and faints at 0 (`DoPoisonFieldEffect`,
+        // `decompiled/src/field_poison.c:93-118`), so the guard is checked before every step, not
+        // once per plan: a 77-tile plan from James to the Route 4 Center walked a poisoned carry
+        // from 13 HP to a field faint, and the whiteout took it home to Pallet (15 of 120 Route 3
+        // resumes, 2026-11-29; it was logged as a 603-tile "Robin detour").
+        if i > 0 && matches!(mv, Move::Step(_)) && super::early::field_guard_due(s)?.is_some() {
+            stop(s)?;
+            settle(s)?;
+            return Ok(Follow::Replan);
+        }
         // Entering a turning trainer's possible line: stop short of it and wait for the trainer
         // to face away (review item 17, Lass Robin).
         let fresh: Vec<u8> = plan.watch[i + 1]

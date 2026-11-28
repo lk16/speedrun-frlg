@@ -1406,6 +1406,13 @@ pub fn field_guard_due(s: &mut Session) -> PResult<Option<(&'static str, u16, i3
             "the starter fainted on the field (field poison): a dead branch before the first Center".into(),
         ));
     }
+    // Under the playbook a field faint is a whiteout (the party is the carry, plus at most a
+    // Spearow that never fights), and a death resets the attempt (`human-run/PROMPT.md`).
+    if lead.hp == 0 && s.pb.is_some() {
+        return Err(PlayError::Death(
+            "the carry fainted on the field (field poison): a whiteout".into(),
+        ));
+    }
     if lead.status & STATUS_POISON == 0 {
         return Ok(None);
     }

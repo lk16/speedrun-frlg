@@ -62,6 +62,15 @@ impl R<'_> {
         }
     }
 
+    /// Never true with the current parameters (`its first 0 turns`): the rule is left out.
+    fn never(&self, c: &Cond) -> bool {
+        match c {
+            Cond::FoeTurnLt(n) => self.e.num(n) <= 0.0,
+            Cond::All(v) => v.iter().any(|c| self.never(c)),
+            _ => false,
+        }
+    }
+
     fn cond(&self, c: &Cond) -> String {
         match c {
             Cond::Always => "always".into(),
@@ -98,6 +107,10 @@ impl R<'_> {
             Cond::FoeStatus(s) => format!("foe {s}"),
             Cond::FoeLevelGe(l) => format!("foe Lv >= {l}"),
             Cond::FoeTurnGe(t) => format!("foe out {t}+ turns"),
+            Cond::FoeTurnLt(n) => match self.e.num(n) as u32 {
+                1 => "its first turn".into(),
+                k => format!("its first {k} turns"),
+            },
             Cond::FoeUsed(m) => format!("it used {}", pretty(m)),
             Cond::MovedFirst => "we moved first last turn".into(),
             Cond::CritTaken => "after its crit".into(),
@@ -158,11 +171,11 @@ impl R<'_> {
     /// A rule list on one line: "if A: x; if B: y; else z" (or just "z").
     fn rules_line(&self, rules: &[Rule], f: Option<&FactCtx>) -> String {
         let mut parts = vec![];
-        for (i, r) in rules.iter().enumerate() {
+        for r in rules.iter().filter(|r| !self.never(&r.when)) {
             let a = self.act(&r.then, f, mentions_torrent(&r.when));
             let note = note(&r.note);
             if self.trivial(&r.when) {
-                if i == 0 {
+                if parts.is_empty() {
                     parts.push(format!("{a}{note}"));
                 } else {
                     parts.push(format!("else {a}{note}"));
@@ -179,7 +192,7 @@ impl R<'_> {
     }
 
     fn rules_tree(&self, out: &mut String, indent: &str, rules: &[Rule], f: Option<&FactCtx>) {
-        for (i, r) in rules.iter().enumerate() {
+        for (i, r) in rules.iter().filter(|r| !self.never(&r.when)).enumerate() {
             let a = self.act(&r.then, f, mentions_torrent(&r.when));
             let head = if self.trivial(&r.when) {
                 if i == 0 {

@@ -232,6 +232,7 @@ Reset if timer >= 36:40: Misty too slow.
 - `grind_s` = 60
 - `gym_trainers_if_level_le` = 0
 - `lab_loss_reset_s` = 0
+- `lab_tail_whips` = 0
 - `liam_heal_hp` = 10
 - `liam_potion_below` = 0.45
 - `misty_heal_below` = 0.5
