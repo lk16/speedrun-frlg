@@ -2007,6 +2007,26 @@ pub fn cli(args: &[String], dex: &'static Dex) {
             e.post_deaths,
             trajs.len()
         );
+        // `--exchange`: the price of a second at Misty against a point of death, under each
+        // objective, at this rung and its neighbours.
+        if args.iter().any(|a| a == "--exchange") {
+            let mut rungs = vec![rung.clone()];
+            for r in ["WR+10m", "WR+20m", "WR+40m"] {
+                if !rungs.iter().any(|x| x == r) {
+                    rungs.push(r.to_string());
+                }
+            }
+            for r in rungs {
+                let (thr, target) = super::compose::thresholds(&plan, &r);
+                let x = super::compose::exchange(&res, &trajs, &thr, target, 10.0);
+                let (sb, sa) = x.s_per_pp();
+                println!(
+                    "exchange at {r}: (b) {:.0} s per Misty, {:+.2} s per s at Misty, {:+.1} s per pp death \
+                     -> 1 pp = {sb:.1} s; (a) {:.1} h, {:+.3} % per s, {:+.2} % per pp death -> 1 pp = {sa:.1} s",
+                    x.b, x.b_per_s, x.b_per_pp, x.a_h, x.a_pct_per_s, x.a_pct_per_pp
+                );
+            }
+        }
     }
 }
 
