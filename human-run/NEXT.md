@@ -184,8 +184,9 @@ Misty splits). (b) is the real check.
 - **Once the playbook reaches the credits**: Main97's own answer on the starter's target HP after Sammy
   (2026-11-28 Twitch, `video-analysis/transcripts/2026-11-28-twitch.md`): 6 with bad Defense, 5 with good,
   sometimes 4. It depends on the HP IV, the Brock heal, Lv 11 and having Bubble, and he avoids healing in
-  Brock's gym. Check what the number measures, then price it against `sammy_heal_hp` / `brock_heal_hp` /
-  `brock_steer_hp` to see whether it gets the run under WR sooner. His "tackle 35 times" and "throw on
+  Brock's gym. It is the exact HP walking into Brock's gym, and "bad/good Defense" is the Def IV (human,
+  2026-11-28). Price it against `brock_heal_hp` 9 / `brock_steer_hp` 11 to see whether it gets the run
+  under WR sooner. The Def IV cut-off is still unknown. His "tackle 35 times" and "throw on
   Geodude" lines next to it are likely sarcasm, so they are not claims.
 - The Farfetch'd trade (Cut/Fly carrier) after Misty.
 - Further cleanup: `crates/frlg-human` code built for the old approach (`sim.rs` policy and lookahead,
