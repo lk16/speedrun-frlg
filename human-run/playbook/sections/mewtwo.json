@@ -8,21 +8,28 @@
   {
    "at": "league2-entry",
    "mart": "MAP_INDIGO_PLATEAU_POKEMON_CENTER_1F",
+   "sell": [
+    "ITEM_TM38"
+   ],
    "buy": [
     [
      "ITEM_REVIVE",
      2
     ],
     [
+     "ITEM_FULL_HEAL",
+     2
+    ],
+    [
      "ITEM_FULL_RESTORE",
-     5
+     2
     ],
     [
      "ITEM_MAX_POTION",
-     10
+     12
     ]
    ],
-   "note": "Round 2 heals (legs2::league_shop at league2-entry): two Revives first (a fainted Mewtwo is revived between rooms by the room rules), Full Restores to 5, Max Potions to 10, as far as the money goes. Main97: Full Restore 5 -> 2 and one Max Elixir in round 2 (main97-route.md section 12)."
+   "note": "Round 2 heals (legs2::league_shop at league2-entry, after the controller's sales): TM38 (this Mewtwo learns Shock Wave, not Fire Blast) are sold; then two Revives (a fainted Mewtwo is revived between rooms), two Full Heals (Hypnosis, Thunder Wave), two Full Restores, and Max Potions (2500: a full heal of Mewtwo's ~250 HP for less than a Full Restore) to 12, as far as the money goes. Indigo sells no Hyper Potion or Max Revive (decompiled/data/maps/IndigoPlateau_PokemonCenter_1F/scripts.inc:53-61). Main97: Full Restore 5 -> 2 and one Max Elixir in round 2 (main97-route.md section 12)."
   }
  ],
  "logistics": [

@@ -38,13 +38,13 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Bug Catcher Rick: exp for Bubble (Lv 7) before Sammy: with seed 51591 there is one Route 1 encounter
 - Bug Catcher Sammy, Weedle: `if poisoned and HP <= 8: Potion`: poisoned: Poison Sting (up to 4, crit 9) plus the tick (max HP / 8, battle_util.c:805-813) can take this much in one turn
 - Bug Catcher Sammy, Weedle: `if its first turn and Lv <= 6: Tail Whip`: Lv 6 has Tackle only (Bubble at Lv 7, level_up_learnsets.h): Weedle's Defense -1 a whip
-- End: `if poisoned and HP <= 99: Antidote`: Sammy's poison: cure at the forest exit rather than walk it down to Pewter (the walk to the gym costs about 22 HP, 1 HP every 4 steps, decompiled/src/field_poison.c:93-118)
+- End: `if poisoned: Antidote`: Sammy's poison: cure at the forest exit rather than walk it down to Pewter (the walk to the gym costs about 22 HP, 1 HP every 4 steps, decompiled/src/field_poison.c:93-118)
 
 ## 4. Pewter Gym: Liam and Brock (`pewter`, to `brock`)
 
 - No Center, no heal in the gym (Main97). Torrent at Brock: a poisoned carry walks down before the fight.
 - Main97 enters Liam at 4-6 HP and Brock at 10 HP, in Torrent, after walking Sammy's poison down (video-analysis/main97-torrent.md). The rules keep his poison walk before Liam (liam_steer_hp; 99 = off) and Brock; the simulator finds no gain in lower Liam / Brock heals at our level (pbsim --opt, DESIGN.md phase 9).
-- Camper Liam, before: `if poisoned: walk down to 99 HP`: Torrent entry (Main97 WR: 17/26 poisoned after Sammy, Antidote at 4/26, video-analysis/main97-torrent.md)
+- Camper Liam, before: `if poisoned: nothing (stay poisoned)`: never reached (an earlier rule covers it) (Torrent entry (Main97 WR: 17/26 poisoned after Sammy, Antidote at 4/26, video-analysis/main97-torrent.md))
 - Camper Liam (Geodude, Sandshrew): `if HP <= 45 %: Potion`: in-battle heal
 - Leader Brock, before: `if poisoned: walk down to 11 HP`: Torrent entry
 - Leader Brock (Geodude, Onix): `if HP <= 40 %: Potion`: in-battle heal

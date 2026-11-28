@@ -2402,8 +2402,41 @@ fn round2_planned(s: &mut Session, who: &str) -> bool {
     super::legs2::pb_trainer(s, &t).is_some()
 }
 
+/// The lead of a planned rematch room: Mewtwo, fainted or not (the room's `pre` rules revive party
+/// slot 0), unless the section's branch `<who>-blastoise-lead` holds and Blastoise can fight: then
+/// Blastoise leads and spends its own HP (the round-2 heal rules are Mewtwo's only), and Mewtwo comes in
+/// when it faints (the send-out picks the highest level left, `play/battle.rs`).
+fn round2_lead(s: &mut Session, who: &str) -> PResult<()> {
+    let name = format!("{who}-blastoise-lead");
+    let o = super::pbook::field_obs(s);
+    let blastoise = s.pb.as_ref().is_some_and(|r| {
+        r.section()
+            .is_some_and(|sec| r.engine().branch(sec, &name, &o))
+    });
+    let want = if blastoise {
+        "SPECIES_BLASTOISE"
+    } else {
+        "SPECIES_MEWTWO"
+    };
+    let Some(i) = party_slot(s, want) else {
+        return Ok(());
+    };
+    let m = Ram::new(&s.obs).party(s.hf.rec.emu())[i].clone();
+    if i == 0 || (blastoise && m.hp == 0) {
+        return Ok(());
+    }
+    s.event(
+        "playbook",
+        format!("{who}: {} leads", want.trim_start_matches("SPECIES_")),
+        json!({"species": want, "hp": m.hp}),
+    );
+    party_swap(s, i, 0)
+}
+
 fn lorelei2(s: &mut Session) -> PResult<()> {
-    if !round2_planned(s, "lorelei-2") {
+    if round2_planned(s, "lorelei-2") {
+        round2_lead(s, "lorelei-2")?;
+    } else {
         lead_species(s, "SPECIES_BLASTOISE")?;
         pp_lead(s)?;
     }
@@ -2418,7 +2451,9 @@ fn lorelei2(s: &mut Session) -> PResult<()> {
 }
 
 fn bruno2(s: &mut Session) -> PResult<()> {
-    if !round2_planned(s, "bruno-2") {
+    if round2_planned(s, "bruno-2") {
+        round2_lead(s, "bruno-2")?;
+    } else {
         lead_species(s, "SPECIES_BLASTOISE")?;
         pp_lead(s)?;
     }
@@ -2433,7 +2468,9 @@ fn bruno2(s: &mut Session) -> PResult<()> {
 }
 
 fn agatha2(s: &mut Session) -> PResult<()> {
-    if !round2_planned(s, "agatha-2") {
+    if round2_planned(s, "agatha-2") {
+        round2_lead(s, "agatha-2")?;
+    } else {
         lead_species(s, "SPECIES_MEWTWO")?;
         pp_lead(s)?;
     }
@@ -2448,7 +2485,9 @@ fn agatha2(s: &mut Session) -> PResult<()> {
 }
 
 fn lance2(s: &mut Session) -> PResult<()> {
-    if !round2_planned(s, "lance-2") {
+    if round2_planned(s, "lance-2") {
+        round2_lead(s, "lance-2")?;
+    } else {
         pp_lead(s)?;
     }
     super::legs2::e4_member(
@@ -2545,6 +2584,7 @@ fn champion2(s: &mut Session) -> PResult<()> {
     let room = s.graph().id("MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM");
     let hof = s.graph().id("MAP_POKEMON_LEAGUE_HALL_OF_FAME");
     if round2_planned(s, "champion-2") {
+        round2_lead(s, "champion-2")?;
         super::legs2::room_prep(s, "TRAINER_CHAMPION_REMATCH")?;
     } else {
         champion2_prep(s)?;
