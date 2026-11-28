@@ -317,6 +317,168 @@ Half honest: the post-Misty part is the old full-knowledge model.
   rejects them at our level), the Cerulean mart moved to Pewter, calib v6 / v7 (mart, lab). Journal
   `2026-11-29-14-00-playbook-torrent.md`.
 
+- **Phase 10 (2026-11-29)**: `p6-misty`: the exp audit against Main97 (the level gap is one Route 1 fight, 14 exp short of Water Gun at Brock's end), the seed's Route 1 encounter fought, the forest-exit poison cure, early heals re-optimised; simulator fixes (wild levels, `wild_turn_s`, calib v8), `pbsim --fights`; the Torrent levers re-run (the Center skip still loses). Journal `2026-11-29-18-00-playbook-exp-audit.md`.
+
+## Exp audit (phase 10, 2026-11-29, `p6-misty`)
+
+**Formula** (`decompiled/src/battle_script_commands.c:3166`, `Cmd_getexp`): `expYield x level / 7` for the fainted
+mon, x1.5 in a trainer battle (`:3233-3235`), split between the mons sent in; catching gives none (exp is paid on a
+faint only). Squirtle is Medium Slow (`species_info.h`; Lv 7 236, 8 314, 10 560, 11 742, 12 973, 13 1261, 14 1612,
+15 2035). Parties from `src/data/trainer_parties.h`, Route 1 levels from `src/data/wild_encounters.json`
+(`sRoute1_LeafGreen`: Pidgey / Rattata Lv 2-5, Pidgey Lv 5 in the 1 % slot only).
+
+| exp source | exp |
+| --- | --- |
+| lab rival (Bulbasaur 5) | 67 |
+| Route 1 wild Pidgey / Rattata Lv 2 / 3 / 4 | 15-16 / 23-24 / 31-32 |
+| Bug Catcher Rick (Weedle 6, Caterpie 6), optional | 133 |
+| Sammy (Weedle 9) | 99 |
+| Liam (Geodude 10, Sandshrew 11) | 402 |
+| Brock (Geodude 12, Onix 14) | 544 |
+| Colton (Caterpie 10, Weedle 10, Caterpie 10) | 335 |
+| Greg (Weedle, Kakuna, Caterpie, Metapod 9) | 475 |
+| James (Caterpie 11, Metapod 11) | 293 |
+| Robby (Caterpie, Metapod, Caterpie 10) | 377 |
+| Rocket Grunt (Rattata 13, Zubat 13) | 307 |
+| Miguel (Grimer, Voltorb, Koffing 12) | 787 |
+
+**Per fight, p5 played against Main97.** Our 12 played p5 attempts (`pbtor-p5-s81..92`) carry exactly the same exp
+into every fight (no wild KO before Misty): the column is deterministic. Main97's levels are read off the videos
+(`video-analysis/main97-torrent.md` for Liam on; the Route 1 fights below). X = wild exp he has that we do not; the
+bounds come from his level at each fight.
+
+| fight | our exp, Lv (p5) | WR Lv | S18417 Lv | WR: X | S18417: X |
+| --- | --- | --- | --- | --- | --- |
+| Sammy | 202, 6 | 7 | 6 | >= 34 | < 34 |
+| Liam | 301, 7 | 8 | 8 | >= 13 | >= 13 |
+| Brock | 703, 10 | 11 | 10 | >= 39 | < 39 |
+| Colton (Brock's exp in) | 1247, 12 (Bubble) | 13 (Water Gun) | 13 (Water Gun) | >= 14 | >= 14 |
+| Greg | 1582, 13 | 14 | 13 | >= 30 | < 30 |
+| James | 2057, 15 | 15 | 15 | | |
+| Robby | 2350, 15 | 15 | 15 | | |
+| Rocket Grunt | 2727, 16 | 16 | 16 | | |
+| Miguel | 3034, 16 | 16 | 16 | | |
+| Misty (two Rare Candies) | 5460, 20 | 20 | 20 | | |
+
+**Where the gap comes from: one Route 1 fight.** Read off the videos (`frame-sheet.sh`, 1-4 s cells):
+- WR: two Route 1 wild battles on the first crossing, video 220-246 (Rattata Lv 2, 16 exp) and 257-284 (Rattata
+  Lv 3, 24 exp), 3 Tackle menus each, 26-27 s each; Lv 7 (18/24) after the second. X = 40: Lv 11 at Brock by one exp
+  point (743 against 742). No wild KO in the forest (two catches, one run).
+- S18417 (LeafGreen, the current route): the first crossing has no battle; on the third crossing (back north with the
+  Pokedex, video 8780-8800) one wild Pidgey Lv 3, Tackle, "gained 23 EXP. Points!", 22/22 -> 16/22, then straight to
+  the old man. X = 23, inside the [14, 30) the levels allow. **This is our seed's one encounter**: seed 51591 puts
+  it on the third Route 1 crossing; we run from it, he fights it.
+
+So the level gap is exactly the 14-40 exp of the Route 1 fights. Our p5 carry ends Brock at 1247 exp, 14 short of
+Lv 13 (1261): Water Gun comes inside Colton's fight instead of at Brock's end. Any Route 1 KO (15-39 exp) closes it.
+The gap is also shorter than phase 9 said: it runs from Liam to Greg only. From James on our levels equal his
+(Greg's 475 exp catch up), so Mt. Moon is fought at his levels; the phase-9 Center-skip verdict was about HP and
+Potions, not levels.
+
+**Simulator fixes found on the way** (both change every number, so p5 is re-scored below on the same binary):
+1. **Wild levels** were drawn from `min..=max+1` (`Rng::range` is inclusive and was called with `max + 1`): half the
+   wild mons one level too high, a Lv 5 Rattata on Route 1. The game draws `lo + Random() % (hi - lo + 1)`
+   (`decompiled/src/wild_encounter.c:155-174`, `ChooseWildMonLevel`). Fixed in `simx::wild_battle`. `pbfid --wild`
+   replays played levels, so the fidelity check could not see it.
+2. **Wild menus cost 10.46 s** (the trainer fights' `turn_s`): +40 s for the Route 1 fight against +19 s played.
+   calib v8 `wild_turn_s` 5.2 s, fitted on 12 paired played resumes (below). The Route 4 Spearow hunt drops from
+   79 to 74 s in the simulator (62 s played in p3), the same direction.
+3. `pbsim --fights`: per trainer, the carry's level distribution, exp, HP, Torrent share, Potions, Water Gun and
+   win rate at the start (the table above is that output's played counterpart).
+
+**Pricing the sources** (played resumes of `pbtor-p5-s81..92` from `deliver` to `mt-moon-pc`, same seeds, tags
+`pbexp-c0` run / `pbexp-r1` fight / `pbexp-r1c` fight + Viridian Center; medians of the paired differences):
+
+| | Route 1 stage | Pewter (Liam, Brock) | Route 3 (Colton, Greg, James) | at the Mt. Moon Center | Colton turns |
+| --- | --- | --- | --- | --- | --- |
+| fight the Route 1 encounter (11 of 12; s84 died to Sammy) | +18.6 s (3-7 Tackle menus, 3-14 HP lost) | +7.9 s | -37.7 s (mean -24) | **-21.9 s** | 7.3 -> 5.2 |
+| ... and heal at the Viridian Center (12 of 12) | +38.6 s (the Center +19.9 s) | +14.1 s | -9.0 s (mean +1.4) | +39.1 s | 7.3 -> 5.8 |
+
+The Center loses because a full carry reaches Colton, Greg and James out of Torrent (in Torrent at Greg 8 of 11
+without it, 5 of 12 with it): Main97's HP economy, measured. In the simulator:
+
+| n 10 000, seed 21, calib v8 | (b) s per Misty | deaths | Misty p50 |
+| --- | --- | --- | --- |
+| p5 | 2 480 | 8.4 % | 31:08.6 |
+| p5 + the Route 1 fight | 2 518 | 11.6 % | 31:04.5 |
+| + cure Sammy's poison at the forest exit | 2 480 | 9.1 % | 31:06.5 |
+| + 2 free Potions (a probe, not a rule) | 2 456 | 7.3 % | 31:08.7 |
+| + the optimiser's early heals (`p6-misty`) | **2 470** | 8.2 % | 31:09.2 |
+| `p6` + Viridian Center | 2 459 | 6.3 % | 31:20.9 |
+| `p6` + Rick at Lv 6 (133 exp) | 2 544 | 10.1 % | 31:46.0 |
+| p5 + the forest cure and Brock Potion at 40 % (no fight) | 2 461 | 7.3 % | 31:10.2 |
+
+The fight's cost is Potions, not time: its damage reaches Sammy, his poison is walked down to 3 HP on the way to
+Liam (the sim and the controller cure at 3 HP), and Liam and Brock run out of Potions (Brock win 98.5 -> 94.6 %).
+The new forest rule (`forest_cure_hp`, an Antidote at the forest exit when poisoned) and the optimiser's heals
+(`pbsim --opt` n 4000 seed 31, two passes: `sammy_heal_hp` 10, `liam_heal_hp` 14, `brock_potion_below` 0.4) buy it
+back. Rick and the Viridian Center lose or tie; more Route 1 or forest fights are not needed (one KO is enough) and
+cost grass steps. In the simulator the whole package is a tie with p5 tuned the same way (2 470 against 2 461,
+inside the noise); played, it is ahead (below).
+
+**Main97's Torrent levers with the stronger carry** (`pbsim --opt` n 4000 seed 31, two passes from `p6`):
+
+| lever | result | kept |
+| --- | --- | --- |
+| skip the Mt. Moon Center (`center_below` 0) | 2 628-2 652 against 2 463-2 465; n 10 000: Misty beaten 83.0 against 88.7 %, Miguel deaths 3.4 %, Misty 5.3 % | no |
+| stall into Torrent on a Caterpie (`stall_below` 0.4 / 0.5) | 2 463-2 480 against 2 465 (noise) | off |
+| Route 3 heals (`route3_end_heal_below`, `route3_heal_below`), Rocket / Miguel pre-heals | flat (+-2 s) | unchanged |
+| Route 3 in-battle Potion at 10 % / 30 % | 2 604-2 683 / 2 491 | 20 % kept |
+| Brock in Torrent (`brock_heal_hp` 0 / 5, `brock_steer_hp` 8) | flat | unchanged |
+
+So the level was not what kept the Center: at Mt. Moon our carry was already at his level. Miguel from 20-30 % HP
+without the heal still kills (Grimer survives Torrent Water Gun; Poison Gas, Disable).
+
+**Results** (`p6-misty`; simulator n 10 000 seed 21 on the same binary and calib v8 for both):
+
+| | p5-misty | **p6-misty** |
+| --- | --- | --- |
+| sim Misty beaten / deaths / resets | 88.6 / 8.4 / 3.0 % | 88.7 / 8.2 / 3.1 % |
+| sim section end p10 / p50 / p90 | 29:38 / 31:09 / 33:03 | 29:41 / 31:09 / 33:02 |
+| (b) wall s per Misty beaten | 2 480 | **2 470** |
+| (a) EHT at WR+20m | 198.4 h (82 successes) | **199.0 h** (82) |
+| played from power-on, seeds 81-92 | 12 of 12 (`pbtor-p5-s81..92`) | 11 of 12 (`pbexp-p6-s81..92`; s91 died to Sammy; s92 see below) |
+| played Misty battle end, median (min-max) | 29:24 (27:48-30:26) | **28:45** (27:04-32:19) |
+| played to the Brock battle end, median | 13:01 | 13:33 |
+| played Brock end to the Misty battle end, median | 972 s | **945 s** |
+| played Colton-Greg-James, median (menus) | 200 s (15) | 183 s (15) |
+| gap to the WR at the Misty battle end | +82 s | **+44 s** |
+
+s92 beat Mt. Moon and stopped in Cerulean on a controller bug (the second Rare Candy eaten by the first use's
+settle, then "not in the bag"); fixed (`early2::eat_candies` stops on an empty bag), and its replay from the
+`mega-kick` checkpoint (`pbexp-p6fix-s92`) beat Misty at 27:18 (its split). The table counts that replay. The
+simulator calls p6 and p5 a tie; the played medians move 39 s, of which the Route 4 hunt (95-382 s) carries a
+large share: 11-12 attempts a side do not separate a 10 s effect from the hunt's spread.
+
+**Gap table** (`tools/gap.py`, the 11 played p6 attempts that beat Misty):
+
+| section | WR | played median (min-max) | gap | menus WR / played |
+| --- | --- | --- | --- | --- |
+| New Game to the lab battle | 133 | 124 (116-163) | -9 | |
+| lab rival and out of the lab | 62 | 72 (71-83) | +10 | 7 / 5 |
+| Route 1 to Viridian | 89 | 32 (32-33) | -57 | |
+| parcel, Pokedex trip, old man (our Route 1 fight) | 189 | 215 (210-232) | +26 | |
+| Route 2 and the forest to Sammy | 160 | 68 (68-79) | -92 | |
+| Sammy and out of the forest | 81 | 96 (73-114) | +15 | 6 / 7 |
+| to the gym, Liam | 35 | 38 (32-39) | +3 | |
+| Liam and Brock | 132 | 153 (142-169) | +21 | 5 / 9 |
+| Brock end to the Pewter mart exit | 59 | 65 (64-65) | +6 | |
+| to Colton | 29 | 28 (28-28) | -1 | |
+| Colton, Greg, James | 140 | 183 (165-197) | +43 | 9 / 15 |
+| to the Mt. Moon Center | 58 | 31 (29-48) | -26 | |
+| Mt. Moon (Robby, Rocket, Miguel) | 317 | 313 (295-357) | -4 | 10 / 16 |
+| fossil and the Mega Kick tutor | 42 | 46 (46-53) | +5 | |
+| Route 4 and Cerulean to Misty | 98 | 175 (95-382) | +78 | |
+| Misty | 59 | 70 (52-206) | +11 | 5 / 6 |
+| Misty end to Water Pulse taught | 31 | 37 (36-40) | +6 | |
+| **New Game to the Misty battle end** | **1682** | **1725** (1624-1939) | **+44** | 42 / 58 |
+| to the Brock battle end | 881 | 813 (774-833) | -68 | 18 / 21 |
+| Brock end to the Misty battle end | 801 | 945 (830-1116) | +144 | 24 / 37 |
+
+What is left after Brock: Route 3 is still 6 menus over his 9 (Water Gun now from Colton's first mon, but out of
+Torrent more often: he enters all three in Torrent), Mt. Moon 6 over (the Center heal puts us out of Torrent), and
+Route 4 + Cerulean +78 s (the Spearow hunt he does not need: he meets one on Route 3).
+
 ## Torrent (phase 9, 2026-11-29, `p5-misty`)
 
 **What Main97 does** (`video-analysis/main97-torrent.md`, external evidence: the WR and the 2026-11-12 stream's
@@ -609,6 +771,12 @@ the old model's.
 
 ## Open (next steps)
 
+0000. New in phase 10 (2026-11-29):
+   - Done: the exp before Liam (one Route 1 fight; Rick, the Viridian Center and extra wild fights lose or tie), the Center skip and the stall re-run with the stronger carry (still no).
+   - Route 3 out of Torrent: Main97 enters Colton, Greg and James in Torrent; our carry leaves Brock at 40-76 % HP. The Brock / Route 3 entry rules are the next lever (6 menus over his on Route 3).
+   - Sammy deaths are the largest early loss (2.7-3.2 % in the simulator, 1 of 12 played): a Sammy rule (Tail Whip? Potion threshold on the observed Poison Sting) is untested.
+   - The simulator and the played runs disagree on the size of the gain (tie against -39 s at the Misty median); the Route 4 hunt's spread dominates 12 played attempts. More played seeds, or a played comparison from the `mega-kick` checkpoint with the hunt fixed, would separate them.
+   - Calibrate `wild_turn_s` on the Route 4 hunts (it was fitted on Route 1 Tackle fights only).
 000. New in phase 9 (2026-11-29):
    - Torrent through Mt. Moon needs Main97's level: our carry is Lv 7 at Liam and Lv 12 at Colton (his 8 and 13).
      The cheapest exp before Liam is the lever (the Route 1 fight with Bubble, not Tackle; Rick; a forest fight after

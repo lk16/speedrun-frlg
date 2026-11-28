@@ -1,4 +1,4 @@
-# Playbook p5-misty: Squirtle (LeafGreen)
+# Playbook p6-misty: Squirtle (LeafGreen)
 
 Generated from `playbook.json` by `frlg-human playbook-render`; do not edit by hand. Damage facts: min roll, no crit, every accepted starter at the stated level with no EVs; a condition every accepted starter meets is left out. Stats are as the summary screen shows them.
 
@@ -32,11 +32,13 @@ Reset if lost to Rival Oaks Lab Bulbasaur: lost the lab rival (no exp).
 
 Expect 1 encounter, on the third crossing (seed 51591).
 
+Fight the one encounter with Tackle (Lv 6, no Bubble yet): 3-7 menus, about +19 s against running, and the carry reaches Colton at Lv 13 with Water Gun (played, DESIGN.md phase 10).
+
 Encounters, by rate:
 
 - Route1 (rate 21):
-  - Pidgey 50 %, Lv 2-5: if not poison and HP >= 110 %: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (exp)
-  - Rattata 50 %, Lv 2-4: if not poison and HP >= 110 %: fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (exp)
+  - Pidgey 50 %, Lv 2-5: if not poison and not (foe Lv >= 5): fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Tackle (exp: the 15-32 exp close the 14 our carry lacks for Lv 13 (Water Gun) at the end of Brock; Main97 fights this encounter too (S18417 Pidgey Lv 3, 23 exp). Not the 1 % Pidgey Lv 5 (Sand-Attack at 5, level_up_learnsets.h))
+  - Rattata 50 %, Lv 2-4: if not poison and not (foe Lv >= 5): fight: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Tackle (exp: the 15-32 exp close the 14 our carry lacks for Lv 13 (Water Gun) at the end of Brock; Main97 fights this encounter too (S18417 Pidgey Lv 3, 23 exp). Not the 1 % Pidgey Lv 5 (Sand-Attack at 5, level_up_learnsets.h))
 
 Route choice `viridian-center`: take it if HP <= 0 % (after the Route 1 fight: a free heal for Sammy, Liam and Brock (the Potions are the binding resource before the Pewter mart)).
 
@@ -65,10 +67,10 @@ Trainers, in order:
   - Weedle Lv 6 [outspeeds if Spe >= 12; Poison Sting hits up to 4, crit 9]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (4 hits; 3 hits in Torrent)
   - Caterpie Lv 6 [outspeeds; Tackle hits up to 4, crit 8]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (5 hits; 3 hits in Torrent)
 - **Bug Catcher Sammy** (Weedle Lv 9); facts at Lv 7
-  - before: if HP <= 14: Potion
+  - before: if HP <= 10: Potion
   - Weedle Lv 9 [slower; Poison Sting hits up to 4, crit 9]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Bubble (6 hits; 4 hits in Torrent)
 
-At the end: if poison and HP <= 0: Antidote (Sammy's poison: cure at the forest exit rather than walk it down to Pewter (the walk to the gym costs about 22 HP, 1 HP every 4 steps, decompiled/src/field_poison.c:93-118)).
+At the end: if poison and HP <= 99: Antidote (Sammy's poison: cure at the forest exit rather than walk it down to Pewter (the walk to the gym costs about 22 HP, 1 HP every 4 steps, decompiled/src/field_poison.c:93-118)).
 
 
 ## 4. Pewter Gym: Liam and Brock (to `brock`)
@@ -80,17 +82,17 @@ Main97 enters Liam at 4-6 HP and Brock at 10 HP, in Torrent, after walking Sammy
 Trainers, in order:
 
 - **Camper Liam** (Geodude Lv 10, Sandshrew Lv 11); facts at Lv 11
-  - before: if poison: walk poisoned down to 99 HP (Torrent entry (Main97 WR: 17/26 poisoned after Sammy, Antidote at 4/26, video-analysis/main97-torrent.md)); if poison: Antidote; if HP <= 10: Potion
+  - before: if poison: walk poisoned down to 99 HP (Torrent entry (Main97 WR: 17/26 poisoned after Sammy, Antidote at 4/26, video-analysis/main97-torrent.md)); if poison: Antidote; if HP <= 14: Potion
   - Geodude Lv 10 [outspeeds; Tackle hits up to 7, crit 14]: if HP <= 45 % and 1+ Potion: Potion (in-battle heal); else Bubble (OHKO)
   - Sandshrew Lv 11 [outspeeds; Scratch hits up to 7, crit 14]: if HP <= 45 % and 1+ Potion: Potion (in-battle heal); else Bubble (3 hits; 2 hits in Torrent)
 - **Leader Brock** (Geodude Lv 12, Onix Lv 14); facts at Lv 12
   - before: if poison: walk poisoned down to 11 HP (Torrent entry); if poison: Antidote; if HP <= 9: Potion
   - Geodude Lv 12 [outspeeds; Tackle hits up to 7, crit 14]:
-    - if HP <= 30 % and 1+ Potion: Potion (in-battle heal)
+    - if HP <= 40 % and 1+ Potion: Potion (in-battle heal)
     - if in Torrent (HP <= 1/3): Water Gun (OHKO in Torrent)
     - else: Bubble (2 hits; OHKO in Torrent)
   - Onix Lv 14 [slower; Rock Tomb hits up to 12, crit 24]:
-    - if HP <= 30 % and 1+ Potion: Potion (in-battle heal)
+    - if HP <= 40 % and 1+ Potion: Potion (in-battle heal)
     - if its first turn and HP <= 0: Withdraw (Rock Tomb range)
     - if in Torrent (HP <= 1/3): Water Gun (OHKO in Torrent)
     - else: Bubble (2 hits)
@@ -233,7 +235,7 @@ Reset if timer >= 36:40: Misty too slow.
 - `ball_hit` = 0.5
 - `battle_potion_below` = 0.3
 - `brock_heal_hp` = 9
-- `brock_potion_below` = 0.3
+- `brock_potion_below` = 0.4
 - `brock_reset_s` = 1060
 - `brock_steer_hp` = 11
 - `bug_balls` = 2
@@ -243,14 +245,14 @@ Reset if timer >= 36:40: Misty too slow.
 - `cerulean_mart` = 0
 - `field_heal_below` = 0.3
 - `fight_until_level` = 20
-- `forest_cure_hp` = 0
+- `forest_cure_hp` = 99
 - `forest_fight_above` = 1.1
 - `grind_if_level_le` = 0
 - `grind_s` = 60
 - `gym_trainers_if_level_le` = 0
 - `lab_loss_reset_s` = 0
 - `lab_tail_whips` = 2
-- `liam_heal_hp` = 10
+- `liam_heal_hp` = 14
 - `liam_potion_below` = 0.45
 - `liam_steer_hp` = 99
 - `miguel_heal_below` = 0.9
@@ -266,11 +268,11 @@ Reset if timer >= 36:40: Misty too slow.
 - `rick_if_level_le` = 0
 - `robby_if_level_le` = 15
 - `rocket_heal_below` = 0.6
-- `route1_fight_above` = 1.1
+- `route1_fight_above` = 0
 - `route3_end_heal_below` = 0.15
 - `route3_heal_below` = 0.15
 - `route3_potion_below` = 0.2
-- `sammy_heal_hp` = 14
+- `sammy_heal_hp` = 10
 - `spearow_balls` = 5
 - `spearow_catch_hp` = 0
 - `spearow_hunt_heal` = 0.3

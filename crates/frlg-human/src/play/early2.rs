@@ -390,6 +390,19 @@ fn eat_candies(s: &mut Session, anchor: &str) -> PResult<()> {
         );
     }
     for _ in 0..n {
+        // The settle after a use can land on the bag's USE again and eat the next candy too
+        // (`pbexp-p6-s92`: Lv 18 -> 20 on one call, then "not in the bag" ended a winning attempt):
+        // stop when the bag is empty.
+        if have(s, "ITEM_RARE_CANDY") == 0 {
+            s.event(
+                "warn",
+                format!(
+                    "Rare Candies after {anchor}: the bag is already empty (eaten by the last use)"
+                ),
+                json!({"anchor": anchor}),
+            );
+            break;
+        }
         let lv0 = Ram::new(&s.obs).party(s.hf.rec.emu())[0].level;
         super::shop::use_item_on(s, "ITEM_RARE_CANDY", 0)?;
         settle(s)?;

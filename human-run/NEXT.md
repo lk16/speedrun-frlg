@@ -64,6 +64,16 @@ valid, but its plans, rankings and next steps are not.
   s). The naming-screen gap is TID_hw = TM1_mGBA - about 220 cycles (sd 25-30), which is irrelevant for the
   table.
 
+**Status 2026-11-29 evening (p6-misty, journal `2026-11-29-18-00-playbook-exp-audit.md`).** Exp audit: the level
+gap to Main97 is one Route 1 fight. Our carry ended Brock 14 exp short of Lv 13 (Water Gun); the WR fights two Route 1
+Rattata (40 exp), the LeafGreen stream run 18417 fights exactly our seed's one encounter (Pidgey Lv 3, 23 exp). The gap
+runs Liam to Greg only (Mt. Moon levels were already equal). p6 fights that encounter with Tackle (+19 s played,
+Colton 7.3 -> 5.2 turns), cures Sammy's poison at the forest exit, and re-tunes the early heals. Simulator fixes: wild
+levels were one too high half the time; wild menus now 5.2 s (calib v8); `pbsim --fights`. Rick, a Viridian Center
+heal, the Mt. Moon Center skip and the stall were re-priced and rejected. Sim (b) 2 480 -> 2 470 s, (a) 198.4 ->
+199.0 h (a tie); played 11 of 12 beat Misty (`pbexp-p6-s81..92`), Misty battle end median 28:45 (p5 29:24), gap to
+the WR +44 s (was +82). Next: DESIGN.md Open 0000 (Route 3 in Torrent, Sammy deaths, the Route 4 hunt's spread).
+
 **Status 2026-11-29 late (p5-misty, journal `2026-11-29-14-00-playbook-torrent.md`).** Main97's Torrent from the
 WR and stream run 18417 (`video-analysis/main97-torrent.md`): no Potion and no Center heal from Sammy's poison to the
 Cerulean Center, every fight Liam -> Miguel in Torrent at 4-13 HP, Route 3 + Mt. Moon in 19-20 menus. Encoded as
