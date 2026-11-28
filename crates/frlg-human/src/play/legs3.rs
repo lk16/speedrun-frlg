@@ -351,12 +351,18 @@ fn site_new(s: &mut Session, site: &str, area: &str) -> (u32, f64) {
     (seen.len() as u32, share)
 }
 
+/// Refill below this many balls; buy up to [`FILL_BALLS_MAX`] (3 a missing species).
+const FILL_BALLS_LOW: u16 = 10;
+const FILL_BALLS_MAX: u16 = 30;
+/// Sold for balls only when the money would not buy [`FILL_BALLS_LOW`] Poké Balls.
+const FILL_SELL: [&str; 2] = ["ITEM_TM04", "ITEM_TM38"];
+
 /// Not in the model's run: the plan's 60 for Oak's check are caught before the League
 /// (`route_wr.rs`: "All 60 were caught before the League"), but the played route reached the Hall
 /// of Fame far short of it, and the plan's `fill` hunts are never anchored (`dex::dex_hook` runs
 /// `hunts`, not `fill`). The human catches up here, one site per stage (`dex-fill-NN`, so a
-/// death costs one hunt): Great Balls at the Celadon store (2F,
-/// `CeladonCity_DepartmentStore_2F/scripts.inc`) when the bag runs low, the plan's `fill` sites
+/// death costs one hunt): Poké Balls at the Vermilion Mart (`VermilionCity_Mart/scripts.inc`)
+/// when the bag runs low, the plan's `fill` sites
 /// in order, then the Kanto site with the most uncaught species (greedy), each reached by flying
 /// to its nearest Fly point (`human-run/data/flydist.json`), with a Pokémon Center heal there
 /// when the lead is below half HP (no center otherwise in a fill). Every hunt is the dex
@@ -397,29 +403,45 @@ fn fill_round(s: &mut Session) -> PResult<()> {
         return Ok(());
     }
     let balls = have(s, "ITEM_GREAT_BALL") + have(s, "ITEM_POKE_BALL") + have(s, "ITEM_ULTRA_BALL");
-    if balls < 8 {
-        // 2026-11-28 (ext-D): 1.5 balls a missing species (was 2, up to 50 = 3 000+ yen each fill:
-        // the League's Full Restores were the price, EXTEND.md workstream E).
-        let want = (60 - n as u16).clamp(8, 14);
+    if balls < FILL_BALLS_LOW {
+        // 2026-11-29 (ext-M): Poké Balls at the Vermilion Mart (its first row,
+        // `decompiled/data/maps/VermilionCity_Mart/scripts.inc`), not Great Balls at Celadon 2F.
+        // A Poké Ball is 200 yen and multiplies the catch odds by 1, a Great Ball 600 and 1.5
+        // (`decompiled/src/data/items.json`; `Cmd_handleballthrow`,
+        // `decompiled/src/battle_script_commands.c:9549-9556`), so a catch costs about half as much
+        // money in Poké Balls, for roughly 1.5x the throws. fin-a-s107 spent the whole ¥29 100 of
+        // the League prizes on 50 Great Balls (12 species, 20 of the balls on two Onix) and
+        // stopped at 40 caught with no money for round 2.
+        let want = (3 * (60 - n as u16)).clamp(12, FILL_BALLS_MAX);
         let money = Ram::new(&s.obs).money(s.hf.rec.emu());
-        // The 60 are mandatory, the League's Full Restores are not: every yen goes to balls (the
-        // Sevii trainers pay some of it back before the League).
-        let afford = (money / 600) as u16;
-        let k = want.saturating_sub(balls).min(afford);
-        if k == 0 {
+        // The 60 are mandatory, round 2's heals are not: every yen may go to balls.
+        let mut afford = (money / 200) as u16;
+        let k0 = want.saturating_sub(balls);
+        leave_to_fly(s, "MAP_VERMILION_CITY")?;
+        super::items::fly(s, "MAPSEC_VERMILION_CITY")?;
+        center_heal(s, "MAP_VERMILION_CITY_POKEMON_CENTER_1F")?;
+        if afford < k0.min(FILL_BALLS_LOW) {
+            // Last resort, only when the balls would run out otherwise: the TMs round 2 sells
+            // anyway (league2-entry's list sells TM04 and TM38), sold here instead.
+            let got = super::shop::sell(s, "MAP_VERMILION_CITY_MART", None, &FILL_SELL)?;
+            if got > 0 {
+                s.event(
+                    "decision",
+                    format!("dex fill: sold {FILL_SELL:?} for ¥{got}: no money for balls"),
+                    json!({"money": got}),
+                );
+            }
+            afford = (Ram::new(&s.obs).money(s.hf.rec.emu()) / 200) as u16;
+        }
+        let k = k0.min(afford);
+        if k == 0 && balls == 0 {
             return Err(PlayError::Fatal(format!(
                 "dex fill: {n} caught, no balls and no money for them"
             )));
         }
-        leave_to_fly(s, "MAP_CELADON_CITY")?;
-        super::items::fly(s, "MAPSEC_CELADON_CITY")?;
-        center_heal(s, "MAP_CELADON_CITY_POKEMON_CENTER_1F")?;
-        super::shop::buy(
-            s,
-            "MAP_CELADON_CITY_DEPARTMENT_STORE_2F",
-            Some((1, 8)),
-            &[("ITEM_GREAT_BALL", k)],
-        )?;
+        if k > 0 {
+            super::shop::buy(s, "MAP_VERMILION_CITY_MART", None, &[("ITEM_POKE_BALL", k)])?;
+        }
     }
     // v4: the next site is the one with the most expected new species per second (`fill_rate`),
     // over the plan's `fill` sites and every Kanto land site; v3 took the plan's list in order
@@ -560,10 +582,12 @@ macro_rules! fill_stages {
 }
 fill_stages!(
     fill01, fill02, fill03, fill04, fill05, fill06, fill07, fill08, fill09, fill10, fill11, fill12,
-    fill13, fill14, fill15, fill16, fill17, fill18, fill19, fill20, fill21, fill22, fill23, fill24
+    fill13, fill14, fill15, fill16, fill17, fill18, fill19, fill20, fill21, fill22, fill23, fill24,
+    fill25, fill26, fill27, fill28, fill29, fill30, fill31, fill32
 );
 type StageFn = (&'static str, fn(&mut Session) -> PResult<()>);
-const FILL: [StageFn; 24] = [
+// ext-M: 32 rounds (was 24): ext-M-m2-ext-C2-f5-s89 ran out of rounds at 54 caught.
+const FILL: [StageFn; 32] = [
     ("dex-fill-01", fill01),
     ("dex-fill-02", fill02),
     ("dex-fill-03", fill03),
@@ -588,6 +612,14 @@ const FILL: [StageFn; 24] = [
     ("dex-fill-22", fill22),
     ("dex-fill-23", fill23),
     ("dex-fill-24", fill24),
+    ("dex-fill-25", fill25),
+    ("dex-fill-26", fill26),
+    ("dex-fill-27", fill27),
+    ("dex-fill-28", fill28),
+    ("dex-fill-29", fill29),
+    ("dex-fill-30", fill30),
+    ("dex-fill-31", fill31),
+    ("dex-fill-32", fill32),
 ];
 
 macro_rules! finish_stages {

@@ -50,11 +50,15 @@ def ball_rules(sp, rate, nballs):
     balls += ["ITEM_GREAT_BALL", "ITEM_POKE_BALL"]
     out = []
     for b in balls:
+        # A Poke Ball multiplies the odds by 1, a Great Ball by 1.5 (`Cmd_handleballthrow`,
+        # decompiled/src/battle_script_commands.c:9549-9556): 1.5x the throws for the same chance
+        # (ext-M: the post-HoF dex fill buys Poke Balls, 200 yen against 600).
+        n = min(8, -(-3 * nballs // 2)) if b == "ITEM_POKE_BALL" else nballs
         out.append(
             {
                 "species": sp,
                 "when": {"have_ge": {"item": b, "n": 1}},
-                "act": {"catch": {"ball": b, "max_balls": nballs}},
+                "act": {"catch": {"ball": b, "max_balls": n}},
             }
         )
     return out
@@ -70,8 +74,8 @@ def max_balls(rate):
 SEC = {}
 
 
-def sec(id_, sites, hunts=(), statics=(), notes=(), skip=(), only=None, full_run=True):
-    SEC[id_] = dict(sites=sites, hunts=list(hunts), statics=list(statics), notes=list(notes), skip=set(skip), only=only, full_run=full_run)
+def sec(id_, sites, hunts=(), statics=(), notes=(), skip=(), only=None, full_run=True, catch=True):
+    SEC[id_] = dict(sites=sites, hunts=list(hunts), statics=list(statics), notes=list(notes), skip=set(skip), only=only, full_run=full_run, catch=catch)
 
 
 def hunt(after, site, species, max_s, note, ball_n=3):
@@ -99,7 +103,7 @@ def build(id_, c):
         rules += st
     order = sorted(agg, key=lambda sp: -sum(p for p, _, _ in agg[sp].values()))
     for sp in order:
-        if sp in c["skip"]:
+        if sp in c["skip"] or not c["catch"]:
             continue
         info = DEX["species"][sp]
         if info.get("dex", 0) == 0:

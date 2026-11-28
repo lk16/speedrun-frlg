@@ -3670,7 +3670,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -3701,7 +3701,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -3732,7 +3732,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -3763,7 +3763,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -3794,7 +3794,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -3825,7 +3825,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -3856,7 +3856,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -6074,7 +6074,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -6105,7 +6105,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -6136,7 +6136,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -6167,7 +6167,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -6198,7 +6198,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -6229,7 +6229,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -6260,7 +6260,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -6291,7 +6291,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -6322,7 +6322,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -6353,7 +6353,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -6384,7 +6384,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -6430,7 +6430,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -7585,7 +7585,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -7616,7 +7616,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -7647,7 +7647,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -7678,7 +7678,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -7709,7 +7709,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -9652,7 +9652,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -9683,7 +9683,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -9714,7 +9714,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -9745,7 +9745,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -9776,7 +9776,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -9822,7 +9822,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -9853,7 +9853,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -11807,7 +11807,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -11838,7 +11838,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -11884,7 +11884,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -11915,7 +11915,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -11946,7 +11946,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -11977,7 +11977,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -12008,7 +12008,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -12039,7 +12039,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -12070,7 +12070,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -12101,7 +12101,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -12147,7 +12147,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -12178,7 +12178,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -12224,7 +12224,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -12255,7 +12255,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -12301,7 +12301,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -12347,7 +12347,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -12393,7 +12393,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 5
+       "max_balls": 8
       }
      }
     },
@@ -12439,7 +12439,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -12485,7 +12485,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -13532,7 +13532,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -13563,7 +13563,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -13594,7 +13594,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -13625,7 +13625,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -13656,7 +13656,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -13687,7 +13687,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -13718,7 +13718,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -13749,7 +13749,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -13780,7 +13780,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -13826,7 +13826,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -13872,7 +13872,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -13918,7 +13918,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 5
+       "max_balls": 8
       }
      }
     },
@@ -15360,7 +15360,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -15391,7 +15391,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -15422,7 +15422,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -15453,7 +15453,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -15484,7 +15484,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -15515,7 +15515,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -15546,7 +15546,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -15577,7 +15577,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -15623,7 +15623,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -15669,7 +15669,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -15700,7 +15700,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -15746,7 +15746,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -15792,7 +15792,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -15838,7 +15838,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -15884,7 +15884,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -21828,7 +21828,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -21859,7 +21859,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -21890,7 +21890,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -21936,7 +21936,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -23360,7 +23360,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -23391,7 +23391,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -23422,7 +23422,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -23453,7 +23453,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -23484,7 +23484,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -23515,7 +23515,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -23546,7 +23546,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -23577,7 +23577,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -23623,7 +23623,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -23669,7 +23669,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -23715,7 +23715,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -23761,7 +23761,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -23807,7 +23807,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -23853,7 +23853,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -34637,7 +34637,7 @@
      "buy": [
       [
        "ITEM_ESCAPE_ROPE",
-       3
+       5
       ],
       [
        "ITEM_MAX_POTION",
@@ -34648,7 +34648,7 @@
        1
       ]
      ],
-     "note": "Four Island Mart (decompiled/data/maps/FourIsland_Mart/scripts.inc: Ultra Ball, Full Restore, Max Potion, Revive, Ice Heal, Full Heal, Escape Rope, Max Repel). TM38 and TM04 are sold (this Mewtwo learns Shock Wave and keeps Recover, no Calm Mind; selling the Great Balls soft-locked shop::sell in the Poke Balls pocket, ext-E-l2f). Then 3 Escape Ropes (Icefall, the Dotted Hole; the fourth was left over in every run), Max Potions to 4, then a Full Heal (Stun Spore, Sleep Powder): ext-E2-wa-s89 had ¥5.5 k, spent it on ropes and Full Heals and met admin 2 at 22 HP with no heal. ext-E-pga/pgb/pgc: 2 of 4 seeds lost to the admins, each with no heal or cure left (no money after the post-HoF Great Balls)."
+     "note": "Four Island Mart (decompiled/data/maps/FourIsland_Mart/scripts.inc: Ultra Ball, Full Restore, Max Potion, Revive, Ice Heal, Full Heal, Escape Rope, Max Repel). TM38 and TM04 are sold (this Mewtwo learns Shock Wave and keeps Recover, no Calm Mind; selling the Great Balls soft-locked shop::sell in the Poke Balls pocket, ext-E-l2f). Then 5 Escape Ropes (legs3::ROPES = 4: Icefall pocket, Back room, Dotted Hole, Cerulean Cave, plus a spare; ext-M: 3 ran out after Mewtwo in 4 of 6 runs; was: 3), Max Potions to 4, then a Full Heal (Stun Spore, Sleep Powder): ext-E2-wa-s89 had ¥5.5 k, spent it on ropes and Full Heals and met admin 2 at 22 HP with no heal. ext-E-pga/pgb/pgc: 2 of 4 seeds lost to the admins, each with no heal or cure left (no money after the post-HoF Great Balls)."
     }
    ],
    "logistics": [
@@ -34726,7 +34726,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -34757,7 +34757,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -34803,7 +34803,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -34849,7 +34849,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -34880,7 +34880,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -34911,7 +34911,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -34942,7 +34942,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -34973,7 +34973,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -35004,7 +35004,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 2
+       "max_balls": 3
       }
      }
     },
@@ -35035,7 +35035,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -35066,7 +35066,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -35112,7 +35112,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -35158,7 +35158,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     },
@@ -35189,7 +35189,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
+       "max_balls": 5
       }
      }
     },
@@ -35235,7 +35235,7 @@
      "act": {
       "catch": {
        "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
+       "max_balls": 6
       }
      }
     }
@@ -35312,7 +35312,8 @@
     "Workstream E (2026-11-28): the Mewtwo encounter (Master Ball) is left to workstream D's encounter rules (mewtwo.enc.json); without one the controller throws the Master Ball (controller_fallback). The rematch shopping at league2-entry is `shops` below.",
     "Workstream E: param mewtwo_keep_recover = 1 (legs3 mewtwo): Mewtwo keeps Recover and skips the Calm Mind TM; its moves are Recover, Shock Wave, Earthquake, Psychic. Recover is round 2's heal (league2.json heal2).",
     "Workstream E: param mewtwo_keep_recover = 1 (legs3 mewtwo): Mewtwo keeps Recover and skips the Calm Mind TM; with mewtwo_skip_earthquake = 1 the Earthquake TM is not taught: its moves are Recover, Calm Mind, Shock Wave, Psychic. Recover is round 2's heal (league2.json heal2); Calm Mind's SpD is what holds Tyranitar's Crunch (Earthquake instead of Calm Mind: Tyranitar's Crunch killed Mewtwo in ext-E-l2i-s1083, and Jynx slept and hit through 20 turns of Lorelei 2).",
-    "Workstream E: param mewtwo_keep_recover = 1 (legs3 mewtwo): Mewtwo keeps Recover and skips the Calm Mind TM; with mewtwo_skip_calm_mind = 1 the Calm Mind TM is not taught: its moves are Recover, Shock Wave, Earthquake, Psychic. Recover is round 2's heal (league2.json heal2). Tried and dropped: Calm Mind instead of Earthquake (ext-E-l2j: Steelix's physical hits beat it at Bruno 2, Psychic and Shock Wave ran dry at Lance 2)."
+    "Workstream E: param mewtwo_keep_recover = 1 (legs3 mewtwo): Mewtwo keeps Recover and skips the Calm Mind TM; with mewtwo_skip_calm_mind = 1 the Calm Mind TM is not taught: its moves are Recover, Shock Wave, Earthquake, Psychic. Recover is round 2's heal (league2.json heal2). Tried and dropped: Calm Mind instead of Earthquake (ext-E-l2j: Steelix's physical hits beat it at Bruno 2, Psychic and Shock Wave ran dry at Lance 2).",
+    "Cerulean Cave: run from every wild mon; only Mewtwo is caught (Master Ball)."
    ],
    "sites": [
     "MAP_CERULEAN_CAVE_1F",
@@ -35329,359 +35330,6 @@
       }
      },
      "note": "static, Lv70 (decompiled/data/maps/CeruleanCave_B1F/scripts.inc:37): the Master Ball from the Silph president, thrown on the first menu"
-    },
-    {
-     "species": "SPECIES_GOLBAT",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_ULTRA_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_ULTRA_BALL",
-       "max_balls": 4
-      }
-     },
-     "note": "Golbat L46-61, catch rate 90 (Cerulean Cave 2F 25 %, Cerulean Cave 1F 14 %, Cerulean Cave B1F 11 %): catch if not owned"
-    },
-    {
-     "species": "SPECIES_GOLBAT",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_GREAT_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_GREAT_BALL",
-       "max_balls": 4
-      }
-     }
-    },
-    {
-     "species": "SPECIES_GOLBAT",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_POKE_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
-      }
-     }
-    },
-    {
-     "species": "SPECIES_PARASECT",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_ULTRA_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_ULTRA_BALL",
-       "max_balls": 4
-      }
-     },
-     "note": "Parasect L49-64, catch rate 75 (Cerulean Cave 1F 15 %, Cerulean Cave 2F 14 %, Cerulean Cave B1F 14 %): catch if not owned"
-    },
-    {
-     "species": "SPECIES_PARASECT",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_GREAT_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_GREAT_BALL",
-       "max_balls": 4
-      }
-     }
-    },
-    {
-     "species": "SPECIES_PARASECT",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_POKE_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
-      }
-     }
-    },
-    {
-     "species": "SPECIES_MAGNETON",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_ULTRA_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_ULTRA_BALL",
-       "max_balls": 4
-      }
-     },
-     "note": "Magneton L49-55, catch rate 60 (Cerulean Cave 1F 20 %, Cerulean Cave 2F 10 %, Cerulean Cave B1F 10 %): catch if not owned"
-    },
-    {
-     "species": "SPECIES_MAGNETON",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_GREAT_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_GREAT_BALL",
-       "max_balls": 4
-      }
-     }
-    },
-    {
-     "species": "SPECIES_MAGNETON",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_POKE_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
-      }
-     }
-    },
-    {
-     "species": "SPECIES_DITTO",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_ULTRA_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_ULTRA_BALL",
-       "max_balls": 5
-      }
-     },
-     "note": "Ditto L52-67, catch rate 35 (Cerulean Cave B1F 15 %, Cerulean Cave 1F 11 %, Cerulean Cave 2F 11 %): catch if not owned"
-    },
-    {
-     "species": "SPECIES_DITTO",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_GREAT_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_GREAT_BALL",
-       "max_balls": 5
-      }
-     }
-    },
-    {
-     "species": "SPECIES_DITTO",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_POKE_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_POKE_BALL",
-       "max_balls": 5
-      }
-     }
-    },
-    {
-     "species": "SPECIES_KADABRA",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_GREAT_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_GREAT_BALL",
-       "max_balls": 3
-      }
-     },
-     "note": "Kadabra L55-67, catch rate 100 (Cerulean Cave B1F 25 %, Cerulean Cave 2F 11 %): catch if not owned"
-    },
-    {
-     "species": "SPECIES_KADABRA",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_POKE_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_POKE_BALL",
-       "max_balls": 3
-      }
-     }
-    },
-    {
-     "species": "SPECIES_MACHOKE",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_ULTRA_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_ULTRA_BALL",
-       "max_balls": 4
-      }
-     },
-     "note": "Machoke L46-52, catch rate 90 (Cerulean Cave 1F 10 %, Cerulean Cave 2F 10 %, Cerulean Cave B1F 10 %): catch if not owned"
-    },
-    {
-     "species": "SPECIES_MACHOKE",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_GREAT_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_GREAT_BALL",
-       "max_balls": 4
-      }
-     }
-    },
-    {
-     "species": "SPECIES_MACHOKE",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_POKE_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
-      }
-     }
-    },
-    {
-     "species": "SPECIES_ELECTRODE",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_ULTRA_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_ULTRA_BALL",
-       "max_balls": 4
-      }
-     },
-     "note": "Electrode L58-64, catch rate 60 (Cerulean Cave 1F 5 %, Cerulean Cave 2F 4 %, Cerulean Cave B1F 4 %): catch if not owned"
-    },
-    {
-     "species": "SPECIES_ELECTRODE",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_GREAT_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_GREAT_BALL",
-       "max_balls": 4
-      }
-     }
-    },
-    {
-     "species": "SPECIES_ELECTRODE",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_POKE_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
-      }
-     }
-    },
-    {
-     "species": "SPECIES_PRIMEAPE",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_ULTRA_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_ULTRA_BALL",
-       "max_balls": 4
-      }
-     },
-     "note": "Primeape L52-61, catch rate 75 (Cerulean Cave 1F 11 %): catch if not owned"
-    },
-    {
-     "species": "SPECIES_PRIMEAPE",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_GREAT_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_GREAT_BALL",
-       "max_balls": 4
-      }
-     }
-    },
-    {
-     "species": "SPECIES_PRIMEAPE",
-     "when": {
-      "have_ge": {
-       "item": "ITEM_POKE_BALL",
-       "n": 1
-      }
-     },
-     "act": {
-      "catch": {
-       "ball": "ITEM_POKE_BALL",
-       "max_balls": 4
-      }
-     }
     },
     {
      "species": "*",
