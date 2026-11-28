@@ -89,8 +89,8 @@ fn cursor_2x2(s: &mut Session, cur: u8, want: u8) -> PResult<()> {
 /// (`play/battle.rs`, `fight`) with the session's current plan segment, or the stand-in below with
 /// `--fallback-battle`. A loss is a dead branch.
 pub fn battle(s: &mut Session) -> PResult<()> {
-    battle_inner(s)?;
-    if s.carry_faint_dead && super::dex::carry_hp_frac(s) == 0.0 {
+    let lab_loss = battle_inner(s)?;
+    if s.carry_faint_dead && !lab_loss && super::dex::carry_hp_frac(s) == 0.0 {
         return Err(PlayError::Death(format!(
             "the starter fainted in a battle ({}): a dead branch before the first Center",
             s.seg
@@ -99,13 +99,19 @@ pub fn battle(s: &mut Session) -> PResult<()> {
     Ok(())
 }
 
-fn battle_inner(s: &mut Session) -> PResult<()> {
+/// `Ok(true)`: a lost lab-rival battle, which the game survives. The lab script's
+/// `trainerbattle_earlyrival ..., RIVAL_BATTLE_TUTORIAL` (`PalletTown_ProfessorOaksLab/scripts.inc:333,386,442`)
+/// sets flags 3, which include `RIVAL_BATTLE_HEAL_AFTER` (1, `include/constants/battle.h:72-73`), so
+/// `CB2_EndTrainerBattle` heals the party and continues the script instead of whiting out
+/// (`decompiled/src/battle_setup.c:905-915`; no prize money is paid, `battle_main.c:3781-3787`,
+/// `BattleScript_RivalBattleLost`). The loss is recorded for the playbook's reset rules.
+fn battle_inner(s: &mut Session) -> PResult<bool> {
     if s.fallback {
-        return stand_in(s);
+        return stand_in(s).map(|_| false);
     }
     // Wild battles: catch or run by the dex fill's rules (`play/dex.rs`), Safari included.
     if let Some(r) = super::dex::wild_battle(s) {
-        return r;
+        return r.map(|_| false);
     }
     let wild = s.wild_plan;
     let pb = super::pbook::battle_cfg(s, None);
@@ -116,12 +122,29 @@ fn battle_inner(s: &mut Session) -> PResult<()> {
     };
     let rep = super::battle::fight(&mut s.hf, &s.obs, &mut s.log, &cfg)?;
     match rep.end {
+        super::battle::BattleEnd::Lost
+            if rep
+                .trainer
+                .as_deref()
+                .is_some_and(|t| t.starts_with("TRAINER_RIVAL_OAKS_LAB")) =>
+        {
+            let t = rep.trainer.clone().unwrap_or_default();
+            s.event(
+                "playbook",
+                format!("lost to {t}: the early-rival battle heals and the game goes on"),
+                json!({"trainer": t, "lost": true}),
+            );
+            if let Some(r) = s.pb.as_mut() {
+                r.lost.push(t);
+            }
+            Ok(true)
+        }
         super::battle::BattleEnd::Lost => Err(PlayError::Death(format!(
             "blacked out in {} ({})",
             rep.trainer.as_deref().unwrap_or("a wild battle"),
             s.seg
         ))),
-        _ => Ok(()),
+        _ => Ok(false),
     }
 }
 

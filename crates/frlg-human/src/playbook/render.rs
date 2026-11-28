@@ -108,6 +108,7 @@ impl R<'_> {
             Cond::Nature(v) => v.join("/"),
             Cond::PpLe { mv, n } => format!("{} PP <= {n}", pretty(mv)),
             Cond::Trainer(t) => pretty(t),
+            Cond::Lost(t) => format!("lost to {}", pretty(t)),
         }
     }
 
@@ -374,9 +375,14 @@ impl R<'_> {
                     note(&h.note)
                 );
             } else {
+                let pre = if h.pre.is_empty() {
+                    String::new()
+                } else {
+                    format!(" First: {}.", self.rules_line(&h.pre, None))
+                };
                 let _ = writeln!(
                     out,
-                    "Hunt{when} (after `{}`): walk the {} grass for {} until caught, at most {} s{}.\n",
+                    "Hunt{when} (after `{}`): walk the {} grass for {} until caught, at most {} s{}.{pre}\n",
                     h.after,
                     pretty(&h.site),
                     sp.join(" / "),

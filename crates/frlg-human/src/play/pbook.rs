@@ -27,6 +27,9 @@ pub struct PbRun {
     pub dex: &'static Dex,
     /// Index of the current section.
     pub sec: usize,
+    /// Trainers lost to without a blackout (the lab rival, `decompiled/src/battle_setup.c:905-915`): the
+    /// human saw the loss, so the reset rules may read it (`Cond::Lost`). Not kept across a resume.
+    pub lost: Vec<String>,
 }
 
 impl PbRun {
@@ -35,6 +38,7 @@ impl PbRun {
             pb: Box::leak(Box::new(pb)),
             dex,
             sec: 0,
+            lost: vec![],
         }
     }
 
@@ -145,6 +149,7 @@ pub fn field_obs(s: &mut Session) -> Obs {
         bag,
         money,
         owned,
+        lost: s.pb.as_ref().map(|r| r.lost.clone()).unwrap_or_default(),
         battle: None,
     }
 }
@@ -315,7 +320,17 @@ pub fn stage_done(s: &mut Session, stage: &str) -> PResult<()> {
     let e = s.pb.as_ref().unwrap().engine();
     for h in sec.hunts.iter().filter(|h| h.after == stage) {
         let o = field_obs(s);
-        if !e.cond(&h.when, &o) || (!h.full && h.species.iter().all(|sp| o.owns(sp))) {
+        if !h.full && h.species.iter().all(|sp| o.owns(sp)) {
+            s.event(
+                "playbook",
+                format!("hunt at {}: not needed", h.site),
+                json!({"site": h.site}),
+            );
+            continue;
+        }
+        apply_field(s, &h.pre, &format!("before the {} hunt", h.site))?;
+        let o = field_obs(s);
+        if !e.cond(&h.when, &o) {
             s.event(
                 "playbook",
                 format!("hunt at {}: not needed", h.site),

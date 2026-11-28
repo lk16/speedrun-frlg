@@ -110,6 +110,9 @@ pub struct Calib {
     /// Extra seconds of an optional trainer when it is fought (walk, intro, outro).
     #[serde(default)]
     pub optional_s: std::collections::BTreeMap<String, f64>,
+    /// Seconds of walking to a hunt's grass and back, keyed `after:site` (charged when the hunt runs).
+    #[serde(default)]
+    pub hunt_detour_s: std::collections::BTreeMap<String, f64>,
 }
 
 pub const CALIB_JSON: &str = "human-run/playbook/calib.json";
@@ -137,6 +140,10 @@ pub struct AttemptRes {
     pub owned: Vec<String>,
     pub wild: u32,
     pub turns: u32,
+    /// Trainers lost to without a blackout (the lab rival).
+    pub lost: Vec<String>,
+    /// Timer seconds spent in hunts (walking and the battles in the grass).
+    pub hunt_s: f64,
 }
 
 /// Exp, level-up stats and level-up moves of the carry, mid-fight or not.
@@ -219,11 +226,14 @@ struct St<'a> {
     c: Carry,
     bag: Vec<(String, u32)>,
     owned: Vec<String>,
+    /// Trainers lost to without a blackout (the lab rival).
+    lost: Vec<String>,
     clock: f64,
     badges: u8,
     starter: StarterObs,
     wild: u32,
     turns: u32,
+    hunt_s: f64,
     trace: bool,
 }
 
@@ -277,6 +287,7 @@ impl St<'_> {
             bag: self.bag.clone(),
             money: 0,
             owned: self.owned.clone(),
+            lost: self.lost.clone(),
             battle: None,
         }
     }
@@ -840,6 +851,7 @@ pub fn attempt(
         },
         bag: vec![],
         owned: vec![pb.starter.clone()],
+        lost: vec![],
         clock: idle,
         badges: 0,
         starter: StarterObs {
@@ -848,6 +860,7 @@ pub fn attempt(
         },
         wild: 0,
         turns: 0,
+        hunt_s: 0.0,
         trace,
     };
     let order: Vec<&str> = cal.stages.iter().map(|s| s.stage.as_str()).collect();
@@ -862,6 +875,8 @@ pub fn attempt(
         owned: st.owned.clone(),
         wild: st.wild,
         turns: st.turns,
+        lost: st.lost.clone(),
+        hunt_s: st.hunt_s,
     };
     let mut sec_i = 0usize;
     for sc in &cal.stages {
@@ -958,9 +973,16 @@ pub fn attempt(
             // The lab rival is an early-rival battle: losing it continues the game
             // (`decompiled/src/battle_setup.c:905-915`, `CB2_EndTrainerBattle`), and the script heals
             // the party after it either way (`PalletTown_ProfessorOaksLab/scripts.inc:467-468`).
+            // `RIVAL_BATTLE_TUTORIAL` (3) includes `RIVAL_BATTLE_HEAL_AFTER` (1)
+            // (`decompiled/include/constants/battle.h:72-73`), so the loss heals instead of whiting out;
+            // no exp (the rival's mon did not faint) and no prize money. The playbook's reset rules see
+            // the loss (`Cond::Lost`).
             let early_rival = t.starts_with("TRAINER_RIVAL_OAKS_LAB");
             if (!res.won || st.c.mon.hp <= 0) && !early_rival {
                 return fin(&st, End::Death(format!("{t} in {}", sec.id)), splits);
+            }
+            if early_rival && (!res.won || st.c.mon.hp <= 0) {
+                st.lost.push(t.clone());
             }
             st.c.mon.hp = st.c.mon.hp.max(0);
             match t.as_str() {
@@ -1008,10 +1030,21 @@ pub fn attempt(
         }
         // Hunts after this stage.
         for h in sec.hunts.iter().filter(|h| h.after == sc.stage) {
-            let o = st.field_obs();
-            if !e.cond(&h.when, &o) || (!h.full && h.species.iter().all(|s| st.owned.contains(s))) {
+            if !h.full && h.species.iter().all(|s| st.owned.contains(s)) {
                 continue;
             }
+            let pre = h.pre.clone();
+            st.field(&pre);
+            let o = st.field_obs();
+            if !e.cond(&h.when, &o) {
+                continue;
+            }
+            // Walking to the grass and back (`calib.json` `hunt_detour_s`, keyed `after:site`).
+            st.clock += cal
+                .hunt_detour_s
+                .get(&format!("{}:{}", h.after, h.site))
+                .copied()
+                .unwrap_or(0.0);
             // `max_s` counts walking only (the controller's hunt budget is steps: max_s at 8 frames a
             // step); the battles in the grass add their own time.
             let steps = (e.num(&h.max_s) * FPS / 8.0) as u32;
@@ -1021,15 +1054,18 @@ pub fn attempt(
                 fixed: None,
                 after: false,
             };
+            let h0 = st.clock;
             for _ in 0..steps {
                 if !h.full && h.species.iter().all(|s| st.owned.contains(s)) {
                     break;
                 }
                 st.clock += 8.0 / FPS;
                 if let Err(end) = encounters(&mut st, sec, &enc, cal) {
+                    st.hunt_s += st.clock - h0;
                     return fin(&st, end, splits);
                 }
             }
+            st.hunt_s += st.clock - h0;
         }
         if sc.stage == sec.until {
             let fr = sec.field.clone();
@@ -1072,6 +1108,11 @@ pub struct Summary {
     pub misty: Vec<f64>,
     pub wall_s: f64,
     pub spearow: u64,
+    /// Attempts that lost the lab rival, and those of them that beat Misty.
+    pub lab_lost: u64,
+    pub lab_lost_done: u64,
+    /// Mean hunt seconds of the attempts that beat Misty.
+    pub hunt_s: f64,
     pub death_at: std::collections::BTreeMap<String, u64>,
     pub reset_at: std::collections::BTreeMap<String, u64>,
     /// Section end times of the attempts that beat Misty, in section order.
@@ -1093,7 +1134,8 @@ impl Summary {
         let mut t = format!(
             "attempts {}: Misty beaten {} ({:.1} %), deaths {} ({:.1} %), resets {} ({:.1} %)\n\
              time at Misty: p10 {} p50 {} p90 {} (mean {})\n\
-             Spearow owned at Misty: {:.1} %\n\
+             Spearow owned at Misty: {:.1} % (hunt time of those: mean {:.1} s)\n\
+             lab rival lost: {} ({:.2} %), {} of them beat Misty\n\
              wall seconds per attempt {:.0}, per Misty beaten {:.0}\n",
             self.n,
             self.done,
@@ -1107,6 +1149,10 @@ impl Summary {
             mm(self.pct(0.9)),
             mm(self.misty.iter().sum::<f64>() / self.misty.len().max(1) as f64),
             100.0 * self.spearow as f64 / self.done.max(1) as f64,
+            self.hunt_s,
+            self.lab_lost,
+            100.0 * self.lab_lost as f64 / self.n as f64,
+            self.lab_lost_done,
             self.wall_s / self.n as f64,
             self.wall_s / self.done.max(1) as f64,
         );
@@ -1140,14 +1186,21 @@ pub fn summarize(results: &[AttemptRes]) -> Summary {
         misty: vec![],
         wall_s: 0.0,
         spearow: 0,
+        lab_lost: 0,
+        lab_lost_done: 0,
+        hunt_s: 0.0,
         death_at: Default::default(),
         reset_at: Default::default(),
         sections: vec![],
     };
     for r in results {
         s.wall_s += r.wall_s;
+        let lab = !r.lost.is_empty();
+        s.lab_lost += lab as u64;
         match &r.end {
             End::Done => {
+                s.lab_lost_done += lab as u64;
+                s.hunt_s += r.hunt_s;
                 for (id, t) in &r.splits {
                     match s.sections.iter_mut().find(|x| &x.0 == id) {
                         Some(x) => x.1.push(*t),
@@ -1170,6 +1223,7 @@ pub fn summarize(results: &[AttemptRes]) -> Summary {
             }
         }
     }
+    s.hunt_s /= s.done.max(1) as f64;
     s
 }
 
@@ -1329,6 +1383,7 @@ pub fn replay_fight(
                 },
                 bag: s.bag.clone(),
                 owned: s.owned.clone(),
+                lost: vec![],
                 clock: s.timer,
                 badges: s.badges,
                 starter: StarterObs {
@@ -1337,6 +1392,7 @@ pub fn replay_fight(
                 },
                 wild: 0,
                 turns: 0,
+                hunt_s: 0.0,
                 trace: false,
             };
             let mut mem = BattleMem::default();

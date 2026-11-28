@@ -162,6 +162,8 @@ pub struct Obs {
     pub money: u32,
     /// Species owned (Pokédex flags).
     pub owned: Vec<String>,
+    /// Trainers lost to without a blackout (the lab rival, `battle_setup.c:905-915`).
+    pub lost: Vec<String>,
     pub battle: Option<BattleObs>,
 }
 

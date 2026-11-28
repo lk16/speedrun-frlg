@@ -129,6 +129,7 @@ impl<'a> Engine<'a> {
                     .is_none_or(|(_, pp)| pp <= n)
             }),
             Cond::Trainer(t) => b.is_some_and(|b| b.trainer.as_deref() == Some(t)),
+            Cond::Lost(t) => o.lost.iter().any(|x| x == t),
         }
     }
 

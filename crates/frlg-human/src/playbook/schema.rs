@@ -208,6 +208,9 @@ pub struct Hunt {
     /// empty).
     #[serde(default)]
     pub full: bool,
+    /// Field rules right before the hunt (a Potion so that the weakening turns are safe).
+    #[serde(default)]
+    pub pre: Vec<Rule>,
     #[serde(default)]
     pub note: String,
 }
@@ -344,4 +347,7 @@ pub enum Cond {
     },
     /// This battle's foe is from this trainer.
     Trainer(String),
+    /// We lost to this trainer and the game went on (only the lab rival can do that: an early-rival
+    /// battle heals after a loss, `decompiled/src/battle_setup.c:905-915`). The human saw the loss.
+    Lost(String),
 }

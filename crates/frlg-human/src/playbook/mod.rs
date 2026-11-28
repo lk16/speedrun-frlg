@@ -87,7 +87,7 @@ impl Check<'_> {
                 Cond::FoeUsed(m) | Cond::PpLe { mv: m, .. } => self.mv(m),
                 Cond::HaveGe { item, .. } => self.it(item),
                 Cond::Owned(s) => self.sp(s),
-                Cond::Trainer(t) if !self.dex.has_trainer(t) => {
+                Cond::Trainer(t) | Cond::Lost(t) if !self.dex.has_trainer(t) => {
                     self.bad.push(format!("trainer {t}"));
                 }
                 _ => {}
@@ -153,6 +153,7 @@ pub fn validate(pb: &Playbook, dex: &Dex) -> Vec<String> {
         }
         for h in &sec.hunts {
             c.cond(&h.when);
+            c.rules(&h.pre);
             c.num(&h.max_s);
             h.species.iter().for_each(|s| c.sp(s));
             if !dex.has_site(&h.site) {
