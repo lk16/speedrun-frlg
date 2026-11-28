@@ -64,6 +64,18 @@ valid, but its plans, rankings and next steps are not.
   s). The naming-screen gap is TID_hw = TM1_mGBA - about 220 cycles (sd 25-30), which is irrelevant for the
   table.
 
+**Status 2026-12-02 (p9-misty, journal `2026-12-02-10-00-playbook-p9-pareto.md`; DECISION FOR THE HUMAN).** p9 (sell TM39,
+Potions to 12 so the Magikarp is always paid, p7's thresholds; `playbook/p9-misty.json`, committed alongside, not current)
+lands between p7 and p8 on every measure: sim (a) at WR+20m 201 / 206 h (p7 192 / 191, p8 219 / 239; seeds 21 / 41),
+(b) 2 392 (p7 2 410, p8 2 383), deaths 5.0 % (6.3, 3.0); played 14 of 16 (the same Sammy and Brock deaths as p7, both
+before the mart), Misty end median 29:32 (p7 28:37, p8 29:48). A threshold optimiser on each objective finds nothing
+that wins both ((a)'s own optimum runs to 14.5 % deaths). **No candidate wins both: `playbook.json` stays p8-misty.**
+The trade-off is one number: how many seconds at Misty one point of pre-Misty death is worth. The candidates trade at
+12-13 s per point; (b) prices a point at 26 s (so p8), (a) at WR+20m at about 1 s (so p7), (a) at WR+40m at 10-18 s
+(a tie). (a) is cheap on deaths because its post-Misty part is the old model, where a Misty beater is ~1 % of a
+sub-WR+20m finish while every second shifts all of them; its slope rests on ~100 old trajectories. Human: pick (a) or
+(b), or a rate; rate below 12 s per point -> revert to p7, above -> keep p8, p9 is the hedge.
+
 **Status 2026-12-01 (p8-misty, journal `2026-12-01-10-00-playbook-potion-budget.md`).** Fidelity of Sammy, Liam and
 Brock on 2016 emulator resumes: four battle-engine fixes (Bind is a 15-power hit, Defense Curl has no viability script
 so Geodude Tackles half the time, no poison / wrap tick on the winning turn, the AI's tie-break list); all three now

@@ -324,6 +324,90 @@ Half honest: the post-Misty part is the old full-knowledge model.
 
 - **Phase 12 (2026-12-01)**: `p8-misty`: Sammy / Liam / Brock fidelity at scale (2016 emulator resumes): four battle-engine fixes (Bind is a hit, Defense Curl has no viability script, no end-of-turn tick on the winning turn, the AI's tie-break list), the forest Potion given after Sammy (calib v10), field rules fall through a rule that cannot act; the Potion budget priced (TM39 sale, Awakenings, pickups) and `p8-misty` played on 16 seeds: 16 of 16 beat Misty, but +92 s paired. Journal `2026-12-01-10-00-playbook-potion-budget.md`.
 
+- **Phase 13 (2026-12-02)**: `p9-misty` (TM39 sold, Potions to 12, p7's thresholds), an optimiser pass over the four Potion thresholds on each objective (`pbsim --opt --by-b`), the Pareto table, and the exchange rate between a second at Misty and a point of death (`pbsim --exchange`): (b) 26 s, (a) at WR+20m about 1 s, the candidates' own trade about 12 s; no candidate wins both. Played 16 seeds (14 beat Misty, the same two deaths as p7). Journal `2026-12-02-10-00-playbook-p9-pareto.md`.
+
+## p9, the Pareto table, and why (a) and (b) disagree (phase 13, 2026-12-02, `p9-misty`)
+
+**Candidate `p9-misty`** (`playbook/p9-misty.json`, rendered `p9-misty.md`; DESIGN Open 000000): sell TM39 at the Pewter
+mart (¥1500: price 3000 in `decompiled/src/data/items.json`, sold at half, `item_menu.c:1933`), top the Potions up to 12
+(price 300), no forest item ball, p7's in-battle thresholds (Sammy 30 %, Brock 40 %, Misty 50 %, Route 3 20 %). The
+money: ¥4808 at the mart (phase 12), +1500 = 6308; the worst case (no Potion carried in) spends 12 x 300 + 4 Repels x 350
++ 3 Awakenings x 250 + 2 Antidotes x 100 = 5950 and leaves 358, +360 on Route 3 = 718 >= the Magikarp's
+`MAGIKARP_PRICE` 500 (`data/maps/Route4_PokemonCenter_1F/scripts.inc:1`). Played: the Magikarp was bought in 14 of 14
+p9 attempts (p7: 3 of 14, p8: 12 of 16).
+
+**Optimiser pass** (`pbsim --opt`, n 4000, seed 31, bag fixed, axes Sammy 0.2/0.3/0.4, Brock 0.3/0.4/0.5, Misty
+0.4/0.5/0.6, Route 3 0.1/0.2/0.3, two passes; `--by-b` is new: descend on (b), print both):
+- on (b): Sammy 0.4, Brock 0.4, Misty 0.6, Route 3 0.2 (`p9b`): 2 394 -> 2 387, inside the noise.
+- on (a): Sammy 0.2, Brock 0.3, Misty 0.4, Route 3 0.1 (`p9a`): 180 -> 169 h with **deaths 5.4 -> 14.7 %**. (a) buys
+  seconds with deaths at any price, the clearest sign of the exchange rate below.
+
+**Pareto table** (simulator n 10 000, seeds 21 and 41, the same binary; played from power-on, seeds 81-96):
+
+| | p7-misty | **p9-misty** | p9b (opt on b) | p9a (opt on a) | p8-misty |
+| --- | --- | --- | --- | --- | --- |
+| bag | 10 Potions, keep TM39 | TM39 sold, 12 | TM39 sold, 12 | TM39 sold, 12 | TM39 sold, 13, forest ball |
+| thresholds Sammy / Brock / Misty / Route 3 | .3 / .4 / .5 / .2 | .3 / .4 / .5 / .2 | .4 / .4 / .6 / .2 | .2 / .3 / .4 / .1 | .4 / .5 / .6 / .2 |
+| (a) EHT at WR+20m, seed 21 / 41 | **192.2 / 190.8 h** | 201.3 / 205.9 | 206.1 / 215.1 | 193.9 / - | 219.1 / 238.8 |
+| (a) EHT at WR+40m, seed 21 / 41 | 37.4 / 40.5 | 37.4 / 40.5 | 37.4 / 40.6 | 38.3 / - | 37.5 / 40.7 |
+| (b) wall s per Misty, seed 21 / 41 | 2 410 / 2 408 | 2 392 / 2 392 | 2 387 / 2 388 | 2 573 / - | **2 383 / 2 379** |
+| sim deaths | 6.3 / 6.5 % | 5.0 / 5.3 % | 4.3 / 4.6 % | 14.5 % | **3.0 / 3.0 %** |
+| sim Misty p50 | **30:42** | 30:57 | 31:05 | 30:36 | 31:23 |
+| played Misty battle end, median (mean) | **28:37** (28:57) | 29:32 (29:37) | | | 29:48 (29:57) |
+| played deaths | 2 of 16 (s81 Sammy, s92 Brock) | 2 of 16 (the same two) | | | **0 of 16** |
+| played paired against p7 (14 seeds), median / mean | | +5.5 / +39.6 s (sd 82) | | | +91.7 / +63.1 s (sd 99) |
+| played paired against p8 (14 seeds) | | -19.3 / -23.5 s (sd 99) | | | |
+
+p9 sits strictly between p7 and p8 on every row: **no candidate wins both objectives at WR+20m.** p7 wins (a) on both
+seeds (also after charging it the Magikarp, below), p8 wins (b) on both. p9a is not a candidate: it ties p7 on (a)
+with 14.5 % deaths. At WR+40m (a) is flat (37.4-37.5 h, 40.5-40.7 h: inside 0.5 %), so there p8 wins (b) and ties (a).
+
+Played p9 is identical to p7 up to the Pewter mart (same thresholds, same seeds: Brock ends on the same frame, the two
+deaths are the same), so the played p7-p9 gap is only what the bag changes: mart +7 s (the sale), Route 3 +7, the Mt.
+Moon Center +12 (the Magikarp), Misty +14 (6 menus against 5: the extra Potions are used). The played spread after
+the mart (sd 82-99 s paired) comes from the encounter LCG: the Magikarp and the sale change the frames, so the hunts
+differ; 14 pairs give a standard error of about 22-26 s on a mean, so the played clock cannot separate p9 from either.
+`play-verify` passes on `pbp9-p9-s84` and `s94` (17 checkpoints each).
+
+**The Magikarp correction for p7.** The old post-Misty model already owns the Route 4 Magikarp (NEXT.md R3: "dropping it
++1415 h"), so (a) charges nothing when p7 skips it (11 of 14 played). Charged its 6.3 s at Misty (calib v10), p7 is
+196 / 197 h on (a) and 2 416 / 2 414 on (b): p7 still wins (a) by 3-5 % (p9 201.3 / 205.9), the order does not change.
+
+**Why (a) and (b) disagree: the exchange rate** (`pbsim --rung WR+20m --exchange`, `compose::exchange`): d(objective)/dt
+from shifting every Misty beater's clock and wall by +-10 s, and the cost of one point of death from moving 1 % of all
+attempts from "beat Misty" to "died in Misty's battle" (the wall up to Misty stays, the post-Misty wall and successes
+go).
+
+| | a second at Misty costs | a point of death costs | so 1 pp of death = |
+| --- | --- | --- | --- |
+| (b) wall s per Misty | +1.00 s | +25-27 s | **25-27 s at Misty** |
+| (a) at WR+20m | +0.31 to +0.63 % of EHT (seed 21: 0.33, seed 41: 0.50-0.63) | +0.37 to +0.44 % | **0.6-1.4 s at Misty** |
+| (a) at WR+40m | +0.024 to +0.036 % | +0.36 to +0.43 % | 10-18 s |
+
+The candidates lie on one line: p8 against p7 is +41 s (sim Misty p50) for -3.3 pp of deaths, p9 +15 s for -1.3 pp,
+p9b +23 s for -2.0 pp, p8 against p9 +26 s for -2.0 pp: **about 12-13 s per point of death in every pair.** So the
+choice is one number: if a point of pre-Misty death is worth more than about 12 s at Misty, p8; if less, p7. p9 is on
+the frontier but optimal only at about that rate; it is never the unique optimum.
+
+Why the two rates are 20-40x apart:
+- (b) counts a Misty beater as the unit of success. One point of death loses 1/92 of the successes: 2 400 / 0.92 / 100
+  = 26 s. A second at Misty is a second.
+- (a) counts a sub-WR+20m finish. The post-Misty part is 65 % of all wall time (p7 seed 21: 17 490 h of wall per 10 000
+  attempts, 6 081 h of it before Misty), and only about 1 % of the Misty beaters finish under the target. A death at
+  Misty loses only its pre-Misty wall and frees the post-Misty wall it would have spent; what it costs is the 1 %
+  chance, so about 0.4 % of EHT. A second at Misty, by contrast, moves **every** Misty beater's finish towards the
+  target edge: the sub-target finishes are the tail of about 100 old trajectories (103 of 20 000 finish, seed 21; 98,
+  seed 41), and each second pushes 0.3-0.6 % of them over. That slope is set by the old full-knowledge model's
+  post-Misty spread and its reset table, not by anything before Misty, and it doubles between the two seeds (the tail
+  is ~100 trajectories): (a)'s rate is the noisier one.
+- At a looser rung (WR+40m) the tail is fatter and a second matters less (0.03 %/s), so (a)'s rate moves to 10-18 s,
+  next to the 12-13 s break-even: the Potion question is then a tie on (a).
+
+Reading for the human: (a) at WR+20m prices pre-Misty deaths as almost free, because under the old model's post-Misty
+play an attempt that beats Misty is itself worth only ~1 % of a success; its own optimum runs to 14.5 % deaths. (b)
+prices a Misty beater as the goal. Which one governs is the human's call (NEXT.md); the evidence is that it is one
+exchange rate, about 12 s per point, against which (a) says 1 s and (b) says 26 s.
+
 ## Sammy / Brock fidelity and the Potion budget (phase 12, 2026-12-01, `p8-misty`)
 
 **Fidelity, phase 6's method at scale.** The played `tutorial` states of 32 p6/p7 attempts and the `pewter-gym` states of
@@ -969,6 +1053,17 @@ the old model's.
 
 ## Open (next steps)
 
+0000000. New in phase 13 (2026-12-02):
+   - Done: p9 (between p7 and p8 on every row), the threshold optimiser on both objectives, the exchange rate.
+   - The decision is one number: the seconds at Misty a point of pre-Misty death is worth. (b) says 26, (a) at WR+20m
+     says 0.6-1.4 (its slope rests on ~100 old trajectories and doubles between seeds 21 and 41), the candidates trade at
+     12-13. The human picks the objective; then p7 (a) or p8 (b) is the playbook, and p9 is the hedge.
+   - (a) is the wrong instrument for Potion questions while its post-Misty part is the old full-knowledge model: it
+     treats every Misty beater as ~1 % of a success, so its own optimum runs to 14.5 % deaths. A post-Misty playbook
+     (or more old trajectories, `--old-n`, for a steadier slope) would make it trustworthy.
+   - Cheaper survival, not more Potions: the p7/p9 played deaths (s81 Sammy, s92 Brock) are before the mart, where
+     p8's Sammy 40 % / Brock 50 % and the forest ball saved them. A p9 with only Sammy 0.4 (sim deaths 5.4 -> 4.8 %,
+     Misty p50 +2 s at seed 31) is the cheapest point on the line and is not played yet.
 000000. New in phase 12 (2026-12-01):
    - Done: Sammy / Liam / Brock fidelity at scale (four battle-engine fixes, all three fights inside now), the Potion
      budget priced, field-rule fall-through, `p8-misty` played (16 of 16, +92 s paired).
