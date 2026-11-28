@@ -9360,6 +9360,32 @@
           }
          },
          {
+          "not": {
+           "hp_frac_le": 0.7
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "any status: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "not": {
+           "status": "none"
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_FULL_RESTORE",
            "n": 1
@@ -9437,6 +9463,33 @@
             "status": "freeze"
            },
            {
+            "not": {
+             "hp_frac_le": 0.3
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -9447,7 +9500,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -9597,6 +9650,33 @@
             "status": "freeze"
            },
            {
+            "not": {
+             "hp_frac_le": 0.3
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -9607,7 +9687,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -9730,6 +9810,33 @@
             "status": "freeze"
            },
            {
+            "not": {
+             "hp_frac_le": 0.3
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -9740,7 +9847,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -9863,6 +9970,33 @@
             "status": "freeze"
            },
            {
+            "not": {
+             "hp_frac_le": 0.3
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -9873,7 +10007,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -9996,6 +10130,33 @@
             "status": "freeze"
            },
            {
+            "not": {
+             "hp_frac_le": 0.3
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -10006,7 +10167,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -10115,6 +10276,33 @@
           "status": "freeze"
          },
          {
+          "not": {
+           "hp_frac_le": 0.3
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "freeze: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
           "have_ge": {
            "item": "ITEM_FULL_RESTORE",
            "n": 1
@@ -10125,7 +10313,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "frozen: Full Restore"
+       "note": "freeze: Full Restore"
       },
       {
        "when": {
@@ -10218,6 +10406,32 @@
      "level": 53,
      "tree": true,
      "pre": [
+      {
+       "when": {
+        "all": [
+         {
+          "not": {
+           "status": "none"
+          }
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.7
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "any status: Full Heal"
+      },
       {
        "when": {
         "all": [
@@ -10334,6 +10548,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.4
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -10344,7 +10585,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.4
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -10366,7 +10634,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.4
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -10388,7 +10683,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -10614,6 +10909,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -10624,7 +10946,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -10646,7 +10995,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -10668,7 +11044,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -10840,6 +11216,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -10850,7 +11253,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -10872,7 +11302,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -10894,7 +11351,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -11060,6 +11517,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.65
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -11070,7 +11554,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.65
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -11092,7 +11603,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.65
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -11114,7 +11652,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -11249,6 +11787,33 @@
           "status": "sleep"
          },
          {
+          "not": {
+           "hp_frac_le": 0.5
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "sleep: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
           "have_ge": {
            "item": "ITEM_FULL_RESTORE",
            "n": 1
@@ -11259,7 +11824,34 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "asleep: Full Restore"
+       "note": "sleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.5
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "paralysis: Full Heal"
       },
       {
        "when": {
@@ -11281,7 +11873,34 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "paralysed: Full Restore"
+       "note": "paralysis: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.5
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "freeze: Full Heal"
       },
       {
        "when": {
@@ -11303,7 +11922,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "frozen: Full Restore"
+       "note": "freeze: Full Restore"
       },
       {
        "when": {
@@ -11409,6 +12028,32 @@
      "level": 54,
      "tree": true,
      "pre": [
+      {
+       "when": {
+        "all": [
+         {
+          "not": {
+           "status": "none"
+          }
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.75
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "any status: Full Heal"
+      },
       {
        "when": {
         "all": [
@@ -11531,6 +12176,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -11541,7 +12213,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -11563,7 +12262,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -11585,7 +12311,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -11836,6 +12562,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -11846,7 +12599,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -11868,7 +12648,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -11890,7 +12697,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -12087,6 +12894,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -12097,7 +12931,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -12119,7 +12980,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -12141,7 +13029,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -12338,6 +13226,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -12348,7 +13263,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -12370,7 +13312,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -12392,7 +13361,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -12552,6 +13521,33 @@
           "status": "sleep"
          },
          {
+          "not": {
+           "hp_frac_le": 0.45
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "sleep: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
           "have_ge": {
            "item": "ITEM_FULL_RESTORE",
            "n": 1
@@ -12562,7 +13558,34 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "asleep: Full Restore"
+       "note": "sleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.45
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "paralysis: Full Heal"
       },
       {
        "when": {
@@ -12584,7 +13607,34 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "paralysed: Full Restore"
+       "note": "paralysis: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.45
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "freeze: Full Heal"
       },
       {
        "when": {
@@ -12606,7 +13656,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "frozen: Full Restore"
+       "note": "freeze: Full Restore"
       },
       {
        "when": {
@@ -12746,6 +13796,32 @@
           }
          },
          {
+          "not": {
+           "hp_frac_le": 0.85
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "any status: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "not": {
+           "status": "none"
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_FULL_RESTORE",
            "n": 1
@@ -12867,6 +13943,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.55
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -12877,7 +13980,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.55
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -12899,7 +14029,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.55
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -12921,7 +14078,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -13111,6 +14268,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -13121,7 +14305,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -13143,7 +14354,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -13165,7 +14403,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -13301,6 +14539,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.6
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -13311,7 +14576,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.6
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -13333,7 +14625,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.6
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -13355,7 +14674,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -13491,6 +14810,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -13501,7 +14847,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -13523,7 +14896,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -13545,7 +14945,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -13738,6 +15138,33 @@
           "status": "sleep"
          },
          {
+          "not": {
+           "hp_frac_le": 0.6
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "sleep: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
           "have_ge": {
            "item": "ITEM_FULL_RESTORE",
            "n": 1
@@ -13748,7 +15175,34 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "asleep: Full Restore"
+       "note": "sleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.6
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "paralysis: Full Heal"
       },
       {
        "when": {
@@ -13770,7 +15224,34 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "paralysed: Full Restore"
+       "note": "paralysis: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.6
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "freeze: Full Heal"
       },
       {
        "when": {
@@ -13792,7 +15273,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "frozen: Full Restore"
+       "note": "freeze: Full Restore"
       },
       {
        "when": {
@@ -13898,6 +15379,32 @@
      "level": 56,
      "tree": true,
      "pre": [
+      {
+       "when": {
+        "all": [
+         {
+          "not": {
+           "status": "none"
+          }
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.9
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "any status: Full Heal"
+      },
       {
        "when": {
         "all": [
@@ -14028,6 +15535,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.35
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -14038,7 +15572,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.35
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -14060,7 +15621,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.35
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -14082,7 +15670,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -14321,6 +15909,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -14331,7 +15946,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -14353,7 +15995,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -14375,7 +16044,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -14556,6 +16225,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -14566,7 +16262,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -14588,7 +16311,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -14610,7 +16360,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -14746,6 +16496,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.3
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -14756,7 +16533,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.3
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -14778,7 +16582,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.3
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -14800,7 +16631,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -14936,6 +16767,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -14946,7 +16804,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -14968,7 +16853,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -14990,7 +16902,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -15126,6 +17038,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.4
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -15136,7 +17075,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.4
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -15158,7 +17124,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.4
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -15180,7 +17173,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -15315,6 +17308,33 @@
           "status": "sleep"
          },
          {
+          "not": {
+           "hp_frac_le": 0.5
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "sleep: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
           "have_ge": {
            "item": "ITEM_FULL_RESTORE",
            "n": 1
@@ -15325,7 +17345,34 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "asleep: Full Restore"
+       "note": "sleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.5
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "paralysis: Full Heal"
       },
       {
        "when": {
@@ -15347,7 +17394,34 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "paralysed: Full Restore"
+       "note": "paralysis: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.5
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "freeze: Full Heal"
       },
       {
        "when": {
@@ -15369,7 +17443,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "frozen: Full Restore"
+       "note": "freeze: Full Restore"
       },
       {
        "when": {
@@ -15517,6 +17591,32 @@
           }
          },
          {
+          "not": {
+           "hp_frac_le": 0.8
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "any status: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "not": {
+           "status": "none"
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_FULL_RESTORE",
            "n": 1
@@ -15594,6 +17694,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -15604,7 +17731,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -15626,7 +17780,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -15648,7 +17829,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -15784,6 +17965,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -15794,7 +18002,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -15816,7 +18051,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -15838,7 +18100,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -15974,6 +18236,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -15984,7 +18273,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -16006,7 +18322,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -16028,7 +18371,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -16163,6 +18506,33 @@
           "status": "sleep"
          },
          {
+          "not": {
+           "hp_frac_le": 0.45
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "sleep: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
           "have_ge": {
            "item": "ITEM_FULL_RESTORE",
            "n": 1
@@ -16173,7 +18543,34 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "asleep: Full Restore"
+       "note": "sleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.45
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "paralysis: Full Heal"
       },
       {
        "when": {
@@ -16195,7 +18592,34 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "paralysed: Full Restore"
+       "note": "paralysis: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.45
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "freeze: Full Heal"
       },
       {
        "when": {
@@ -16217,7 +18641,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "frozen: Full Restore"
+       "note": "freeze: Full Restore"
       },
       {
        "when": {
@@ -16359,6 +18783,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -16369,7 +18820,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -16391,7 +18869,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -16413,7 +18918,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -16562,6 +19067,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -16572,7 +19104,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -16594,7 +19153,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -16616,7 +19202,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -16752,6 +19338,33 @@
             "status": "sleep"
            },
            {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "sleep"
+           },
+           {
             "have_ge": {
              "item": "ITEM_FULL_RESTORE",
              "n": 1
@@ -16762,7 +19375,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
         },
         {
          "when": {
@@ -16784,7 +19424,34 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 40
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
         },
         {
          "when": {
@@ -16806,7 +19473,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
@@ -16941,6 +19608,33 @@
           "status": "sleep"
          },
          {
+          "not": {
+           "hp_frac_le": 0.45
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "sleep: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "sleep"
+         },
+         {
           "have_ge": {
            "item": "ITEM_FULL_RESTORE",
            "n": 1
@@ -16951,7 +19645,34 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "asleep: Full Restore"
+       "note": "sleep: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.45
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "paralysis: Full Heal"
       },
       {
        "when": {
@@ -16973,7 +19694,34 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "paralysed: Full Restore"
+       "note": "paralysis: Full Restore"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 40
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.45
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "freeze: Full Heal"
       },
       {
        "when": {
@@ -16995,7 +19743,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "frozen: Full Restore"
+       "note": "freeze: Full Restore"
       },
       {
        "when": {
@@ -17101,21 +19849,24 @@
     {
      "at": "icefall",
      "mart": "MAP_FOUR_ISLAND_MART",
+     "sell": [
+      "ITEM_TM38"
+     ],
      "buy": [
       [
        "ITEM_ESCAPE_ROPE",
        4
       ],
       [
-       "ITEM_MAX_POTION",
-       4
+       "ITEM_FULL_HEAL",
+       2
       ],
       [
-       "ITEM_FULL_HEAL",
-       1
+       "ITEM_MAX_POTION",
+       4
       ]
      ],
-     "note": "Four Island Mart (decompiled/data/maps/FourIsland_Mart/scripts.inc: Ultra Ball, Full Restore, Max Potion, Revive, Ice Heal, Full Heal, Escape Rope, Max Repel): the controller's 4 Escape Ropes, plus 4 Max Potions and a Full Heal for the warehouse (the first round leaves the bag nearly empty; ext-E-pga lost 3 of 4 seeds to the admins with no heal left)."
+     "note": "Four Island Mart (decompiled/data/maps/FourIsland_Mart/scripts.inc: Ultra Ball, Full Restore, Max Potion, Revive, Ice Heal, Full Heal, Escape Rope, Max Repel). TM38 is sold (this Mewtwo learns Shock Wave; selling the Great Balls soft-locked shop::sell in the Poke Balls pocket, ext-E-l2f). Then the controller's 4 Escape Ropes, 2 Full Heals (the admin's Vileplume has Sleep Powder and Stun Spore) and 4 Max Potions for the warehouse. ext-E-pga/pgb/pgc: 2 of 4 seeds lost to the admins, each with no heal or cure left (no money after the post-HoF Great Balls)."
     }
    ],
    "logistics": [
@@ -17154,26 +19905,8 @@
    "branches": [
     {
      "name": "five-island-center",
-     "when": {
-      "any": [
-       {
-        "hp_frac_le": 0.9
-       },
-       {
-        "pp_le": {
-         "mv": "MOVE_SURF",
-         "n": 8
-        }
-       },
-       {
-        "pp_le": {
-         "mv": "MOVE_BLIZZARD",
-         "n": 2
-        }
-       }
-      ]
-     },
-     "note": "Heal at the Five Island Center before the warehouse when the lead is below 90 % HP, or Surf <= 8 PP, or Blizzard <= 2 PP (after Icefall and the Dotted Hole). Guess: about 20 s; the old route had no heal there and lost to the first admin (ext-A-post-s89)."
+     "when": "always",
+     "note": "Heal at the Five Island Center before the warehouse, always: PP too (Blizzard is the Vileplume plan). Guess: about 20 s; the old route had no heal there and lost to the first admin (ext-A-post-s89); a conditional heal (HP < 90 %) let s89 in at full HP but with the Meadow grunts still ahead."
     }
    ]
   },
@@ -17187,21 +19920,28 @@
     {
      "at": "league2-entry",
      "mart": "MAP_INDIGO_PLATEAU_POKEMON_CENTER_1F",
+     "sell": [
+      "ITEM_TM38"
+     ],
      "buy": [
       [
        "ITEM_REVIVE",
        2
       ],
       [
+       "ITEM_FULL_HEAL",
+       2
+      ],
+      [
        "ITEM_FULL_RESTORE",
-       5
+       2
       ],
       [
        "ITEM_MAX_POTION",
-       10
+       12
       ]
      ],
-     "note": "Round 2 heals (legs2::league_shop at league2-entry): two Revives first (a fainted Mewtwo is revived between rooms by the room rules), Full Restores to 5, Max Potions to 10, as far as the money goes. Main97: Full Restore 5 -> 2 and one Max Elixir in round 2 (main97-route.md section 12)."
+     "note": "Round 2 heals (legs2::league_shop at league2-entry, after the controller's sales): TM38 (this Mewtwo learns Shock Wave, not Fire Blast) are sold; then two Revives (a fainted Mewtwo is revived between rooms), two Full Heals (Hypnosis, Thunder Wave), two Full Restores, and Max Potions (2500: a full heal of Mewtwo's ~250 HP for less than a Full Restore) to 12, as far as the money goes. Indigo sells no Hyper Potion or Max Revive (decompiled/data/maps/IndigoPlateau_PokemonCenter_1F/scripts.inc:53-61). Main97: Full Restore 5 -> 2 and one Max Elixir in round 2 (main97-route.md section 12)."
     }
    ],
    "logistics": [
@@ -17263,6 +20003,32 @@
           }
          },
          {
+          "not": {
+           "hp_frac_le": 0.75
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "any status: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "not": {
+           "status": "none"
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_FULL_RESTORE",
            "n": 1
@@ -17312,7 +20078,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -17334,7 +20100,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -17350,13 +20143,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -17372,13 +20192,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -17400,7 +20220,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -17422,7 +20242,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -17497,7 +20317,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -17519,7 +20339,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -17535,13 +20382,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -17557,13 +20431,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -17585,7 +20459,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -17607,7 +20481,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -17652,7 +20526,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -17674,7 +20548,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -17690,13 +20591,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -17712,13 +20640,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -17740,7 +20668,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -17762,7 +20690,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -17807,7 +20735,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -17829,7 +20757,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -17845,13 +20800,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -17867,13 +20849,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -17895,7 +20877,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -17917,7 +20899,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -17962,7 +20944,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -17984,7 +20966,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -18000,13 +21009,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -18022,13 +21058,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -18050,7 +21086,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -18072,7 +21108,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -18116,7 +21152,7 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "status": "sleep"
@@ -18138,7 +21174,34 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.45
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "paralysis: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 65
          },
          {
           "status": "paralysis"
@@ -18154,13 +21217,40 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "paralysed: Full Restore"
+       "note": "paralysis: Full Restore"
       },
       {
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.45
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "freeze: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 65
          },
          {
           "status": "freeze"
@@ -18176,13 +21266,13 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "frozen: Full Restore"
+       "note": "freeze: Full Restore"
       },
       {
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "hp_frac_le": 0.45
@@ -18204,7 +21294,7 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "hp_frac_le": 0.45
@@ -18226,7 +21316,7 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "hp_frac_le": 0.45
@@ -18309,6 +21399,32 @@
           }
          },
          {
+          "not": {
+           "hp_frac_le": 0.75
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "any status: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "not": {
+           "status": "none"
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_FULL_RESTORE",
            "n": 1
@@ -18349,7 +21465,7 @@
        "note": "HP <= 75 %"
       }
      ],
-     "note": "sParty_EliteFourBruno2: Steelix 65 (Crunch, Earthquake), Hitmonchan 65, Hitmonlee 65 (Mega Kick), Steelix 66, Machamp 68. Earthquake on both Steelix (2x; Steelix is Ground, immune to Shock Wave: ext-E-l2a lost three seeds to that), Psychic on the fighters (Main97: Fire Blast on Steelix; this Mewtwo has no Fire Blast).",
+     "note": "sParty_EliteFourBruno2: Steelix 65 (Crunch, Earthquake), Hitmonchan 65, Hitmonlee 65 (Mega Kick), Steelix 66, Machamp 68. Earthquake on both Steelix (2x; Steelix is Ground, immune to Shock Wave: ext-E-l2a lost three seeds to that), Psychic on the fighters (Main97: Fire Blast on Steelix; this Mewtwo has no Fire Blast). Blastoise leads (branch bruno-2-blastoise-lead): Surf is 2x on Steelix and it spends its own HP, no item (the heals are Mewtwo's, lv 65); when it faints Mewtwo comes in. Bruno 2 cost Mewtwo three Full Restores in ext-E-l2b/l2d.",
      "mons": [
       {
        "species": "SPECIES_STEELIX",
@@ -18358,7 +21474,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -18380,7 +21496,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -18396,13 +21539,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -18418,13 +21588,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -18440,13 +21637,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -18468,7 +21665,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -18490,7 +21687,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -18507,6 +21704,19 @@
           "item": "ITEM_FULL_RESTORE"
          },
          "note": "HP <= 45 %"
+        },
+        {
+         "when": {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_SURF",
+            "n": 0
+           }
+          }
+         },
+         "then": {
+          "move": "MOVE_SURF"
+         }
         },
         {
          "when": {
@@ -18535,7 +21745,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -18557,7 +21767,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -18573,13 +21810,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -18595,13 +21859,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -18617,13 +21908,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -18645,7 +21936,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -18667,7 +21958,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -18696,6 +21987,19 @@
          },
          "then": {
           "move": "MOVE_PSYCHIC"
+         }
+        },
+        {
+         "when": {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_SURF",
+            "n": 0
+           }
+          }
+         },
+         "then": {
+          "move": "MOVE_SURF"
          }
         },
         {
@@ -18712,7 +22016,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -18734,7 +22038,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -18750,13 +22081,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -18772,13 +22130,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -18794,13 +22179,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -18822,7 +22207,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -18844,7 +22229,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -18873,6 +22258,19 @@
          },
          "then": {
           "move": "MOVE_PSYCHIC"
+         }
+        },
+        {
+         "when": {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_SURF",
+            "n": 0
+           }
+          }
+         },
+         "then": {
+          "move": "MOVE_SURF"
          }
         },
         {
@@ -18889,7 +22287,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -18911,7 +22309,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -18927,13 +22352,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -18949,13 +22401,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.45
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -18971,13 +22450,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -18999,7 +22478,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -19021,7 +22500,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.45
@@ -19053,6 +22532,19 @@
          }
         },
         {
+         "when": {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_SURF",
+            "n": 0
+           }
+          }
+         },
+         "then": {
+          "move": "MOVE_SURF"
+         }
+        },
+        {
          "then": {
           "move": "MOVE_SHOCK_WAVE"
          }
@@ -19065,7 +22557,7 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "status": "sleep"
@@ -19087,7 +22579,34 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.45
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "sleep: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 65
          },
          {
           "status": "sleep"
@@ -19103,13 +22622,40 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "asleep: Full Restore"
+       "note": "sleep: Full Restore"
       },
       {
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.45
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "paralysis: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 65
          },
          {
           "status": "paralysis"
@@ -19125,13 +22671,40 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "paralysed: Full Restore"
+       "note": "paralysis: Full Restore"
       },
       {
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.45
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "freeze: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 65
          },
          {
           "status": "freeze"
@@ -19147,13 +22720,13 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "frozen: Full Restore"
+       "note": "freeze: Full Restore"
       },
       {
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "hp_frac_le": 0.45
@@ -19175,7 +22748,7 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "hp_frac_le": 0.45
@@ -19197,7 +22770,7 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "hp_frac_le": 0.45
@@ -19280,6 +22853,32 @@
           }
          },
          {
+          "not": {
+           "hp_frac_le": 0.8
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "any status: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "not": {
+           "status": "none"
+          }
+         },
+         {
           "have_ge": {
            "item": "ITEM_FULL_RESTORE",
            "n": 1
@@ -19329,7 +22928,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -19351,7 +22950,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -19367,13 +22993,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -19389,13 +23042,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -19411,13 +23091,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -19439,7 +23119,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -19461,7 +23141,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -19506,7 +23186,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -19528,7 +23208,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -19544,13 +23251,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -19566,13 +23300,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -19588,13 +23349,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -19616,7 +23377,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -19638,7 +23399,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -19683,7 +23444,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -19705,7 +23466,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -19721,13 +23509,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -19743,13 +23558,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -19765,13 +23607,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -19793,7 +23635,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -19815,7 +23657,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -19832,196 +23674,6 @@
           "item": "ITEM_FULL_RESTORE"
          },
          "note": "HP <= 50 %"
-        },
-        {
-         "when": {
-          "not": {
-           "pp_le": {
-            "mv": "MOVE_PSYCHIC",
-            "n": 0
-           }
-          }
-         },
-         "then": {
-          "move": "MOVE_PSYCHIC"
-         }
-        },
-        {
-         "then": {
-          "move": "MOVE_SHOCK_WAVE"
-         }
-        }
-       ]
-      },
-      {
-       "species": "SPECIES_ARBOK",
-       "rules": [
-        {
-         "when": {
-          "all": [
-           {
-            "level_ge": 40
-           },
-           {
-            "status": "sleep"
-           },
-           {
-            "have_ge": {
-             "item": "ITEM_AWAKENING",
-             "n": 1
-            }
-           }
-          ]
-         },
-         "then": {
-          "item": "ITEM_AWAKENING"
-         },
-         "note": "asleep: Awakening"
-        },
-        {
-         "when": {
-          "all": [
-           {
-            "level_ge": 40
-           },
-           {
-            "status": "sleep"
-           },
-           {
-            "have_ge": {
-             "item": "ITEM_FULL_RESTORE",
-             "n": 1
-            }
-           }
-          ]
-         },
-         "then": {
-          "item": "ITEM_FULL_RESTORE"
-         },
-         "note": "asleep: Full Restore"
-        },
-        {
-         "when": {
-          "all": [
-           {
-            "level_ge": 40
-           },
-           {
-            "status": "paralysis"
-           },
-           {
-            "have_ge": {
-             "item": "ITEM_FULL_RESTORE",
-             "n": 1
-            }
-           }
-          ]
-         },
-         "then": {
-          "item": "ITEM_FULL_RESTORE"
-         },
-         "note": "paralysed: Full Restore"
-        },
-        {
-         "when": {
-          "all": [
-           {
-            "level_ge": 40
-           },
-           {
-            "status": "freeze"
-           },
-           {
-            "have_ge": {
-             "item": "ITEM_FULL_RESTORE",
-             "n": 1
-            }
-           }
-          ]
-         },
-         "then": {
-          "item": "ITEM_FULL_RESTORE"
-         },
-         "note": "frozen: Full Restore"
-        },
-        {
-         "when": {
-          "all": [
-           {
-            "level_ge": 40
-           },
-           {
-            "hp_frac_le": 0.5
-           },
-           {
-            "have_ge": {
-             "item": "ITEM_HYPER_POTION",
-             "n": 1
-            }
-           }
-          ]
-         },
-         "then": {
-          "item": "ITEM_HYPER_POTION"
-         },
-         "note": "HP <= 50 %"
-        },
-        {
-         "when": {
-          "all": [
-           {
-            "level_ge": 40
-           },
-           {
-            "hp_frac_le": 0.5
-           },
-           {
-            "have_ge": {
-             "item": "ITEM_MAX_POTION",
-             "n": 1
-            }
-           }
-          ]
-         },
-         "then": {
-          "item": "ITEM_MAX_POTION"
-         },
-         "note": "HP <= 50 %"
-        },
-        {
-         "when": {
-          "all": [
-           {
-            "level_ge": 40
-           },
-           {
-            "hp_frac_le": 0.5
-           },
-           {
-            "have_ge": {
-             "item": "ITEM_FULL_RESTORE",
-             "n": 1
-            }
-           }
-          ]
-         },
-         "then": {
-          "item": "ITEM_FULL_RESTORE"
-         },
-         "note": "HP <= 50 %"
-        },
-        {
-         "when": {
-          "not": {
-           "pp_le": {
-            "mv": "MOVE_PSYCHIC",
-            "n": 0
-           }
-          }
-         },
-         "then": {
-          "move": "MOVE_PSYCHIC"
-         }
         },
         {
          "when": {
@@ -20038,7 +23690,278 @@
         },
         {
          "then": {
+          "move": "MOVE_PSYCHIC"
+         }
+        }
+       ]
+      },
+      {
+       "species": "SPECIES_ARBOK",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_AWAKENING",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_AWAKENING"
+         },
+         "note": "asleep: Awakening"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_RESTORE",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_RESTORE"
+         },
+         "note": "sleep: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_RESTORE",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_RESTORE"
+         },
+         "note": "paralysis: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_RESTORE",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_RESTORE"
+         },
+         "note": "freeze: Full Restore"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
+           },
+           {
+            "hp_frac_le": 0.5
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_HYPER_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_HYPER_POTION"
+         },
+         "note": "HP <= 50 %"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
+           },
+           {
+            "hp_frac_le": 0.5
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_MAX_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_MAX_POTION"
+         },
+         "note": "HP <= 50 %"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
+           },
+           {
+            "hp_frac_le": 0.5
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_RESTORE",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_RESTORE"
+         },
+         "note": "HP <= 50 %"
+        },
+        {
+         "when": {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_EARTHQUAKE",
+            "n": 0
+           }
+          }
+         },
+         "then": {
           "move": "MOVE_EARTHQUAKE"
+         }
+        },
+        {
+         "when": {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_PSYCHIC",
+            "n": 0
+           }
+          }
+         },
+         "then": {
+          "move": "MOVE_PSYCHIC"
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_SHOCK_WAVE"
          }
         }
        ]
@@ -20049,7 +23972,7 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "status": "sleep"
@@ -20071,7 +23994,34 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.5
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "sleep: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 65
          },
          {
           "status": "sleep"
@@ -20087,13 +24037,40 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "asleep: Full Restore"
+       "note": "sleep: Full Restore"
       },
       {
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.5
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "paralysis: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 65
          },
          {
           "status": "paralysis"
@@ -20109,13 +24086,40 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "paralysed: Full Restore"
+       "note": "paralysis: Full Restore"
       },
       {
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.5
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "freeze: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 65
          },
          {
           "status": "freeze"
@@ -20131,13 +24135,13 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "frozen: Full Restore"
+       "note": "freeze: Full Restore"
       },
       {
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "hp_frac_le": 0.5
@@ -20159,7 +24163,7 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "hp_frac_le": 0.5
@@ -20181,7 +24185,7 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "hp_frac_le": 0.5
@@ -20241,6 +24245,32 @@
         "item": "ITEM_REVIVE"
        },
        "note": "lead fainted: Revive"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "not": {
+           "status": "none"
+          }
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.8
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "any status: Full Heal"
       },
       {
        "when": {
@@ -20344,7 +24374,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -20366,7 +24396,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.55
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -20382,13 +24439,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.55
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -20404,13 +24488,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.55
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -20426,13 +24537,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.55
@@ -20454,7 +24565,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.55
@@ -20476,7 +24587,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.55
@@ -20521,7 +24632,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -20543,7 +24654,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.58
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -20559,13 +24697,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.58
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -20581,13 +24746,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.58
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -20603,13 +24795,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.58
@@ -20631,7 +24823,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.58
@@ -20653,7 +24845,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.58
@@ -20698,7 +24890,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -20720,7 +24912,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -20736,13 +24955,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -20758,13 +25004,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -20780,13 +25053,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -20808,7 +25081,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -20830,7 +25103,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -20875,7 +25148,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -20897,7 +25170,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.55
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -20913,13 +25213,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.55
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -20935,13 +25262,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.55
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -20957,13 +25311,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.55
@@ -20985,7 +25339,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.55
@@ -21007,7 +25361,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.55
@@ -21051,7 +25405,7 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "status": "sleep"
@@ -21073,7 +25427,34 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.55
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "sleep: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 65
          },
          {
           "status": "sleep"
@@ -21089,13 +25470,40 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "asleep: Full Restore"
+       "note": "sleep: Full Restore"
       },
       {
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.55
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "paralysis: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 65
          },
          {
           "status": "paralysis"
@@ -21111,13 +25519,40 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "paralysed: Full Restore"
+       "note": "paralysis: Full Restore"
       },
       {
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.55
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "freeze: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 65
          },
          {
           "status": "freeze"
@@ -21133,13 +25568,13 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "frozen: Full Restore"
+       "note": "freeze: Full Restore"
       },
       {
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "hp_frac_le": 0.55
@@ -21161,7 +25596,7 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "hp_frac_le": 0.55
@@ -21183,7 +25618,7 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "hp_frac_le": 0.55
@@ -21243,6 +25678,32 @@
         "item": "ITEM_REVIVE"
        },
        "note": "lead fainted: Revive"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "not": {
+           "status": "none"
+          }
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.9
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "any status: Full Heal"
       },
       {
        "when": {
@@ -21337,7 +25798,7 @@
        "note": "Psychic or Shock Wave <= 3 PP"
       }
      ],
-     "note": "sParty_ChampionRematchBulbasaur: Heracross 72 (Megahorn: a one-hit KO of Mewtwo, guess), Alakazam 73, Tyranitar 72, Gyarados 73, Arcanine 73 (Overheat), Venusaur 75. Psychic Heracross at once (Mewtwo is faster); Calm Mind twice on Alakazam; Earthquake Tyranitar; Shock Wave Gyarados (4x).",
+     "note": "sParty_ChampionRematchBulbasaur: Heracross 72 (Megahorn: a one-hit KO of Mewtwo, guess), Alakazam 73, Tyranitar 72, Gyarados 73, Arcanine 73 (Overheat), Venusaur 75. Psychic Heracross at once (Mewtwo is faster); Earthquake on Alakazam (Def base 45; two Calm Minds and Shock Waves met its own Calm Minds and cost two Full Restores in ext-E-l2g-s87); Earthquake Tyranitar; Shock Wave Gyarados (4x).",
      "mons": [
       {
        "species": "SPECIES_HERACROSS",
@@ -21346,7 +25807,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -21368,7 +25829,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.3
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -21384,13 +25872,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.3
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -21406,13 +25921,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.3
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -21428,13 +25970,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.3
@@ -21456,7 +25998,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.3
@@ -21478,7 +26020,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.3
@@ -21523,7 +26065,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -21545,7 +26087,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -21561,13 +26130,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -21583,13 +26179,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -21605,13 +26228,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -21633,7 +26256,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -21655,7 +26278,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -21675,50 +26298,20 @@
         },
         {
          "when": {
-          "all": [
-           {
-            "level_ge": 60
-           },
-           {
-            "stage_le": {
-             "stat": "spa",
-             "n": 1
-            }
-           },
-           {
-            "hp_frac_ge": 0.55
-           },
-           {
-            "not": {
-             "pp_le": {
-              "mv": "MOVE_CALM_MIND",
-              "n": 0
-             }
-            }
-           }
-          ]
-         },
-         "then": {
-          "move": "MOVE_CALM_MIND"
-         },
-         "note": "Calm Mind to +2"
-        },
-        {
-         "when": {
           "not": {
            "pp_le": {
-            "mv": "MOVE_SHOCK_WAVE",
+            "mv": "MOVE_EARTHQUAKE",
             "n": 0
            }
           }
          },
          "then": {
-          "move": "MOVE_SHOCK_WAVE"
+          "move": "MOVE_EARTHQUAKE"
          }
         },
         {
          "then": {
-          "move": "MOVE_EARTHQUAKE"
+          "move": "MOVE_SHOCK_WAVE"
          }
         }
        ]
@@ -21730,7 +26323,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -21752,7 +26345,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.55
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -21768,13 +26388,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.55
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -21790,13 +26437,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.55
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -21812,13 +26486,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.55
@@ -21840,7 +26514,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.55
@@ -21862,7 +26536,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.55
@@ -21907,7 +26581,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -21929,7 +26603,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -21945,13 +26646,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -21967,13 +26695,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -21989,13 +26744,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -22017,7 +26772,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -22039,7 +26794,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -22084,7 +26839,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -22106,7 +26861,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.55
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -22122,13 +26904,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.55
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -22144,13 +26953,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.55
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -22166,13 +27002,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.55
@@ -22194,7 +27030,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.55
@@ -22216,7 +27052,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.55
@@ -22285,7 +27121,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -22307,7 +27143,34 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "sleep"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "sleep: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "sleep"
@@ -22323,13 +27186,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "asleep: Full Restore"
+         "note": "sleep: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "paralysis"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "paralysis: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "paralysis"
@@ -22345,13 +27235,40 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "paralysed: Full Restore"
+         "note": "paralysis: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
+           },
+           {
+            "status": "freeze"
+           },
+           {
+            "not": {
+             "hp_frac_le": 0.5
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_FULL_HEAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_FULL_HEAL"
+         },
+         "note": "freeze: Full Heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "level_ge": 65
            },
            {
             "status": "freeze"
@@ -22367,13 +27284,13 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "frozen: Full Restore"
+         "note": "freeze: Full Restore"
         },
         {
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -22395,7 +27312,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -22417,7 +27334,7 @@
          "when": {
           "all": [
            {
-            "level_ge": 40
+            "level_ge": 65
            },
            {
             "hp_frac_le": 0.5
@@ -22461,7 +27378,7 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "status": "sleep"
@@ -22483,7 +27400,34 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
+         },
+         {
+          "status": "sleep"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.5
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "sleep: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 65
          },
          {
           "status": "sleep"
@@ -22499,13 +27443,40 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "asleep: Full Restore"
+       "note": "sleep: Full Restore"
       },
       {
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
+         },
+         {
+          "status": "paralysis"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.5
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "paralysis: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 65
          },
          {
           "status": "paralysis"
@@ -22521,13 +27492,40 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "paralysed: Full Restore"
+       "note": "paralysis: Full Restore"
       },
       {
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
+         },
+         {
+          "status": "freeze"
+         },
+         {
+          "not": {
+           "hp_frac_le": 0.5
+          }
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_FULL_HEAL",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "then": {
+        "item": "ITEM_FULL_HEAL"
+       },
+       "note": "freeze: Full Heal"
+      },
+      {
+       "when": {
+        "all": [
+         {
+          "level_ge": 65
          },
          {
           "status": "freeze"
@@ -22543,13 +27541,13 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "frozen: Full Restore"
+       "note": "freeze: Full Restore"
       },
       {
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "hp_frac_le": 0.5
@@ -22571,7 +27569,7 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "hp_frac_le": 0.5
@@ -22593,7 +27591,7 @@
        "when": {
         "all": [
          {
-          "level_ge": 40
+          "level_ge": 65
          },
          {
           "hp_frac_le": 0.5
@@ -22651,6 +27649,13 @@
     "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages lorelei-2 .. hall-of-fame-2. Main97's split: Champ 2 3:24:12, End 3:25:25 (video-analysis/wr-3.25.25-main97.md).",
     "The rematch trainers (FLAG_SYS_CAN_LINK_WITH_RS, decompiled/data/maps/PokemonLeague_LoreleisRoom/scripts.inc:57-62,80; decompiled/data/maps/PokemonLeague_ChampionsRoom/scripts.inc:136). The second Hall of Fame ends the run.",
     "Workstream E (2026-11-28): Mewtwo leads every rematch room (legs3 round2_planned skips the controller's Blastoise-first lead choice and PP swaps). Moves as taught by the controller: Calm Mind, Shock Wave, Earthquake, Psychic (12 PP)."
+   ],
+   "branches": [
+    {
+     "name": "bruno-2-blastoise-lead",
+     "when": "always",
+     "note": "Blastoise (Lv 61, Surf 2x on both Steelix) leads Bruno 2 and is not healed; Mewtwo (legs3::round2_lead) leads every other rematch room, revived by the room rules if it fainted."
+    }
    ]
   }
  ]
