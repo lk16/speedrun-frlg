@@ -1,4 +1,4 @@
-# Playbook p4-misty: Squirtle (LeafGreen)
+# Playbook p5-misty: Squirtle (LeafGreen)
 
 Generated from `playbook.json` by `frlg-human playbook-render`; do not edit by hand. Damage facts: min roll, no crit, every accepted starter at the stated level with no EVs; a condition every accepted starter meets is left out. Stats are as the summary screen shows them.
 
@@ -71,6 +71,8 @@ Trainers, in order:
 
 No Center, no heal in the gym (Main97). Torrent at Brock: a poisoned carry walks down before the fight.
 
+Main97 enters Liam at 4-6 HP and Brock at 10 HP, in Torrent, after walking Sammy's poison down (video-analysis/main97-torrent.md). The rules keep his poison walk before Liam (liam_steer_hp; 99 = off) and Brock; the simulator finds no gain in lower Liam / Brock heals at our level (pbsim --opt, DESIGN.md phase 9).
+
 Trainers, in order:
 
 - **Camper Liam** (Geodude Lv 10, Sandshrew Lv 11); facts at Lv 11
@@ -95,6 +97,8 @@ Reset if timer >= 17:40: Brock too slow.
 ## 5. Pewter Mart, Route 3 to the Mt. Moon Center (to `mt-moon-pc`)
 
 No Spearow hunt here: the controller's Route 3 hunt walks most of the route first (about 120 s of detour, calib v4) and two of four played hunts ended in field-poison faints; the Route 4 hunt is the one (pbsp-h3/h4 runs, 2026-11-28).
+
+Torrent (HP <= max / 3, pokemon.c:2500-2501): Water Gun one-shots every Route 3 bug in Torrent and needs 2 out of it (facts below). Main97 fights all three at 9-13 HP and never heals (main97-torrent.md). Here: no heal after Brock; a Potion only below 15 % before a fight or 20 % in it, so the carry stays in Torrent once the foes bring it there. The window is: in Torrent, and above the foe's worst hit (in brackets per mon).
 
 Encounters, by rate:
 
@@ -128,10 +132,14 @@ Route choice `mt-moon-center`: take it if (HP <= 100 % or Water Gun PP <= 10 or 
 
 At the end: if poison: Antidote; if HP <= 15 %: Potion.
 
+Target HP at the end: >= 0.15 (of max HP, after the Pokemon Center decision; in Torrent is fine).
+
 
 ## 6. Mt. Moon (to `miguel`)
 
 Repel on (the controller's `repel_on`).
+
+Out of Torrent: the Route 4 Center heals to full (center_below 1). Main97 skips that heal and fights Robby, the Rocket and Miguel at 6-12 HP in Torrent; in the simulator, at our carry's level, the Rocket's Rattata (Quick Attack first, Hyper Fang) and Miguel (Poison Gas, Disable) kill too often: skipping the heal scored 2771-2781 against 2481 s per Misty (DESIGN.md phase 9). Heal before the Rocket below 60 % and before Miguel below 90 %.
 
 Encounters, by rate:
 
