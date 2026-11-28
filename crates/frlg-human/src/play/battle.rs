@@ -2056,6 +2056,24 @@ fn pb_obs(f: &mut HumanFeed, c: &mut Ctl, log: &EventLog, sc: &Scene) -> crate::
         o.party.resize(sc.active + 1, MonObs::default());
     }
     o.party[sc.active] = me;
+    // The bench as the party screen shows it now (the snapshot is the battle start's).
+    for (i, m) in sc.party.iter().enumerate() {
+        if i == sc.active || m.is_egg {
+            continue;
+        }
+        if o.party.len() <= i {
+            o.party.resize(i + 1, MonObs::default());
+        }
+        if let Some(name) = ids::SPECIES
+            .get(m.species as usize)
+            .filter(|n| !n.is_empty())
+        {
+            o.party[i].species = name.to_string();
+        }
+        o.party[i].hp = m.hp as i32;
+        o.party[i].max_hp = m.max_hp as i32;
+        o.party[i].level = m.level as u32;
+    }
     let n = super::names::names();
     o.bag = sc
         .items
@@ -2087,6 +2105,7 @@ fn pb_obs(f: &mut HumanFeed, c: &mut Ctl, log: &EventLog, sc: &Scene) -> crate::
         last,
         balls_thrown: c.pb_mem.balls,
         stages: sc.me.stages,
+        foe_stages: sc.foe.stages,
     });
     o
 }
@@ -2184,6 +2203,24 @@ fn pb_turn(
             );
             use_item(f, c, sc, battle_ram::POCKET_POKE_BALLS, id, false)
         }
+        // An HP item at full HP has no effect and the menu asks again: the turn would repeat forever
+        // (ext-E2-c-s1087). Attack instead.
+        Act::Item(ref i)
+            if sc.me.hp >= sc.me.max_hp
+                && (matches!(
+                    i.as_str(),
+                    "ITEM_POTION" | "ITEM_SUPER_POTION" | "ITEM_HYPER_POTION" | "ITEM_MAX_POTION"
+                ) || (i == "ITEM_FULL_RESTORE" && sc.me.status == Status1::None)) =>
+        {
+            log.push(
+                f.frame(),
+                "model-vs-actual",
+                format!("playbook item {i} at full HP has no effect: best move"),
+                json!({}),
+            );
+            let mv = best_move(dex, sc);
+            use_move(f, c, sc, mv)
+        }
         Act::Item(i) => {
             let id = n.id(&i);
             let x = matches!(
@@ -2199,6 +2236,31 @@ fn pb_turn(
             use_item(f, c, sc, battle_ram::POCKET_ITEMS, id, !x)
         }
         Act::Run if c.wild => flee(f, c, log, sc),
+        Act::SwitchTo(ref sp)
+            if sc.party.iter().enumerate().any(|(i, m)| {
+                i != sc.active
+                    && m.hp > 0
+                    && !m.is_egg
+                    && ids::SPECIES
+                        .get(m.species as usize)
+                        .is_some_and(|s| *s == sp.as_str())
+            }) =>
+        {
+            let slot = sc
+                .party
+                .iter()
+                .enumerate()
+                .position(|(i, m)| {
+                    i != sc.active
+                        && m.hp > 0
+                        && !m.is_egg
+                        && ids::SPECIES
+                            .get(m.species as usize)
+                            .is_some_and(|s| *s == sp.as_str())
+                })
+                .unwrap();
+            switch_to(f, c, slot)
+        }
         other => {
             log.push(
                 f.frame(),

@@ -133,6 +133,8 @@ pub struct BattleObs {
     /// counts the battle text ("BLASTOISE's SP. ATK rose!", "... fell!"). The League rules stack X items
     /// up to a stage.
     pub stages: [i8; 7],
+    /// The foe's stat stages, same order: the battle text says them too ("KINGDRA's ATTACK rose!").
+    pub foe_stages: [i8; 7],
 }
 
 impl BattleObs {

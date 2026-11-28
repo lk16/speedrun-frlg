@@ -40,10 +40,22 @@ pub fn list_goto(s: &mut Session, want: u16) -> PResult<()> {
             continue;
         };
         if cur == want {
-            return Ok(());
+            // Settled? A press still in flight moves the cursor a row on (ext-E2: the Pearl's sale sold
+            // the Max Elixir below it).
+            s.hf.idle(6)?;
+            if list_index(s).is_some_and(|(c, _)| c == want) {
+                return Ok(());
+            }
+            continue;
         }
         s.hf.press(if want > cur { keys::DOWN } else { keys::UP })?;
-        s.hf.idle(1)?;
+        // Wait for this press to land before reading the cursor again.
+        for _ in 0..12 {
+            s.hf.idle(1)?;
+            if list_index(s).is_some_and(|(c, _)| c != cur) {
+                break;
+            }
+        }
     }
     Err(PlayError::Death(format!(
         "soft-lock: list cursor never reached row {want}"

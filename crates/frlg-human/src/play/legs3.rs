@@ -1993,6 +1993,19 @@ fn warehouse(s: &mut Session) -> PResult<()> {
     // The admins stand between the door and Gideon (`FiveIsland_RocketWarehouse/scripts.inc:75,107`):
     // the playbook's `pre` of the first admin (heals on the lead from the bag).
     super::pbook::pre_fight(s, "TRAINER_TEAM_ROCKET_ADMIN")?;
+    // The second admin's `pre` between the two (s89 met admin 2 at 51/181 HP, ext-E-pgd): walk to the first
+    // admin (27, 16) and fight her, heal, then on past the second's trigger tiles (22-24, 11) to Gideon.
+    let planned2 = s.pb.as_ref().is_some_and(|r| {
+        r.section().is_some_and(|sec| {
+            sec.trainers
+                .iter()
+                .any(|t| t.trainer == "TRAINER_TEAM_ROCKET_ADMIN_2" && !t.pre.is_empty())
+        })
+    });
+    if planned2 {
+        talk_script(s, "MAP_FIVE_ISLAND_ROCKET_WAREHOUSE", "EventScript_Admin1")?;
+        super::pbook::pre_fight(s, "TRAINER_TEAM_ROCKET_ADMIN_2")?;
+    }
     talk_script(s, "MAP_FIVE_ISLAND_ROCKET_WAREHOUSE", "EventScript_Gideon")?;
     if !flag(s, "FLAG_RECOVERED_SAPPHIRE") {
         return Err(PlayError::Fatal("no Sapphire after Gideon".into()));
@@ -2279,6 +2292,39 @@ fn mewtwo(s: &mut Session) -> PResult<()> {
     if slot != 0 {
         party_swap(s, slot, 0)?;
     }
+    // A playbook list for the Celadon store 5F at this stage (`sections/mewtwo.json` `shops`, at "mewtwo"):
+    // fly there from Cerulean and buy it (X Attacks for round 2's Earthquake sweep; Indigo sells no X items,
+    // `IndigoPlateau_PokemonCenter_1F/scripts.inc:53-61`, the 5F clerk does,
+    // `CeladonCity_DepartmentStore_5F/scripts.inc`).
+    const DEPT5: &str = "MAP_CELADON_CITY_DEPARTMENT_STORE_5F";
+    let celadon = s.pb.as_ref().and_then(|r| {
+        r.pb.sections
+            .iter()
+            .flat_map(|sec| sec.shops.iter())
+            .find(|sh| sh.at == "mewtwo" && sh.mart == DEPT5)
+            .cloned()
+    });
+    if let Some(sh) = celadon {
+        let want: Vec<(String, u16)> = sh
+            .buy
+            .iter()
+            .map(|(it, n)| (it.clone(), (*n as u16).saturating_sub(have(s, it))))
+            .filter(|(_, k)| *k > 0)
+            .collect();
+        if !want.is_empty() {
+            s.seg = "fly-celadon-x".into();
+            s.event(
+                "playbook",
+                "Celadon store 5F after Mewtwo: the playbook's list",
+                json!({"buy": sh.buy}),
+            );
+            super::items::fly(s, "MAPSEC_CELADON_CITY")?;
+            let w: Vec<(&str, u16)> = want.iter().map(|(i, k)| (i.as_str(), *k)).collect();
+            super::shop::buy(s, DEPT5, Some((1, 7)), &w)?;
+            // Out of the store: Fly works only outdoors.
+            go_map(s, "MAP_CELADON_CITY", &hm_opts())?;
+        }
+    }
     let m = Ram::new(&s.obs).party(s.hf.rec.emu())[0].clone();
     s.event(
         "decision",
@@ -2483,8 +2529,21 @@ fn round2_lead(s: &mut Session, who: &str) -> PResult<()> {
         return Ok(());
     };
     let m = Ram::new(&s.obs).party(s.hf.rec.emu())[i].clone();
-    if i == 0 || (blastoise && m.hp == 0) {
+    // A fainted Blastoise still leads when the bag has a Revive: the room's `pre` rules revive the lead.
+    if i == 0 || (blastoise && m.hp == 0 && have(s, "ITEM_REVIVE") == 0) {
         return Ok(());
+    }
+    if blastoise {
+        // Mewtwo (slot 0) gets the room's `pre` rules first; after the swap the room prep applies them to
+        // Blastoise.
+        let t = if who == "champion-2" {
+            "TRAINER_CHAMPION_REMATCH".to_string()
+        } else {
+            super::legs2::e4_trainer(who)
+        };
+        if let Some(t) = super::legs2::pb_trainer(s, &t) {
+            super::pbook::pre_fight(s, &t)?;
+        }
     }
     s.event(
         "playbook",

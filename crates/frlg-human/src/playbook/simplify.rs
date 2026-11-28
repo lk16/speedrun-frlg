@@ -13,7 +13,7 @@ use crate::data::Dex;
 
 use super::engine::Engine;
 use super::facts;
-use super::schema::{Act, Cond, EncAct, EncRule, Playbook, Rule};
+use super::schema::{Act, Cond, EncAct, EncRule, Num, Playbook, Rule};
 
 /// How far past the highest planned level (`TrainerPlan::level`) the carry can get in the playbook's
 /// scope. Generous on purpose: it only bounds `Lv <= n` and the max HP below.
@@ -75,7 +75,33 @@ impl Domain {
             .flat_map(|s| s.trainers.iter().filter_map(|t| t.level))
             .max()
             .unwrap_or(5);
-        let level_max = planned + LEVEL_MARGIN;
+        // A rule that tests a level above the plan's (round 2's `Lv >= 65` for Mewtwo, a mon that is not the
+        // starter) says a mon of that level fights here.
+        fn lit(c: &Cond, out: &mut f64) {
+            match c {
+                Cond::All(v) | Cond::Any(v) => v.iter().for_each(|c| lit(c, out)),
+                Cond::Not(c) => lit(c, out),
+                Cond::LevelGe(Num::Lit(n)) | Cond::LevelLe(Num::Lit(n)) => *out = out.max(*n),
+                _ => {}
+            }
+        }
+        let mut tested = 0.0f64;
+        for t in pb
+            .sections
+            .iter()
+            .take(i.saturating_add(1))
+            .flat_map(|s| s.trainers.iter())
+        {
+            for r in t
+                .pre
+                .iter()
+                .chain(t.default.iter())
+                .chain(t.mons.iter().flat_map(|m| m.rules.iter()))
+            {
+                lit(&r.when, &mut tested);
+            }
+        }
+        let level_max = (planned + LEVEL_MARGIN).max(tested as u32 + LEVEL_MARGIN);
         let sp = facts::species_at(dex, dex.id(&pb.starter), level_max);
         let base = dex.species[sp].base[0];
         let hp_max = ((2 * base + 31 + 255 / 4) * level_max / 100 + level_max + 10) as f64;
@@ -490,6 +516,7 @@ mod tests {
             }),
             balls_thrown: r.range(0, 3) as u32,
             stages: [0; 7],
+            foe_stages: [0; 7],
         });
         Obs {
             timer_s: r.range(0, 3000) as f64,

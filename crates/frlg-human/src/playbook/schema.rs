@@ -293,6 +293,9 @@ pub enum Act {
     Ball(String),
     /// Switch to party slot n.
     Switch(u32),
+    /// Switch to the first party mon of this species (`SPECIES_*`) that is not on the field and not
+    /// fainted (POKEMON, the mon, SHIFT). The foe gets its move in first (a switch has priority).
+    SwitchTo(String),
     Run,
     /// The last move used in this battle again (the fallback when a planned KO fails).
     Repeat,
@@ -390,11 +393,19 @@ pub enum Cond {
         stat: String,
         n: i32,
     },
+    /// The foe's stat stage (same names), counted from the battle text ("KINGDRA's ATTACK rose!").
+    FoeStageGe {
+        stat: String,
+        n: i32,
+    },
     /// PP left of one of our moves.
     PpLe {
         mv: String,
         n: u32,
     },
+    /// A party mon of this species (`SPECIES_*`) other than the active one has HP left (the party
+    /// screen shows it).
+    PartyAlive(String),
     /// This battle's foe is from this trainer.
     Trainer(String),
     /// We lost to this trainer and the game went on (only the lab rival can do that: an early-rival
