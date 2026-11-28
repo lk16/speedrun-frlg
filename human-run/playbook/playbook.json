@@ -87,9 +87,10 @@
   "brock_potion_below": 0.3,
   "miguel_poison_hp": 0,
   "liam_steer_hp": 99,
-  "cerulean_mart": 1,
+  "cerulean_mart": 0,
   "stall_below": 0,
-  "stall_floor_hp": 10
+  "stall_floor_hp": 10,
+  "rocket_heal_below": 0.3
  },
  "sections": [
   {
@@ -1328,7 +1329,7 @@
       {
        "when": {
         "hp_frac_le": {
-         "param": "mtmoon_heal_below"
+         "param": "rocket_heal_below"
         }
        },
        "then": {
