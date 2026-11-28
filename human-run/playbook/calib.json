@@ -12,7 +12,8 @@
   "v2 (2026-11-27, fidelity check, DESIGN.md \"Fidelity\"): cerulean eats the Mt. Moon Rare Candy after the Center (candy 1: the controller's plan `elixirs` candy after cerulean-heal; every played arrival at Misty was Lv 19+ through it); no Persim Berry (every played Misty start held ITEM_NONE) and no Potion top-up (the Cerulean mart buys Awakenings, Antidotes and at most one Super Potion; the played bags carried the Pewter Potions through).",
   "v3 (2026-11-27, Robby optional): mt-moon-1f base 37.6 s from a played resume of pbook-p4-s4 at mt-moon-pc with Robby skipped (2753 frames, one wild flee of wild_s); Robby's walk, intro and outro 41.9 s = the v1 base 79.5 minus that (charged only when he is fought).",
   "v3: cerulean hidden_candy 28.2 s: a played resume of pbook-p4-s4 at mega-kick with the hidden Cerulean candy (18, 7) taken reached the cerulean checkpoint 1684 frames later than the original (76 extra tiles, the pickup, the second candy).",
-  "v4 (2026-11-28, Spearow constraint): hunt_detour_s, the walk from the stage end to the hunt's grass and back: guesses (Route 4 10 s, Route 3 30 s) until a played hunt measures them."
+  "v4 (2026-11-28, Spearow constraint): hunt_detour_s, the walk from the stage end to the hunt's grass and back: guesses (Route 4 10 s, Route 3 30 s) until a played hunt measures them.",
+  "v4 measured (pbsp-h4-s31/s33, pbsp-h3-s36/s37): Route 4 after the Mega Kick tutor, 396-405 frames to the grass (6.7 s) plus about 1 s back, so 8 s; those hunts took 58 s and 95 s. Route 3 after the Pewter mart: the controller's hunt walks most of Route 3 (17 067-17 101 frames 'walking there', the three bug catchers fought on the way) and the route3 section took 527 s against a typical 354 s: about 120 s of detour beyond the Spearow battle."
  ],
  "turn_s": 10.46,
  "wild_s": 8.5,
@@ -212,7 +213,7 @@
   "TRAINER_BUG_CATCHER_ROBBY": 41.9
  },
  "hunt_detour_s": {
-  "mega-kick:MAP_ROUTE4": 10.0,
-  "pewter-mart:MAP_ROUTE3": 30.0
+  "mega-kick:MAP_ROUTE4": 8.0,
+  "pewter-mart:MAP_ROUTE3": 120.0
  }
 }
