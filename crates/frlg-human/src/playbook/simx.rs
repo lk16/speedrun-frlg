@@ -110,6 +110,9 @@ pub struct Calib {
     /// Extra seconds of an optional trainer when it is fought (walk, intro, outro).
     #[serde(default)]
     pub optional_s: std::collections::BTreeMap<String, f64>,
+    /// A wild battle run from on its first menu, start to field (replaces `wild_s` + `turn_s` there).
+    #[serde(default)]
+    pub run_battle_s: Option<f64>,
     /// Seconds of walking to a hunt's grass and back, keyed `after:site` (charged when the hunt runs).
     #[serde(default)]
     pub hunt_detour_s: std::collections::BTreeMap<String, f64>,
@@ -685,7 +688,6 @@ fn wild_fight(
     foe.moves = dex.default_moves(slot_species, level);
     foe.set_pp(dex);
     st.wild += 1;
-    st.clock += cal.wild_s;
     let mut o = st.field_obs();
     o.battle = Some(BattleObs {
         foe_species: dex.species[slot_species].name.clone(),
@@ -702,14 +704,16 @@ fn wild_fight(
         );
     }
     if d == EncDecision::Run {
-        // RUN on the first menu: one menu's time (the escape always succeeds against these early
-        // wild mons, which the carry outspeeds: `TryRunFromBattle`, an approximation).
-        st.clock += cal.turn_s;
+        // RUN on the first menu (the escape always succeeds against these early wild mons, which the
+        // carry outspeeds: `TryRunFromBattle`, an approximation): the measured whole battle, or the
+        // intro plus one menu.
+        st.clock += cal.run_battle_s.unwrap_or(cal.wild_s + cal.turn_s);
         return Ok(WildOut {
             ran: true,
             ..Default::default()
         });
     }
+    st.clock += cal.wild_s;
     let mut mem = BattleMem::default();
     let mut resume: Option<Mon> = None;
     for _ in 0..30 {
