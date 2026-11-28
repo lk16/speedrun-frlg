@@ -1,0 +1,2034 @@
+{
+ "name": "p8-misty",
+ "version": "LG",
+ "starter": "SPECIES_SQUIRTLE",
+ "notes": [
+  "Scope: power-on to Misty. After Misty the old model (`plans/2013-death-resets.md`) still runs the attempt.",
+  "Route: Main97's current LeafGreen route (`video-analysis/STRATEGY.md` 3.3-4) on the controller's walking line (`walk_grass_cost` 400). A death resets the attempt.",
+  "After Brock (Main97, STRATEGY.md 4): no grind, no wild fights; Robby fought only at Lv 15 or below; Mega Kick on Staryu. Spearow is required before Misty (human decision, NEXT.md): caught when it appears on Route 3 or 4, else hunted on Route 4 after the tutor; none by the end of Route 4 resets. Cerulean: with cerulean_hidden_candy = 1, take the hidden Rare Candy at (18, 7) (CeruleanCity/map.json) and eat it with the Mt. Moon one after the Center.",
+  "Potion budget (p8, DESIGN.md phase 12): sell TM39 at the Pewter mart (1500; items.json price 3000, sold at half, item_menu.c:1933) and top the Potions up to 13 there; that also leaves the 500 for the Route 4 Magikarp. Pick up the Viridian Forest item ball at (21, 34) on the way to Sammy (ViridianForest/map.json object 8): the only Potion a human can add before Brock."
+ ],
+ "setup": {
+  "options": {
+   "text": "Fast",
+   "scene": "Off",
+   "style": "Set",
+   "button_mode": "L=A",
+   "sound": "Stereo"
+  },
+  "title_press_s": 13.68,
+  "wild_seed": 51591,
+  "starter": {
+   "natures": [
+    "Rash",
+    "Mild"
+   ],
+   "min_iv": [
+    5,
+    8,
+    5,
+    22,
+    30,
+    0
+   ],
+   "source": "Main97's fitted TID rule, video-analysis/main97-tid-starter.md 4",
+   "frame_lo": 8110,
+   "frame_hi": 11807
+  },
+  "notes": [
+   "Wild seed 51591 means 1 encounter to Sammy, on the third Route 1 crossing (`video-analysis/main97-target-frame.md`). The simulator and the controller write it directly: mGBA reads the title timer 62 cycles off (assumption, DESIGN.md 1)."
+  ]
+ },
+ "params": {
+  "fight_until_level": 20,
+  "bug_balls": 2,
+  "bug_throw_below": 0.6,
+  "spearow_balls": 5,
+  "spearow_throw_below": 0.5,
+  "spearow_hunt_s": 600,
+  "brock_steer_hp": 11,
+  "onix_withdraw_hp": 0,
+  "brock_reset_s": 1060,
+  "misty_heal_below": 0.5,
+  "misty_reset_s": 2200,
+  "ball_hit": 0.5,
+  "title_hit": 0.5,
+  "rick_if_level_le": 0,
+  "sammy_heal_hp": 10,
+  "liam_heal_hp": 14,
+  "brock_heal_hp": 9,
+  "trainer_heal_below": 0.3,
+  "battle_potion_below": 0.3,
+  "wild_fight_above": 1.1,
+  "center_below": 1,
+  "gym_trainers_if_level_le": 0,
+  "field_heal_below": 0.3,
+  "grind_if_level_le": 0,
+  "grind_s": 60,
+  "misty_potion_below": 0.6,
+  "staryu_kick_from_level": 19,
+  "robby_if_level_le": 15,
+  "cerulean_hidden_candy": 1,
+  "lab_loss_reset_s": 0,
+  "route1_fight_above": 0,
+  "forest_fight_above": 1.1,
+  "liam_potion_below": 0.45,
+  "spearow_catch_hp": 0.0,
+  "spearow_hunt_heal": 0.3,
+  "spearow_potion_below": 0.25,
+  "lab_tail_whips": 2,
+  "route3_potion_below": 0.2,
+  "route3_heal_below": 0.15,
+  "route3_end_heal_below": 0.15,
+  "mtmoon_potion_below": 0.3,
+  "mtmoon_heal_below": 0,
+  "mtmoon_end_heal_below": 0.3,
+  "miguel_potion_below": 0.3,
+  "miguel_heal_below": 0.9,
+  "brock_potion_below": 0.5,
+  "miguel_poison_hp": 0,
+  "liam_steer_hp": 99,
+  "cerulean_mart": 0,
+  "stall_below": 0,
+  "stall_floor_hp": 10,
+  "rocket_heal_below": 0.6,
+  "viridian_center_below": 0,
+  "forest_cure_hp": 99,
+  "route3_hunt_s": 600,
+  "route3_hunt_heal_hp": 6,
+  "route3_spearow_potion_hp": 10,
+  "sammy_potion_below": 0.4,
+  "sammy_poison_potion_hp": 8,
+  "sammy_tail_whips": 1,
+  "route3_hunt_min_hp": 0,
+  "tm39_sell": 1,
+  "pewter_potions": 13,
+  "pewter_awakenings": 3,
+  "forest_potion_ball": 1,
+  "forest_potion_ball2": 0,
+  "mtmoon_potion": 0
+ },
+ "sections": [
+  {
+   "id": "lab",
+   "title": "Starter and Rival 1",
+   "until": "rival-lab",
+   "trainers": [
+    {
+     "trainer": "TRAINER_RIVAL_OAKS_LAB_BULBASAUR",
+     "level": 5,
+     "mons": [
+      {
+       "species": "SPECIES_BULBASAUR",
+       "rules": [
+        {
+         "when": {
+          "foe_turn_lt": {
+           "param": "lab_tail_whips"
+          }
+         },
+         "then": {
+          "move": "MOVE_TAIL_WHIP"
+         },
+         "note": "the rival's Defense -1 a whip: lab losses 7.3 -> 2.5 % in the simulator; Main97 whips twice when the rival Growls first, STRATEGY.md 4"
+        },
+        {
+         "then": {
+          "move": "MOVE_TACKLE"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "resets": [
+    {
+     "when": {
+      "all": [
+       {
+        "lost": "TRAINER_RIVAL_OAKS_LAB_BULBASAUR"
+       },
+       {
+        "timer_ge": {
+         "param": "lab_loss_reset_s"
+        }
+       }
+      ]
+     },
+     "reason": "lost the lab rival (no exp)"
+    }
+   ],
+   "notes": [
+    "A loss is not a blackout: the lab battle heals after a loss (RIVAL_BATTLE_TUTORIAL includes RIVAL_BATTLE_HEAL_AFTER, battle_setup.c:905-915). It costs the rival's exp and prize money."
+   ]
+  },
+  {
+   "id": "route1",
+   "title": "Route 1, the parcel, back north",
+   "until": "tutorial",
+   "sites": [
+    "MAP_ROUTE1"
+   ],
+   "notes": [
+    "Expect 1 encounter, on the third crossing (seed 51591).",
+    "Fight the one encounter with Tackle (Lv 6, no Bubble yet): 3-7 menus, about +19 s against running, and the carry reaches Colton at Lv 13 with Water Gun (played, DESIGN.md phase 10)."
+   ],
+   "encounters": [
+    {
+     "species": "*",
+     "act": {
+      "fight": {
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "then": {
+          "move": "MOVE_TACKLE"
+         }
+        }
+       ]
+      }
+     },
+     "note": "exp: the 15-32 exp close the 14 our carry lacks for Lv 13 (Water Gun) at the end of Brock; Main97 fights this encounter too (S18417 Pidgey Lv 3, 23 exp). Not the 1 % Pidgey Lv 5 (Sand-Attack at 5, level_up_learnsets.h)",
+     "when": {
+      "all": [
+       {
+        "not": {
+         "status": "poison"
+        }
+       },
+       {
+        "hp_frac_ge": {
+         "param": "route1_fight_above"
+        }
+       },
+       {
+        "not": {
+         "foe_level_ge": 5
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "branches": [
+    {
+     "name": "viridian-center",
+     "when": {
+      "hp_frac_le": {
+       "param": "viridian_center_below"
+      }
+     },
+     "note": "after the Route 1 fight: a free heal for Sammy, Liam and Brock (the Potions are the binding resource before the Pewter mart)"
+    }
+   ]
+  },
+  {
+   "id": "forest",
+   "title": "Route 2 and Viridian Forest",
+   "until": "forest-north",
+   "sites": [
+    "MAP_ROUTE2",
+    "MAP_VIRIDIAN_FOREST"
+   ],
+   "notes": [
+    "Sammy rule (Main97): poisoned by Sammy means no bug catches; otherwise catch both bugs on the way."
+   ],
+   "encounters": [
+    {
+     "species": "SPECIES_CATERPIE",
+     "when": {
+      "not": {
+       "status": "poison"
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": {
+        "param": "bug_balls"
+       },
+       "weaken": "MOVE_BUBBLE",
+       "throw_below": {
+        "param": "bug_throw_below"
+       }
+      }
+     }
+    },
+    {
+     "species": "SPECIES_WEEDLE",
+     "when": {
+      "not": {
+       "status": "poison"
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": {
+        "param": "bug_balls"
+       },
+       "weaken": "MOVE_BUBBLE",
+       "throw_below": {
+        "param": "bug_throw_below"
+       }
+      }
+     }
+    },
+    {
+     "species": "SPECIES_PIKACHU",
+     "act": "run",
+     "note": "caught later (Power Plant)"
+    },
+    {
+     "species": "*",
+     "when": {
+      "all": [
+       {
+        "not": {
+         "status": "poison"
+        }
+       },
+       {
+        "hp_frac_ge": {
+         "param": "forest_fight_above"
+        }
+       },
+       {
+        "level_le": {
+         "param": "fight_until_level"
+        }
+       }
+      ]
+     },
+     "act": {
+      "fight": {
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "then": {
+          "move": "MOVE_BUBBLE"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "species": "*",
+     "act": "run"
+    }
+   ],
+   "trainers": [
+    {
+     "trainer": "TRAINER_BUG_CATCHER_RICK",
+     "optional": true,
+     "fight_if": {
+      "level_le": {
+       "param": "rick_if_level_le"
+      }
+     },
+     "level": 6,
+     "note": "exp for Bubble (Lv 7) before Sammy: with seed 51591 there is one Route 1 encounter",
+     "mons": [
+      {
+       "species": "*",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "then": {
+          "move": "MOVE_BUBBLE"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "trainer": "TRAINER_BUG_CATCHER_SAMMY",
+     "level": 6,
+     "mons": [
+      {
+       "species": "SPECIES_WEEDLE",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "status": "poison"
+           },
+           {
+            "hp_le": {
+             "param": "sammy_poison_potion_hp"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "poisoned: Poison Sting (up to 4, crit 9) plus the tick (max HP / 8, battle_util.c:805-813) can take this much in one turn"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "sammy_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "foe_turn_lt": {
+             "param": "sammy_tail_whips"
+            }
+           },
+           {
+            "not": {
+             "level_ge": 7
+            }
+           }
+          ]
+         },
+         "then": {
+          "move": "MOVE_TAIL_WHIP"
+         },
+         "note": "Lv 6 has Tackle only (Bubble at Lv 7, level_up_learnsets.h): Weedle's Defense -1 a whip"
+        },
+        {
+         "when": {
+          "not": {
+           "level_ge": 7
+          }
+         },
+         "then": {
+          "move": "MOVE_TACKLE"
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_BUBBLE"
+         }
+        }
+       ]
+      }
+     ],
+     "pre": [
+      {
+       "when": {
+        "hp_le": {
+         "param": "sammy_heal_hp"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
+      }
+     ]
+    }
+   ],
+   "field": [
+    {
+     "when": {
+      "all": [
+       {
+        "status": "poison"
+       },
+       {
+        "hp_le": {
+         "param": "forest_cure_hp"
+        }
+       }
+      ]
+     },
+     "then": {
+      "item": "ITEM_ANTIDOTE"
+     },
+     "note": "Sammy's poison: cure at the forest exit rather than walk it down to Pewter (the walk to the gym costs about 22 HP, 1 HP every 4 steps, decompiled/src/field_poison.c:93-118)"
+    }
+   ]
+  },
+  {
+   "id": "pewter",
+   "title": "Pewter Gym: Liam and Brock",
+   "until": "brock",
+   "notes": [
+    "No Center, no heal in the gym (Main97). Torrent at Brock: a poisoned carry walks down before the fight.",
+    "Main97 enters Liam at 4-6 HP and Brock at 10 HP, in Torrent, after walking Sammy's poison down (video-analysis/main97-torrent.md). The rules keep his poison walk before Liam (liam_steer_hp; 99 = off) and Brock; the simulator finds no gain in lower Liam / Brock heals at our level (pbsim --opt, DESIGN.md phase 9)."
+   ],
+   "trainers": [
+    {
+     "trainer": "TRAINER_CAMPER_LIAM",
+     "level": 11,
+     "mons": [
+      {
+       "species": "SPECIES_GEODUDE",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "liam_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "then": {
+          "move": "MOVE_BUBBLE"
+         }
+        }
+       ]
+      },
+      {
+       "species": "SPECIES_SANDSHREW",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "liam_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "then": {
+          "move": "MOVE_BUBBLE"
+         }
+        }
+       ]
+      }
+     ],
+     "pre": [
+      {
+       "when": {
+        "status": "poison"
+       },
+       "then": {
+        "poison_walk": {
+         "param": "liam_steer_hp"
+        }
+       },
+       "note": "Torrent entry (Main97 WR: 17/26 poisoned after Sammy, Antidote at 4/26, video-analysis/main97-torrent.md)"
+      },
+      {
+       "when": {
+        "status": "poison"
+       },
+       "then": {
+        "item": "ITEM_ANTIDOTE"
+       }
+      },
+      {
+       "when": {
+        "hp_le": {
+         "param": "liam_heal_hp"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
+      }
+     ]
+    },
+    {
+     "trainer": "TRAINER_LEADER_BROCK",
+     "level": 12,
+     "tree": true,
+     "mons": [
+      {
+       "species": "SPECIES_GEODUDE",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "brock_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "when": "torrent",
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_BUBBLE"
+         }
+        }
+       ]
+      },
+      {
+       "species": "SPECIES_ONIX",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "brock_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "not": {
+             "foe_turn_ge": 1
+            }
+           },
+           {
+            "hp_le": {
+             "param": "onix_withdraw_hp"
+            }
+           }
+          ]
+         },
+         "then": {
+          "move": "MOVE_WITHDRAW"
+         },
+         "note": "Rock Tomb range"
+        },
+        {
+         "when": "torrent",
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_BUBBLE"
+         }
+        }
+       ]
+      }
+     ],
+     "pre": [
+      {
+       "when": {
+        "status": "poison"
+       },
+       "then": {
+        "poison_walk": {
+         "param": "brock_steer_hp"
+        }
+       },
+       "note": "Torrent entry"
+      },
+      {
+       "when": {
+        "status": "poison"
+       },
+       "then": {
+        "item": "ITEM_ANTIDOTE"
+       }
+      },
+      {
+       "when": {
+        "hp_le": {
+         "param": "brock_heal_hp"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
+      }
+     ]
+    }
+   ],
+   "resets": [
+    {
+     "when": {
+      "timer_ge": {
+       "param": "brock_reset_s"
+      }
+     },
+     "reason": "Brock too slow"
+    }
+   ]
+  },
+  {
+   "id": "route3",
+   "title": "Pewter Mart, Route 3 to the Mt. Moon Center",
+   "until": "mt-moon-pc",
+   "sites": [
+    "MAP_ROUTE3"
+   ],
+   "encounters": [
+    {
+     "species": "SPECIES_SPEAROW",
+     "when": {
+      "hp_frac_ge": {
+       "param": "spearow_catch_hp"
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": {
+        "param": "spearow_balls"
+       },
+       "weaken": "MOVE_TACKLE",
+       "throw_below": {
+        "param": "spearow_throw_below"
+       },
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_le": {
+             "param": "route3_spearow_potion_hp"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal (exact HP: the Mt. Moon Center heals after)"
+        }
+       ]
+      }
+     },
+     "note": "the Farfetch'd trade (ingame_trades.h:66-80): required before Misty"
+    },
+    {
+     "species": "SPECIES_JIGGLYPUFF",
+     "act": "run"
+    },
+    {
+     "species": "*",
+     "when": {
+      "all": [
+       {
+        "not": {
+         "status": "poison"
+        }
+       },
+       {
+        "hp_frac_ge": {
+         "param": "wild_fight_above"
+        }
+       },
+       {
+        "level_le": {
+         "param": "fight_until_level"
+        }
+       }
+      ]
+     },
+     "act": {
+      "fight": {
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "species": "*",
+     "act": "run"
+    }
+   ],
+   "trainers": [
+    {
+     "trainer": "TRAINER_BUG_CATCHER_COLTON",
+     "level": 13,
+     "mons": [
+      {
+       "species": "SPECIES_CATERPIE",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "route3_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "not": "torrent"
+           },
+           {
+            "hp_frac_le": {
+             "param": "stall_below"
+            }
+           },
+           {
+            "hp_ge": {
+             "param": "stall_floor_hp"
+            }
+           }
+          ]
+         },
+         "then": {
+          "move": "MOVE_TACKLE"
+         },
+         "note": "stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      },
+      {
+       "species": "*",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "route3_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      }
+     ],
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "route3_heal_below"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
+      }
+     ]
+    },
+    {
+     "trainer": "TRAINER_BUG_CATCHER_GREG",
+     "level": 14,
+     "mons": [
+      {
+       "species": "SPECIES_CATERPIE",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "route3_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "not": "torrent"
+           },
+           {
+            "hp_frac_le": {
+             "param": "stall_below"
+            }
+           },
+           {
+            "hp_ge": {
+             "param": "stall_floor_hp"
+            }
+           }
+          ]
+         },
+         "then": {
+          "move": "MOVE_TACKLE"
+         },
+         "note": "stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      },
+      {
+       "species": "*",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "route3_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      }
+     ],
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "route3_heal_below"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
+      }
+     ]
+    },
+    {
+     "trainer": "TRAINER_BUG_CATCHER_JAMES",
+     "level": 15,
+     "mons": [
+      {
+       "species": "SPECIES_CATERPIE",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "route3_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "not": "torrent"
+           },
+           {
+            "hp_frac_le": {
+             "param": "stall_below"
+            }
+           },
+           {
+            "hp_ge": {
+             "param": "stall_floor_hp"
+            }
+           }
+          ]
+         },
+         "then": {
+          "move": "MOVE_TACKLE"
+         },
+         "note": "stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      },
+      {
+       "species": "*",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "route3_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      }
+     ],
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "route3_heal_below"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
+      }
+     ]
+    }
+   ],
+   "branches": [
+    {
+     "name": "mt-moon-center",
+     "when": {
+      "any": [
+       {
+        "hp_frac_le": {
+         "param": "center_below"
+        }
+       },
+       {
+        "pp_le": {
+         "mv": "MOVE_WATER_GUN",
+         "n": 10
+        }
+       },
+       {
+        "all": [
+         {
+          "status": "poison"
+         },
+         {
+          "not": {
+           "have_ge": {
+            "item": "ITEM_ANTIDOTE",
+            "n": 1
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "note": "the Route 4 Center at Mt. Moon's entrance: HP, PP, status"
+    }
+   ],
+   "field": [
+    {
+     "when": {
+      "status": "poison"
+     },
+     "then": {
+      "item": "ITEM_ANTIDOTE"
+     }
+    },
+    {
+     "when": {
+      "hp_frac_le": {
+       "param": "route3_end_heal_below"
+      }
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     }
+    }
+   ],
+   "hunts": [
+    {
+     "site": "MAP_ROUTE3",
+     "species": [
+      "SPECIES_SPEAROW"
+     ],
+     "after": "TRAINER_BUG_CATCHER_JAMES",
+     "max_s": {
+      "param": "route3_hunt_s"
+     },
+     "when": {
+      "all": [
+       {
+        "have_ge": {
+         "item": "ITEM_POKE_BALL",
+         "n": 1
+        }
+       },
+       {
+        "hp_ge": {
+         "param": "route3_hunt_min_hp"
+        }
+       }
+      ]
+     },
+     "pre": [
+      {
+       "when": {
+        "hp_le": {
+         "param": "route3_hunt_heal_hp"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
+      }
+     ],
+     "note": "Main97's Spearow (WR video 1113-1146, stream run 18417 video 9525-9606; video-analysis/main97-spearow.md): the grass south of the path between James and Lass Robin, entered right after James; 35 % of Route 3 encounters, Lv 6-8; the Mt. Moon Center heals the damage"
+    }
+   ],
+   "notes": [
+    "No Spearow hunt here: the controller's Route 3 hunt walks most of the route first (about 120 s of detour, calib v4) and two of four played hunts ended in field-poison faints; the Route 4 hunt is the one (pbsp-h3/h4 runs, 2026-11-28).",
+    "Torrent (HP <= max / 3, pokemon.c:2500-2501): Water Gun one-shots every Route 3 bug in Torrent and needs 2 out of it (facts below). Main97 fights all three at 9-13 HP and never heals (main97-torrent.md). Here: no heal after Brock; a Potion only below 15 % before a fight or 20 % in it, so the carry stays in Torrent once the foes bring it there. The window is: in Torrent, and above the foe's worst hit (in brackets per mon)."
+   ],
+   "target_hp": {
+    "min": {
+     "param": "route3_end_heal_below"
+    },
+    "note": "of max HP, after the Pokemon Center decision; in Torrent is fine"
+   }
+  },
+  {
+   "id": "mtmoon",
+   "title": "Mt. Moon",
+   "until": "miguel",
+   "sites": [
+    "MAP_MT_MOON_1F",
+    "MAP_MT_MOON_B1F",
+    "MAP_MT_MOON_B2F"
+   ],
+   "notes": [
+    "Repel on (the controller's `repel_on`).",
+    "Out of Torrent: the Route 4 Center heals to full (center_below 1). Main97 skips that heal and fights Robby, the Rocket and Miguel at 6-12 HP in Torrent; in the simulator, at our carry's level, the Rocket's Rattata (Quick Attack first, Hyper Fang) and Miguel (Poison Gas, Disable) kill too often: skipping the heal scored 2771-2781 against 2481 s per Misty (DESIGN.md phase 9). Heal before the Rocket below 60 % and before Miguel below 90 %."
+   ],
+   "encounters": [
+    {
+     "species": "*",
+     "act": "run"
+    }
+   ],
+   "trainers": [
+    {
+     "trainer": "TRAINER_BUG_CATCHER_ROBBY",
+     "optional": true,
+     "fight_if": {
+      "level_le": {
+       "param": "robby_if_level_le"
+      }
+     },
+     "level": 15,
+     "mons": [
+      {
+       "species": "SPECIES_CATERPIE",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "mtmoon_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "not": "torrent"
+           },
+           {
+            "hp_frac_le": {
+             "param": "stall_below"
+            }
+           },
+           {
+            "hp_ge": {
+             "param": "stall_floor_hp"
+            }
+           }
+          ]
+         },
+         "then": {
+          "move": "MOVE_TACKLE"
+         },
+         "note": "stall into Torrent: let it hit (Main97, video-analysis/main97-torrent.md)"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      },
+      {
+       "species": "*",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "mtmoon_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      }
+     ],
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "mtmoon_heal_below"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
+      }
+     ],
+     "note": "not forced: Mt. Moon forces only the B2F Rocket and Miguel (forced-audit.md, MtMoon_1F/map.json)"
+    },
+    {
+     "trainer": "TRAINER_TEAM_ROCKET_GRUNT",
+     "level": 16,
+     "mons": [
+      {
+       "species": "*",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "mtmoon_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      }
+     ],
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "rocket_heal_below"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
+      }
+     ]
+    },
+    {
+     "trainer": "TRAINER_SUPER_NERD_MIGUEL",
+     "level": 17,
+     "mons": [
+      {
+       "species": "*",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "status": "poison"
+           },
+           {
+            "hp_le": {
+             "param": "miguel_poison_hp"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "Poison Gas / Smog: max HP / 8 a turn, battle_util.c:805-813"
+        },
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "miguel_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      }
+     ],
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "miguel_heal_below"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
+      }
+     ]
+    }
+   ],
+   "field": [
+    {
+     "when": {
+      "status": "poison"
+     },
+     "then": {
+      "item": "ITEM_ANTIDOTE"
+     }
+    },
+    {
+     "when": {
+      "hp_frac_le": {
+       "param": "mtmoon_end_heal_below"
+      }
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     }
+    }
+   ]
+  },
+  {
+   "id": "route4",
+   "title": "Route 4 and the Mega Kick tutor",
+   "until": "mega-kick",
+   "sites": [
+    "MAP_ROUTE4"
+   ],
+   "notes": [
+    "Spearow is required before Misty (human decision): hunt Route 4 until one is caught; with none at the end, reset."
+   ],
+   "encounters": [
+    {
+     "species": "SPECIES_SPEAROW",
+     "when": {
+      "hp_frac_ge": {
+       "param": "spearow_catch_hp"
+      }
+     },
+     "act": {
+      "catch": {
+       "ball": "ITEM_POKE_BALL",
+       "max_balls": {
+        "param": "spearow_balls"
+       },
+       "weaken": "MOVE_TACKLE",
+       "throw_below": {
+        "param": "spearow_throw_below"
+       },
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "spearow_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        }
+       ]
+      }
+     },
+     "note": "the Farfetch'd trade (ingame_trades.h:66-80): required before Misty"
+    },
+    {
+     "species": "*",
+     "when": {
+      "all": [
+       {
+        "not": {
+         "status": "poison"
+        }
+       },
+       {
+        "hp_frac_ge": {
+         "param": "wild_fight_above"
+        }
+       },
+       {
+        "level_le": {
+         "param": "fight_until_level"
+        }
+       }
+      ]
+     },
+     "act": {
+      "fight": {
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      }
+     },
+     "note": "exp"
+    },
+    {
+     "species": "*",
+     "act": "run"
+    }
+   ],
+   "hunts": [
+    {
+     "site": "MAP_ROUTE4",
+     "species": [
+      "SPECIES_SPEAROW"
+     ],
+     "max_s": {
+      "param": "spearow_hunt_s"
+     },
+     "note": "35 % of Route 4 encounters, Lv 8-12; the Cerulean Center heals after",
+     "after": "mega-kick",
+     "when": {
+      "all": [
+       {
+        "have_ge": {
+         "item": "ITEM_POKE_BALL",
+         "n": 1
+        }
+       },
+       {
+        "hp_frac_ge": {
+         "param": "spearow_catch_hp"
+        }
+       }
+      ]
+     },
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "spearow_hunt_heal"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
+      }
+     ]
+    },
+    {
+     "after": "mega-kick",
+     "site": "MAP_ROUTE4",
+     "species": [],
+     "full": true,
+     "when": {
+      "all": [
+       {
+        "level_le": {
+         "param": "grind_if_level_le"
+        }
+       },
+       {
+        "hp_frac_ge": {
+         "param": "wild_fight_above"
+        }
+       }
+      ]
+     },
+     "max_s": {
+      "param": "grind_s"
+     },
+     "note": "exp for Bite (Lv 19)"
+    }
+   ],
+   "field": [
+    {
+     "when": {
+      "status": "poison"
+     },
+     "then": {
+      "item": "ITEM_ANTIDOTE"
+     }
+    },
+    {
+     "when": {
+      "hp_frac_le": {
+       "param": "field_heal_below"
+      }
+     },
+     "then": {
+      "item": "ITEM_POTION"
+     }
+    }
+   ],
+   "resets": [
+    {
+     "when": {
+      "not": {
+       "owned": "SPECIES_SPEAROW"
+      }
+     },
+     "reason": "no Spearow"
+    }
+   ]
+  },
+  {
+   "id": "cerulean",
+   "title": "Cerulean, Misty",
+   "until": "misty",
+   "sites": [],
+   "trainers": [
+    {
+     "trainer": "TRAINER_SWIMMER_MALE_LUIS",
+     "optional": true,
+     "level": 18,
+     "fight_if": {
+      "level_le": {
+       "param": "gym_trainers_if_level_le"
+      }
+     },
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "trainer_heal_below"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
+      }
+     ],
+     "note": "exp for Bite (Lv 19)",
+     "mons": [
+      {
+       "species": "*",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "then": {
+          "move": "MOVE_TACKLE"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "trainer": "TRAINER_PICNICKER_DIANA",
+     "optional": true,
+     "level": 18,
+     "fight_if": {
+      "level_le": {
+       "param": "gym_trainers_if_level_le"
+      }
+     },
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "trainer_heal_below"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
+      }
+     ],
+     "note": "exp for Bite (Lv 19)",
+     "mons": [
+      {
+       "species": "*",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "battle_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "then": {
+          "move": "MOVE_MEGA_KICK"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "trainer": "TRAINER_LEADER_MISTY",
+     "level": 19,
+     "tree": true,
+     "pre": [
+      {
+       "when": {
+        "hp_frac_le": {
+         "param": "misty_heal_below"
+        }
+       },
+       "then": {
+        "item": "ITEM_POTION"
+       }
+      }
+     ],
+     "mons": [
+      {
+       "species": "SPECIES_STARYU",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "misty_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "when": {
+          "level_ge": {
+           "param": "staryu_kick_from_level"
+          }
+         },
+         "then": {
+          "move": "MOVE_MEGA_KICK"
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_GUN"
+         }
+        }
+       ]
+      },
+      {
+       "species": "SPECIES_STARMIE",
+       "rules": [
+        {
+         "when": {
+          "all": [
+           {
+            "hp_frac_le": {
+             "param": "misty_potion_below"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "in-battle heal"
+        },
+        {
+         "when": {
+          "level_ge": 19
+         },
+         "then": {
+          "move": "MOVE_BITE"
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_MEGA_KICK"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "resets": [
+    {
+     "when": {
+      "timer_ge": {
+       "param": "misty_reset_s"
+      }
+     },
+     "reason": "Misty too slow"
+    }
+   ],
+   "notes": [
+    "With cerulean_mart = 0: no Cerulean mart before Misty (Main97 walks from the Center to the gym, video-analysis/main97-torrent.md); the Awakenings and 2 Antidotes are bought at the Pewter mart (PewterCity_Mart/scripts.inc:27,29)."
+   ]
+  }
+ ]
+}

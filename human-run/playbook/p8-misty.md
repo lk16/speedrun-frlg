@@ -1,0 +1,120 @@
+# Playbook p8-misty: Squirtle, LeafGreen
+
+What to do, stretch by stretch. Why each rule is there (sources, simulator numbers, the parameters) is in `playbook-notes.md`. Generated from `playbook.json` by `frlg-human playbook-render`: do not edit by hand.
+
+Reading it: rules apply left to right, the first that fits wins; HP is your lead's; a Potion rule needs one in the bag. Damage facts hold for every accepted starter at the stated level (min roll, no crit); "[faster; Tackle <= 7, crit 14]" is who moves first and the foe's hardest hit.
+
+- Scope: power-on to Misty.
+- After Brock: no grind, no wild fights; Robby fought only at Lv 15 or below; Mega Kick on Staryu.
+
+## Setup
+
+- Save with the options: text Fast, battle scene Off, battle style Set, button mode L=A, sound Stereo.
+- Title screen: press A 13.68 s after the title fades in (wild seed 51591).
+- Bedroom: read the ID No. on the trainer card and look up its earliest FRAME >= 8110 for Squirtle, Rash or Mild, IVs HP >= 5, Atk >= 8, Def >= 5, Spe >= 22, SpA >= 30. None by FRAME 11807: reset (dead ID).
+- At the ball: wait for that FRAME (about 64 a second), then check the summary; not the target: reset.
+- Wild seed 51591 means 1 encounter to Sammy, on the third Route 1 crossing.
+
+## 1. Starter and Rival 1
+
+A loss is not a blackout: the lab battle heals after a loss.
+
+- **Rival** (you Lv 5): Bulbasaur Lv 5 [faster; Tackle <= 4, crit 8]: if its first 2 turns: Tail Whip; else Tackle (5 hits, 95 % acc)
+- **Reset** if lost to Rival.
+
+## 2. Route 1, the parcel, back north
+
+Expect 1 encounter, on the third crossing.
+
+- Wild, Route 1:
+  - Pidgey 50 % Lv 2-5, Rattata 50 % Lv 2-4: if not poisoned and foe Lv <= 4: fight (if HP <= 30 %: Potion; else Tackle); else run
+- Viridian Center: skip.
+
+## 3. Route 2 and Viridian Forest
+
+Sammy rule: poisoned by Sammy means no bug catches; otherwise catch both bugs on the way.
+
+- Wild, Route 2:
+  - run: Pidgey 45 %, Rattata 45 %
+  - Caterpie 5 % Lv 4-5, Weedle 5 % Lv 4-5: if not poisoned and none owned: catch it (Bubble while its bar is above 60 %, then up to 2 Poké Balls); else run
+- Wild, Viridian Forest:
+  - Caterpie 40 % Lv 3-5, Weedle 40 % Lv 3-5: if not poisoned and none owned: catch it (Bubble while its bar is above 60 %, then up to 2 Poké Balls); else run
+  - run: Metapod 10 %, Kakuna 5 %, Pikachu 5 %
+- Skip Bug Catcher Rick.
+- **Bug Catcher Sammy** (you Lv 6). Before: if HP <= 10: Potion. Weedle Lv 9 [slower; Poison Sting <= 4, crit 9]: if poisoned and HP <= 8: Potion; if HP <= 40 %: Potion; if its first turn and Lv <= 6: Tail Whip; if Lv <= 6: Tackle (7 hits, 95 % acc); else Bubble (6 hits)
+- End: if poisoned: Antidote.
+
+## 4. Pewter Gym: Liam and Brock
+
+No Center, no heal in the gym.
+
+- **Camper Liam** (you Lv 11). Before: if poisoned: Antidote; if HP <= 14: Potion. In battle, first: if HP <= 45 %: Potion.
+  - Geodude Lv 10 [faster; Tackle <= 7, crit 14]: Bubble (OHKO)
+  - Sandshrew Lv 11 [faster; Scratch <= 7, crit 14]: Bubble (3 hits; 2 hits in Torrent)
+- **Leader Brock** (you Lv 12). Before: if poisoned: walk down to 11 HP; if poisoned: Antidote; if HP <= 9: Potion. In battle, first: if HP <= 50 %: Potion.
+  - Geodude Lv 12 [faster; Tackle <= 7, crit 14]: if in Torrent: Water Gun (OHKO); else Bubble (2 hits; OHKO in Torrent)
+  - Onix Lv 14 [slower; Rock Tomb <= 12, crit 24]: if in Torrent: Water Gun (OHKO); else Bubble (2 hits)
+- **Reset** if timer >= 17:40.
+
+## 5. Pewter Mart, Route 3 to the Mt. Moon Center
+
+Torrent: Water Gun one-shots every Route 3 bug in Torrent and needs 2 out of it.
+
+- In every battle, first: if HP <= 20 %: Potion.
+- Wild, Route 3:
+  - Spearow 35 % Lv 6-8: if none owned: catch it (if HP <= 10: Potion; Tackle while its bar is above 50 %, then up to 5 Poké Balls); else run
+  - run: Pidgey 30 %, Nidoran♀ 14 %, Jigglypuff 10 %, Mankey 10 %, Nidoran♂ 1 %
+- **Bug Catcher Colton** (you Lv 13). Before: if HP <= 15 %: Potion.
+  - Caterpie Lv 10 [faster; Tackle <= 4, crit 8]: Water Gun (2 hits; OHKO in Torrent if SpA >= 24)
+  - Weedle Lv 10 [faster; Poison Sting <= 4, crit 9]: Water Gun (2 hits; OHKO in Torrent)
+  - Caterpie Lv 10 [faster; Tackle <= 4, crit 8]: Water Gun (2 hits; OHKO in Torrent if SpA >= 24)
+- **Bug Catcher Greg** (you Lv 14). Before: if HP <= 15 %: Potion.
+  - Weedle Lv 9 [faster; Poison Sting <= 4, crit 9]: Water Gun (2 hits; OHKO in Torrent)
+  - Kakuna Lv 9 [faster]: Water Gun (2 hits; OHKO in Torrent)
+  - Caterpie Lv 9 [faster; Tackle <= 3, crit 6]: Water Gun (OHKO)
+  - Metapod Lv 9 [faster]: Water Gun (2 hits; OHKO in Torrent)
+- **Bug Catcher James** (you Lv 15). Before: if HP <= 15 %: Potion.
+  - Caterpie Lv 11 [faster; Tackle <= 4, crit 8]: Water Gun (2 hits; OHKO in Torrent)
+  - Metapod Lv 11 [faster]: Water Gun (2 hits; OHKO in Torrent)
+- **Hunt Spearow** right after Bug Catcher James, if 1+ Poké Ball, while none owned: walk the Route 3 grass until caught, at most 600 s. First: if HP <= 6: Potion.
+- Mt. Moon Center: go.
+- End: if poisoned: Antidote; if HP <= 15 %: Potion; target HP >= 15 %.
+
+## 6. Mt. Moon
+
+Repel on. Out of Torrent: the Route 4 Center heals to full.
+
+- In every battle, first: if HP <= 30 %: Potion.
+- Wild (Mt. Moon 1F, Mt. Moon B1F, Mt. Moon B2F): run from everything.
+- **Bug Catcher Robby** (you Lv 15), only if Lv <= 15
+  - Caterpie Lv 10 [faster; Tackle <= 4, crit 8]: Water Gun (2 hits; OHKO in Torrent)
+  - Metapod Lv 10 [faster]: Water Gun (2 hits; OHKO in Torrent)
+  - Caterpie Lv 10 [faster; Tackle <= 4, crit 8]: Water Gun (2 hits; OHKO in Torrent)
+- **Team Rocket Grunt** (you Lv 16). Before: if HP <= 60 %: Potion.
+  - Rattata Lv 13 [faster; Hyper Fang <= 13, crit 27]: Water Gun (2 hits; OHKO in Torrent)
+  - Zubat Lv 13 [faster; Astonish <= 4, crit 8]: Water Gun (2 hits; OHKO in Torrent)
+- **Super Nerd Miguel** (you Lv 17). Before: if HP <= 90 %: Potion.
+  - Grimer Lv 12 [faster; Pound <= 5, crit 10]: Water Gun (3 hits; 2 hits in Torrent)
+  - Voltorb Lv 12 [Tackle <= 3, crit 6]: Water Gun (2 hits)
+  - Koffing Lv 12 [faster; Tackle <= 5, crit 10]: Water Gun (2 hits)
+- End: if poisoned: Antidote; if HP <= 30 %: Potion.
+
+## 7. Route 4 and the Mega Kick tutor
+
+Spearow is required before Misty: hunt Route 4 until one is caught; with none at the end, reset.
+
+- Wild, Route 4:
+  - run: Rattata 35 %, Sandshrew 25 %, Mankey 5 %
+  - Spearow 35 % Lv 8-12: if none owned: catch it (if HP <= 25 %: Potion; Tackle while its bar is above 50 %, then up to 5 Poké Balls); else run
+- **Hunt Spearow** after the mega kick, if 1+ Poké Ball, while none owned: walk the Route 4 grass until caught, at most 600 s. First: if HP <= 30 %: Potion.
+- End: if poisoned: Antidote; if HP <= 30 %: Potion.
+- **Reset** if no Spearow yet.
+
+## 8. Cerulean, Misty
+
+- Skip Swimmer Luis.
+- Skip Picnicker Diana.
+- **Leader Misty** (you Lv 19). Before: if HP <= 50 %: Potion. In battle, first: if HP <= 60 %: Potion.
+  - Staryu Lv 18 [slower; Water Pulse <= 9, crit 18]: if Lv >= 19: Mega Kick (2 hits, 75 % acc); else Water Gun (6 hits; 4 hits in Torrent)
+  - Starmie Lv 21 [slower; Swift <= 16, crit 32]: if Lv >= 19: Bite (3 hits); else Mega Kick (4 hits, 75 % acc)
+- **Reset** if timer >= 36:40.

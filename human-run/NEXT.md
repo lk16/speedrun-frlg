@@ -64,6 +64,19 @@ valid, but its plans, rankings and next steps are not.
   s). The naming-screen gap is TID_hw = TM1_mGBA - about 220 cycles (sd 25-30), which is irrelevant for the
   table.
 
+**START HERE (2026-12-02, end of session).** The human answered question 22: losing about 12 s at Misty is
+worse than about 1 percentage point more death before Misty, so speed wins. `playbook.json` is back to
+**`p7-misty`** (the p7 file as of 3fa177b8, with the budget params at their p7 values); `p8-misty.json` and
+`p9-misty.json` are kept alongside, each with its generated `.md` / `-notes.md`. Played p7: 14 of 16 beat Misty,
+Misty battle end median 28:37 (+36 s on the WR); sim (a) 192 h, (b) 2410 s per Misty. Known: p7 usually cannot
+afford the Magikarp (bought in 3 of 14 played runs; about 6 s flattering), and the p9 note "Sammy at 0.4 only" is
+a cheap survival step if ever wanted. Rule of thumb from the exchange rate (`pbsim --exchange`): prefer a change
+only if it saves more than about 12 s at Misty per percentage point of extra death. Scope is still power-on to
+Misty; the human approves the format before the playbook is extended past Misty. Replays (`frlg video`,
+`play-verify`) need the run's `save.sav` and RAM writes (`frlg_route::replay`); new runs record them,
+`frlg-human play-setup` backfills old ones. Review video of p6 seed 90: `$FRLG_ARTIFACTS/videos/p6-misty-s90-review.mp4`
+(videos folder is at about 11.2 of its 12 GB cap: ask before rendering more or deleting old ones).
+
 **Status 2026-12-02 (p9-misty, journal `2026-12-02-10-00-playbook-p9-pareto.md`; DECISION FOR THE HUMAN).** p9 (sell TM39,
 Potions to 12 so the Magikarp is always paid, p7's thresholds; `playbook/p9-misty.json`, committed alongside, not current)
 lands between p7 and p8 on every measure: sim (a) at WR+20m 201 / 206 h (p7 192 / 191, p8 219 / 239; seeds 21 / 41),
