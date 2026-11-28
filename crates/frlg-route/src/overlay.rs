@@ -88,10 +88,28 @@ pub fn parse_events(text: &str) -> Result<Vec<Event>, String> {
 /// What the overlay takes from a plan file: its name, and the species it
 /// mentions, as the dex grid's fallback when the log carries no
 /// `dex_planned` list.
+///
+/// A playbook (`human-run/playbook/playbook.json`) is a plan too, and a more
+/// exact one: its species are the starter and the species it catches (they
+/// replace the log's `dex_planned`, which comes from the old plan), and its
+/// splits are the playbook's sections (the controller's `section <id> done`
+/// events) against the simulator's section medians, when a
+/// `<stem>.sim.json` from `frlg-human pbsim --sections-out` for the same
+/// playbook name lies next to it.
 #[derive(Debug, Clone, Default)]
 pub struct PlanInfo {
     pub name: String,
     pub species: Vec<String>,
+    /// Read from a playbook: the splits are its sections.
+    pub playbook: bool,
+    /// The playbook's starter (`SQUIRTLE`), for a starter event that does not name it.
+    pub starter: Option<String>,
+    /// Section ids in route order (a playbook only).
+    pub sections: Vec<String>,
+    /// Simulated section end, p50 seconds since New Game, by section id.
+    pub medians: BTreeMap<String, f64>,
+    /// Where the medians came from (`None`: no sim file, or one for another playbook).
+    pub medians_from: Option<String>,
 }
 
 pub fn read_plan(path: &Path) -> Result<PlanInfo, VideoError> {
@@ -100,7 +118,174 @@ pub fn read_plan(path: &Path) -> Result<PlanInfo, VideoError> {
         .file_stem()
         .map(|s| s.to_string_lossy().into_owned())
         .unwrap_or_default();
+    if path.extension().is_some_and(|e| e == "json") {
+        let sim_path = path.with_extension("sim.json");
+        let sim = std::fs::read_to_string(&sim_path).ok();
+        let mut info = parse_playbook(&text, sim.as_deref())
+            .map_err(|e| VideoError::Message(format!("{}: {e}", path.display())))?;
+        if !info.medians.is_empty() {
+            info.medians_from = Some(sim_path.display().to_string());
+        }
+        return Ok(info);
+    }
     Ok(parse_plan(&text, &stem))
+}
+
+/// A playbook JSON (and its optional `pbsim --sections-out` file). Read as
+/// plain JSON: the schema lives in `frlg-human`, which this crate cannot use.
+pub fn parse_playbook(text: &str, sim: Option<&str>) -> Result<PlanInfo, String> {
+    let pb: serde_json::Value = serde_json::from_str(text).map_err(|e| e.to_string())?;
+    let name = pb
+        .get("name")
+        .and_then(|v| v.as_str())
+        .ok_or("no playbook name")?
+        .to_string();
+    let starter = pb.get("starter").and_then(|v| v.as_str()).map(species_key);
+    let mut species: Vec<String> = starter.iter().cloned().collect();
+    let mut sections = vec![];
+    let add = |s: &str, species: &mut Vec<String>| {
+        let k = species_key(s);
+        if k != "*" && !k.is_empty() && !species.contains(&k) {
+            species.push(k);
+        }
+    };
+    for sec in pb
+        .get("sections")
+        .and_then(|v| v.as_array())
+        .into_iter()
+        .flatten()
+    {
+        if let Some(id) = sec.get("id").and_then(|v| v.as_str()) {
+            sections.push(id.to_string());
+        }
+        for r in sec
+            .get("encounters")
+            .and_then(|v| v.as_array())
+            .into_iter()
+            .flatten()
+        {
+            let catch = r.get("act").and_then(|a| a.get("catch")).is_some();
+            if let (true, Some(sp)) = (catch, r.get("species").and_then(|v| v.as_str())) {
+                add(sp, &mut species);
+            }
+        }
+        for h in sec
+            .get("hunts")
+            .and_then(|v| v.as_array())
+            .into_iter()
+            .flatten()
+        {
+            for sp in h
+                .get("species")
+                .and_then(|v| v.as_array())
+                .into_iter()
+                .flatten()
+                .filter_map(|v| v.as_str())
+            {
+                add(sp, &mut species);
+            }
+        }
+    }
+    let mut medians = BTreeMap::new();
+    if let Some(sim) = sim {
+        let v: serde_json::Value = serde_json::from_str(sim).map_err(|e| format!("sim: {e}"))?;
+        // A sim file for another playbook says nothing about this one.
+        if v.get("playbook").and_then(|n| n.as_str()) == Some(name.as_str()) {
+            for sec in v
+                .get("sections")
+                .and_then(|v| v.as_array())
+                .into_iter()
+                .flatten()
+            {
+                if let (Some(id), Some(p50)) = (
+                    sec.get("id").and_then(|v| v.as_str()),
+                    sec.get("p50").and_then(|v| v.as_f64()),
+                ) {
+                    medians.insert(id.to_string(), p50);
+                }
+            }
+        }
+    }
+    Ok(PlanInfo {
+        name: format!("playbook {name}"),
+        species,
+        playbook: true,
+        starter,
+        sections,
+        medians,
+        medians_from: None,
+    })
+}
+
+/// Title case of a decomp identifier's words: `MOVE_WATER_GUN` -> "Water Gun",
+/// `ITEM_POKE_BALL` -> "Poké Ball" (the names the game shows, as
+/// `frlg_human::playbook::render::game_name` writes them).
+fn game_name(id: &str) -> String {
+    let s = id
+        .strip_prefix("MOVE_")
+        .or_else(|| id.strip_prefix("ITEM_"))
+        .unwrap_or(id);
+    s.split('_')
+        .filter(|w| !w.is_empty())
+        .map(|w| {
+            let mut c = w.chars();
+            let f = c.next().unwrap().to_ascii_uppercase();
+            f.to_string() + &c.as_str().to_ascii_lowercase()
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+        .replace("Poke Ball", "Poké Ball")
+}
+
+/// Chat text in the game's words. Logs from before the controller wrote game
+/// names carry the playbook's actions in their debug form
+/// (`Move("MOVE_WATER_GUN")`, `Item("ITEM_POTION")`, `Ball("ITEM_POKE_BALL")`,
+/// `PoisonWalk(Lit(11.0))`) and bare `MOVE_*` / `ITEM_*` identifiers.
+pub fn game_text(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while !rest.is_empty() {
+        let wrapped = [("Move(\"", ""), ("Item(\"", ""), ("Ball(\"", "throw a ")]
+            .iter()
+            .find_map(|(open, lead)| {
+                let inner = rest.strip_prefix(open)?;
+                let end = inner.find("\")")?;
+                Some((
+                    format!("{lead}{}", game_name(&inner[..end])),
+                    open.len() + end + 2,
+                ))
+            });
+        if let Some((name, used)) = wrapped {
+            out.push_str(&name);
+            rest = &rest[used..];
+            continue;
+        }
+        if let Some(inner) = rest.strip_prefix("PoisonWalk(Lit(") {
+            if let Some(end) = inner.find("))") {
+                if let Ok(v) = inner[..end].parse::<f64>() {
+                    out.push_str(&format!("walk poisoned down to {v} HP"));
+                    rest = &inner[end + 2..];
+                    continue;
+                }
+            }
+        }
+        let at_word = out
+            .chars()
+            .last()
+            .is_none_or(|c| !(c.is_ascii_alphanumeric() || c == '_'));
+        if at_word && (rest.starts_with("MOVE_") || rest.starts_with("ITEM_")) {
+            let end = rest
+                .find(|c: char| !(c.is_ascii_uppercase() || c.is_ascii_digit() || c == '_'))
+                .unwrap_or(rest.len());
+            out.push_str(&game_name(&rest[..end]));
+            rest = &rest[end..];
+            continue;
+        }
+        let c = rest.chars().next().unwrap();
+        out.push(c);
+        rest = &rest[c.len_utf8()..];
+    }
+    out
 }
 
 pub fn parse_plan(text: &str, fallback_name: &str) -> PlanInfo {
@@ -118,7 +303,11 @@ pub fn parse_plan(text: &str, fallback_name: &str) -> PlanInfo {
             }
         }
     }
-    PlanInfo { name, species }
+    PlanInfo {
+        name,
+        species,
+        ..Default::default()
+    }
 }
 
 /// `SPECIES_MR_MIME`, `mr_mime` and `MR_MIME` all name one grid cell.
@@ -357,9 +546,10 @@ pub fn build(input: &OverlayInput) -> Overlay {
                 .map(species_key)
                 .collect()
         })
-        .filter(|v: &Vec<String>| !v.is_empty())
+        .filter(|v: &Vec<String>| !v.is_empty() && !input.plan.is_some_and(|p| p.playbook))
         .or_else(|| input.plan.map(|p| p.species.clone()))
         .unwrap_or_default();
+    let playbook = input.plan.filter(|p| p.playbook);
     let plan_name = input
         .plan
         .map(|p| p.name.clone())
@@ -413,7 +603,7 @@ pub fn build(input: &OverlayInput) -> Overlay {
             None => "[--:--]".to_string(),
         };
         let colour = kind_colour(&event.kind);
-        for line in wrap_message(&stamp, &ass_escape(&event.text), CHAT_COLS) {
+        for line in wrap_message(&stamp, &ass_escape(&game_text(&event.text)), CHAT_COLS) {
             chat_lines.push(format!("{{\\c{colour}}}{}", hard_indent(&line)));
         }
         if chat_lines.len() > CHAT_LINES {
@@ -441,13 +631,37 @@ pub fn build(input: &OverlayInput) -> Overlay {
         }
         attempt_track.set(at, attempt_line(attempt, seed, rollbacks));
 
-        // starter box
-        if let Some(species) = event.str("starter") {
+        // starter box: `nums.starter`; a log from before the controller
+        // logged it has the "starter accepted ...: squirtle Mild, ..." line
+        // with the nature and the IVs.
+        let starter = event.str("starter").map(|s| s.to_string()).or_else(|| {
+            let rest = event.text.strip_prefix("starter accepted")?;
+            event.str("nature")?;
+            rest.split_once("): ")
+                .and_then(|(_, r)| r.split_whitespace().next())
+                .map(|w| w.to_string())
+                .or_else(|| input.plan.and_then(|p| p.starter.clone()))
+        });
+        if let Some(species) = starter.as_deref() {
             let key = species_key(species);
             let nature = event.str("nature").unwrap_or("?");
-            let ivs = event.str("ivs").unwrap_or("?");
+            // IVs as text ("hp27 atk31"), or as [hp, atk, def, spe, spa, spd].
+            let ivs = match event.nums.get("ivs") {
+                Some(serde_json::Value::String(s)) => s.clone(),
+                Some(serde_json::Value::Array(v)) => ["HP", "Atk", "Def", "Spe", "SpA", "SpD"]
+                    .iter()
+                    .zip(v)
+                    .map(|(n, x)| format!("{n} {}", x.as_u64().unwrap_or(0)))
+                    .collect::<Vec<_>>()
+                    .join(" "),
+                _ => "?".to_string(),
+            };
+            let ivs = ivs.as_str();
             let resets = event.num("resets").map(|r| r as u64).unwrap_or(0);
-            let off = event.num("off_timer").unwrap_or(0.0);
+            let off = event
+                .num("off_timer")
+                .or(event.num("off_timer_s"))
+                .unwrap_or(0.0);
             let iv_lines = wrap_message("IVs", &ass_escape(ivs), LEFT_COLS)
                 .iter()
                 .map(|l| hard_indent(l))
@@ -469,8 +683,22 @@ pub fn build(input: &OverlayInput) -> Overlay {
             }
         }
 
-        // splits
-        if event.kind == "split" {
+        // splits: a playbook's sections against its simulated medians;
+        // otherwise the controller's split events (the old plan's p50).
+        if let Some(pb) = playbook {
+            let done = event.kind == "playbook" && event.text.starts_with("section ");
+            if let (true, Some(id)) = (done, event.str("section")) {
+                let actual = event.num("timer").or(event.t).unwrap_or(0.0);
+                if !rows.iter().any(|r| r.name == id) {
+                    rows.push(SplitRow {
+                        name: id.to_string(),
+                        actual,
+                        p50: pb.medians.get(id).copied(),
+                    });
+                    splits_track.set(at, splits_text(&rows));
+                }
+            }
+        } else if event.kind == "split" {
             let name = event
                 .str("name")
                 .map(|s| s.to_string())
@@ -770,6 +998,60 @@ mod tests {
         let filters = timer_filters(&o);
         assert_eq!(filters.len(), 3);
         assert!(filters[1].contains("pts\\:hms\\:-10.69"));
+    }
+
+    #[test]
+    fn playbook_plan_splits_dex_and_game_names() {
+        let pb = r#"{"name": "p6-misty", "starter": "SPECIES_SQUIRTLE", "sections": [
+            {"id": "lab"}, {"id": "forest", "encounters": [
+              {"species": "SPECIES_CATERPIE", "act": {"catch": {"ball": "ITEM_POKE_BALL"}}},
+              {"species": "*", "act": "run"}]},
+            {"id": "route4", "hunts": [{"species": ["SPECIES_SPEAROW"]}]}]}"#;
+        let sim = r#"{"playbook": "p6-misty", "sections": [{"id": "lab", "p50": 200.0}]}"#;
+        let p = parse_playbook(pb, Some(sim)).unwrap();
+        assert_eq!(p.species, vec!["SQUIRTLE", "CATERPIE", "SPEAROW"]);
+        assert_eq!(p.medians.get("lab"), Some(&200.0));
+        let other = parse_playbook(
+            pb,
+            Some(r#"{"playbook": "p7", "sections": [{"id": "lab", "p50": 1.0}]}"#),
+        )
+        .unwrap();
+        assert!(
+            other.medians.is_empty(),
+            "a sim file of another playbook is ignored"
+        );
+        let events = parse_events(
+            r#"{"frame":0,"t":null,"kind":"decision","text":"plan x","nums":{"dex_planned":["PIDGEY"]}}
+{"frame":743,"t":0.0,"kind":"split","text":"New Game selected: timer starts","nums":{}}
+{"frame":7769,"t":117.6,"kind":"decision","text":"starter accepted after 1 reset(s) (~276s off-timer): squirtle Mild, IVs hp24","nums":{"ivs":[24,19,29,26,30,22],"nature":"Mild","off_timer_s":276.0,"resets":1}}
+{"frame":9234,"t":142.1,"kind":"playbook","text":"turn 1: Move(\"MOVE_TAIL_WHIP\") (20/20 HP)","nums":{}}
+{"frame":12426,"t":195.6,"kind":"playbook","text":"section lab done at 195.6 s","nums":{"section":"lab","timer":195.6}}"#,
+        )
+        .unwrap();
+        let o = build(&OverlayInput {
+            events: &events,
+            plan: Some(&p),
+            video_frames: 13_000,
+            run_frames: 12_900,
+        });
+        assert!(
+            o.ass.contains("CAUGHT 1 / 3"),
+            "the playbook's species, not dex_planned"
+        );
+        assert!(o.ass.contains("SQUIRTLE"));
+        assert!(o.ass.contains("Mild"));
+        assert!(o.ass.contains("HP 24"));
+        assert!(
+            o.ass.contains("-0:04"),
+            "lab 195.6 s against the sim's 200 s"
+        );
+        assert!(o.ass.contains("Tail Whip") && !o.ass.contains("MOVE_TAIL_WHIP"));
+        assert_eq!(
+            game_text(
+                r#"turn 2: Item("ITEM_POTION") then Ball("ITEM_POKE_BALL"), PoisonWalk(Lit(11.0)), ITEM_ANTIDOTE"#
+            ),
+            "turn 2: Potion then throw a Poké Ball, walk poisoned down to 11 HP, Antidote"
+        );
     }
 
     #[test]

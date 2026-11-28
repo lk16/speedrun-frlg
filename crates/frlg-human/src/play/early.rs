@@ -994,6 +994,10 @@ fn starter(s: &mut Session) -> PResult<()> {
         }
         let nature = frlg_mon::stats::NATURE_NAMES[nat as usize];
         let off_s = off_frames as f64 / FPS + ng as f64 / FPS;
+        // The review video's starter box reads `nums.starter` (`frlg_route::overlay`).
+        let starter_species =
+            s.pb.as_ref()
+                .map_or("SPECIES_SQUIRTLE".to_string(), |r| r.pb.starter.clone());
         s.event(
             "decision",
             format!(
@@ -1002,7 +1006,8 @@ fn starter(s: &mut Session) -> PResult<()> {
                  in {window} rolls), ball wait {j}f",
                 ivs[0], ivs[1], ivs[2], ivs[3], ivs[4], ivs[5]
             ),
-            json!({"resets": resets, "quiet_resets": quiet_resets, "off_timer_s": off_s,
+            json!({"starter": starter_species, "off_timer": off_s,
+                   "resets": resets, "quiet_resets": quiet_resets, "off_timer_s": off_s,
                    "off_timer_model_s_reset": mp.s_reset, "attempt": attempt,
                    "press_errors": errs, "p_hit": p_hit, "title_d": title_d, "title_target": d_star,
                    "table_hits": hits, "wild_hits": h_real, "naming_n": naming_n, "naming_target": NAMING_N0 + dn_star, "dials": mp.dials, "ball_wait": j,

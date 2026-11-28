@@ -85,10 +85,14 @@ pub fn played_fights(log: &str) -> Vec<Played> {
                     break;
                 }
             }
-            if kind == "playbook" && text.contains("Item(\"ITEM_POTION\")") {
+            // The action as the controller words it: game names since 2026-12 ("turn 3: Potion
+            // (...)", "throw a Poké Ball"), the `Act` debug form before.
+            if kind == "playbook"
+                && (text.contains("Item(\"ITEM_POTION\")") || text.contains(": Potion ("))
+            {
                 potions += 1;
             }
-            if kind == "playbook" && text.contains(": Ball(") {
+            if kind == "playbook" && (text.contains(": Ball(") || text.contains(": throw a ")) {
                 balls += 1;
             }
             j += 1;

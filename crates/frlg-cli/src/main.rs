@@ -841,7 +841,10 @@ struct VideoArgs {
     input: Option<PathBuf>,
 
     /// Review mode: the plan the run played, for its name and as the dex
-    /// grid's fallback species list.
+    /// grid's fallback species list. A playbook (`.json`) gives the dex grid
+    /// its starter and catches, and the splits its sections against the
+    /// simulated section medians of a `<stem>.sim.json` next to it
+    /// (`frlg-human pbsim --sections-out`).
     #[arg(long, requires = "overlay")]
     plan: Option<PathBuf>,
 
@@ -988,6 +991,17 @@ fn cmd_video_review(args: VideoArgs) -> Result<()> {
         Some(path) => Some(overlay::read_plan(path)?),
         None => None,
     };
+    if let Some(p) = plan.as_ref().filter(|p| p.playbook) {
+        println!(
+            "plan    {}: dex {}; split medians {}",
+            p.name,
+            p.species.join(" "),
+            match &p.medians_from {
+                Some(f) => format!("{} section(s) from {f}", p.medians.len()),
+                None => "none (no <stem>.sim.json for this playbook)".to_string(),
+            }
+        );
+    }
 
     let output = match &args.output {
         Some(path) => path.clone(),

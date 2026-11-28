@@ -237,14 +237,18 @@ pub fn encounter(s: &mut Session) -> Option<EncDecision> {
     s.event(
         "playbook",
         format!(
-            "wild {} Lv{} in section {}: {:?}",
+            "wild {} Lv{} in section {}: {}",
+            // The species stays an identifier: `playbook::fidelity::played_fights` parses it.
             n.species(foe.species).trim_start_matches("SPECIES_"),
             foe.level,
             sec.id,
             match &d {
                 EncDecision::Run => "run".to_string(),
                 EncDecision::Fight(_) => "fight".to_string(),
-                EncDecision::Catch(c) => format!("catch with {}", c.ball),
+                EncDecision::Catch(c) => format!(
+                    "catch with {}s",
+                    crate::playbook::render::game_name(&c.ball)
+                ),
             }
         ),
         json!({"section": sec.id, "species": n.species(foe.species), "level": foe.level}),
@@ -266,7 +270,8 @@ pub fn apply_field(s: &mut Session, rules: &[Rule], what: &str) -> PResult<()> {
         s.event(
             "playbook",
             format!(
-                "{what}: {a:?} (lead {hp}/{max} HP, {})",
+                "{what}: {} (lead {hp}/{max} HP, {})",
+                crate::playbook::render::act_label(&e, &a),
                 o.me().map_or("", |m| m.status.as_str())
             ),
             json!({"what": what, "action": format!("{a:?}"), "hp": hp, "max_hp": max}),

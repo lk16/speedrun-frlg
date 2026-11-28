@@ -11,6 +11,7 @@ pub mod fidelity;
 pub mod obs;
 pub mod render;
 pub mod schema;
+pub mod sim_sections;
 pub mod simplify;
 pub mod simx;
 

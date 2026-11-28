@@ -83,6 +83,20 @@ pub fn game_name(id: &str) -> String {
     p
 }
 
+/// An action in the game's words, for the controller's decision log and the review video ("Water
+/// Gun", "Potion", "throw a Poké Ball"); the log's `nums.action` keeps the identifier form.
+pub fn act_label(e: &Engine, a: &Act) -> String {
+    match a {
+        Act::Move(m) | Act::Item(m) => game_name(m),
+        Act::Ball(b) => format!("throw a {}", game_name(b)),
+        Act::Switch(n) => format!("switch to slot {n}"),
+        Act::Run => "run".into(),
+        Act::Repeat => "repeat the last move".into(),
+        Act::Reset(r) => format!("reset ({r})"),
+        Act::PoisonWalk(n) => format!("walk poisoned down to {} HP", e.num(n)),
+    }
+}
+
 /// A route-choice name (`mt-moon-center`) as a place: "Mt. Moon Center".
 fn branch_name(name: &str) -> String {
     name.split('-')
@@ -1261,6 +1275,24 @@ mod tests {
         assert_eq!(game_name("MAP_MT_MOON_B2F"), "Mt. Moon B2F");
         assert_eq!(game_name("MAP_ROUTE3"), "Route 3");
         assert_eq!(branch_name("mt-moon-center"), "Mt. Moon Center");
+        let pb: Playbook = serde_json::from_str(
+            r#"{"name": "t", "version": "LG", "starter": "SPECIES_SQUIRTLE",
+              "setup": {"options": {"text": "f", "scene": "o", "style": "s", "button_mode": "l", "sound": "s"},
+                        "title_press_s": 1, "wild_seed": 1,
+                        "starter": {"natures": ["Rash"], "min_iv": [0,0,0,0,0,0], "source": "t"}},
+              "sections": []}"#,
+        )
+        .unwrap();
+        let dex = Dex::load();
+        let e = Engine::new(&pb, &dex);
+        assert_eq!(
+            act_label(&e, &Act::Move("MOVE_WATER_GUN".into())),
+            "Water Gun"
+        );
+        assert_eq!(
+            act_label(&e, &Act::Ball("ITEM_POKE_BALL".into())),
+            "throw a Poké Ball"
+        );
         assert_eq!(
             lead("Repel on (the controller's `repel_on`). More text here."),
             Some("Repel on.".into())
