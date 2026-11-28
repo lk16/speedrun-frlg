@@ -161,9 +161,9 @@ Trainers, in order:
   - Zubat Lv 13 [outspeeds; Astonish hits up to 4, crit 8]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits; OHKO in Torrent)
 - **Super Nerd Miguel** (Grimer Lv 12, Voltorb Lv 12, Koffing Lv 12); facts at Lv 17
   - before: if HP <= 30 %: Potion
-  - Grimer Lv 12 [outspeeds; Pound hits up to 5, crit 10]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (3 hits; 2 hits in Torrent)
-  - Voltorb Lv 12 [Tackle hits up to 3, crit 6]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
-  - Koffing Lv 12 [outspeeds; Tackle hits up to 5, crit 10]: if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Grimer Lv 12 [outspeeds; Pound hits up to 5, crit 10]: if poison and HP <= 0 and 1+ Potion: Potion (Poison Gas / Smog: max HP / 8 a turn, battle_util.c:805-813); if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (3 hits; 2 hits in Torrent)
+  - Voltorb Lv 12 [Tackle hits up to 3, crit 6]: if poison and HP <= 0 and 1+ Potion: Potion (Poison Gas / Smog: max HP / 8 a turn, battle_util.c:805-813); if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
+  - Koffing Lv 12 [outspeeds; Tackle hits up to 5, crit 10]: if poison and HP <= 0 and 1+ Potion: Potion (Poison Gas / Smog: max HP / 8 a turn, battle_util.c:805-813); if HP <= 30 % and 1+ Potion: Potion (in-battle heal); else Water Gun (2 hits)
 
 At the end: if poison: Antidote; if HP <= 30 %: Potion.
 
@@ -219,6 +219,7 @@ Reset if timer >= 36:40: Misty too slow.
 - `ball_hit` = 0.5
 - `battle_potion_below` = 0.3
 - `brock_heal_hp` = 9
+- `brock_potion_below` = 0.3
 - `brock_reset_s` = 1060
 - `brock_steer_hp` = 11
 - `bug_balls` = 2
@@ -235,6 +236,9 @@ Reset if timer >= 36:40: Misty too slow.
 - `lab_tail_whips` = 2
 - `liam_heal_hp` = 10
 - `liam_potion_below` = 0.45
+- `miguel_heal_below` = 0.3
+- `miguel_poison_hp` = 0
+- `miguel_potion_below` = 0.3
 - `misty_heal_below` = 0.5
 - `misty_potion_below` = 0.5
 - `misty_reset_s` = 2200

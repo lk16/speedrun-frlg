@@ -81,7 +81,11 @@
   "route3_end_heal_below": 0.3,
   "mtmoon_potion_below": 0.3,
   "mtmoon_heal_below": 0.3,
-  "mtmoon_end_heal_below": 0.3
+  "mtmoon_end_heal_below": 0.3,
+  "miguel_potion_below": 0.3,
+  "miguel_heal_below": 0.3,
+  "brock_potion_below": 0.3,
+  "miguel_poison_hp": 0
  },
  "sections": [
   {
@@ -514,7 +518,7 @@
           "all": [
            {
             "hp_frac_le": {
-             "param": "battle_potion_below"
+             "param": "brock_potion_below"
             }
            },
            {
@@ -551,7 +555,7 @@
           "all": [
            {
             "hp_frac_le": {
-             "param": "battle_potion_below"
+             "param": "brock_potion_below"
             }
            },
            {
@@ -1093,8 +1097,32 @@
          "when": {
           "all": [
            {
+            "status": "poison"
+           },
+           {
+            "hp_le": {
+             "param": "miguel_poison_hp"
+            }
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_POTION",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "then": {
+          "item": "ITEM_POTION"
+         },
+         "note": "Poison Gas / Smog: max HP / 8 a turn, battle_util.c:805-813"
+        },
+        {
+         "when": {
+          "all": [
+           {
             "hp_frac_le": {
-             "param": "mtmoon_potion_below"
+             "param": "miguel_potion_below"
             }
            },
            {
@@ -1122,7 +1150,7 @@
       {
        "when": {
         "hp_frac_le": {
-         "param": "mtmoon_heal_below"
+         "param": "miguel_heal_below"
         }
        },
        "then": {
