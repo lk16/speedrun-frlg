@@ -119,13 +119,18 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Wild, any species: everything else: run
 - Rival Cerulean Bulbasaur: Rival 2: the Bulbasaur-line rival (starter-keyed set, decompiled/data/maps/CeruleanCity/scripts.inc:69-77). Water Pulse the flyers and the Bulbasaur if Mega Kick would miss; Bite the Abra; heal at 50 % (60 % against grass). Party: Pidgeotto 17, Abra 16, Rattata 15, Bulbasaur 18 (decompiled/src/data/trainer_parties.h, sParty_RivalCeruleanBulbasaur).
 - Rival Cerulean Bulbasaur (Pidgeotto, Abra, Rattata): `if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
-- Rival Cerulean Bulbasaur (Pidgeotto, Abra, Rattata, Bulbasaur); Bug Catcher Cale (Caterpie, Weedle, Metapod, Kakuna); Lass Ali (Pidgey, Oddish, Bellsprout); Youngster Timmy (Sandshrew, Ekans); Lass Reli (Nidoran♂, Nidoran♀); Camper Ethan, Mankey; Team Rocket Grunt 6 (Ekans, Zubat); Hiker Wayne, Onix; Picnicker Kelsey (Nidoran♂, Nidoran♀); Camper Flint (Rattata, Ekans); Lass Haley (Oddish, Pidgey): `if HP <= 40 % and its bar > 50 %: Potion`: heal while the foe is healthy
-- Rival Cerulean Bulbasaur (Pidgeotto, Abra, Rattata, Bulbasaur): `if sleep: Awakening`: wake
-- Rival Cerulean Bulbasaur (Pidgeotto, Abra, Rattata, Bulbasaur): `if paralysis: Paralyze Heal`: cure paralysis
-- Rival Cerulean Bulbasaur, Bulbasaur; Lass Ali (Oddish, Bellsprout); Lass Haley, Oddish: `if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
+- Rival Cerulean Bulbasaur (Pidgeotto, Abra, Rattata); Bug Catcher Cale (Caterpie, Weedle, Metapod, Kakuna); Lass Ali (Pidgey, Oddish, Bellsprout); Youngster Timmy (Sandshrew, Ekans); Lass Reli (Nidoran♂, Nidoran♀); Camper Ethan, Mankey; Team Rocket Grunt 6 (Ekans, Zubat); Hiker Wayne, Onix; Picnicker Kelsey (Nidoran♂, Nidoran♀); Camper Flint (Rattata, Ekans); Lass Haley (Oddish, Pidgey): `if HP <= 40 % and its bar > 50 %: Potion`: heal while the foe is healthy
+- Rival Cerulean Bulbasaur (Pidgeotto, Abra, Rattata): `if sleep: Awakening`: wake
+- Rival Cerulean Bulbasaur (Pidgeotto, Abra, Rattata): `if paralysis: Paralyze Heal`: cure paralysis
+- Rival Cerulean Bulbasaur, Bulbasaur: `if HP <= 30 and (its bar > 30 % or Acc stage <= -1): Super Potion`: Super Potion at 30 HP or less (one Vine Whip does up to ~30, a crit ~50); a red bar is finished with Bite only while our accuracy is untouched: after Sand-Attack Bite misses 1 in 4 and the miss was the death in ext-R f1 s85, s88, s89
+- Rival Cerulean Bulbasaur, Bulbasaur: `if sleep: Awakening`: wake (Sleep Powder)
+- Rival Cerulean Bulbasaur, Bulbasaur: `if its bar <= 30 %: Bite`: finish with Bite at a 30 % bar: Bite does ~15 (Mega Kick ~32, ext-R foe_hp), so it KOs only at 14 HP or less, and Leech Seed heals the Bulbasaur 1/8 of our max HP a turn; Bite is 100 % accurate (75 % after Sand-Attack, Mega Kick 56 %)
+- Rival Cerulean Bulbasaur, Bulbasaur: `Mega Kick`: opener: two Mega Kicks or one and a Bite KO it
+- Rival Cerulean Bulbasaur, Bulbasaur: `Bite`: never reached (an earlier rule covers it)
 - Bug Catcher Cale: Party: Caterpie 10, Weedle 10, Metapod 10, Kakuna 10 (decompiled/src/data/trainer_parties.h, sParty_BugCatcherCale).
 - Bug Catcher Cale (Caterpie, Weedle, Metapod, Kakuna); Lass Ali, Pidgey; Youngster Timmy (Sandshrew, Ekans); Lass Reli (Nidoran♂, Nidoran♀); Camper Ethan, Mankey; Team Rocket Grunt 6 (Ekans, Zubat); Hiker Wayne, Onix; Picnicker Kelsey (Nidoran♂, Nidoran♀); Camper Flint (Rattata, Ekans); Lass Haley, Pidgey: `if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
 - Lass Ali: Party: Pidgey 12, Oddish 12, Bellsprout 12 (decompiled/src/data/trainer_parties.h, sParty_LassAli).
+- Lass Ali (Oddish, Bellsprout); Lass Haley, Oddish: `if HP <= 60 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
 - Youngster Timmy: Party: Sandshrew 14, Ekans 14 (decompiled/src/data/trainer_parties.h, sParty_YoungsterTimmy).
 - Lass Reli: Party: Nidoran_M 16, Nidoran_F 16 (decompiled/src/data/trainer_parties.h, sParty_LassReli).
 - Camper Ethan: Party: Mankey 18 (decompiled/src/data/trainer_parties.h, sParty_CamperEthan).
@@ -134,6 +139,7 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Picnicker Kelsey: Party: Nidoran_M 15, Nidoran_F 15 (decompiled/src/data/trainer_parties.h, sParty_PicnickerKelsey).
 - Camper Flint: Party: Rattata 14, Ekans 14 (decompiled/src/data/trainer_parties.h, sParty_CamperFlint).
 - Lass Haley: Party: Oddish 13, Pidgey 13, Oddish 13 (decompiled/src/data/trainer_parties.h, sParty_LassHaley).
+- Mart Cerulean City Mart: ext-R: before the rival (Sleep Powder, Leech Seed, Poison Powder Bulbasaur; four deaths in 20 fin runs). Potions (20) heal less than one Vine Whip + seed. Guess sized to the money after Misty (Super Potion $700, Awakening $250, decompiled/src/data/items.json; CeruleanCity_Mart/scripts.inc:26,30).
 - Base case (`controller_fallback`): a trainer not listed, and a wild species no rule matches, are played by the old controller's policy, logged as `fallback: controller`.
 
 ## 10. Dig grunt, S.S. Anne, Bicycle and Rock Tunnel (`rocktunnel`, to `rock-tunnel`)
@@ -202,17 +208,21 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Wild, any species: everything else: run
 - Gamer Rich: Route 8, just before Celadon. Party: Growlithe 24, Vulpix 24 (decompiled/src/data/trainer_parties.h, sParty_GamerRich).
 - Gamer Rich (Growlithe, Vulpix); Team Rocket Grunt 7 (Raticate, Zubat); Team Rocket Grunt 18 (Koffing, Zubat); Team Rocket Grunt 16 (Sandshrew, Ekans, Sandslash); Team Rocket Grunt 17 (Ekans, Sandshrew, Arbok); Team Rocket Grunt 12 (Grimer, Koffing); Team Rocket Grunt 8 (Drowzee, Machop): `if HP <= 40 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
-- Gamer Rich (Growlithe, Vulpix); Team Rocket Grunt 7 (Raticate, Zubat); Team Rocket Grunt 18 (Koffing, Zubat); Team Rocket Grunt 16 (Sandshrew, Ekans, Sandslash); Team Rocket Grunt 17 (Ekans, Sandshrew, Arbok); Boss Giovanni (Onix, Rhyhorn, Kangaskhan); Team Rocket Grunt 12 (Grimer, Koffing); Team Rocket Grunt 8 (Drowzee, Machop): `if HP <= 40 % and its bar > 50 %: Potion`: heal while the foe is healthy
+- Gamer Rich (Growlithe, Vulpix); Team Rocket Grunt 7 (Raticate, Zubat); Team Rocket Grunt 18 (Koffing, Zubat); Team Rocket Grunt 16 (Sandshrew, Ekans, Sandslash); Team Rocket Grunt 17 (Ekans, Sandshrew, Arbok); Boss Giovanni (Onix, Rhyhorn); Team Rocket Grunt 12 (Grimer, Koffing); Team Rocket Grunt 8 (Drowzee, Machop): `if HP <= 40 % and its bar > 50 %: Potion`: heal while the foe is healthy
 - Team Rocket Grunt 7: Game Corner Rocket. Party: Raticate 20, Zubat 20 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt7).
 - Team Rocket Grunt 18: Party: Koffing 21, Zubat 21 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt18).
 - Team Rocket Grunt 16: Party: Sandshrew 23, Ekans 23, Sandslash 23 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt16).
 - Team Rocket Grunt 17: Party: Ekans 23, Sandshrew 23, Arbok 23 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt17).
 - Boss Giovanni: Giovanni 1 (Rocket Hideout B4F, decompiled/data/maps/RocketHideout_B4F/scripts.inc). Onix/Rhyhorn fall to Water Pulse; the Kangaskhan is the damage dealer: heal at 50 % with Super Potions, Water Pulse otherwise. Party: Onix 25, Rhyhorn 24, Kangaskhan 29 (decompiled/src/data/trainer_parties.h, sParty_BossGiovanni).
-- Boss Giovanni (Onix, Rhyhorn, Kangaskhan): `if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
+- Boss Giovanni, before: `if paralysis: Paralyze Heal`: Grunt 17's Arbok Glare paralyses into Giovanni (fin-a-s103, fin-b-s113)
+- Boss Giovanni (Onix, Rhyhorn): `if HP <= 50 % and (its bar > 30 % or HP <= 25 %): Super Potion`: heal while the foe is healthy
 - Boss Giovanni (Onix, Rhyhorn, Kangaskhan): `if sleep: Awakening`: wake
 - Boss Giovanni (Onix, Rhyhorn, Kangaskhan): `if paralysis: Paralyze Heal`: cure paralysis
+- Boss Giovanni, Kangaskhan: `if HP <= 50 %: Super Potion`: Kangaskhan is faster and Mega Punch does ~35 (~45 after Tail Whip): heal at 50 % whatever its bar. Not higher: a 70 % rule after Tail Whip healed six turns in a row (Mega Punch takes the Super Potion back, ext-R h1 fin-a-s107)
 - Team Rocket Grunt 12: Hideout B1F, standing at the barrier (decompiled/data/maps/RocketHideout_B1F/scripts.inc OnLoad/SetBarrier, per the controller's giovanni stage notes). Party: Grimer 22, Koffing 22 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt12).
+- Team Rocket Grunt 12, before: `if HP <= 0: Revive`: off (never applies) (the carry fainted to Giovanni's Kangaskhan: revive it before the walk-out grunt (fin-a-s103, fin-b-s114 lost this fight with Farfetch'd and Eevee))
 - Team Rocket Grunt 8: Party: Drowzee 21, Machop 21 (decompiled/src/data/trainer_parties.h, sParty_TeamRocketGrunt8).
+- Mart Celadon City Department Store 2F: ext-R: Paralyz Heal for Arbok's Glare before Giovanni, one Revive for a carry that faints to Kangaskhan (Grunt 12 is on the way out). CeladonCity_DepartmentStore_2F/scripts.inc:31,33.
 - Base case (`controller_fallback`): a trainer not listed, and a wild species no rule matches, are played by the old controller's policy, logged as `fallback: controller`.
 
 ## 12. HM02, Surge, Pokémon Tower and Snorlax (`tower`, to `snorlax`)
