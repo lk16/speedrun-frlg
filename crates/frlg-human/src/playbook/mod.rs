@@ -176,6 +176,13 @@ pub fn validate(pb: &Playbook, dex: &Dex) -> Vec<String> {
                 c.num(n);
             }
         }
+        for sh in &sec.shops {
+            sh.buy.iter().for_each(|(i, _)| c.it(i));
+            sh.sell.iter().for_each(|i| c.it(i));
+            if !sh.mart.starts_with("MAP_") {
+                c.bad.push(format!("mart {}", sh.mart));
+            }
+        }
     }
     c.bad
 }
@@ -209,5 +216,30 @@ mod tests {
         let pb = parse(&text).unwrap();
         let dex = Dex::load();
         assert_eq!(validate(&pb, &dex), Vec::<String>::new());
+    }
+
+    /// The base-case section fields (`playbook/EXTEND.md`): marts, logistics and the controller
+    /// fallback parse, validate and render in human terms.
+    #[test]
+    fn shops_and_logistics_render() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let mut pb = parse(&std::fs::read_to_string(root.join(PLAYBOOK_JSON)).unwrap()).unwrap();
+        let sec: schema::Section = serde_json::from_str(
+            r#"{"id": "t", "title": "Test", "until": "xbuy", "controller_fallback": true,
+                "shops": [{"at": "xbuy", "mart": "MAP_CELADON_CITY_DEPARTMENT_STORE_5F",
+                           "buy": [["ITEM_X_SPECIAL", 8]], "sell": ["ITEM_NUGGET"]}],
+                "logistics": ["Teach HM01 to Farfetch'd."]}"#,
+        )
+        .unwrap();
+        pb.sections.push(sec);
+        let dex = Dex::load();
+        assert_eq!(validate(&pb, &dex), Vec::<String>::new());
+        let md = render::render(&pb, &dex);
+        assert!(
+            md.contains("sell every Nugget; then buy X Special to 8."),
+            "{md}"
+        );
+        assert!(md.contains("  - Teach HM01 to Farfetch'd."));
+        assert!(md.contains("as the controller plays them"));
     }
 }
