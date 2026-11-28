@@ -74,5 +74,5 @@ indigo-mart, merged E2 rules): s83, s84, s86, s88 Champion; s85 (f5d), s90 Lance
 | 93 (m3 ext-A-ext-s93) | 19 011 | 24 849 | 2 549 |
 | 87 (m3 ext-A-smoke2-s87) | 29 635 | 33 519 | 8 719 |
 | 91 (m3 ext-A-ext-s91) | 28 092 | 30 090 | 2 290 |
-| 83 (m3 ext-A-smoke2-s83) | (state before) | 21 422 | 1 122 |
+| 83 (m3 ext-A-smoke2-s83) | 19 424 | 21 422 | 1 122 |
 | 107 (m2 fin-a-s107) | 2 754 | 15 856 | 2 456 |
