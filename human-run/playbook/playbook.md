@@ -1020,6 +1020,7 @@ The late Route 22 rival; Victory Road's boulder puzzle is the controller's. Base
     - if poisoned and HP <= 60 %: Antidote
     - if not (Blizzard PP <= 0): Blizzard (3 hits, 70 % acc)
     - else: Bite (9 hits)
+- **Mart**, Saffron City Mart (route22): buy Hyper Potion to 14.
 - On the way:
   - As played in ext-A-post-s83 (the controller, seed-specific):
   - sold Potion
@@ -1042,7 +1043,7 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
     - if Lv >= 40 and HP <= 30 %: Hyper Potion
     - if Lv >= 40 and HP <= 30 %: Max Potion
     - if Lv >= 40 and HP <= 30 %: Full Restore
-    - if Lv >= 40 and SpA stage <= +2 and 9+ X Special and HP >= 50 %: X Special
+    - if Lv >= 40 and SpA stage <= +3 and 8+ X Special and HP >= 50 %: X Special
     - if not (Bite PP <= 0): Bite (8 hits)
     - else: Surf (7 hits; 5 hits in Torrent)
   - Cloyster Lv 51 [faster; Dive <= 19, crit 39]:
@@ -1070,11 +1071,11 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
     - if not (Surf PP <= 0): Surf (4 hits; 3 hits in Torrent)
     - else: Bite (4 hits)
   - Lapras Lv 54 [faster; Body Slam <= 46, crit 92]:
-    - if Lv >= 40 and freeze and not (HP <= 30 %): Full Heal
+    - if Lv >= 40 and freeze and not (HP <= 40 %): Full Heal
     - if Lv >= 40 and freeze: Full Restore
-    - if Lv >= 40 and HP <= 30 %: Hyper Potion
-    - if Lv >= 40 and HP <= 30 %: Max Potion
-    - if Lv >= 40 and HP <= 30 %: Full Restore
+    - if Lv >= 40 and HP <= 40 %: Hyper Potion
+    - if Lv >= 40 and HP <= 40 %: Max Potion
+    - if Lv >= 40 and HP <= 40 %: Full Restore
     - else: Bite (10 hits)
 - **Elite Four Bruno** (you Lv 53). Before: if not none and not (HP <= 70 %): Full Heal; if not none: Full Restore; if HP <= 70 %: Hyper Potion; if HP <= 70 %: Max Potion; if HP <= 70 %: Full Restore.
   - Onix Lv 51 [faster; Earthquake <= 45, crit 90]:
@@ -1395,7 +1396,7 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
     - if Lv >= 40 and Blizzard PP <= 0: Max Elixir
     - if not (Blizzard PP <= 0): Blizzard (3 hits, 70 % acc)
     - else: Bite (9 hits)
-- **Mart**, Indigo Plateau Pokémon Center 1F (indigo mart): buy Full Restore to 5, Max Potion to 14.
+- **Mart**, Indigo Plateau Pokémon Center 1F (indigo mart): buy Full Restore to 2, Max Potion to 14.
 - Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
 
 ## 20. National Dex, Sevii 4-7 and the Rocket Warehouse

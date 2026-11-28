@@ -1669,6 +1669,23 @@ fn strength_to(s: &mut Session, what: &str, goal: &dyn Fn(&Node) -> bool) -> PRe
 /// x 33 of Route 22 (`Route22/map.json`, `LateRivalTrigger*`, `VAR_MAP_SCENE_ROUTE22` 3).
 fn route22(s: &mut Session) -> PResult<()> {
     s.seg = "route22".into();
+    // A playbook `shops` entry at "route22" for the Saffron mart (`sections/victory.json`, ext-L1): fly
+    // there from Viridian with Giovanni 3's prize money and back. Hyper Potions (1200, 200 HP: a full heal
+    // of the carry) are sold at Saffron and Cinnabar but not at Indigo
+    // (`SaffronCity_Mart/scripts.inc`, `IndigoPlateau_PokemonCenter_1F/scripts.inc:53-61`).
+    const SAFFRON: &str = "MAP_SAFFRON_CITY_MART";
+    if super::shop::pb_shop(s, SAFFRON)
+        .is_some_and(|sh| sh.buy.iter().any(|(it, n)| (*n as u16) > have(s, it)))
+    {
+        s.seg = "fly-saffron-league".into();
+        go_map(s, "MAP_VIRIDIAN_CITY", &hm_opts())?;
+        super::items::fly(s, "MAPSEC_SAFFRON_CITY")?;
+        let _ = super::items::mount_bike(s)?;
+        super::shop::mart_topup(s, SAFFRON, None, &[], "League heals after Giovanni 3")?;
+        go_map(s, "MAP_SAFFRON_CITY", &hm_opts())?;
+        super::items::fly(s, "MAPSEC_VIRIDIAN_CITY")?;
+        s.seg = "route22".into();
+    }
     super::pbook::pre_fight(s, "TRAINER_RIVAL_ROUTE22_LATE_BULBASAUR")?;
     let _ = super::items::mount_bike(s)?;
     let r22 = s.graph().id("MAP_ROUTE22");

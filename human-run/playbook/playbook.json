@@ -23280,7 +23280,19 @@
      "note": "Rival 7: Pidgeot 47 [Feather Dance, Wing Attack, Gust, Quick Attack], Rhyhorn 45, Gyarados 45, Growlithe 45, Alakazam 47, Venusaur 53 [Razor Leaf, Sweet Scent, Growth, Synthesis] (decompiled/src/data/trainer_parties.h sParty_RivalRoute22LateBulbasaur; no items). Venusaur comes second and Razor Leaf hits ~80 (ext-C-a-s84: 136 -> 58); a +1 Blizzard left it at 0.1 of its bar (ext-C-q-s85) and Blizzard is 70 % accurate. So on Pidgeot: X Special to +2, X Accuracy (+1 stage: 93 %), then Surf; top up above 80 % on Pidgeot, then on Venusaur heal only under 45 % (its Razor Leaf after Growth takes ~75: a 60 % line healed seven times in a row, ext-C2-f4-s86, s88), then Blizzard. Rhyhorn's Horn Drill fails against a higher level (decompiled/src/battle_script_commands.c:7139-7140, Cmd_tryKO). Main97: X Accuracy + X Special, Surf Pidgeot, Blizzard Venusaur, Bite Rhyhorn, Blizzard Gyarados, Bite Growlithe, Surf Alakazam (main97-route.md section 9)."
     }
    ],
-   "shops": [],
+   "shops": [
+    {
+     "at": "route22",
+     "mart": "MAP_SAFFRON_CITY_MART",
+     "buy": [
+      [
+       "ITEM_HYPER_POTION",
+       14
+      ]
+     ],
+     "note": "ext-L1: League round 1 heals bought with Giovanni 3's prize (the route22 stage flies Viridian -> Saffron -> Viridian first, legs2::route22). Hyper Potions (1200, 200 HP: a full heal of a carry under 200 HP) to 14, as far as the money goes; Indigo sells only Full Restores (3000) and Max Potions (2500) (decompiled/data/maps/SaffronCity_Mart/scripts.inc, IndigoPlateau_PokemonCenter_1F/scripts.inc:53-61, prices decompiled/src/data/items.json). The power-on run fin-b-s116 met the League with 5 Full Restores + 6 Hyper Potions and no Max Potion, and ran out of heals at Lance / the Champion (fin-d-s116, fin-d-s1161)."
+    }
+   ],
    "logistics": [
     "As played in ext-A-post-s83 (the controller, seed-specific):",
     "sold Potion",
@@ -24089,13 +24101,13 @@
            {
             "stage_le": {
              "stat": "spa",
-             "n": 2
+             "n": 3
             }
            },
            {
             "have_ge": {
              "item": "ITEM_X_SPECIAL",
-             "n": 9
+             "n": 8
             }
            },
            {
@@ -24643,7 +24655,7 @@
            },
            {
             "not": {
-             "hp_frac_le": 0.3
+             "hp_frac_le": 0.4
             }
            },
            {
@@ -24688,7 +24700,7 @@
             "level_ge": 40
            },
            {
-            "hp_frac_le": 0.3
+            "hp_frac_le": 0.4
            },
            {
             "have_ge": {
@@ -24701,7 +24713,7 @@
          "then": {
           "item": "ITEM_HYPER_POTION"
          },
-         "note": "HP <= 30 %"
+         "note": "HP <= 40 %"
         },
         {
          "when": {
@@ -24710,7 +24722,7 @@
             "level_ge": 40
            },
            {
-            "hp_frac_le": 0.3
+            "hp_frac_le": 0.4
            },
            {
             "have_ge": {
@@ -24723,7 +24735,7 @@
          "then": {
           "item": "ITEM_MAX_POTION"
          },
-         "note": "HP <= 30 %"
+         "note": "HP <= 40 %"
         },
         {
          "when": {
@@ -24732,7 +24744,7 @@
             "level_ge": 40
            },
            {
-            "hp_frac_le": 0.3
+            "hp_frac_le": 0.4
            },
            {
             "have_ge": {
@@ -24745,7 +24757,7 @@
          "then": {
           "item": "ITEM_FULL_RESTORE"
          },
-         "note": "HP <= 30 %"
+         "note": "HP <= 40 %"
         },
         {
          "then": {
@@ -32064,14 +32076,14 @@
      "buy": [
       [
        "ITEM_FULL_RESTORE",
-       5
+       2
       ],
       [
        "ITEM_MAX_POTION",
        14
       ]
      ],
-     "note": "Round 1 heals (applied by legs2::league_shop at the indigo-mart stage, after the controller sells the valuables and the unused TMs): Full Restores to 5 for the status cures (sleep at Agatha, Thunder Wave at Lance), then Max Potions (2500, every HP heal of a carry under 200 HP) to 14, as far as the money goes. The Hyper Potions bought before (1200 at Celadon / Saffron) come on top. Main97: Full Restore x5 used in round 1, about 9 at the door (main97-route.md section 10)."
+     "note": "Round 1 heals (applied by legs2::league_shop at the indigo-mart stage, after the controller sells the valuables and the unused TMs): Full Restores to 2 for a status on a low carry (the bag also has 3-5 Full Heals and 1-2 Awakenings for sleep at Agatha, Thunder Wave at Lance), then Max Potions (2500, every HP heal of a carry under 200 HP) to 14, as far as the money goes. ext-L1: was Full Restores to 5 (15000 of ¥17 k, the rest unspent); the Hyper Potions bought at Saffron after Giovanni 3 (victory.json shops, 1200) are most of the heals. Main97: Full Restore x5 used in round 1, about 9 at the door (main97-route.md section 10)."
     }
    ],
    "logistics": [],

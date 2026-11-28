@@ -526,6 +526,7 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Rival Route22 Late Bulbasaur, Alakazam: `if HP <= 60 %: Super Potion`: in-battle Super Potion
 - Rival Route22 Late Bulbasaur, Venusaur: `if HP <= 45 %: Hyper Potion`: in-battle Hyper Potion
 - Rival Route22 Late Bulbasaur, Venusaur: `if HP <= 45 %: Super Potion`: in-battle Super Potion
+- Mart Saffron City Mart: ext-L1: League round 1 heals bought with Giovanni 3's prize (the route22 stage flies Viridian -> Saffron -> Viridian first, legs2::route22). Hyper Potions (1200, 200 HP: a full heal of a carry under 200 HP) to 14, as far as the money goes; Indigo sells only Full Restores (3000) and Max Potions (2500) (decompiled/data/maps/SaffronCity_Mart/scripts.inc, IndigoPlateau_PokemonCenter_1F/scripts.inc:53-61, prices decompiled/src/data/items.json). The power-on run fin-b-s116 met the League with 5 Full Restores + 6 Hyper Potions and no Max Potion, and ran out of heals at Lance / the Champion (fin-d-s116, fin-d-s1161).
 - Base case (`controller_fallback`): a trainer not listed, and a wild species no rule matches, are played by the old controller's policy, logged as `fallback: controller`.
 
 ## 19. Elite Four, round 1 (`league1`, to `hall-of-fame`)
@@ -542,21 +543,21 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Elite Four Lorelei, before; Elite Four Bruno, before: `if HP <= 70 %: Max Potion`: HP <= 70 %
 - Elite Four Lorelei, before; Elite Four Bruno, before: `if HP <= 70 %: Full Restore`: HP <= 70 %
 - Elite Four Lorelei (Dewgong, Cloyster, Slowbro, Jynx, Lapras); Elite Four Bruno (Onix, Hitmonchan, Hitmonlee, Machamp); Elite Four Agatha (Gengar, Golbat, Haunter, Arbok); Elite Four Lance (Gyarados, Dragonair, Aerodactyl, Dragonite); Champion First Bulbasaur (Pidgeot, Alakazam, Rhydon, Gyarados, Arcanine, Venusaur): `if Lv >= 40 and sleep: Awakening`: asleep: Awakening
-- Elite Four Lorelei (Dewgong, Cloyster, Slowbro, Jynx, Lapras); Champion First Bulbasaur, Rhydon: `if Lv >= 40 and freeze and not (HP <= 30 %): Full Heal`: freeze: Full Heal
+- Elite Four Lorelei (Dewgong, Cloyster, Slowbro, Jynx); Champion First Bulbasaur, Rhydon: `if Lv >= 40 and freeze and not (HP <= 30 %): Full Heal`: freeze: Full Heal
 - Elite Four Lorelei (Dewgong, Cloyster, Slowbro, Jynx, Lapras); Elite Four Bruno (Onix, Hitmonchan, Hitmonlee, Machamp); Elite Four Agatha (Gengar, Golbat, Haunter, Arbok); Elite Four Lance (Gyarados, Dragonair, Aerodactyl, Dragonite); Champion First Bulbasaur (Pidgeot, Alakazam, Rhydon, Gyarados, Arcanine, Venusaur): `if Lv >= 40 and freeze: Full Restore`: freeze: Full Restore
-- Elite Four Lorelei (Dewgong, Cloyster, Slowbro, Jynx, Lapras); Champion First Bulbasaur, Rhydon: `if Lv >= 40 and HP <= 30 %: Hyper Potion`: HP <= 30 %
-- Elite Four Lorelei (Dewgong, Cloyster, Slowbro, Jynx, Lapras); Champion First Bulbasaur, Rhydon: `if Lv >= 40 and HP <= 30 %: Max Potion`: HP <= 30 %
-- Elite Four Lorelei (Dewgong, Cloyster, Slowbro, Jynx, Lapras); Champion First Bulbasaur, Rhydon: `if Lv >= 40 and HP <= 30 %: Full Restore`: HP <= 30 %
+- Elite Four Lorelei (Dewgong, Cloyster, Slowbro, Jynx); Champion First Bulbasaur, Rhydon: `if Lv >= 40 and HP <= 30 %: Hyper Potion`: HP <= 30 %
+- Elite Four Lorelei (Dewgong, Cloyster, Slowbro, Jynx); Champion First Bulbasaur, Rhydon: `if Lv >= 40 and HP <= 30 %: Max Potion`: HP <= 30 %
+- Elite Four Lorelei (Dewgong, Cloyster, Slowbro, Jynx); Champion First Bulbasaur, Rhydon: `if Lv >= 40 and HP <= 30 %: Full Restore`: HP <= 30 %
+- Elite Four Lorelei, Lapras; Elite Four Bruno, Onix; Champion First Bulbasaur, Arcanine: `if Lv >= 40 and freeze and not (HP <= 40 %): Full Heal`: freeze: Full Heal
+- Elite Four Lorelei, Lapras; Elite Four Bruno, Onix; Champion First Bulbasaur, Arcanine: `if Lv >= 40 and HP <= 40 %: Hyper Potion`: HP <= 40 %
+- Elite Four Lorelei, Lapras; Elite Four Bruno, Onix; Champion First Bulbasaur, Arcanine: `if Lv >= 40 and HP <= 40 %: Max Potion`: HP <= 40 %
+- Elite Four Lorelei, Lapras; Elite Four Bruno, Onix; Champion First Bulbasaur, Arcanine: `if Lv >= 40 and HP <= 40 %: Full Restore`: HP <= 40 %
 - Elite Four Bruno: sParty_EliteFourBruno: Onix 51, Hitmonchan 53, Hitmonlee 53, Onix 54, Machamp 56. Main97: 2 X Special + X Speed on the lead Onix (Earthquake / Rock Tomb), Surf each. Water Pulse on the Onix (4x). Machamp (Cross Chop, Bulk Up) is slower: in KO range it is attacked, not healed against (a heal-hit loop cost ext-E-l1a-s84 seven heals). Roar is discouraged below +3 (decompiled/data/battle_ai_scripts.s AI_CV_Roar), so the setup stops at +2.
 - Elite Four Bruno, Onix: `if Lv >= 40 and its bar <= 50 % and its bar > 30 % and HP >= 30 % and not (Water Pulse PP <= 0): Water Pulse`: in KO range and faster: finish it
 - Elite Four Bruno, Onix; Champion First Bulbasaur, Arcanine: `if Lv >= 40 and sleep and not (HP <= 40 %): Full Heal`: sleep: Full Heal
 - Elite Four Bruno (Onix, Hitmonchan, Hitmonlee, Machamp); Elite Four Agatha (Gengar, Golbat, Haunter, Arbok); Elite Four Lance (Gyarados, Dragonair, Aerodactyl, Dragonite); Champion First Bulbasaur (Pidgeot, Alakazam, Rhydon, Gyarados, Arcanine, Venusaur): `if Lv >= 40 and sleep: Full Restore`: sleep: Full Restore
 - Elite Four Bruno, Onix; Champion First Bulbasaur, Arcanine: `if Lv >= 40 and paralysis and not (HP <= 40 %): Full Heal`: paralysis: Full Heal
 - Elite Four Bruno (Onix, Hitmonchan, Hitmonlee, Machamp); Elite Four Agatha (Gengar, Golbat, Haunter, Arbok); Elite Four Lance (Gyarados, Dragonair, Aerodactyl, Dragonite); Champion First Bulbasaur (Pidgeot, Alakazam, Rhydon, Gyarados, Arcanine, Venusaur): `if Lv >= 40 and paralysis: Full Restore`: paralysis: Full Restore
-- Elite Four Bruno, Onix; Champion First Bulbasaur, Arcanine: `if Lv >= 40 and freeze and not (HP <= 40 %): Full Heal`: freeze: Full Heal
-- Elite Four Bruno, Onix; Champion First Bulbasaur, Arcanine: `if Lv >= 40 and HP <= 40 %: Hyper Potion`: HP <= 40 %
-- Elite Four Bruno, Onix; Champion First Bulbasaur, Arcanine: `if Lv >= 40 and HP <= 40 %: Max Potion`: HP <= 40 %
-- Elite Four Bruno, Onix; Champion First Bulbasaur, Arcanine: `if Lv >= 40 and HP <= 40 %: Full Restore`: HP <= 40 %
 - Elite Four Bruno (Hitmonchan, Hitmonlee); Elite Four Agatha (Golbat, Arbok): `if Lv >= 40 and its bar <= 50 % and its bar > 30 % and HP >= 30 % and Spe stage >= +1 and not (Surf PP <= 0): Surf`: in KO range and faster: finish it
 - Elite Four Bruno (Hitmonchan, Hitmonlee); Elite Four Agatha (Gengar, Golbat, Haunter, Arbok); Elite Four Lance, Dragonair; Champion First Bulbasaur, Gyarados: `if Lv >= 40 and sleep and not (HP <= 45 %): Full Heal`: sleep: Full Heal
 - Elite Four Bruno (Hitmonchan, Hitmonlee); Elite Four Agatha (Gengar, Golbat, Haunter, Arbok); Elite Four Lance, Dragonair; Champion First Bulbasaur, Gyarados: `if Lv >= 40 and paralysis and not (HP <= 45 %): Full Heal`: paralysis: Full Heal
@@ -622,7 +623,7 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Champion First Bulbasaur, Pidgeot: `if Lv >= 40 and its first turn: Guard Spec`: Guard Spec first (Sand Attack)
 - Champion First Bulbasaur, Rhydon: `if Lv >= 40 and sleep and not (HP <= 30 %): Full Heal`: sleep: Full Heal
 - Champion First Bulbasaur, Rhydon: `if Lv >= 40 and paralysis and not (HP <= 30 %): Full Heal`: paralysis: Full Heal
-- Mart Indigo Plateau Pokémon Center 1F: Round 1 heals (applied by legs2::league_shop at the indigo-mart stage, after the controller sells the valuables and the unused TMs): Full Restores to 5 for the status cures (sleep at Agatha, Thunder Wave at Lance), then Max Potions (2500, every HP heal of a carry under 200 HP) to 14, as far as the money goes. The Hyper Potions bought before (1200 at Celadon / Saffron) come on top. Main97: Full Restore x5 used in round 1, about 9 at the door (main97-route.md section 10).
+- Mart Indigo Plateau Pokémon Center 1F: Round 1 heals (applied by legs2::league_shop at the indigo-mart stage, after the controller sells the valuables and the unused TMs): Full Restores to 2 for a status on a low carry (the bag also has 3-5 Full Heals and 1-2 Awakenings for sleep at Agatha, Thunder Wave at Lance), then Max Potions (2500, every HP heal of a carry under 200 HP) to 14, as far as the money goes. ext-L1: was Full Restores to 5 (15000 of ¥17 k, the rest unspent); the Hyper Potions bought at Saffron after Giovanni 3 (victory.json shops, 1200) are most of the heals. Main97: Full Restore x5 used in round 1, about 9 at the door (main97-route.md section 10).
 - Base case (`controller_fallback`): a trainer not listed, and a wild species no rule matches, are played by the old controller's policy, logged as `fallback: controller`.
 
 ## 20. National Dex, Sevii 4-7 and the Rocket Warehouse (`postgame`, to `celio-sapphire`)

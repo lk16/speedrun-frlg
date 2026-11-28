@@ -149,8 +149,8 @@ def pre(th=0.8, extra=()):
 
 # ------------------------------------------------------------------------------------- round 1
 # The Blastoise carry alone (Main97, main97-route.md section 10). Moves Bite / Surf / Water Pulse /
-# Blizzard. X Special budget at the door: 11-12 (ext-A-smoke2 indigo-mart states); Main97 18-20.
-# Per-room X Special reserves (bag counts left for later rooms): Lorelei keeps 8, Bruno 6, Agatha 5,
+# Blizzard. X Special budget at the door: 14 (ext-C2-f5, fin-b/fin-c indigo-mart states); Main97 18-20.
+# Per-room X Special reserves (bag counts left for later rooms): Lorelei keeps 7 (+4 on Dewgong, Main97 4), Bruno 6, Agatha 5,
 # Lance 3, the Champion 0.
 league1 = [
     {
@@ -161,12 +161,14 @@ league1 = [
                 'status is left alone (Body Slam paralysis; Lovely Kiss: an Awakening only). X Specials on Dewgong '
                 '(Main97: 4), then Bite (Dark, 2x on Slowbro and Jynx), Surf on Jynx and Lapras.',
         'mons': [
-            mon('DEWGONG', heal(0.3, sleep_fr=False, para_fr=False) + [xitem(XSPA, 'spa', 3, keep=8)] + attack('BITE', 'SURF')),
+            mon('DEWGONG', heal(0.3, sleep_fr=False, para_fr=False) + [xitem(XSPA, 'spa', 4, keep=7)] + attack('BITE', 'SURF')),
             mon('CLOYSTER', heal(0.3, sleep_fr=False, para_fr=False) + attack('BITE', 'SURF')),
             mon('SLOWBRO', heal(0.3, sleep_fr=False, para_fr=False) + attack('BITE', 'SURF')),
             mon('JYNX', heal(0.3, sleep_fr=False, para_fr=False) + attack('SURF', 'BITE')),
             # Water Absorb (decompiled/src/data/pokemon/species_info.h, SPECIES_LAPRAS): no water move.
-            mon('LAPRAS', heal(0.3, sleep_fr=False, para_fr=False) + attack('BITE')),
+            # Body Slam is physical: a max non-crit roll is ~48 on a Def-105 carry (guess, gen-3 formula; fin-b-s116), so the
+            # 30 % line (44 of 148) left it in one-hit range; 40 % heals above it (ext-L1).
+            mon('LAPRAS', heal(0.4, sleep_fr=False, para_fr=False) + attack('BITE')),
         ],
         'default': heal(0.3, sleep_fr=False, para_fr=False) + attack('BITE', 'SURF'),
     },
@@ -608,11 +610,13 @@ def write(sec_id, trainers, notes=None, extra=None):
 if __name__ == '__main__':
     write('league1', league1, extra={'shops': [{
         'at': 'indigo-mart', 'mart': 'MAP_INDIGO_PLATEAU_POKEMON_CENTER_1F',
-        'buy': [[FR, 5], [MAXP, 14]],
+        'buy': [[FR, 2], [MAXP, 14]],
         'note': 'Round 1 heals (applied by legs2::league_shop at the indigo-mart stage, after the controller sells the '
-                'valuables and the unused TMs): Full Restores to 5 for the status cures (sleep at Agatha, Thunder Wave '
-                'at Lance), then Max Potions (2500, every HP heal of a carry under 200 HP) to 14, as far as the money '
-                'goes. The Hyper Potions bought before (1200 at Celadon / Saffron) come on top. Main97: Full Restore x5 '
+                'valuables and the unused TMs): Full Restores to 2 for a status on a low carry (the bag also has 3-5 Full '
+                'Heals and 1-2 Awakenings for sleep at Agatha, Thunder Wave at Lance), then Max Potions (2500, every HP heal '
+                'of a carry under 200 HP) to 14, as far as the money goes. ext-L1: was Full Restores to 5 (15000 of ¥17 k, '
+                'the rest unspent); the Hyper Potions bought at Saffron after Giovanni 3 (victory.json shops, 1200) are '
+                'most of the heals. Main97: Full Restore x5 '
                 'used in round 1, about 9 at the door (main97-route.md section 10).'}]})
     write('league2', league2, extra={'branches': [{
         'name': 'bruno-2-blastoise-lead', 'when': 'always',
