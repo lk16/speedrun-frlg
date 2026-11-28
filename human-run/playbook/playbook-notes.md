@@ -38,13 +38,13 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Bug Catcher Rick: exp for Bubble (Lv 7) before Sammy: with seed 51591 there is one Route 1 encounter
 - Bug Catcher Sammy, Weedle: `if poisoned and HP <= 8: Potion`: poisoned: Poison Sting (up to 4, crit 9) plus the tick (max HP / 8, battle_util.c:805-813) can take this much in one turn
 - Bug Catcher Sammy, Weedle: `if its first turn and Lv <= 6: Tail Whip`: Lv 6 has Tackle only (Bubble at Lv 7, level_up_learnsets.h): Weedle's Defense -1 a whip
-- End: `if poisoned: Antidote`: Sammy's poison: cure at the forest exit rather than walk it down to Pewter (the walk to the gym costs about 22 HP, 1 HP every 4 steps, decompiled/src/field_poison.c:93-118)
+- End: `if poisoned and HP <= 99: Antidote`: Sammy's poison: cure at the forest exit rather than walk it down to Pewter (the walk to the gym costs about 22 HP, 1 HP every 4 steps, decompiled/src/field_poison.c:93-118)
 
 ## 4. Pewter Gym: Liam and Brock (`pewter`, to `brock`)
 
 - No Center, no heal in the gym (Main97). Torrent at Brock: a poisoned carry walks down before the fight.
 - Main97 enters Liam at 4-6 HP and Brock at 10 HP, in Torrent, after walking Sammy's poison down (video-analysis/main97-torrent.md). The rules keep his poison walk before Liam (liam_steer_hp; 99 = off) and Brock; the simulator finds no gain in lower Liam / Brock heals at our level (pbsim --opt, DESIGN.md phase 9).
-- Camper Liam, before: `if poisoned: nothing (stay poisoned)`: never reached (an earlier rule covers it) (Torrent entry (Main97 WR: 17/26 poisoned after Sammy, Antidote at 4/26, video-analysis/main97-torrent.md))
+- Camper Liam, before: `if poisoned: walk down to 99 HP`: Torrent entry (Main97 WR: 17/26 poisoned after Sammy, Antidote at 4/26, video-analysis/main97-torrent.md)
 - Camper Liam (Geodude, Sandshrew): `if HP <= 45 %: Potion`: in-battle heal
 - Leader Brock, before: `if poisoned: walk down to 11 HP`: Torrent entry
 - Leader Brock (Geodude, Onix): `if HP <= 40 %: Potion`: in-battle heal
@@ -180,6 +180,68 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages lorelei .. hall-of-fame. Main97's split: Champ 1 2:48:50 (video-analysis/wr-3.25.25-main97.md).
 - Lorelei, Bruno, Agatha, Lance, the Champion (decompiled/data/maps/PokemonLeague_LoreleisRoom/scripts.inc:76, decompiled/data/maps/PokemonLeague_BrunosRoom/scripts.inc:71, decompiled/data/maps/PokemonLeague_AgathasRoom/scripts.inc:72, decompiled/data/maps/PokemonLeague_LancesRoom/scripts.inc:125, decompiled/data/maps/PokemonLeague_ChampionsRoom/scripts.inc:124). A death here resets the attempt.
 - The Hall of Fame save ends round 1 (decompiled/src/hall_of_fame.c:428-468).
+- Workstream E (2026-11-28, journal 2026-11-28-23-00-ext-E-league.md): the five fights are the playbook's (controller_fallback no longer applies to them); the between-room heals and Elixirs are each trainer's `pre` (legs2::room_prep replaces the controller's league_prep); the Indigo shopping list is `shops` below.
+- Carry level: Blastoise Lv 51-52 at the Indigo mart in the phase-0 states (ext-A-smoke2-s83..90, ext-A-ext-s91..94), Main97 Lv 50: not underleveled. The bag is what is short: X Special 11-12 (Main97 18-20), X Accuracy 0-2 (Main97 2-3), 12-14 heals. Requested from the purchases before Indigo (workstream C, celadon-shopping / Saffron): X Special to 20, X Accuracy to 3, X Speed to 4 (350 / 950 / 350 each at Celadon 5F, decompiled/data/maps/CeladonCity_DepartmentStore_5F/scripts.inc), and Hyper Potions with the spare money (1200 at Saffron / Cinnabar, decompiled/src/data/items.json; a full heal of a carry under 200 HP).
+- Elite Four Lorelei: decompiled/src/data/trainer_parties.h sParty_EliteFourLorelei: Dewgong 52, Cloyster 51, Slowbro 52, Jynx 54, Lapras 54; every damaging move is Ice or Water (resisted), so the heals wait for 30 % and a status is left alone (Body Slam paralysis; Lovely Kiss: an Awakening only). X Specials on Dewgong (Main97: 4), then Bite (Dark, 2x on Slowbro and Jynx), Surf on Jynx and Lapras.
+- Elite Four Lorelei, before; Elite Four Bruno, before; Elite Four Agatha, before; Elite Four Lance, before; Champion First Bulbasaur, before: `if not none: Full Restore`: any status: Full Restore
+- Elite Four Lorelei, before; Elite Four Bruno, before: `if HP <= 70 %: Hyper Potion`: HP <= 70 %
+- Elite Four Lorelei, before; Elite Four Bruno, before: `if HP <= 70 %: Max Potion`: HP <= 70 %
+- Elite Four Lorelei, before; Elite Four Bruno, before: `if HP <= 70 %: Full Restore`: HP <= 70 %
+- Elite Four Lorelei (Dewgong, Cloyster, Slowbro, Jynx, Lapras); Elite Four Bruno (Onix, Hitmonchan, Hitmonlee, Machamp); Elite Four Agatha (Gengar, Golbat, Haunter, Arbok); Elite Four Lance (Gyarados, Dragonair, Aerodactyl, Dragonite); Champion First Bulbasaur (Pidgeot, Alakazam, Rhydon, Gyarados, Arcanine, Venusaur): `if Lv >= 40 and sleep: Awakening`: asleep: Awakening
+- Elite Four Lorelei (Dewgong, Cloyster, Slowbro, Jynx, Lapras); Elite Four Bruno (Onix, Hitmonchan, Hitmonlee, Machamp); Elite Four Agatha (Gengar, Golbat, Haunter, Arbok); Elite Four Lance (Gyarados, Dragonair, Aerodactyl, Dragonite); Champion First Bulbasaur (Pidgeot, Alakazam, Rhydon, Gyarados, Arcanine, Venusaur): `if Lv >= 40 and freeze: Full Restore`: frozen: Full Restore
+- Elite Four Lorelei (Dewgong, Cloyster, Slowbro, Jynx, Lapras); Champion First Bulbasaur, Rhydon: `if Lv >= 40 and HP <= 30 %: Hyper Potion`: HP <= 30 %
+- Elite Four Lorelei (Dewgong, Cloyster, Slowbro, Jynx, Lapras); Champion First Bulbasaur, Rhydon: `if Lv >= 40 and HP <= 30 %: Max Potion`: HP <= 30 %
+- Elite Four Lorelei (Dewgong, Cloyster, Slowbro, Jynx, Lapras); Champion First Bulbasaur, Rhydon: `if Lv >= 40 and HP <= 30 %: Full Restore`: HP <= 30 %
+- Elite Four Bruno: sParty_EliteFourBruno: Onix 51, Hitmonchan 53, Hitmonlee 53, Onix 54, Machamp 56. Main97: 2 X Special + X Speed on the lead Onix (Earthquake / Rock Tomb), Surf each. Water Pulse on the Onix (4x). Machamp (Cross Chop, Bulk Up) is slower: in KO range it is attacked, not healed against (a heal-hit loop cost ext-E-l1a-s84 seven heals). Roar is discouraged below +3 (decompiled/data/battle_ai_scripts.s AI_CV_Roar), so the setup stops at +2.
+- Elite Four Bruno, Onix: `if Lv >= 40 and its bar <= 50 % and its bar > 30 % and HP >= 30 % and not (Water Pulse PP <= 0): Water Pulse`: in KO range and faster: finish it
+- Elite Four Bruno (Onix, Hitmonchan, Hitmonlee, Machamp); Elite Four Agatha (Gengar, Golbat, Haunter, Arbok); Elite Four Lance (Gyarados, Dragonair, Aerodactyl, Dragonite); Champion First Bulbasaur (Pidgeot, Alakazam, Rhydon, Gyarados, Arcanine, Venusaur): `if Lv >= 40 and sleep: Full Restore`: asleep: Full Restore
+- Elite Four Bruno (Onix, Hitmonchan, Hitmonlee, Machamp); Elite Four Agatha (Gengar, Golbat, Haunter, Arbok); Elite Four Lance (Gyarados, Dragonair, Aerodactyl, Dragonite); Champion First Bulbasaur (Pidgeot, Alakazam, Rhydon, Gyarados, Arcanine, Venusaur): `if Lv >= 40 and paralysis: Full Restore`: paralysed: Full Restore
+- Elite Four Bruno, Onix; Champion First Bulbasaur, Arcanine: `if Lv >= 40 and HP <= 40 %: Hyper Potion`: HP <= 40 %
+- Elite Four Bruno, Onix; Champion First Bulbasaur, Arcanine: `if Lv >= 40 and HP <= 40 %: Max Potion`: HP <= 40 %
+- Elite Four Bruno, Onix; Champion First Bulbasaur, Arcanine: `if Lv >= 40 and HP <= 40 %: Full Restore`: HP <= 40 %
+- Elite Four Bruno (Hitmonchan, Hitmonlee); Elite Four Agatha (Golbat, Arbok): `if Lv >= 40 and its bar <= 50 % and its bar > 30 % and HP >= 30 % and Spe stage >= +1 and not (Surf PP <= 0): Surf`: in KO range and faster: finish it
+- Elite Four Bruno (Hitmonchan, Hitmonlee); Elite Four Agatha (Gengar, Golbat, Haunter, Arbok); Elite Four Lance, Dragonair; Champion First Bulbasaur, Gyarados: `if Lv >= 40 and HP <= 45 %: Hyper Potion`: HP <= 45 %
+- Elite Four Bruno (Hitmonchan, Hitmonlee); Elite Four Agatha (Gengar, Golbat, Haunter, Arbok); Elite Four Lance, Dragonair; Champion First Bulbasaur, Gyarados: `if Lv >= 40 and HP <= 45 %: Max Potion`: HP <= 45 %
+- Elite Four Bruno (Hitmonchan, Hitmonlee); Elite Four Agatha (Gengar, Golbat, Haunter, Arbok); Elite Four Lance, Dragonair; Champion First Bulbasaur, Gyarados: `if Lv >= 40 and HP <= 45 %: Full Restore`: HP <= 45 %
+- Elite Four Bruno, Machamp: `if Lv >= 40 and its bar <= 50 % and its bar > 30 % and HP >= 30 % and not (Surf PP <= 0): Surf`: in KO range and faster: finish it
+- Elite Four Bruno, Machamp: `if Lv >= 40 and HP <= 65 %: Hyper Potion`: HP <= 65 %
+- Elite Four Bruno, Machamp: `if Lv >= 40 and HP <= 65 %: Max Potion`: HP <= 65 %
+- Elite Four Bruno, Machamp: `if Lv >= 40 and HP <= 65 %: Full Restore`: HP <= 65 %
+- Elite Four Agatha: sParty_EliteFourAgatha: Gengar 54, Golbat 54, Haunter 53, Arbok 56, Gengar 58; Hypnosis, Toxic, Confuse Ray, Curse, Nightmare, Dream Eater. Every one of them outspeeds the carry: X Speed first, then one X Special (Main97: X Speed, X Special, 5 Surf). Bite (2x) on the ghosts keeps Surf's PP for Golbat and Arbok. Sleep is cured at once.
+- Elite Four Agatha, before: `if HP <= 75 %: Hyper Potion`: HP <= 75 %
+- Elite Four Agatha, before: `if HP <= 75 %: Max Potion`: HP <= 75 %
+- Elite Four Agatha, before: `if HP <= 75 %: Full Restore`: HP <= 75 %
+- Elite Four Agatha, Gengar: `if Lv >= 40 and its bar <= 50 % and its bar > 30 % and HP >= 45 % and Spe stage >= +1 and not (Surf PP <= 0): Surf`: in KO range and faster: finish it
+- Elite Four Agatha (Gengar, Golbat, Haunter, Arbok): `if Lv >= 40 and poisoned and HP <= 50 %: Full Restore`: poisoned and low
+- Elite Four Agatha, Haunter: `if Lv >= 40 and its bar <= 50 % and its bar > 30 % and HP >= 30 % and Spe stage >= +1 and not (Bite PP <= 0): Bite`: in KO range and faster: finish it
+- Elite Four Lance: sParty_EliteFourLance: Gyarados 56, Dragonair 54, Dragonair 54 (Thunder Wave), Aerodactyl 58, Dragonite 60; Hyper Beam on all five (Dragonite's does up to ~120 to a Lv 55 carry, guess from the gen-3 formula). Main97: X Accuracy + X Special on Gyarados, Blizzard on the dragons (4x on Dragonite), Surf on Aerodactyl.
+- Elite Four Lance, before: `if HP <= 85 %: Hyper Potion`: HP <= 85 %
+- Elite Four Lance, before: `if HP <= 85 %: Max Potion`: HP <= 85 %
+- Elite Four Lance, before: `if HP <= 85 %: Full Restore`: HP <= 85 %
+- Elite Four Lance, before: `if (Blizzard PP <= 3 or Surf PP <= 6): Elixir`: Blizzard <= 3 or Surf <= 6 PP
+- Elite Four Lance, before: `if (Blizzard PP <= 2 or Surf PP <= 4): Max Elixir`: Blizzard <= 2 or Surf <= 4 PP
+- Elite Four Lance, Gyarados: `if Lv >= 40 and HP <= 55 %: Hyper Potion`: HP <= 55 %
+- Elite Four Lance, Gyarados: `if Lv >= 40 and HP <= 55 %: Max Potion`: HP <= 55 %
+- Elite Four Lance, Gyarados: `if Lv >= 40 and HP <= 55 %: Full Restore`: HP <= 55 %
+- Elite Four Lance, Aerodactyl: `if Lv >= 40 and HP <= 60 %: Hyper Potion`: HP <= 60 %
+- Elite Four Lance, Aerodactyl: `if Lv >= 40 and HP <= 60 %: Max Potion`: HP <= 60 %
+- Elite Four Lance, Aerodactyl: `if Lv >= 40 and HP <= 60 %: Full Restore`: HP <= 60 %
+- Elite Four Lance, Dragonite; Champion First Bulbasaur (Alakazam, Venusaur): `if Lv >= 40 and HP <= 50 %: Hyper Potion`: HP <= 50 %
+- Elite Four Lance, Dragonite; Champion First Bulbasaur (Alakazam, Venusaur): `if Lv >= 40 and HP <= 50 %: Max Potion`: HP <= 50 %
+- Elite Four Lance, Dragonite; Champion First Bulbasaur (Alakazam, Venusaur): `if Lv >= 40 and HP <= 50 %: Full Restore`: HP <= 50 %
+- Elite Four Lance, Dragonite; Champion First Bulbasaur, Venusaur: `if Lv >= 40 and Blizzard PP <= 0: Elixir`: Blizzard out of PP
+- Elite Four Lance, Dragonite; Champion First Bulbasaur, Venusaur: `if Lv >= 40 and Blizzard PP <= 0: Max Elixir`: Blizzard out of PP
+- Champion First Bulbasaur: sParty_ChampionFirstBulbasaur: Pidgeot 59 (Sand Attack, Whirlwind), Alakazam 57, Rhydon 59, Gyarados 59, Arcanine 61 (Roar), Venusaur 63 (Solar Beam, Sunny Day: a one-hit KO of the carry, guess). Main97: Guard Spec, X Speed, 3 X Special on Pidgeot, Surf; X Accuracy, Blizzard on Venusaur. Here the setup stops at +2 SpA: at +3 Whirlwind is encouraged (decompiled/data/battle_ai_scripts.s AI_CV_Roar, stat level > 8) and it dragged a fodder in (ext-E-l1d-s84), losing the stages. Venusaur charges Solar Beam on its first turn (no sun), so X Speed gives two Blizzards before it fires; two X Accuracies make Blizzard (70) sure.
+- Champion First Bulbasaur, before: `if HP <= 90 %: Hyper Potion`: HP <= 90 %
+- Champion First Bulbasaur, before: `if HP <= 90 %: Max Potion`: HP <= 90 %
+- Champion First Bulbasaur, before: `if HP <= 90 %: Full Restore`: HP <= 90 %
+- Champion First Bulbasaur, before: `if (Blizzard PP <= 2 or Surf PP <= 5): Max Elixir`: Blizzard <= 2 or Surf <= 5 PP
+- Champion First Bulbasaur, before: `if (Blizzard PP <= 2 or Surf PP <= 5): Elixir`: Blizzard <= 2 or Surf <= 5 PP
+- Champion First Bulbasaur, Pidgeot: `if Lv >= 40 and HP <= 35 %: Hyper Potion`: HP <= 35 %
+- Champion First Bulbasaur, Pidgeot: `if Lv >= 40 and HP <= 35 %: Max Potion`: HP <= 35 %
+- Champion First Bulbasaur, Pidgeot: `if Lv >= 40 and HP <= 35 %: Full Restore`: HP <= 35 %
+- Champion First Bulbasaur, Pidgeot: `if Lv >= 40 and its first turn: Guard Spec`: Guard Spec first (Sand Attack)
+- Mart Indigo Plateau Pokémon Center 1F: Round 1 heals (applied by legs2::league_shop at the indigo-mart stage, after the controller sells the valuables and the unused TMs): Full Restores to 5 for the status cures (sleep at Agatha, Thunder Wave at Lance), then Max Potions (2500, every HP heal of a carry under 200 HP) to 14, as far as the money goes. The Hyper Potions bought before (1200 at Celadon / Saffron) come on top. Main97: Full Restore x5 used in round 1, about 9 at the door (main97-route.md section 10).
 - Base case (`controller_fallback`): a trainer not listed, and a wild species no rule matches, are played by the old controller's policy, logged as `fallback: controller`.
 
 ## 20. National Dex, Sevii 4-7 and the Rocket Warehouse (`postgame`, to `celio-sapphire`)
@@ -188,18 +250,78 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 - Oak's National Dex needs One Island visited and 60 owned (decompiled/data/maps/PalletTown/scripts.inc:50-57); with fewer, the controller inserts dex-fill stages.
 - The Ruby on Mt. Ember (decompiled/data/maps/MtEmber_RubyPath_B3F/scripts.inc:10), Celio's Rainbow Pass (decompiled/data/maps/OneIsland_PokemonCenter_1F/scripts.inc:319-322), Icefall Cave, the Dotted Hole, the Warehouse admins (decompiled/data/maps/FiveIsland_RocketWarehouse/scripts.inc:75,107) and the Sapphire (decompiled/data/maps/FiveIsland_RocketWarehouse/scripts.inc:60).
 - Celio's Sapphire scene sets FLAG_SYS_CAN_LINK_WITH_RS and FLAG_HIDE_CERULEAN_CAVE_GUARD (decompiled/data/maps/OneIsland_PokemonCenter_1F/scripts.inc:274-277): the rematch League and Cerulean Cave.
+- Workstream E (2026-11-28): only the warehouse admins are the playbook's; branch five-island-center heals before the warehouse (legs3 warehouse). Everything else stays with the controller (controller_fallback).
+- Team Rocket Admin: decompiled/src/data/trainer_parties.h sParty_TeamRocketAdmin: Muk 52 (Minimize), Arbok 53, Vileplume 54 (Sleep Powder, Stun Spore, Giga Drain; grass/poison resists Surf); one Hyper Potion (decompiled/src/data/trainers.h). Blizzard on Vileplume (2x).
+- Team Rocket Admin, before: `if not none: Full Restore`: any status: Full Restore
+- Team Rocket Admin, before: `if HP <= 80 %: Hyper Potion`: HP <= 80 %
+- Team Rocket Admin, before: `if HP <= 80 %: Max Potion`: HP <= 80 %
+- Team Rocket Admin, before: `if HP <= 80 %: Full Restore`: HP <= 80 %
+- Team Rocket Admin (Muk, Arbok, Vileplume); Team Rocket Admin 2 (Golbat, Weezing, Houndoom): `if Lv >= 40 and sleep: Awakening`: asleep: Awakening
+- Team Rocket Admin (Muk, Arbok, Vileplume); Team Rocket Admin 2 (Golbat, Weezing, Houndoom): `if Lv >= 40 and sleep: Full Restore`: asleep: Full Restore
+- Team Rocket Admin (Muk, Arbok, Vileplume); Team Rocket Admin 2 (Golbat, Weezing, Houndoom): `if Lv >= 40 and paralysis: Full Restore`: paralysed: Full Restore
+- Team Rocket Admin (Muk, Arbok, Vileplume); Team Rocket Admin 2 (Golbat, Weezing, Houndoom): `if Lv >= 40 and freeze: Full Restore`: frozen: Full Restore
+- Team Rocket Admin (Muk, Arbok, Vileplume); Team Rocket Admin 2 (Golbat, Weezing, Houndoom): `if Lv >= 40 and HP <= 45 %: Hyper Potion`: HP <= 45 %
+- Team Rocket Admin (Muk, Arbok, Vileplume); Team Rocket Admin 2 (Golbat, Weezing, Houndoom): `if Lv >= 40 and HP <= 45 %: Max Potion`: HP <= 45 %
+- Team Rocket Admin (Muk, Arbok, Vileplume); Team Rocket Admin 2 (Golbat, Weezing, Houndoom): `if Lv >= 40 and HP <= 45 %: Full Restore`: HP <= 45 %
+- Team Rocket Admin 2: sParty_TeamRocketAdmin2: Golbat 53, Weezing 54 (Explosion), Houndoom 55 (Crunch, Flamethrower); one Hyper Potion. Blizzard on Golbat (2x) while it has PP, Surf on the rest (2x on Houndoom).
+- Five Island Center (`five-island-center`): `(HP <= 90 % or Surf PP <= 8 or Blizzard PP <= 2)` (Heal at the Five Island Center before the warehouse when the lead is below 90 % HP, or Surf <= 8 PP, or Blizzard <= 2 PP (after Icefall and the Dotted Hole). Guess: about 20 s; the old route had no heal there and lost to the first admin (ext-A-post-s89).)
+- Mart Four Island Mart: Four Island Mart (decompiled/data/maps/FourIsland_Mart/scripts.inc: Ultra Ball, Full Restore, Max Potion, Revive, Ice Heal, Full Heal, Escape Rope, Max Repel): the controller's 4 Escape Ropes, plus 4 Max Potions and a Full Heal for the warehouse (the first round leaves the bag nearly empty; ext-E-pga lost 3 of 4 seeds to the admins with no heal left).
 - Base case (`controller_fallback`): a trainer not listed, and a wild species no rule matches, are played by the old controller's policy, logged as `fallback: controller`.
 
 ## 21. Mewtwo (`mewtwo`, to `league2-entry`)
 
 - Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages mewtwo, league2-entry. Main97's split: inside Lorelei 2 3:13:59 (video-analysis/wr-3.25.25-main97.md).
 - Mewtwo is a Lv 70 static in Cerulean Cave (decompiled/data/maps/CeruleanCave_B1F/scripts.inc:37). The controller throws the Master Ball (no encounter rule yet).
+- Workstream E (2026-11-28): the Mewtwo encounter (Master Ball) is left to workstream D's encounter rules (mewtwo.enc.json); without one the controller throws the Master Ball (controller_fallback). The rematch shopping at league2-entry is `shops` below.
+- Mart Indigo Plateau Pokémon Center 1F: Round 2 heals (legs2::league_shop at league2-entry): two Revives first (a fainted Mewtwo is revived between rooms by the room rules), Full Restores to 5, Max Potions to 10, as far as the money goes. Main97: Full Restore 5 -> 2 and one Max Elixir in round 2 (main97-route.md section 12).
 - Base case (`controller_fallback`): a trainer not listed, and a wild species no rule matches, are played by the old controller's policy, logged as `fallback: controller`.
 
 ## 22. Elite Four, round 2 (`league2`, to `hall-of-fame-2`)
 
 - Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages lorelei-2 .. hall-of-fame-2. Main97's split: Champ 2 3:24:12, End 3:25:25 (video-analysis/wr-3.25.25-main97.md).
 - The rematch trainers (FLAG_SYS_CAN_LINK_WITH_RS, decompiled/data/maps/PokemonLeague_LoreleisRoom/scripts.inc:57-62,80; decompiled/data/maps/PokemonLeague_ChampionsRoom/scripts.inc:136). The second Hall of Fame ends the run.
+- Workstream E (2026-11-28): Mewtwo leads every rematch room (legs3 round2_planned skips the controller's Blastoise-first lead choice and PP swaps). Moves as taught by the controller: Calm Mind, Shock Wave, Earthquake, Psychic (12 PP).
+- Elite Four Lorelei 2: sParty_EliteFourLorelei2: Dewgong 64, Cloyster 63, Piloswine 63, Jynx 66 (Lovely Kiss), Lapras 66. Calm Mind twice on Dewgong, then Shock Wave on the water types, Psychic on Piloswine. A Lovely Kiss sleep is waited out (Jynx hits for little; two Full Restores went on it in ext-E-l2c-s1083).
+- Elite Four Lorelei 2, before; Elite Four Bruno 2, before; Elite Four Agatha 2, before; Elite Four Lance 2, before; Champion Rematch Bulbasaur, before: `if HP <= 0 and 1+ Revive: Revive`: off (never applies) (lead fainted: Revive)
+- Elite Four Lorelei 2, before; Elite Four Bruno 2, before; Elite Four Agatha 2, before; Elite Four Lance 2, before; Champion Rematch Bulbasaur, before: `if not none: Full Restore`: any status: Full Restore
+- Elite Four Lorelei 2, before; Elite Four Bruno 2, before: `if HP <= 75 %: Hyper Potion`: HP <= 75 %
+- Elite Four Lorelei 2, before; Elite Four Bruno 2, before: `if HP <= 75 %: Max Potion`: HP <= 75 %
+- Elite Four Lorelei 2, before; Elite Four Bruno 2, before: `if HP <= 75 %: Full Restore`: HP <= 75 %
+- Elite Four Lorelei 2 (Dewgong, Cloyster, Piloswine, Jynx, Lapras); Elite Four Bruno 2 (Steelix, Hitmonchan, Hitmonlee, Machamp); Elite Four Agatha 2 (Gengar, Crobat, Misdreavus, Arbok); Elite Four Lance 2 (Gyarados, Dragonite, Kingdra, Aerodactyl); Champion Rematch Bulbasaur (Heracross, Alakazam, Tyranitar, Gyarados, Arcanine, Venusaur): `if Lv >= 40 and sleep: Awakening`: asleep: Awakening
+- Elite Four Lorelei 2 (Dewgong, Cloyster, Piloswine, Jynx, Lapras); Elite Four Bruno 2 (Steelix, Hitmonchan, Hitmonlee, Machamp); Elite Four Agatha 2 (Gengar, Crobat, Misdreavus, Arbok); Elite Four Lance 2 (Gyarados, Dragonite, Kingdra, Aerodactyl); Champion Rematch Bulbasaur (Heracross, Alakazam, Tyranitar, Gyarados, Arcanine, Venusaur): `if Lv >= 40 and paralysis: Full Restore`: paralysed: Full Restore
+- Elite Four Lorelei 2 (Dewgong, Cloyster, Piloswine, Jynx, Lapras); Elite Four Bruno 2 (Steelix, Hitmonchan, Hitmonlee, Machamp); Elite Four Agatha 2 (Gengar, Crobat, Misdreavus, Arbok); Elite Four Lance 2 (Gyarados, Dragonite, Kingdra, Aerodactyl); Champion Rematch Bulbasaur (Heracross, Alakazam, Tyranitar, Gyarados, Arcanine, Venusaur): `if Lv >= 40 and freeze: Full Restore`: frozen: Full Restore
+- Elite Four Lorelei 2 (Dewgong, Cloyster, Piloswine, Jynx, Lapras); Elite Four Bruno 2 (Steelix, Hitmonchan, Hitmonlee, Machamp): `if Lv >= 40 and HP <= 45 %: Hyper Potion`: HP <= 45 %
+- Elite Four Lorelei 2 (Dewgong, Cloyster, Piloswine, Jynx, Lapras); Elite Four Bruno 2 (Steelix, Hitmonchan, Hitmonlee, Machamp): `if Lv >= 40 and HP <= 45 %: Max Potion`: HP <= 45 %
+- Elite Four Lorelei 2 (Dewgong, Cloyster, Piloswine, Jynx, Lapras); Elite Four Bruno 2 (Steelix, Hitmonchan, Hitmonlee, Machamp): `if Lv >= 40 and HP <= 45 %: Full Restore`: HP <= 45 %
+- Elite Four Lorelei 2, Dewgong: `if Lv >= 60 and SpA stage <= +1 and HP >= 60 % and not (Calm Mind PP <= 0): Calm Mind`: Calm Mind to +2
+- Elite Four Bruno 2: sParty_EliteFourBruno2: Steelix 65 (Crunch, Earthquake), Hitmonchan 65, Hitmonlee 65 (Mega Kick), Steelix 66, Machamp 68. Earthquake on both Steelix (2x; Steelix is Ground, immune to Shock Wave: ext-E-l2a lost three seeds to that), Psychic on the fighters (Main97: Fire Blast on Steelix; this Mewtwo has no Fire Blast).
+- Elite Four Bruno 2 (Steelix, Hitmonchan, Hitmonlee, Machamp); Elite Four Agatha 2 (Gengar, Crobat, Misdreavus, Arbok); Elite Four Lance 2 (Gyarados, Dragonite, Kingdra, Aerodactyl); Champion Rematch Bulbasaur (Heracross, Alakazam, Tyranitar, Gyarados, Arcanine, Venusaur): `if Lv >= 40 and sleep: Full Restore`: asleep: Full Restore
+- Elite Four Agatha 2: sParty_EliteFourAgatha2: Gengar 66, Crobat 66, Misdreavus 65, Arbok 68, Gengar 70; Shadow Ball (2x on Mewtwo), Hypnosis, Confuse Ray. Psychic on all (2x on the poison types); Gengar has Levitate (no Earthquake). Main97: one X Special on Misdreavus, then one hit each.
+- Elite Four Agatha 2, before; Elite Four Lance 2, before: `if HP <= 80 %: Hyper Potion`: HP <= 80 %
+- Elite Four Agatha 2, before; Elite Four Lance 2, before: `if HP <= 80 %: Max Potion`: HP <= 80 %
+- Elite Four Agatha 2, before; Elite Four Lance 2, before: `if HP <= 80 %: Full Restore`: HP <= 80 %
+- Elite Four Agatha 2 (Gengar, Crobat, Misdreavus, Arbok); Elite Four Lance 2, Kingdra; Champion Rematch Bulbasaur (Alakazam, Gyarados, Venusaur): `if Lv >= 40 and HP <= 50 %: Hyper Potion`: HP <= 50 %
+- Elite Four Agatha 2 (Gengar, Crobat, Misdreavus, Arbok); Elite Four Lance 2, Kingdra; Champion Rematch Bulbasaur (Alakazam, Gyarados, Venusaur): `if Lv >= 40 and HP <= 50 %: Max Potion`: HP <= 50 %
+- Elite Four Agatha 2 (Gengar, Crobat, Misdreavus, Arbok); Elite Four Lance 2, Kingdra; Champion Rematch Bulbasaur (Alakazam, Gyarados, Venusaur): `if Lv >= 40 and HP <= 50 %: Full Restore`: HP <= 50 %
+- Elite Four Lance 2: sParty_EliteFourLance2: Gyarados 68 (Dragon Dance, Thunder Wave), Dragonite 66, Kingdra 66, Aerodactyl 70, Dragonite 72; Hyper Beam on all five. Shock Wave on Gyarados at once (4x; it falls below a quarter, so Lance spends his Full Restore instead of attacking: decompiled/src/battle_ai_switch_items.c ShouldUseItem; two Calm Minds first cost two Hyper Beams in ext-E-l2b), Shock Wave on Aerodactyl (2x), Psychic on the dragons.
+- Elite Four Lance 2, before: `if (Psychic PP <= 5 or Shock Wave PP <= 5): Max Elixir`: Psychic or Shock Wave <= 5 PP
+- Elite Four Lance 2, before: `if (Psychic PP <= 5 or Shock Wave PP <= 5): Elixir`: Psychic or Shock Wave <= 5 PP
+- Elite Four Lance 2 (Gyarados, Aerodactyl); Champion Rematch Bulbasaur (Tyranitar, Arcanine): `if Lv >= 40 and HP <= 55 %: Hyper Potion`: HP <= 55 %
+- Elite Four Lance 2 (Gyarados, Aerodactyl); Champion Rematch Bulbasaur (Tyranitar, Arcanine): `if Lv >= 40 and HP <= 55 %: Max Potion`: HP <= 55 %
+- Elite Four Lance 2 (Gyarados, Aerodactyl); Champion Rematch Bulbasaur (Tyranitar, Arcanine): `if Lv >= 40 and HP <= 55 %: Full Restore`: HP <= 55 %
+- Elite Four Lance 2, Dragonite: `if Lv >= 40 and HP <= 58 %: Hyper Potion`: HP <= 57 %
+- Elite Four Lance 2, Dragonite: `if Lv >= 40 and HP <= 58 %: Max Potion`: HP <= 57 %
+- Elite Four Lance 2, Dragonite: `if Lv >= 40 and HP <= 58 %: Full Restore`: HP <= 57 %
+- Champion Rematch Bulbasaur: sParty_ChampionRematchBulbasaur: Heracross 72 (Megahorn: a one-hit KO of Mewtwo, guess), Alakazam 73, Tyranitar 72, Gyarados 73, Arcanine 73 (Overheat), Venusaur 75. Psychic Heracross at once (Mewtwo is faster); Calm Mind twice on Alakazam; Earthquake Tyranitar; Shock Wave Gyarados (4x).
+- Champion Rematch Bulbasaur, before: `if HP <= 90 %: Hyper Potion`: HP <= 90 %
+- Champion Rematch Bulbasaur, before: `if HP <= 90 %: Max Potion`: HP <= 90 %
+- Champion Rematch Bulbasaur, before: `if HP <= 90 %: Full Restore`: HP <= 90 %
+- Champion Rematch Bulbasaur, before: `if (Psychic PP <= 3 or Shock Wave PP <= 3): Max Elixir`: Psychic or Shock Wave <= 3 PP
+- Champion Rematch Bulbasaur, before: `if (Psychic PP <= 3 or Shock Wave PP <= 3): Elixir`: Psychic or Shock Wave <= 3 PP
+- Champion Rematch Bulbasaur, Heracross: `if Lv >= 40 and HP <= 30 %: Hyper Potion`: HP <= 30 %
+- Champion Rematch Bulbasaur, Heracross: `if Lv >= 40 and HP <= 30 %: Max Potion`: HP <= 30 %
+- Champion Rematch Bulbasaur, Heracross: `if Lv >= 40 and HP <= 30 %: Full Restore`: HP <= 30 %
+- Champion Rematch Bulbasaur, Alakazam: `if Lv >= 60 and SpA stage <= +1 and HP >= 55 % and not (Calm Mind PP <= 0): Calm Mind`: Calm Mind to +2
 - Base case (`controller_fallback`): a trainer not listed, and a wild species no rule matches, are played by the old controller's policy, logged as `fallback: controller`.
 
 ## Parameters
