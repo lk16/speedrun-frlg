@@ -1,11 +1,12 @@
 {
- "name": "p7-misty",
+ "name": "p8-misty",
  "version": "LG",
  "starter": "SPECIES_SQUIRTLE",
  "notes": [
   "Scope: power-on to Misty. After Misty the old model (`plans/2013-death-resets.md`) still runs the attempt.",
   "Route: Main97's current LeafGreen route (`video-analysis/STRATEGY.md` 3.3-4) on the controller's walking line (`walk_grass_cost` 400). A death resets the attempt.",
-  "After Brock (Main97, STRATEGY.md 4): no grind, no wild fights; Robby fought only at Lv 15 or below; Mega Kick on Staryu. Spearow is required before Misty (human decision, NEXT.md): caught when it appears on Route 3 or 4, else hunted on Route 4 after the tutor; none by the end of Route 4 resets. Cerulean: with cerulean_hidden_candy = 1, take the hidden Rare Candy at (18, 7) (CeruleanCity/map.json) and eat it with the Mt. Moon one after the Center."
+  "After Brock (Main97, STRATEGY.md 4): no grind, no wild fights; Robby fought only at Lv 15 or below; Mega Kick on Staryu. Spearow is required before Misty (human decision, NEXT.md): caught when it appears on Route 3 or 4, else hunted on Route 4 after the tutor; none by the end of Route 4 resets. Cerulean: with cerulean_hidden_candy = 1, take the hidden Rare Candy at (18, 7) (CeruleanCity/map.json) and eat it with the Mt. Moon one after the Center.",
+  "Potion budget (p8, DESIGN.md phase 12): sell TM39 at the Pewter mart (1500; items.json price 3000, sold at half, item_menu.c:1933) and top the Potions up to 13 there; that also leaves the 500 for the Route 4 Magikarp. Pick up the Viridian Forest item ball at (21, 34) on the way to Sammy (ViridianForest/map.json object 8): the only Potion a human can add before Brock."
  ],
  "setup": {
   "options": {
@@ -64,7 +65,7 @@
   "field_heal_below": 0.3,
   "grind_if_level_le": 0,
   "grind_s": 60,
-  "misty_potion_below": 0.5,
+  "misty_potion_below": 0.6,
   "staryu_kick_from_level": 19,
   "robby_if_level_le": 15,
   "cerulean_hidden_candy": 1,
@@ -84,7 +85,7 @@
   "mtmoon_end_heal_below": 0.3,
   "miguel_potion_below": 0.3,
   "miguel_heal_below": 0.9,
-  "brock_potion_below": 0.4,
+  "brock_potion_below": 0.5,
   "miguel_poison_hp": 0,
   "liam_steer_hp": 99,
   "cerulean_mart": 0,
@@ -96,14 +97,14 @@
   "route3_hunt_s": 600,
   "route3_hunt_heal_hp": 6,
   "route3_spearow_potion_hp": 10,
-  "sammy_potion_below": 0.3,
+  "sammy_potion_below": 0.4,
   "sammy_poison_potion_hp": 8,
   "sammy_tail_whips": 1,
   "route3_hunt_min_hp": 0,
-  "tm39_sell": 0,
-  "pewter_potions": 10,
+  "tm39_sell": 1,
+  "pewter_potions": 13,
   "pewter_awakenings": 3,
-  "forest_potion_ball": 0,
+  "forest_potion_ball": 1,
   "forest_potion_ball2": 0,
   "mtmoon_potion": 0
  },

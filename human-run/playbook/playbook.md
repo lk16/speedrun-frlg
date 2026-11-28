@@ -1,4 +1,4 @@
-# Playbook p7-misty: Squirtle, LeafGreen
+# Playbook p8-misty: Squirtle, LeafGreen
 
 What to do, stretch by stretch. Why each rule is there (sources, simulator numbers, the parameters) is in `playbook-notes.md`. Generated from `playbook.json` by `frlg-human playbook-render`: do not edit by hand.
 
@@ -41,7 +41,7 @@ Sammy rule: poisoned by Sammy means no bug catches; otherwise catch both bugs on
   - Caterpie 40 % Lv 3-5, Weedle 40 % Lv 3-5: if not poisoned and none owned: catch it (Bubble while its bar is above 60 %, then up to 2 Poké Balls); else run
   - run: Metapod 10 %, Kakuna 5 %, Pikachu 5 %
 - Skip Bug Catcher Rick.
-- **Bug Catcher Sammy** (you Lv 6). Before: if HP <= 10: Potion. Weedle Lv 9 [slower; Poison Sting <= 4, crit 9]: if poisoned and HP <= 8: Potion; if HP <= 30 %: Potion; if its first turn and Lv <= 6: Tail Whip; if Lv <= 6: Tackle (7 hits, 95 % acc); else Bubble (6 hits)
+- **Bug Catcher Sammy** (you Lv 6). Before: if HP <= 10: Potion. Weedle Lv 9 [slower; Poison Sting <= 4, crit 9]: if poisoned and HP <= 8: Potion; if HP <= 40 %: Potion; if its first turn and Lv <= 6: Tail Whip; if Lv <= 6: Tackle (7 hits, 95 % acc); else Bubble (6 hits)
 - End: if poisoned: Antidote.
 
 ## 4. Pewter Gym: Liam and Brock
@@ -51,7 +51,7 @@ No Center, no heal in the gym.
 - **Camper Liam** (you Lv 11). Before: if poisoned: Antidote; if HP <= 14: Potion. In battle, first: if HP <= 45 %: Potion.
   - Geodude Lv 10 [faster; Tackle <= 7, crit 14]: Bubble (OHKO)
   - Sandshrew Lv 11 [faster; Scratch <= 7, crit 14]: Bubble (3 hits; 2 hits in Torrent)
-- **Leader Brock** (you Lv 12). Before: if poisoned: walk down to 11 HP; if poisoned: Antidote; if HP <= 9: Potion. In battle, first: if HP <= 40 %: Potion.
+- **Leader Brock** (you Lv 12). Before: if poisoned: walk down to 11 HP; if poisoned: Antidote; if HP <= 9: Potion. In battle, first: if HP <= 50 %: Potion.
   - Geodude Lv 12 [faster; Tackle <= 7, crit 14]: if in Torrent: Water Gun (OHKO); else Bubble (2 hits; OHKO in Torrent)
   - Onix Lv 14 [slower; Rock Tomb <= 12, crit 24]: if in Torrent: Water Gun (OHKO); else Bubble (2 hits)
 - **Reset** if timer >= 17:40.
@@ -114,7 +114,7 @@ Spearow is required before Misty: hunt Route 4 until one is caught; with none at
 
 - Skip Swimmer Luis.
 - Skip Picnicker Diana.
-- **Leader Misty** (you Lv 19). Before: if HP <= 50 %: Potion. In battle, first: if HP <= 50 %: Potion.
+- **Leader Misty** (you Lv 19). Before: if HP <= 50 %: Potion. In battle, first: if HP <= 60 %: Potion.
   - Staryu Lv 18 [slower; Water Pulse <= 9, crit 18]: if Lv >= 19: Mega Kick (2 hits, 75 % acc); else Water Gun (6 hits; 4 hits in Torrent)
   - Starmie Lv 21 [slower; Swift <= 16, crit 32]: if Lv >= 19: Bite (3 hits); else Mega Kick (4 hits, 75 % acc)
 - **Reset** if timer >= 36:40.
