@@ -319,6 +319,113 @@ Half honest: the post-Misty part is the old full-knowledge model.
 
 - **Phase 10 (2026-11-29)**: `p6-misty`: the exp audit against Main97 (the level gap is one Route 1 fight, 14 exp short of Water Gun at Brock's end), the seed's Route 1 encounter fought, the forest-exit poison cure, early heals re-optimised; simulator fixes (wild levels, `wild_turn_s`, calib v8), `pbsim --fights`; the Torrent levers re-run (the Center skip still loses). Journal `2026-11-29-18-00-playbook-exp-audit.md`.
 
+- **Phase 11 (2026-11-30)**: `p7-misty`: Main97's Spearow from the videos (Route 3 middle grass right after James), the wild LCG in the simulator (exact rate tests, played indices, calib v9; `tools/hunt_lcg.py`), the Route 3 hunt after James with an 18-HP gate (sim tie, played -23 s at Misty's start), Sammy rules (Tail Whip at Lv 6, Potions), the Route 3 Torrent package priced and rejected; 16 played seeds, paired -43 s. Journal `2026-11-30-10-00-playbook-spearow-hunt.md`.
+
+## The Spearow hunt, Sammy, Route 3 in Torrent (phase 11, 2026-11-30, `p7-misty`)
+
+**Where Main97 catches his Spearow** (`video-analysis/main97-spearow.md`, read frame by frame). Both the WR and
+the LeafGreen stream run 18417 hunt Route 3's **middle** grass (x 33-47, y 11-16, Lass Robin (40, 11) on its top
+row; `decompiled/data/maps/Route3/map.json`), entered from James's spot right after his fight: about 11 grass steps
+to a Lv 6 Spearow (WR, video 1117, run 18:32), about 15 steps to a Mankey and 4 more to a Lv 6 Spearow (S18417, run
+18:16). He is in Torrent at 13/40; Tackle once (the bar to about 45-50 %), then Poke Balls (1 and 2 thrown), no
+Potion, 2 and 3 menus, 29 and 40 s of battle; no heal at the Route 4 Center after. Not the east patch beside the
+Route 4 exit; and not the phase-7 "Route 3 hunt", which started at the Pewter mart and walked Route 3 first.
+
+**The hunt is the encounter LCG plus the species roll.** The rate test draws from a private LCG seeded once at the
+title exit (`decompiled/src/wild_encounter.c:302-307,661-671`, `include/random.h:20`): with seed 51591 the k-th test's
+outcome is fixed, and the gates (`Random()`: the 5 % cooldown bypass, `:750-754`; the 60 % boundary gate,
+`:348-353`) only decide which checks test. `frlg-human play-inspect` now prints the LCG index; read at the
+checkpoints of 48 played attempts (calib v9):
+
+| checkpoint | index (min-max) |
+| --- | --- |
+| forest-north = mt-moon-pc (Route 3's walk makes no test, 48 of 48) | 69-75 |
+| mt-moon-1f, miguel, mega-kick (Mt. Moon under Repel: every check after the cooldown tests) | +65-73, +194-205, +9-14 (mega-kick 341-357) |
+
+From index 71 the hits fall on tests 14, 19, 23, 44, 46, 48, 58 (first test after the hunt starts); from the Route 4
+indices on tests 1-10, then every few. So a hunt's walking is nearly deterministic for its index and its encounter
+count; the spread is the species (35 % Spearow, geometric). Check (`tools/hunt_lcg.py validate`): the model's checks
+to the played encounter count, from the played index, put **46 of 47 Route 4 hunts** (p3-p6) and **11 of 11 Route 3
+hunts** inside its 90 % band (the controller counts 2 checks fewer: grass on the walk there). Played encounters to
+the Spearow: 3.6 mean over 47 Route 4 hunts (MLE rate 0.28; with the three uncapped grinds 0.33): the table's 35 %
+and some bad luck (one hunt of 19).
+
+**Simulator** (`simx::hunt_checks`, `run_hunts`): it walked a hunt one check at a time with a fresh cooldown each
+check (a 1 %-a-check model, about 95 checks an encounter against 10 played). Now: the exact LCG from the setup seed,
+the cooldown and buff carried across the hunt, the entry gate, the index set from the played list at forest-north and
+advanced by the played Mt. Moon rolls (`StageCal::wild_idx`, `wild_rolls`), 0.30 s a check (`hunt_check_s`, least
+squares over 47 played hunts: 0.304 s a check + 9.55 s a run battle). Route 3 and the Miguel-to-tutor walk had 5 and
+10 random checks; no played attempt met a wild battle there, so 0 (calib v9). Hunts can follow a trainer
+(`after: TRAINER_...`; the controller's `pbook::run_hunts` from `early::route3`). Simulated Route 4 hunt (Misty
+beaters, n 10 000): mean 67 s, p50 60, p90 108; played (minus the 7 s walk there) mean about 76 (the played
+encounter counts ran high).
+
+**Route 3 hunt against Route 4** (rule: right after James, if HP >= 18 (`route3_hunt_min_hp`) and a ball; a Potion
+before it at HP <= 6, in the catch at HP <= 10; the Route 4 hunt stays as the fallback, the reset after it):
+
+| | Route 4 only (p6) | Route 3 after James |
+| --- | --- | --- |
+| walk to the grass | 7.1 s | 1.5 s |
+| catch battle, played mean (median) | 39.8 (34.2) s, Lv 8-12 | 38.5 (34.4) s, Lv 6-8 |
+| model: checks to the Spearow, index 71 / 349 | 34 | 44 (the first hit 12-14 tests in) |
+| sim (b), seed 31, Potion HPs 6 / 10 tuned | 2 446 | 2 460 (no HP gate), **2 446** (gate 18) |
+| sim Misty p50 | | -2 to -5 s |
+| played, 11 paired resumes from `pewter-mart` (`pbhunt-a6` / `a7`) | | Mt. Moon Center +72 s mean (the hunt), Misty start -23 s mean (-28 median), one Misty death |
+
+The Potions are the cost: after James the carry is at 43 % (in Torrent 23 % of the time) and the in-catch Potions
+are missing at Misty (sim Misty win 96.8 -> 95.7 % without the gate). The 18-HP gate sends low carries to the Route 4
+hunt after the Center. Throwing at full HP (`spearow_throw_below` 1.0) loses badly (2 465 -> 3 777: five balls at 34 %
+run out); 0.7 ties 0.5.
+
+**"No Spearow by step N: walk on and reset at the end of Route 4"**: the hunt is memoryless (each encounter 35 %, about
+10 checks and 9.6 s apart), so the expected rest of a hunt is the same at any point, about 30 s, while a reset throws
+away about 19 minutes. Simulated: a 20 s cap on Route 3 with no Route 4 hunt is 2 490 against 2 446-2 460. Not adopted;
+the timer resets (`misty_reset_s`) cover the extreme tail.
+
+**More Potions** (a probe, not a rule): topping the Pewter mart up to 12 instead of 10 gives 2 409-2 420 (-37 s per
+Misty), but the played marts end with 8 money (Repels, Potions, Awakenings, Antidotes); it would cost Awakenings.
+Open.
+
+**Sammy (3.2 % deaths).** At Sammy the carry is Lv 6 in every attempt (224 exp; Bubble comes at Lv 7,
+`decompiled/src/data/pokemon/level_up_learnsets.h:101-104`), so the "Bubble" rule fell back to Tackle. New rules: one
+Tail Whip on the first turn while below Lv 7 (`sammy_tail_whips`), Tackle after it; a Potion at 30 % (own param), and
+at 8 HP when poisoned (Poison Sting up to 4, crit 9, plus the tick max HP / 8, `battle_util.c:805-813`). Simulator
+(n 10 000, seed 31): whip 1 2 460 -> 2 440, 2 whips 2 438-2 443; poisoned Potion 8 HP 2 440 (12 and 14 HP lose:
+2 487-2 566, the Potions are missing at Liam and Brock); Potion at 40 % 2 432, 50 % 2 461; pre-heal 14 / 17 flat.
+Sammy deaths 3.2 -> 1.5 % (whip, 30 %, poison 8) or 1.0 % (40 %); Liam / Brock deaths rise with the Potions spent
+(sim: Liam 0.4 -> 0.5 %, Brock 1.2 -> 1.1 %). Played from `tutorial` with 40 % (`pbhunt-b7`, 11 seeds): two Brock deaths with no Potion
+left, so the committed threshold is 30 % (sim 2 434 against 2 428). Played from power-on with 30 %: one Sammy death
+(s81: 8/21 poisoned, Tackle, dead), one Brock death (s92), in 16.
+
+**Route 3 in Torrent** (task: Colton, Greg and James in Torrent like Main97). Package: no forest-exit cure, a poison
+walk to 5 HP and the Antidote before Liam, no pre-heals at Liam / Brock / Route 3, in-battle Potions at 20 / 15 / 10 %.
+Simulator (seed 31): Misty p50 -23 s, but deaths 7.4 -> 28.8 % (Brock 14 %, Liam 3.6 %, Greg 4.1 %, Colton 2.2 %),
+(b) 2 432 -> 2 841. Route 3 only (Brock potion 20 %, Route 3 heal 0, potion 15 %): 2 470. Played from `tutorial`
+(`pbhunt-t7` against `pbhunt-b7`, same seeds): three Brock deaths in 11; where both lived, Colton to James -19 s
+median, Misty end +6 s median. **Rejected**: our carry cannot take Brock at Torrent HP without Main97's Potions-free
+luck; the Route 3 entries in Torrent cost more in deaths than the 10-20 s they save.
+
+**Results** (simulator n 10 000, seed 21, calib v9, same binary for both; played from power-on, seeds 81-96):
+
+| | p6-misty | **p7-misty** |
+| --- | --- | --- |
+| sim Misty beaten / deaths / resets | 89.0 / 8.2 / 2.9 % | 89.7 / 7.5 / 2.8 % |
+| sim Sammy deaths | 3.2 % | 1.5 % |
+| sim Misty p10 / p50 / p90 | 29:40 / 30:55 / 32:25 | 29:25 / 30:42 / 32:12 |
+| (b) wall s per Misty beaten | 2 447 | **2 434** |
+| (a) EHT at WR+20m | 184.0 h (89) | **173.4 h** (95; noise about 10 %) |
+| played, beat Misty | 15 of 16 (`pbexp-p6-s81..90`, `pbexp-p6fix-s92`, `pbhunt-p6-s93..96`; s91 Sammy) | 14 of 16 (`pbhunt-p7-s81..96`; s81 Sammy, s92 Brock) |
+| played Misty battle end, median (min-max) | 29:11 (27:04-32:19) | **28:37** (27:14-30:42) |
+| paired by seed (13 seeds both beat Misty) | | **-43 s median** (-46 mean) at the Misty battle end; -10 s at Brock's end (the Tail Whip Sammy) |
+| played Route 4 and Cerulean to Misty | 175 s (95-382) | 99 s (95-110): every attempt hunted on Route 3 |
+| played to the Mt. Moon Center | 31 s | 99 s (70-134) |
+| gap to the WR at the Misty battle end | +69 s (15 seeds; +44 on the 11 of phase 10) | **+36 s** |
+
+The p6 medians here use 15 seeds; phase 10's +44 s used 11 (s93-96 were not played then). Gap table (p7, 14
+attempts): New Game to the lab -6, lab +10, Route 1 -57, parcel and old man +27, to Sammy -92, Sammy +3, to Liam +3,
+Liam and Brock +25, to the mart exit +6, Colton-Greg-James +41 (14 menus to 9), to the Mt. Moon Center +41 (the hunt),
+Mt. Moon +2, fossil and tutor +4, Route 4 and Cerulean +1, Misty +7, total **+36 s**.
+
 ## Exp audit (phase 10, 2026-11-29, `p6-misty`)
 
 **Formula** (`decompiled/src/battle_script_commands.c:3166`, `Cmd_getexp`): `expYield x level / 7` for the fainted
@@ -771,6 +878,20 @@ the old model's.
 
 ## Open (next steps)
 
+00000. New in phase 11 (2026-11-30):
+   - Done: where Main97 catches his Spearow (`video-analysis/main97-spearow.md`), the hunt's LCG model (checked on 58
+     played hunts), the Route 3 hunt (a tie in the simulator; kept with the 18-HP gate), Sammy rules, Route 3 in Torrent
+     (rejected), 16 played seeds.
+   - The hunt's spread is the species roll; nothing in the encounter LCG can be chosen (Route 3's index 69-75 is set by
+     the walk to Pewter). Main97's real gain from the Route 3 Spearow is the Torrent HP for a Center-free Mt. Moon,
+     which our carry does not survive (phase 9-10).
+   - Potions are the binding resource from Sammy to Brock (Sammy at 40 % cost two played Brock deaths) and at Misty (the
+     Route 3 hunt's Potions). The Pewter mart ends with 8 money; trading Awakenings for 2 Potions is -37 s per Misty in
+     the simulator if the Awakenings are not needed before Misty: check, then make it a controller param.
+   - Played Sammy and Brock deaths (2 in 16, and 2 + 3 in the 22 tutorial resumes) run above the simulator's 1.5 + 1.1 %:
+     a fidelity check of Sammy and Brock on the new rules (`pbfid` from `tutorial` and `pewter-gym`).
+   - Colton, Greg and James are still 14 menus to Main97's 9 (+41 s); Torrent entries are the only lever and lose on
+     deaths. Next: a Brock rule that ends Brock low without a Potion only when the bag has 2+ Potions for Route 3.
 0000. New in phase 10 (2026-11-29):
    - Done: the exp before Liam (one Route 1 fight; Rick, the Viridian Center and extra wild fights lose or tie), the Center skip and the stall re-run with the stronger carry (still no).
    - Route 3 out of Torrent: Main97 enters Colton, Greg and James in Torrent; our carry leaves Brock at 40-76 % HP. The Brock / Route 3 entry rules are the next lever (6 menus over his on Route 3).

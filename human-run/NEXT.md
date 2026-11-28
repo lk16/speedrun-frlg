@@ -64,6 +64,15 @@ valid, but its plans, rankings and next steps are not.
   s). The naming-screen gap is TID_hw = TM1_mGBA - about 220 cycles (sd 25-30), which is irrelevant for the
   table.
 
+**Status 2026-11-30 (p7-misty, journal `2026-11-30-10-00-playbook-spearow-hunt.md`).** Main97 catches his Spearow in
+Route 3's middle grass right after James (WR and S18417, `video-analysis/main97-spearow.md`); p7 hunts there when HP >= 18,
+else on Route 4 as before. The hunt's walking is fixed by the private encounter LCG (seed 51591; index 69-75 on Route 3,
+341-357 at the Route 4 hunt; the model fits 57 of 58 played hunts, `playbook/tools/hunt_lcg.py`); its spread is the
+species roll. Simulator fixed (it gave ~95 checks an encounter; calib v9). Sammy: one Tail Whip at Lv 6, Potions (sim
+deaths 3.2 -> 1.5 %). Route 3 in Torrent priced and rejected (deaths). Sim (b) 2 447 -> 2 434, (a) 184 -> 173 h; played
+from power-on 14 of 16 beat Misty (`pbhunt-p7-s81..96`), Misty battle end median 28:37, gap +36 s (p6 on the same 15-16
+seeds: 29:11, +69 s; paired -43 s). Next: DESIGN.md Open 00000 (Potions as the binding resource, Sammy/Brock fidelity).
+
 **Status 2026-11-29 evening (p6-misty, journal `2026-11-29-18-00-playbook-exp-audit.md`).** Exp audit: the level
 gap to Main97 is one Route 1 fight. Our carry ended Brock 14 exp short of Lv 13 (Water Gun); the WR fights two Route 1
 Rattata (40 exp), the LeafGreen stream run 18417 fights exactly our seed's one encounter (Pidgey Lv 3, 23 exp). The gap
