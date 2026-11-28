@@ -1513,7 +1513,7 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
     - if not (Water Pulse PP <= 0): Water Pulse (2 hits)
     - else: Bite (10 hits)
 - Five Island Center: go.
-- **Mart**, Four Island Mart (icefall): sell every Tm38, Tm04; then buy Escape Rope to 3, Max Potion to 4, Full Heal to 1.
+- **Mart**, Four Island Mart (icefall): sell every Tm38, Tm04; then buy Escape Rope to 5, Max Potion to 4, Full Heal to 1.
 - On the way:
   - As played in ext-A-post-s83 (the controller, seed-specific):
   - bought 15 Great Ball for $9000
@@ -1543,22 +1543,9 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
 
 ## 21. Mewtwo
 
-Mewtwo is a Lv 70 static in Cerulean Cave.
+Mewtwo is a Lv 70 static in Cerulean Cave. Cerulean Cave: run from every wild mon; only Mewtwo is caught.
 
-- Wild, Cerulean Cave 1F:
-  - Parasect 25 % Lv 49-58, Magneton 20 % Lv 49, Golbat 14 % Lv 46-55, Primeape 11 % Lv 52-61, Machoke 10 % Lv 46, Electrode 5 % Lv 58: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 6 Poké Balls); else run
-  - Ditto 11 % Lv 52-61: if 1+ Ultra Ball and none owned: catch it (up to 5 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 5 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 8 Poké Balls); else run
-  - run: Wobbuffet 4 %
-- Wild, Cerulean Cave 2F:
-  - Golbat 25 % Lv 49-58, Machoke 20 % Lv 49, Parasect 14 % Lv 52-61, Magneton 10 % Lv 52, Electrode 4 % Lv 61: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 6 Poké Balls); else run
-  - Ditto 11 % Lv 55-64: if 1+ Ultra Ball and none owned: catch it (up to 5 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 5 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 8 Poké Balls); else run
-  - Kadabra 11 % Lv 55-64: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 5 Poké Balls); else run
-  - run: Wobbuffet 5 %
-- Wild, Cerulean Cave B1F:
-  - Ditto 25 % Lv 58-67: if 1+ Ultra Ball and none owned: catch it (up to 5 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 5 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 8 Poké Balls); else run
-  - Kadabra 25 % Lv 58-67: if 1+ Great Ball and none owned: catch it (up to 3 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 5 Poké Balls); else run
-  - Parasect 14 % Lv 55-64, Golbat 11 % Lv 52-61, Machoke 10 % Lv 52, Magneton 10 % Lv 55, Electrode 4 % Lv 64: if 1+ Ultra Ball and none owned: catch it (up to 4 Ultra Balls); if 1+ Great Ball and none owned: catch it (up to 4 Great Balls); if 1+ Poké Ball and none owned: catch it (up to 6 Poké Balls); else run
-  - run: Wobbuffet 1 %
+- Wild (Cerulean Cave 1F, Cerulean Cave 2F, Cerulean Cave B1F): run from everything.
 - **Mart**, Celadon City Department Store 5F (mewtwo): buy X Attack to 4, X Special to 5.
 - **Mart**, Indigo Plateau Pokémon Center 1F (league2 entry): sell every Tm38, Tm04; then buy Revive to 2, Full Heal to 4, Full Restore to 1, Max Potion to 12.
 - On the way:

@@ -69,6 +69,11 @@ sec(
     "mewtwo",
     ["MAP_CERULEAN_CAVE_1F", "MAP_CERULEAN_CAVE_2F", "MAP_CERULEAN_CAVE_B1F"],
     statics=[MASTER],
+    # ext-M: no catches in Cerulean Cave. The dex is 60+ by then (Oak's check, PalletTown/scripts.inc:50-57),
+    # and a sixth party mon sends Mewtwo to the PC (ext-M-m3-ext-A-smoke2-s83: Ditto caught with the fill's
+    # leftover Poke Balls, then "Mewtwo not in the party after the battle"; the lead fainted throwing at Lv58-67).
+    catch=False,
+    notes=["Cerulean Cave: run from every wild mon; only Mewtwo is caught (Master Ball)."],
 )
 sec("league2", [])
 

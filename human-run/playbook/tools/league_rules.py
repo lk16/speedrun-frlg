@@ -642,11 +642,11 @@ if __name__ == '__main__':
     write('postgame', postgame, extra={'branches': postgame_branches, 'shops': [{
         'at': 'icefall', 'mart': 'MAP_FOUR_ISLAND_MART',
         'sell': ['ITEM_TM38', 'ITEM_TM04'],
-        'buy': [['ITEM_ESCAPE_ROPE', 3], [MAXP, 4], ['ITEM_FULL_HEAL', 1]],
+        'buy': [['ITEM_ESCAPE_ROPE', 5], [MAXP, 4], ['ITEM_FULL_HEAL', 1]],
         'note': 'Four Island Mart (decompiled/data/maps/FourIsland_Mart/scripts.inc: Ultra Ball, Full Restore, Max Potion, '
                 'Revive, Ice Heal, Full Heal, Escape Rope, Max Repel). TM38 and TM04 are sold (this Mewtwo learns Shock Wave and keeps Recover, no Calm Mind; '
-                'selling the Great Balls soft-locked shop::sell in the Poke Balls pocket, ext-E-l2f). Then 3 Escape Ropes (Icefall, the Dotted Hole; '
-                'the fourth was left over in every run), Max Potions to 4, then a Full Heal (Stun Spore, Sleep Powder): '
+                'selling the Great Balls soft-locked shop::sell in the Poke Balls pocket, ext-E-l2f). Then 5 Escape Ropes (legs3::ROPES = 4: Icefall pocket, Back room, Dotted Hole, Cerulean Cave, plus a spare; ext-M: 3 ran out after Mewtwo in 4 of 6 runs; '
+                'was: 3), Max Potions to 4, then a Full Heal (Stun Spore, Sleep Powder): '
                 'ext-E2-wa-s89 had ¥5.5 k, spent it on ropes and Full Heals and met admin 2 at 22 HP with no heal. ext-E-pga/pgb/pgc: 2 of 4 '
                 'seeds lost to the admins, each with no heal or cure left (no money after the post-HoF Great Balls).'}]})
     print('written')
