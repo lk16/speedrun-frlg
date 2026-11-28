@@ -4738,7 +4738,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.5
+           "hp_frac_le": 0.4
           }
          },
          {
@@ -4787,7 +4787,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.5
+           "hp_frac_le": 0.4
           }
          },
          {
@@ -4836,7 +4836,7 @@
          },
          {
           "not": {
-           "hp_frac_le": 0.5
+           "hp_frac_le": 0.4
           }
          },
          {
@@ -4881,7 +4881,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.5
+          "hp_frac_le": 0.4
          },
          {
           "have_ge": {
@@ -4894,7 +4894,7 @@
        "then": {
         "item": "ITEM_HYPER_POTION"
        },
-       "note": "HP <= 50 %"
+       "note": "HP <= 40 %"
       },
       {
        "when": {
@@ -4903,7 +4903,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.5
+          "hp_frac_le": 0.4
          },
          {
           "have_ge": {
@@ -4916,7 +4916,7 @@
        "then": {
         "item": "ITEM_MAX_POTION"
        },
-       "note": "HP <= 50 %"
+       "note": "HP <= 40 %"
       },
       {
        "when": {
@@ -4925,7 +4925,7 @@
           "level_ge": 40
          },
          {
-          "hp_frac_le": 0.5
+          "hp_frac_le": 0.4
          },
          {
           "have_ge": {
@@ -4938,7 +4938,7 @@
        "then": {
         "item": "ITEM_FULL_RESTORE"
        },
-       "note": "HP <= 50 %"
+       "note": "HP <= 40 %"
       },
       {
        "when": {
@@ -4955,7 +4955,7 @@
          {
           "have_ge": {
            "item": "ITEM_X_DEFEND",
-           "n": 2
+           "n": 1
           }
          },
          {
@@ -6580,33 +6580,6 @@
         "item": "ITEM_GUARD_SPEC"
        },
        "note": "Guard Spec first (Sand Attack)"
-      },
-      {
-       "when": {
-        "all": [
-         {
-          "level_ge": 40
-         },
-         {
-          "stage_le": {
-           "stat": "def",
-           "n": 0
-          }
-         },
-         {
-          "have_ge": {
-           "item": "ITEM_X_DEFEND",
-           "n": 1
-          }
-         },
-         {
-          "hp_frac_ge": 0.35
-         }
-        ]
-       },
-       "then": {
-        "item": "ITEM_X_DEFEND"
-       }
       },
       {
        "when": {

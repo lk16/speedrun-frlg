@@ -1020,7 +1020,7 @@ The late Route 22 rival; Victory Road's boulder puzzle is the controller's. Base
     - if poisoned and HP <= 60 %: Antidote
     - if not (Blizzard PP <= 0): Blizzard (3 hits, 70 % acc)
     - else: Bite (9 hits)
-- **Mart**, Celadon City Department Store 5F (route22): buy Guard Spec to 1, X Defend to 5.
+- **Mart**, Celadon City Department Store 5F (route22): buy Guard Spec to 1, X Defend to 4.
 - **Mart**, Saffron City Mart (route22): buy Hyper Potion to 18.
 - On the way:
   - As played in ext-A-post-s83 (the controller, seed-specific):
@@ -1251,16 +1251,16 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
     - else: Water Pulse (4 hits; 3 hits in Torrent)
 - **Elite Four Lance** (you Lv 55). Before: if not none and not (HP <= 85 %): Full Heal; if not none: Full Restore; if HP <= 85 %: Hyper Potion; if HP <= 85 %: Max Potion; if HP <= 85 %: Full Restore; if (Blizzard PP <= 3 or Surf PP <= 6): Elixir; if (Blizzard PP <= 2 or Surf PP <= 4): Max Elixir. In battle, first: if Lv >= 40 and sleep: Awakening.
   - Gyarados Lv 56 [slower; Hyper Beam <= 112, crit 224]:
-    - if Lv >= 40 and sleep and not (HP <= 50 %): Full Heal
+    - if Lv >= 40 and sleep and not (HP <= 40 %): Full Heal
     - if Lv >= 40 and sleep: Full Restore
-    - if Lv >= 40 and paralysis and not (HP <= 50 %): Full Heal
+    - if Lv >= 40 and paralysis and not (HP <= 40 %): Full Heal
     - if Lv >= 40 and paralysis: Full Restore
-    - if Lv >= 40 and freeze and not (HP <= 50 %): Full Heal
+    - if Lv >= 40 and freeze and not (HP <= 40 %): Full Heal
     - if Lv >= 40 and freeze: Full Restore
-    - if Lv >= 40 and HP <= 50 %: Hyper Potion
-    - if Lv >= 40 and HP <= 50 %: Max Potion
-    - if Lv >= 40 and HP <= 50 %: Full Restore
-    - if Lv >= 40 and Def stage <= +0 and 2+ X Defend and HP >= 50 %: X Defend
+    - if Lv >= 40 and HP <= 40 %: Hyper Potion
+    - if Lv >= 40 and HP <= 40 %: Max Potion
+    - if Lv >= 40 and HP <= 40 %: Full Restore
+    - if Lv >= 40 and Def stage <= +0 and HP >= 50 %: X Defend
     - if Lv >= 40 and SpA stage <= +1 and 4+ X Special and HP >= 50 %: X Special
     - if Lv >= 40 and Acc stage <= +0 and HP >= 50 %: X Accuracy
     - if not (Blizzard PP <= 2): Blizzard (4 hits, 70 % acc)
@@ -1332,7 +1332,6 @@ Lorelei, Bruno, Agatha, Lance, the Champion. The Hall of Fame save ends round 1.
     - if Lv >= 40 and HP <= 35 %: Max Potion
     - if Lv >= 40 and HP <= 35 %: Full Restore
     - if Lv >= 40 and its first turn: Guard Spec
-    - if Lv >= 40 and Def stage <= +0 and HP >= 35 %: X Defend
     - if Lv >= 40 and Spe stage <= +0 and HP >= 35 %: X Speed
     - if Lv >= 40 and SpA stage <= +1 and HP >= 35 %: X Special
     - if Lv >= 40 and Acc stage <= +0 and 2+ X Accuracy and HP >= 35 %: X Accuracy

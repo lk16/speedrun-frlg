@@ -1308,10 +1308,10 @@
     ],
     [
      "ITEM_X_DEFEND",
-     5
+     4
     ]
    ],
-   "note": "ext-L1: a Guard Spec. (700) and five X Defends (550; decompiled/src/data/items.json, CeladonCity_DepartmentStore_5F/scripts.inc) for League round 1, bought on the same flight as the Saffron Hyper Potions (Viridian -> Celadon -> Saffron -> Viridian, legs2::route22). Guard Spec. first against the Champion's Pidgeot (Sand Attack: two Surfs missed at -2 accuracy in ext-L1-g-s1165; Main97 opens with it, main97-route.md section 10). X Defend: +1 on Lorelei's Lapras (Body Slam), +2 at Bruno, +1 at Lance (Hyper Beams), +1 at the Champion. Not in Main97's bag: the power-on carry fin-b-s116 has Def 105 at Lv 51 against 113-132 in the ext-C2-f5 states, and Bruno's fighters and Machamp's Cross Chop (79-82 a hit on its 150-154 HP) put it into heal-hit loops (ext-L1-b..f; with X Defend, 6 of 6 passed Bruno in ext-L1-g)."
+   "note": "ext-L1: a Guard Spec. (700) and four X Defends (550; decompiled/src/data/items.json, CeladonCity_DepartmentStore_5F/scripts.inc) for League round 1, bought on the same flight as the Saffron Hyper Potions (Viridian -> Celadon -> Saffron -> Viridian, legs2::route22). Guard Spec. first against the Champion's Pidgeot (Sand Attack: two Surfs missed at -2 accuracy in ext-L1-g-s1165; Main97 opens with it, main97-route.md section 10). X Defend: +1 on Lorelei's Lapras (Body Slam), +2 at Bruno, +1 at Lance (Hyper Beams); none at the Champion (one setup turn fewer under Aerial Ace: ext-L1-h entered the Champion with no HP heal left in 3 of 4). Not in Main97's bag: the power-on carry fin-b-s116 has Def 105 at Lv 51 against 113-132 in the ext-C2-f5 states, and Bruno's fighters and Machamp's Cross Chop (79-82 a hit on its 150-154 HP) put it into heal-hit loops (ext-L1-b..f; with X Defend, 6 of 6 passed Bruno in ext-L1-g)."
   },
   {
    "at": "route22",

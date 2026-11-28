@@ -248,8 +248,10 @@ league1 = [
         'mons': [
             # 50 %, was 55 %: Dragon Rage (a fixed 40) and Bite took a 156-167 HP carry to 87 and back after each heal
             # (2-3 heals on Gyarados in ext-L1-a/b).
-            # One X Defend first (ext-L1): the stage stays for Dragonite's and Aerodactyl's Hyper Beams.
-            mon('GYARADOS', heal(0.5) + [xitem(XDEF, 'def', 1, keep=1, min_hp=0.5),
+            # One X Defend first (ext-L1): the stage stays for Dragonite's and Aerodactyl's Hyper Beams. Heal line 40 %
+            # with it (Hyper Beam is physical; Dragon Rage is a fixed 40, so a higher line healed every second turn:
+            # 4-5 heals in Lance in ext-L1-h).
+            mon('GYARADOS', heal(0.4) + [xitem(XDEF, 'def', 1, keep=0, min_hp=0.5),
                                          xitem(XSPA, 'spa', 2, keep=3, min_hp=0.5), xitem(XACC, 'acc', 1, keep=0, min_hp=0.5)]
                 + [rule(not_(pp_le('MOVE_BLIZZARD', 2)), move('BLIZZARD'))] + attack('BITE', 'SURF')),
             mon('DRAGONAIR', heal(0.45) + [rule(not_(pp_le('MOVE_BLIZZARD', 1)), move('BLIZZARD'))]
@@ -276,7 +278,6 @@ league1 = [
         'mons': [
             mon('PIDGEOT', heal(0.35)
                 + [rule(all_(carry(), {'foe_turn_lt': 1}, have(GUARD)), item(GUARD), 'Guard Spec first (Sand Attack)'),
-                   xitem(XDEF, 'def', 1, keep=0, min_hp=0.35),
                    xitem(XSPE, 'spe', 1, keep=0, min_hp=0.35), xitem(XSPA, 'spa', 2, keep=0, min_hp=0.35),
                    xitem(XACC, 'acc', 1, keep=1, min_hp=0.35)]
                 + attack('SURF', 'WATER_PULSE', 'BITE')),
