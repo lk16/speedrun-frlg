@@ -807,11 +807,19 @@ fn celadon_shopping(s: &mut Session) -> PResult<()> {
     // and again after Sabrina (`SaffronCity_Mart/scripts.inc:25` sells them); the full2 run spent
     // 5400 of its 10757 on them here and had 107 left for the Hyper Potions.
     let hyper_price = super::shop::price(s, super::names::id("ITEM_HYPER_POTION"));
-    let hyper_cost = heals * hyper_price;
+    // Playbook `shops` entries at this stage (workstream C): the 5F X items and the Saffron Hyper
+    // Potions are top-up targets in the section, not the plan's `xbuys` counts; the stones keep
+    // their cost back as they keep the plan's.
+    const XF: &str = "MAP_CELADON_CITY_DEPARTMENT_STORE_5F";
+    const SAFFRON: &str = "MAP_SAFFRON_CITY_MART";
+    let pb_x = super::shop::pb_shop_cost(s, XF);
+    let pb_saffron = super::shop::pb_shop_cost(s, SAFFRON);
+    let hyper_cost = pb_saffron.unwrap_or(heals * hyper_price);
     let mut x_cost = 0;
     for &(it, n) in &x_items {
         x_cost += n as u32 * super::shop::price(s, super::names::id(it));
     }
+    let x_cost = pb_x.unwrap_or(x_cost);
     let mut stones: Vec<String> = vec![];
     for e in &s.plan.params.evolutions {
         if e.via == "stone" && e.buy && !e.item.is_empty() {
@@ -832,14 +840,16 @@ fn celadon_shopping(s: &mut Session) -> PResult<()> {
             x_cost + hyper_cost,
         )?;
     }
-    if !x_items.is_empty() {
-        let _ = super::shop::buy_keeping(
+    if pb_x.is_some() {
+        super::shop::mart_topup(
             s,
-            "MAP_CELADON_CITY_DEPARTMENT_STORE_5F",
+            XF,
             Some((1, 7)),
             &x_items,
-            hyper_cost,
+            "plan xbuys after fly-celadon-2",
         )?;
+    } else if !x_items.is_empty() {
+        let _ = super::shop::buy_keeping(s, XF, Some((1, 7)), &x_items, hyper_cost)?;
     }
     // v3: the dex errands of Celadon: stones bought at 4F for party and boxed mons (Leaf:
     // Weepinbell, Exeggcute; Fire: Vulpix; ...), keeping the League's money in hand.
@@ -863,6 +873,10 @@ fn celadon_shopping(s: &mut Session) -> PResult<()> {
     }
     // The League's Hyper Potions first (`xbuys` heals, plan 2010), then plan 1413's silph-walk 4;
     // the Great Balls and sabrina-badge's 3 potions wait for the stop after Sabrina.
+    if pb_saffron.is_some() {
+        let _ = super::items::mount_bike(s)?;
+        return super::shop::mart_topup(s, SAFFRON, None, &[], "plan xbuys heals + silph-walk");
+    }
     let mut saffron: Vec<(&str, u16)> = vec![];
     let heals = heals + 4;
     if heals > 0 {
@@ -1125,6 +1139,17 @@ fn sabrina(s: &mut Session) -> PResult<()> {
     // skipped this stop: ¥107 left at Celadon). Saffron's mart sells both
     // (`SaffronCity_Mart/scripts.inc:25-26`); the Silph trainers' prizes paid for it.
     let _ = super::items::mount_bike(s)?;
+    if super::shop::pb_shop(s, "MAP_SAFFRON_CITY_MART").is_some() {
+        let hyper = have(s, "ITEM_HYPER_POTION") + 3;
+        super::shop::mart_topup(
+            s,
+            "MAP_SAFFRON_CITY_MART",
+            None,
+            &[("ITEM_GREAT_BALL", 25), ("ITEM_HYPER_POTION", hyper)],
+            "plan 1413 marts sabrina-badge",
+        )?;
+        return dex_hook(s, "sabrina-badge");
+    }
     let balls = 25u16.saturating_sub(have(s, "ITEM_GREAT_BALL") as u16);
     let mut want: Vec<(&str, u16)> = vec![];
     if balls > 0 {

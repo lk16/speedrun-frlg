@@ -317,6 +317,27 @@ pub fn buy_keeping(
     Ok(out)
 }
 
+/// The playbook `shops` entry for the current stage and this mart, if the live section has one.
+pub fn pb_shop(s: &Session, map: &str) -> Option<&'static crate::playbook::schema::Shop> {
+    s.pb.as_ref().and_then(|r| r.section()).and_then(|sec| {
+        sec.shops
+            .iter()
+            .find(|sh| sh.at == s.stage_name && sh.mart == map)
+    })
+}
+
+/// The cost of what a playbook `shops` entry still has to buy (its top-up deficits at the prices
+/// in `gItems`), so an earlier stop can keep that money back.
+pub fn pb_shop_cost(s: &mut Session, map: &str) -> Option<u32> {
+    let sh = pb_shop(s, map)?;
+    let mut cost = 0;
+    for (it, n) in &sh.buy {
+        let k = (*n).saturating_sub(Ram::new(&s.obs).count(s.hf.rec.emu(), id(it)) as u32);
+        cost += k * price(s, id(it));
+    }
+    Some(cost)
+}
+
 /// v3 mart stop: top the bag up to `targets` (item, count wanted in the bag) at the mart on `map`
 /// (nothing bought when every count is reached). The stops and counts are model-honesty-2's plan
 /// 1413 `marts` (`human-run/plans/1413-potion-bag-small.md`: Great Balls to 15 at Lavender
@@ -332,11 +353,7 @@ pub fn mart_topup(
 ) -> PResult<()> {
     // Playbook `shops` (`playbook::schema::Shop`): an entry for this stage and mart replaces the
     // controller's targets, and sells its `sell` items first.
-    let shop = s.pb.as_ref().and_then(|r| r.section()).and_then(|sec| {
-        sec.shops
-            .iter()
-            .find(|sh| sh.at == s.stage_name && sh.mart == map)
-    });
+    let shop = pb_shop(s, map);
     let over: Vec<(&str, u16)>;
     let targets: &[(&str, u16)] = match shop {
         Some(sh) => {

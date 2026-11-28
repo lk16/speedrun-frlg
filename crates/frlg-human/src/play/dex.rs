@@ -1045,12 +1045,11 @@ pub fn hunt(s: &mut Session, h: &Hunt) -> PResult<HuntReport> {
     Ok(rep)
 }
 
-#[allow(clippy::too_many_arguments)]
 /// Workstream C (2026-11-28): between the hunt's wild battles the human keeps the lead alive. A
 /// playbook run has no rollback, and the Power Plant hunt walked a fainted carry through five more
 /// fights to a blackout (ext-C-d-s90). Slot 0 under 60 % HP: Hyper, Super, then a plain Potion; a
 /// fainted slot 0: a Revive when the bag has one. Outside playbook runs nothing changes.
-fn hunt_heal(s: &mut Session) -> PResult<()> {
+pub fn hunt_heal(s: &mut Session) -> PResult<()> {
     if s.pb.is_none() {
         return Ok(());
     }
@@ -1080,6 +1079,7 @@ fn hunt_heal(s: &mut Session) -> PResult<()> {
     Ok(())
 }
 
+#[allow(clippy::too_many_arguments)]
 fn hunt_loop(
     s: &mut Session,
     h: &Hunt,

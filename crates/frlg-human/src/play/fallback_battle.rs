@@ -89,7 +89,21 @@ fn cursor_2x2(s: &mut Session, cur: u8, want: u8) -> PResult<()> {
 /// (`play/battle.rs`, `fight`) with the session's current plan segment, or the stand-in below with
 /// `--fallback-battle`. A loss is a dead branch.
 pub fn battle(s: &mut Session) -> PResult<()> {
+    let wild =
+        s.obs.battle_type_flags(s.hf.rec.emu()) & frlg_route::observe::BATTLE_TYPE_TRAINER == 0;
     let lab_loss = battle_inner(s)?;
+    // Workstream C (2026-11-28): past Misty (the placeholder sections, `controller_fallback`) the
+    // human heals a fainted or low carry with bag items after a wild battle on the way, as between
+    // a hunt's battles (`dex::hunt_heal`). Victory Road walked a fainted Blastoise into four more
+    // wild battles fought by the fodder, to a blackout (ext-C-n-s86, ext-C-i-s84).
+    let ext =
+        s.pb.as_ref()
+            .and_then(|r| r.section())
+            .is_some_and(|sec| sec.controller_fallback);
+    if wild && ext && s.dex.hunt.is_none() {
+        super::prims::settle(s)?;
+        super::dex::hunt_heal(s)?;
+    }
     if s.carry_faint_dead && !lab_loss && super::dex::carry_hp_frac(s) == 0.0 {
         return Err(PlayError::Death(format!(
             "the starter fainted in a battle ({}): a dead branch before the first Center",

@@ -2691,28 +2691,6 @@
        "rules": [
         {
          "then": {
-          "item": "ITEM_X_SPECIAL"
-         },
-         "when": {
-          "all": [
-           {
-            "foe_turn_lt": 1
-           },
-           {
-            "hp_frac_ge": 0.95
-           },
-           {
-            "have_ge": {
-             "item": "ITEM_X_SPECIAL",
-             "n": 1
-            }
-           }
-          ]
-         },
-         "note": "first Koffing: the boost is in place before Muk arrives, Muk Minimizes every turn"
-        },
-        {
-         "then": {
           "item": "ITEM_FULL_RESTORE"
          },
          "when": {
@@ -2737,7 +2715,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.5
+            "hp_frac_le": 0.45
            },
            {
             "have_ge": {
@@ -2747,7 +2725,7 @@
            }
           ]
          },
-         "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+         "note": "in-battle Hyper Potion"
         },
         {
          "then": {
@@ -2756,7 +2734,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.5
+            "hp_frac_le": 0.45
            },
            {
             "have_ge": {
@@ -2811,6 +2789,43 @@
           ]
          },
          "note": "cure poison once HP matters"
+        },
+        {
+         "then": {
+          "item": "ITEM_X_ACCURACY"
+         },
+         "when": {
+          "all": [
+           {
+            "stage_le": {
+             "stat": "acc",
+             "n": -1
+            }
+           },
+           {
+            "hp_frac_ge": 0.4
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_ACCURACY",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "note": "Smokescreen took our accuracy down: one X Accuracy (+1 stage) puts it back"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_PULSE"
+         },
+         "when": {
+          "pp_le": {
+           "mv": "MOVE_SURF",
+           "n": 0
+          }
+         },
+         "note": "Surf out of PP (15): Water Pulse, not Mega Kick"
         },
         {
          "then": {
@@ -2824,25 +2839,6 @@
        "rules": [
         {
          "then": {
-          "item": "ITEM_X_SPECIAL"
-         },
-         "when": {
-          "all": [
-           {
-            "foe_turn_lt": 1
-           },
-           {
-            "have_ge": {
-             "item": "ITEM_X_SPECIAL",
-             "n": 1
-            }
-           }
-          ]
-         },
-         "note": "opener: the boost stays while our carry stays in"
-        },
-        {
-         "then": {
           "item": "ITEM_FULL_RESTORE"
          },
          "when": {
@@ -2867,7 +2863,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.27
+            "hp_frac_le": 0.3
            },
            {
             "have_ge": {
@@ -2877,7 +2873,7 @@
            }
           ]
          },
-         "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+         "note": "in-battle Hyper Potion"
         },
         {
          "then": {
@@ -2886,7 +2882,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.27
+            "hp_frac_le": 0.3
            },
            {
             "have_ge": {
@@ -2941,6 +2937,90 @@
           ]
          },
          "note": "cure poison once HP matters"
+        },
+        {
+         "then": {
+          "item": "ITEM_X_SPECIAL"
+         },
+         "when": {
+          "all": [
+           {
+            "stage_le": {
+             "stat": "spa",
+             "n": 0
+            }
+           },
+           {
+            "hp_frac_ge": 0.4
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_SPECIAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "note": "one X Special (+1, not more): two +1 Surfs kill Muk, and the first leaves it above a quarter, where Koga's AI never uses a Hyper Potion"
+        },
+        {
+         "then": {
+          "item": "ITEM_X_ACCURACY"
+         },
+         "when": {
+          "all": [
+           {
+            "foe_used": "MOVE_MINIMIZE"
+           },
+           {
+            "hp_frac_ge": 0.4
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_ACCURACY",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "note": "Muk Minimized: one X Accuracy cancels it"
+        },
+        {
+         "then": {
+          "item": "ITEM_X_ACCURACY"
+         },
+         "when": {
+          "all": [
+           {
+            "stage_le": {
+             "stat": "acc",
+             "n": -1
+            }
+           },
+           {
+            "hp_frac_ge": 0.4
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_ACCURACY",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "note": "Smokescreen took our accuracy down: one X Accuracy (+1 stage) puts it back"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_PULSE"
+         },
+         "when": {
+          "pp_le": {
+           "mv": "MOVE_SURF",
+           "n": 0
+          }
+         },
+         "note": "Surf out of PP (15): Water Pulse, not Mega Kick"
         },
         {
          "then": {
@@ -2978,7 +3058,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.5
+            "hp_frac_le": 0.45
            },
            {
             "have_ge": {
@@ -2988,7 +3068,7 @@
            }
           ]
          },
-         "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+         "note": "in-battle Hyper Potion"
         },
         {
          "then": {
@@ -2997,7 +3077,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.5
+            "hp_frac_le": 0.45
            },
            {
             "have_ge": {
@@ -3052,6 +3132,68 @@
           ]
          },
          "note": "cure poison once HP matters"
+        },
+        {
+         "then": {
+          "item": "ITEM_X_SPECIAL"
+         },
+         "when": {
+          "all": [
+           {
+            "stage_le": {
+             "stat": "spa",
+             "n": 0
+            }
+           },
+           {
+            "hp_frac_ge": 0.4
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_SPECIAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "note": "one X Special (+1, not more): two +1 Surfs kill Muk, and the first leaves it above a quarter, where Koga's AI never uses a Hyper Potion"
+        },
+        {
+         "then": {
+          "item": "ITEM_X_ACCURACY"
+         },
+         "when": {
+          "all": [
+           {
+            "stage_le": {
+             "stat": "acc",
+             "n": -1
+            }
+           },
+           {
+            "hp_frac_ge": 0.4
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_ACCURACY",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "note": "Smokescreen took our accuracy down: one X Accuracy (+1 stage) puts it back"
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_PULSE"
+         },
+         "when": {
+          "pp_le": {
+           "mv": "MOVE_SURF",
+           "n": 0
+          }
+         },
+         "note": "Surf out of PP (15): Water Pulse, not Mega Kick"
         },
         {
          "then": {
@@ -3098,7 +3240,7 @@
          }
         ]
        },
-       "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+       "note": "in-battle Hyper Potion"
       },
       {
        "then": {
@@ -3165,6 +3307,43 @@
       },
       {
        "then": {
+        "item": "ITEM_X_ACCURACY"
+       },
+       "when": {
+        "all": [
+         {
+          "stage_le": {
+           "stat": "acc",
+           "n": -1
+          }
+         },
+         {
+          "hp_frac_ge": 0.4
+         },
+         {
+          "have_ge": {
+           "item": "ITEM_X_ACCURACY",
+           "n": 1
+          }
+         }
+        ]
+       },
+       "note": "Smokescreen took our accuracy down: one X Accuracy (+1 stage) puts it back"
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
+       },
+       "when": {
+        "pp_le": {
+         "mv": "MOVE_SURF",
+         "n": 0
+        }
+       },
+       "note": "Surf out of PP (15): Water Pulse, not Mega Kick"
+      },
+      {
+       "then": {
         "move": "MOVE_SURF"
        }
       }
@@ -3212,7 +3391,7 @@
        "note": "last resort"
       }
      ],
-     "note": "Koga: Koffing 37 (Self-Destruct), Muk 39 (Minimize, Acid Armor), Koffing 37, Weezing 43 (decompiled/src/data/trainer_parties.h sParty_LeaderKoga). Koga carries 2 Hyper Potions and a Full Heal (decompiled/src/data/trainers.h TRAINER_LEADER_KOGA), so Muk's Minimize / Acid Armor stalls: one X Special on the first Koffing and one on Muk (they last while the carry stays in), Surf. Muk stacks Minimize while we heal (four Surfs in a row missed in ext-C-i-s86) and its Hyper Potions reset its bar, so the fight is won by burst: heal only under 27 % on Muk, which keeps the carry in Torrent (x1.5) on top of the two X Specials. Main97: Surf x5 at Torrent, no items (main97-route.md section 5). Base case: heal to above 90 % first (Hyper, Super, then plain Potions), Hyper Potion under 35 %, cure poison under 60 %."
+     "note": "Koga: Koffing 37 [Self-Destruct, Sludge, Smokescreen, Toxic], Muk 39 [Minimize, Sludge, Acid Armor, Toxic], Koffing 37, Weezing 43 [Tackle, Sludge, Smokescreen, Toxic] (decompiled/src/data/trainer_parties.h sParty_LeaderKoga); he carries 2 Hyper Potions and a Full Heal (decompiled/src/data/trainers.h TRAINER_LEADER_KOGA). Plan: Surf the first Koffing (one hit, it never acts), one X Special on Muk's first turn, then Surf. Koga's AI uses a Hyper Potion only below a quarter of max HP (200 HP heals more than Muk's max, so only the hp < maxHP / 4 test can pass: decompiled/src/battle_ai_switch_items.c:599-605 ShouldUseItem). Seen: a +2 Surf leaves Muk at 0.2 of its bar (ext-C-m-s87) and a +3 Surf at 0.1 (ext-C2-k1-s83), both then healed to full; a +1 Surf takes ~55-63 %, so the first leaves it above a quarter and the second kills (guess from those two points and the linear stage multiplier). More X Specials cost turns in which Koffing Smokescreens and Toxics: X Special to +3 on the first Koffing killed 3 of 8 (ext-C2-k1). X Accuracy is +1 accuracy stage, not a sure hit: the item adds 1 to STAT_ACC (decompiled/src/pokemon.c:4133-4139, decompiled/src/data/pokemon/item_effects.h:260) and the hit chance uses our accuracy stage minus the target's evasion stage (decompiled/src/battle_script_commands.c:1046-1067, sAccuracyStageRatios :570-585). So one X Accuracy cancels one Smokescreen (or one Minimize); it is used when our accuracy is at -1 or lower. Surf has 15 PP: Water Pulse after it. Main97: Surf x5 in the Torrent window, no items (main97-route.md section 5)."
     }
    ],
    "shops": [],
@@ -4833,25 +5012,6 @@
        "rules": [
         {
          "then": {
-          "item": "ITEM_X_SPECIAL"
-         },
-         "when": {
-          "all": [
-           {
-            "foe_turn_lt": 1
-           },
-           {
-            "have_ge": {
-             "item": "ITEM_X_SPECIAL",
-             "n": 1
-            }
-           }
-          ]
-         },
-         "note": "opener: the boost stays while our carry stays in"
-        },
-        {
-         "then": {
           "item": "ITEM_FULL_RESTORE"
          },
          "when": {
@@ -4886,7 +5046,7 @@
            }
           ]
          },
-         "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+         "note": "in-battle Hyper Potion"
         },
         {
          "then": {
@@ -4953,7 +5113,95 @@
         },
         {
          "then": {
+          "item": "ITEM_X_SPECIAL"
+         },
+         "when": {
+          "all": [
+           {
+            "stage_le": {
+             "stat": "spa",
+             "n": 0
+            }
+           },
+           {
+            "hp_frac_ge": 0.0
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_SPECIAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "note": "X Special to +1 on the opener"
+        },
+        {
+         "then": {
+          "item": "ITEM_X_SPECIAL"
+         },
+         "when": {
+          "all": [
+           {
+            "stage_le": {
+             "stat": "spa",
+             "n": 1
+            }
+           },
+           {
+            "hp_frac_ge": 0.7
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_SPECIAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "note": "X Special to +2 on the opener"
+        },
+        {
+         "then": {
+          "item": "ITEM_X_ACCURACY"
+         },
+         "when": {
+          "all": [
+           {
+            "stage_le": {
+             "stat": "acc",
+             "n": 0
+            }
+           },
+           {
+            "hp_frac_ge": 0.6
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_ACCURACY",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "note": "X Accuracy (+1 stage): Blizzard 70 -> 93 % on Venusaur"
+        },
+        {
+         "then": {
           "move": "MOVE_SURF"
+         },
+         "when": {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_SURF",
+            "n": 0
+           }
+          }
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_PULSE"
          }
         }
        ]
@@ -4987,7 +5235,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.5
+            "hp_frac_le": 0.65
            },
            {
             "have_ge": {
@@ -4997,7 +5245,7 @@
            }
           ]
          },
-         "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+         "note": "in-battle Hyper Potion"
         },
         {
          "then": {
@@ -5006,7 +5254,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.5
+            "hp_frac_le": 0.65
            },
            {
             "have_ge": {
@@ -5065,6 +5313,19 @@
         {
          "then": {
           "move": "MOVE_BLIZZARD"
+         },
+         "when": {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_BLIZZARD",
+            "n": 0
+           }
+          }
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_BITE"
          }
         }
        ]
@@ -5098,7 +5359,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.5
+            "hp_frac_le": 0.45
            },
            {
             "have_ge": {
@@ -5108,7 +5369,7 @@
            }
           ]
          },
-         "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+         "note": "in-battle Hyper Potion"
         },
         {
          "then": {
@@ -5117,7 +5378,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.5
+            "hp_frac_le": 0.45
            },
            {
             "have_ge": {
@@ -5176,6 +5437,19 @@
         {
          "then": {
           "move": "MOVE_BLIZZARD"
+         },
+         "when": {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_BLIZZARD",
+            "n": 0
+           }
+          }
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_BITE"
          }
         }
        ]
@@ -5209,7 +5483,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.5
+            "hp_frac_le": 0.45
            },
            {
             "have_ge": {
@@ -5219,7 +5493,7 @@
            }
           ]
          },
-         "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+         "note": "in-battle Hyper Potion"
         },
         {
          "then": {
@@ -5228,7 +5502,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.5
+            "hp_frac_le": 0.45
            },
            {
             "have_ge": {
@@ -5287,6 +5561,19 @@
         {
          "then": {
           "move": "MOVE_SURF"
+         },
+         "when": {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_SURF",
+            "n": 0
+           }
+          }
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_PULSE"
          }
         }
        ]
@@ -5320,7 +5607,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.5
+            "hp_frac_le": 0.45
            },
            {
             "have_ge": {
@@ -5330,7 +5617,7 @@
            }
           ]
          },
-         "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+         "note": "in-battle Hyper Potion"
         },
         {
          "then": {
@@ -5339,7 +5626,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.5
+            "hp_frac_le": 0.45
            },
            {
             "have_ge": {
@@ -5398,6 +5685,19 @@
         {
          "then": {
           "move": "MOVE_SURF"
+         },
+         "when": {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_SURF",
+            "n": 0
+           }
+          }
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_BITE"
          }
         }
        ]
@@ -5430,7 +5730,7 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.35
+          "hp_frac_le": 0.4
          },
          {
           "have_ge": {
@@ -5440,7 +5740,7 @@
          }
         ]
        },
-       "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+       "note": "in-battle Hyper Potion"
       },
       {
        "then": {
@@ -5449,7 +5749,7 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.35
+          "hp_frac_le": 0.4
          },
          {
           "have_ge": {
@@ -5508,6 +5808,19 @@
       {
        "then": {
         "move": "MOVE_SURF"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SURF",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
        }
       }
      ],
@@ -5554,7 +5867,7 @@
        "note": "last resort"
       }
      ],
-     "note": "Pidgeot 37, Gyarados 38, Growlithe 35, Alakazam 35, Venusaur 40 (decompiled/src/data/trainer_parties.h sParty_RivalSilphBulbasaur; no moves listed: level-up moves). A1: X Special, Surf Pidgeot, Blizzard Venusaur, Bite+Blizzard Gyarados, Surf Alakazam (main97-route.md section 8). X Special once on the first mon (it stays in while that mon is out), No X Accuracy: the turn it costs is a free Razor Leaf (two seeds died to Venusaur right after it, ext-C-h-s88, ext-C-a-s84)."
+     "note": "Silph rival: Pidgeot 37, Gyarados 38, Growlithe 35, Alakazam 35, Venusaur 40 (decompiled/src/data/trainer_parties.h sParty_RivalSilphBulbasaur; no items, decompiled/src/data/trainers.h). The AI sends Venusaur right after Pidgeot (seen in every run: ext-C-b-s88, ext-C-h-s88), and Venusaur's Razor Leaf took 109 HP in one turn (ext-C-h-s88, a crit) while we set up on it. So the setup is on Pidgeot (weak hits): X Special to +2 (the second only above 70 %), X Accuracy (+1 accuracy stage, decompiled/src/pokemon.c:4133-4139: Blizzard 70 % -> 93 %, sAccuracyStageRatios decompiled/src/battle_script_commands.c:570-585), then Surf; Blizzard on Venusaur and Gyarados, healed above 65 % on Venusaur. Main97 (A1): X Special, X Accuracy, Blizzard Venusaur (main97-route.md section 8)."
     },
     {
      "trainer": "TRAINER_TEAM_ROCKET_GRUNT_41",
@@ -6891,7 +7204,58 @@
      "note": "Kadabra 38, Mr. Mime 37, Venomoth 38, Alakazam 43 [Psychic, Recover, Future Sight, Calm Mind] (sParty_LeaderSabrina). Main97: Water Pulse Kadabra and Mr. Mime, X Speed, Surf Venomoth and Alakazam, 43/135 entry (main97-route.md section 8); A1: Surf x5, one Super Potion. Base case: Surf throughout, X Speed on Alakazam (it outspeeds the carry), heal at 35 %, enter above 90 % because Alakazam's Psychic is the one hit that can take a third of the HP."
     }
    ],
-   "shops": [],
+   "shops": [
+    {
+     "at": "celadon-shopping",
+     "mart": "MAP_CELADON_CITY_DEPARTMENT_STORE_5F",
+     "sell": [
+      "ITEM_TM06",
+      "ITEM_TM28",
+      "ITEM_TM39"
+     ],
+     "buy": [
+      [
+       "ITEM_X_SPECIAL",
+       22
+      ],
+      [
+       "ITEM_X_ACCURACY",
+       5
+      ],
+      [
+       "ITEM_X_SPEED",
+       4
+      ]
+     ],
+     "note": "The League's X items (workstream E's list: X Special 20, X Accuracy 3, X Speed 4) plus what the Silph rival and rival 7 use on the way (X Special 2 and X Accuracy 1 each). Celadon 5F is the only X-item counter (decompiled/data/maps/CeladonCity_DepartmentStore_5F/scripts.inc:29-35; X Special / X Speed 350, X Accuracy 950, decompiled/src/data/items.json). Top-up targets, bought in this order as far as the money goes; first the badge TMs no move plan uses are sold (Toxic, Dig, Rock Tomb; a TM sells for half its price, decompiled/src/tm_case.c:1295), which the controller otherwise sells at Indigo. Main97 at Silph: X Special 20, X Accuracy 3, X Speed 5 (main97-route.md section 8)."
+    },
+    {
+     "at": "celadon-shopping",
+     "mart": "MAP_SAFFRON_CITY_MART",
+     "buy": [
+      [
+       "ITEM_HYPER_POTION",
+       6
+      ]
+     ],
+     "note": "Hyper Potions (1200, decompiled/data/maps/SaffronCity_Mart/scripts.inc) for Silph and Sabrina with what the X items leave."
+    },
+    {
+     "at": "sabrina",
+     "mart": "MAP_SAFFRON_CITY_MART",
+     "buy": [
+      [
+       "ITEM_HYPER_POTION",
+       8
+      ],
+      [
+       "ITEM_GREAT_BALL",
+       25
+      ]
+     ],
+     "note": "After Sabrina (the Silph and gym prize money): Hyper Potions to 8 first, then the dex's Great Balls to 25 (plan 1413 marts sabrina-badge)."
+    }
+   ],
    "logistics": [
     "As played in ext-A-post-s83 (the controller, seed-specific):",
     "bought 1 X Speed for $350",
@@ -8486,25 +8850,6 @@
        "rules": [
         {
          "then": {
-          "item": "ITEM_X_SPECIAL"
-         },
-         "when": {
-          "all": [
-           {
-            "foe_turn_lt": 1
-           },
-           {
-            "have_ge": {
-             "item": "ITEM_X_SPECIAL",
-             "n": 1
-            }
-           }
-          ]
-         },
-         "note": "opener: the boost stays while our carry stays in"
-        },
-        {
-         "then": {
           "item": "ITEM_FULL_RESTORE"
          },
          "when": {
@@ -8529,7 +8874,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.55
+            "hp_frac_le": 0.5
            },
            {
             "have_ge": {
@@ -8539,7 +8884,7 @@
            }
           ]
          },
-         "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+         "note": "in-battle Hyper Potion"
         },
         {
          "then": {
@@ -8548,7 +8893,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.55
+            "hp_frac_le": 0.5
            },
            {
             "have_ge": {
@@ -8606,7 +8951,95 @@
         },
         {
          "then": {
+          "item": "ITEM_X_SPECIAL"
+         },
+         "when": {
+          "all": [
+           {
+            "stage_le": {
+             "stat": "spa",
+             "n": 0
+            }
+           },
+           {
+            "hp_frac_ge": 0.0
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_SPECIAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "note": "X Special to +1 on the opener"
+        },
+        {
+         "then": {
+          "item": "ITEM_X_SPECIAL"
+         },
+         "when": {
+          "all": [
+           {
+            "stage_le": {
+             "stat": "spa",
+             "n": 1
+            }
+           },
+           {
+            "hp_frac_ge": 0.7
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_SPECIAL",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "note": "X Special to +2 on the opener"
+        },
+        {
+         "then": {
+          "item": "ITEM_X_ACCURACY"
+         },
+         "when": {
+          "all": [
+           {
+            "stage_le": {
+             "stat": "acc",
+             "n": 0
+            }
+           },
+           {
+            "hp_frac_ge": 0.6
+           },
+           {
+            "have_ge": {
+             "item": "ITEM_X_ACCURACY",
+             "n": 1
+            }
+           }
+          ]
+         },
+         "note": "X Accuracy (+1 stage): Blizzard 70 -> 93 % on Venusaur"
+        },
+        {
+         "then": {
           "move": "MOVE_SURF"
+         },
+         "when": {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_SURF",
+            "n": 0
+           }
+          }
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_PULSE"
          }
         }
        ]
@@ -8640,7 +9073,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.55
+            "hp_frac_le": 0.45
            },
            {
             "have_ge": {
@@ -8650,7 +9083,7 @@
            }
           ]
          },
-         "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+         "note": "in-battle Hyper Potion"
         },
         {
          "then": {
@@ -8659,7 +9092,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.55
+            "hp_frac_le": 0.45
            },
            {
             "have_ge": {
@@ -8718,6 +9151,19 @@
         {
          "then": {
           "move": "MOVE_SURF"
+         },
+         "when": {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_SURF",
+            "n": 0
+           }
+          }
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_PULSE"
          }
         }
        ]
@@ -8751,7 +9197,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.55
+            "hp_frac_le": 0.45
            },
            {
             "have_ge": {
@@ -8761,7 +9207,7 @@
            }
           ]
          },
-         "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+         "note": "in-battle Hyper Potion"
         },
         {
          "then": {
@@ -8770,7 +9216,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.55
+            "hp_frac_le": 0.45
            },
            {
             "have_ge": {
@@ -8829,6 +9275,19 @@
         {
          "then": {
           "move": "MOVE_BLIZZARD"
+         },
+         "when": {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_BLIZZARD",
+            "n": 0
+           }
+          }
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_BITE"
          }
         }
        ]
@@ -8862,7 +9321,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.55
+            "hp_frac_le": 0.45
            },
            {
             "have_ge": {
@@ -8872,7 +9331,7 @@
            }
           ]
          },
-         "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+         "note": "in-battle Hyper Potion"
         },
         {
          "then": {
@@ -8881,7 +9340,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.55
+            "hp_frac_le": 0.45
            },
            {
             "have_ge": {
@@ -8940,6 +9399,19 @@
         {
          "then": {
           "move": "MOVE_SURF"
+         },
+         "when": {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_SURF",
+            "n": 0
+           }
+          }
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_WATER_PULSE"
          }
         }
        ]
@@ -8973,7 +9445,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.55
+            "hp_frac_le": 0.45
            },
            {
             "have_ge": {
@@ -8983,7 +9455,7 @@
            }
           ]
          },
-         "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+         "note": "in-battle Hyper Potion"
         },
         {
          "then": {
@@ -8992,7 +9464,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.55
+            "hp_frac_le": 0.45
            },
            {
             "have_ge": {
@@ -9051,6 +9523,19 @@
         {
          "then": {
           "move": "MOVE_SURF"
+         },
+         "when": {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_SURF",
+            "n": 0
+           }
+          }
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_BITE"
          }
         }
        ]
@@ -9084,7 +9569,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.55
+            "hp_frac_le": 0.6
            },
            {
             "have_ge": {
@@ -9094,7 +9579,7 @@
            }
           ]
          },
-         "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+         "note": "in-battle Hyper Potion"
         },
         {
          "then": {
@@ -9103,7 +9588,7 @@
          "when": {
           "all": [
            {
-            "hp_frac_le": 0.55
+            "hp_frac_le": 0.6
            },
            {
             "have_ge": {
@@ -9162,6 +9647,19 @@
         {
          "then": {
           "move": "MOVE_BLIZZARD"
+         },
+         "when": {
+          "not": {
+           "pp_le": {
+            "mv": "MOVE_BLIZZARD",
+            "n": 0
+           }
+          }
+         }
+        },
+        {
+         "then": {
+          "move": "MOVE_BITE"
          }
         }
        ]
@@ -9194,7 +9692,7 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.35
+          "hp_frac_le": 0.4
          },
          {
           "have_ge": {
@@ -9204,7 +9702,7 @@
          }
         ]
        },
-       "note": "in-battle Hyper Potion (200 HP beats Toxic / Sludge)"
+       "note": "in-battle Hyper Potion"
       },
       {
        "then": {
@@ -9213,7 +9711,7 @@
        "when": {
         "all": [
          {
-          "hp_frac_le": 0.35
+          "hp_frac_le": 0.4
          },
          {
           "have_ge": {
@@ -9272,6 +9770,19 @@
       {
        "then": {
         "move": "MOVE_SURF"
+       },
+       "when": {
+        "not": {
+         "pp_le": {
+          "mv": "MOVE_SURF",
+          "n": 0
+         }
+        }
+       }
+      },
+      {
+       "then": {
+        "move": "MOVE_WATER_PULSE"
        }
       }
      ],
@@ -9318,7 +9829,7 @@
        "note": "last resort"
       }
      ],
-     "note": "Pidgeot 47, Rhyhorn 45, Gyarados 45, Growlithe 45, Alakazam 47, Venusaur 53 (sParty_RivalRoute22LateBulbasaur). Main97 (WR): X Accuracy + X Special, Surf Pidgeot, Blizzard Venusaur, Bite Rhyhorn, Blizzard x2 Gyarados, Bite Growlithe, Surf Alakazam, Lv49 -> 50 (main97-route.md section 9). Heal at 55 % (Venusaur's Razor Leaf did 78 to a Lv49 carry, ext-C-a-s84 died to two of them). Base case: X Special on Pidgeot, no X Accuracy, Surf elsewhere, Blizzard on Gyarados."
+     "note": "Rival 7: Pidgeot 47 [Feather Dance, Wing Attack, Gust, Quick Attack], Rhyhorn 45, Gyarados 45, Growlithe 45, Alakazam 47, Venusaur 53 [Razor Leaf, Sweet Scent, Growth, Synthesis] (decompiled/src/data/trainer_parties.h sParty_RivalRoute22LateBulbasaur; no items). Venusaur comes second and Razor Leaf hits ~80 (ext-C-a-s84: 136 -> 58); a +1 Blizzard left it at 0.1 of its bar (ext-C-q-s85) and Blizzard is 70 % accurate. So on Pidgeot: X Special to +2, X Accuracy (+1 stage: 93 %), then Surf; on Venusaur heal above 60 % (two Razor Leafs), then Blizzard. Rhyhorn's Horn Drill fails against a higher level (decompiled/src/battle_script_commands.c:7139-7140, Cmd_tryKO). Main97: X Accuracy + X Special, Surf Pidgeot, Blizzard Venusaur, Bite Rhyhorn, Blizzard Gyarados, Bite Growlithe, Surf Alakazam (main97-route.md section 9)."
     }
    ],
    "shops": [],
