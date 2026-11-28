@@ -59,7 +59,10 @@ Controller rot fixed on the way (each a crash or soft-lock):
 - dex-finish-party withdrew the old party's Eevee after it had evolved (s89).
 
 After the fixes, `ext-A-post-s83` and `ext-A-post-s87` went through the Sevii postgame, Mewtwo (Master Ball,
-then TM34 / TM26 / TM04) and Lorelei 2 / Bruno 2; see the end of this entry for where they stopped.
+then TM34 / TM26 / TM04), Lorelei 2 and Bruno 2. Both then died 20 times to Agatha 2 (after deep rollbacks to
+Lorelei 2): **the furthest checkpoint is `bruno-2`; no run reached `hall-of-fame-2`.** `ext-A-post-s89` died at the
+Warehouse admin (16 times, stopped by hand at `dotted-hole`); `ext-A-smoke3-s84` passed Lance on its 2nd deep
+rollback and was stopped by hand at the Champion.
 
 Not fixed (left for workstream B): the walk out of the Rocket Hideout bumps at B1F (20, 20) / (21, 20) with "no
 path on the live grid, one on the layout's", 70 deaths over the 8 seeds; every seed passed on a later retry.
@@ -71,3 +74,13 @@ path on the live grid, one on the layout's", 70 deaths over the 8 seeds; every s
   Misty, so B-E start from the legacy behaviour.
 - The smoke runs use the p7 file (no section past Misty); its behaviour past Misty is the same as p7-ext's
   placeholders (both hand everything to the old controller), and p7-ext's own runs (s91-95) agree.
+
+## Open problems
+
+- The League with the old policy: Lance 1, Champion 1 and Agatha 2 stop most seeds even with 20-40 retries.
+  Playbook mode has no rollback, so workstream E needs rules (X items, Full Restore / Revive thresholds,
+  switches) or a stronger carry; the old policy plus this party does not survive.
+- The dex: 40 owned at Oak after E4 R1 (Main97: 60 before it). Workstream D.
+- The hideout walk-out soft-lock (B), the field-poison guard's items past Misty (Potion only at 6 HP: no
+  Super / Hyper Potion; legacy behaviour, left alone).
+- The final runs must drop `--pb-rollback`.

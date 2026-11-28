@@ -339,8 +339,9 @@ checkpoint, `--retries 40`), `ext-A-post-s83,87` (from `oak-scene` with the fixe
   took 100 and 111 of the 438 smoke2 rollbacks; with 40 retries per checkpoint, s85, s86, s88, s90 never
   passed Lance / the Champion. Field poison whiteouts were 113 (most before the fix above).
 - Post-HoF: 40 owned at Oak in s83 (24 dex-fill sites hunted); with the fixed planner s83 and s87 reach
-  60, the Sevii postgame, Mewtwo (Master Ball) and the rematch League; both were dying to Agatha 2 /
-  Bruno 2 at the time of writing (see the journal for the final state).
+  60, the Sevii postgame, Mewtwo (Master Ball) and the rematch League. **Furthest point: `bruno-2`**
+  (s83 and s87); both then died 20 times to Agatha 2 (after deep rollbacks to Lorelei 2). No run reached
+  `hall-of-fame-2`. s89 died 16+ times to the Warehouse admin (stopped at `dotted-hole`).
 - Walker rot left for B: `hideout-out` bumps at Rocket Hideout B1F (20, 20)/(21, 20), "no path on the live
   grid, one on the layout's" (70 deaths over 8 seeds, every seed passed on a later retry).
 
@@ -361,7 +362,7 @@ them). Seeds = the run's seed.
 | E, league1 | `indigo-mart` | `ext-A-smoke2-s83..90`, `ext-A-ext-s91,93,94` |
 | E, postgame | `hall-of-fame` | `ext-A-smoke2-s83,87,89`, `ext-A-ext-s91,93` |
 | E, mewtwo | `celio-sapphire` | `ext-A-post-s83`, `ext-A-post-s87` |
-| E, league2 | `league2-entry` | `ext-A-post-s83`, `ext-A-post-s87` |
+| E, league2 | `league2-entry` (and `lorelei-2`, `bruno-2`) | `ext-A-post-s83`, `ext-A-post-s87` |
 
 These states carry the deaths-as-rollbacks of `--pb-rollback` only in the sense that each is the state of a
 surviving branch; the input log of each run is one pure log from boot (`play-verify` applies).
