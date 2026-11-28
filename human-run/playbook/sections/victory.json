@@ -5,7 +5,16 @@
  "controller_fallback": true,
  "trainers": [],
  "shops": [],
- "logistics": [],
+ "logistics": [
+  "As played in ext-A-smoke2-s89 (the controller, seed-specific):",
+  "sold Potion",
+  "sold Super Potion",
+  "sold TM06 from the TM Case",
+  "sold TM19 from the TM Case",
+  "sold TM28 from the TM Case",
+  "sold TM39 from the TM Case",
+  "bought 9 Full Restore for $27000"
+ ],
  "notes": [
   "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages route22 .. indigo-mart. Main97's split: Start E4R1 2:36:05 (video-analysis/wr-3.25.25-main97.md).",
   "The late Route 22 rival (decompiled/data/maps/Route22/scripts.inc:211); Victory Road's boulder puzzle is the controller's.",

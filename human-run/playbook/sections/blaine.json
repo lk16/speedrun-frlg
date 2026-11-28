@@ -5,7 +5,19 @@
  "controller_fallback": true,
  "trainers": [],
  "shops": [],
- "logistics": [],
+ "logistics": [
+  "As played in ext-A-smoke2-s89 (the controller, seed-specific):",
+  "Mansion B1F: TM14 Blizzard",
+  "Mansion B1F: hidden Elixir",
+  "Mansion B1F: Secret Key",
+  "bought 29 Great Ball for $17400",
+  "bought 5 Hyper Potion for $6000",
+  "deposited Nidoqueen Lv30 in box 1",
+  "Pikachu -> Raichu: evolved (24 caught)",
+  "trade Electrode: obtained (26 species owned)",
+  "Blastoise forgets Mega Kick for TM14",
+  "taught TM14 to Blastoise"
+ ],
  "notes": [
   "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages teach-surf .. blaine. Main97's split: Blaine 1:42:54 (video-analysis/wr-3.25.25-main97.md).",
   "Power Plant and Cinnabar by Surf; the Mansion's Secret Key opens the gym (Mansion switches, forced-audit.md).",

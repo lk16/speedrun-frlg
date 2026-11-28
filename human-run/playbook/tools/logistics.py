@@ -95,7 +95,7 @@ def main(argv):
         print(f"## {s['id']} (to {s['until']})")
         for x in out[s["id"]]:
             print(f"  - {x}")
-        if "--write" in argv:
+        if "--write" in argv and out[s["id"]]:
             p = HERE / "sections" / f"{s['id']}.json"
             sec = json.loads(p.read_text(encoding="utf-8"))
             sec["logistics"] = [f"As played in {tag} (the controller, seed-specific):"] + out[s["id"]]

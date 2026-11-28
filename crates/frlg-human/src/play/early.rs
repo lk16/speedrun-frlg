@@ -1478,7 +1478,14 @@ pub fn field_guard_due(s: &mut Session) -> PResult<Option<(&'static str, u16, i3
     }
     // Under the playbook a field faint is a whiteout (the party is the carry, plus at most a
     // Spearow that never fights), and a death resets the attempt (`human-run/PROMPT.md`).
-    if lead.hp == 0 && s.pb.is_some() {
+    // Past Misty (`controller_fallback` sections, `playbook/EXTEND.md`) the party is more than the carry
+    // and the game whites out only when every mon has fainted (`AllMonsFainted`,
+    // `decompiled/src/field_poison.c:76-77`): the old controller's handling applies there.
+    let fallback =
+        s.pb.as_ref()
+            .and_then(|r| r.section())
+            .is_none_or(|sec| sec.controller_fallback);
+    if lead.hp == 0 && s.pb.is_some() && !fallback {
         return Err(PlayError::Death(
             "the carry fainted on the field (field poison): a whiteout".into(),
         ));

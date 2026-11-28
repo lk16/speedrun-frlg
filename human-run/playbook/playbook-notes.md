@@ -112,7 +112,7 @@ The why behind `playbook.md`: the notes, citations and simulator numbers of `pla
 ## 10. Dig grunt, S.S. Anne, Bicycle and Rock Tunnel (`rocktunnel`, to `rock-tunnel`)
 
 - Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages dig-grunt .. rock-tunnel. Main97's split: Bike 46:14, Rock Tunnel 55:39 (video-analysis/wr-3.25.25-main97.md).
-- The Dig grunt in the robbed house's back yard gives TM28 (decompiled/data/maps/CeruleanCity/scripts.inc:172-187).
+- The Dig grunt gives TM28 (decompiled/data/maps/CeruleanCity/scripts.inc:172-187).
 - Vermilion: the Fan Club chairman's Bike Voucher (decompiled/data/maps/VermilionCity_PokemonFanClub/scripts.inc:24), the S.S. Anne rival (decompiled/data/maps/SSAnne_2F_Corridor/scripts.inc:71) and the captain's HM01 (decompiled/data/maps/SSAnne_CaptainsOffice/scripts.inc:18).
 - Back to Cerulean for the Bicycle (decompiled/data/maps/CeruleanCity_BikeShop/scripts.inc:35-36), then Route 9 and Rock Tunnel (10 forced fights, forced-audit.md).
 - Base case (`controller_fallback`): a trainer not listed, and a wild species no rule matches, are played by the old controller's policy, logged as `fallback: controller`.

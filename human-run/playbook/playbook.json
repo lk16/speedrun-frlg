@@ -2051,10 +2051,20 @@
    "controller_fallback": true,
    "trainers": [],
    "shops": [],
-   "logistics": [],
+   "logistics": [
+    "As played in ext-A-smoke2-s89 (the controller, seed-specific):",
+    "Cerulean Rocket beaten: TM28 x1 (picked up, not taught: no_dig)",
+    "hidden Rare Candy at Route6 (19, 5): 34 extra tiles, picked up",
+    "trade Farfetchd: obtained (5 species owned)",
+    "bought 5 Super Potion for $3500",
+    "taught HM01 to Farfetchd",
+    "bought 5 Repel for $1750",
+    "bought 3 Super Potion for $2100",
+    "hidden Rare Candy at Route9 (63, 2): 0 extra tiles, picked up"
+   ],
    "notes": [
     "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages dig-grunt .. rock-tunnel. Main97's split: Bike 46:14, Rock Tunnel 55:39 (video-analysis/wr-3.25.25-main97.md).",
-    "The Dig grunt in the robbed house's back yard gives TM28 (decompiled/data/maps/CeruleanCity/scripts.inc:172-187).",
+    "The Dig grunt gives TM28 (decompiled/data/maps/CeruleanCity/scripts.inc:172-187).",
     "Vermilion: the Fan Club chairman's Bike Voucher (decompiled/data/maps/VermilionCity_PokemonFanClub/scripts.inc:24), the S.S. Anne rival (decompiled/data/maps/SSAnne_2F_Corridor/scripts.inc:71) and the captain's HM01 (decompiled/data/maps/SSAnne_CaptainsOffice/scripts.inc:18).",
     "Back to Cerulean for the Bicycle (decompiled/data/maps/CeruleanCity_BikeShop/scripts.inc:35-36), then Route 9 and Rock Tunnel (10 forced fights, forced-audit.md)."
    ]
@@ -2066,7 +2076,17 @@
    "controller_fallback": true,
    "trainers": [],
    "shops": [],
-   "logistics": [],
+   "logistics": [
+    "As played in ext-A-smoke2-s89 (the controller, seed-specific):",
+    "sold Nugget",
+    "sold the Nugget for $5000",
+    "bought 2 X Speed for $700",
+    "bought 8 X Special for $2800",
+    "gift Eevee: obtained (6 species owned)",
+    "Rare Candy on the carry: Lv32 -> Lv33",
+    "Rare Candy on the carry: Lv33 -> Lv34",
+    "Rare Candy on the carry: Lv34 -> Lv35"
+   ],
    "notes": [
     "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages lavender .. hideout-out. Main97's split: Giovanni 1 1:04:56 (video-analysis/wr-3.25.25-main97.md).",
     "Celadon: the Dept. Store (X items), the Tea (decompiled/data/maps/CeladonCity_Condominiums_1F/scripts.inc:12; it opens the Saffron gates, decompiled/data/maps/Route5_SouthEntrance/scripts.inc:39).",
@@ -2080,7 +2100,13 @@
    "controller_fallback": true,
    "trainers": [],
    "shops": [],
-   "logistics": [],
+   "logistics": [
+    "As played in ext-A-smoke2-s89 (the controller, seed-specific):",
+    "got HM02 (Fly) in the Route 16 house",
+    "taught HM02 to Farfetchd",
+    "bought 15 Great Ball for $9000",
+    "bought 2 Antidote for $200"
+   ],
    "notes": [
     "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages hm02-trip .. snorlax. Main97's split: Snorlax 1:19:47 (video-analysis/wr-3.25.25-main97.md).",
     "HM02 Fly from the Route 16 house (decompiled/data/maps/Route16_House/scripts.inc:9).",
@@ -2096,7 +2122,16 @@
    "controller_fallback": true,
    "trainers": [],
    "shops": [],
-   "logistics": [],
+   "logistics": [
+    "As played in ext-A-smoke2-s89 (the controller, seed-specific):",
+    "Safari: Gold Teeth true, HM03 true",
+    "Warden: HM04 true",
+    "Blastoise forgets Water Gun for HM03",
+    "taught HM03 to Blastoise",
+    "deposited Gastly Lv17 in box 1",
+    "Nidorina -> Nidoqueen: evolved (14 caught)",
+    "bought 1 Great Ball for $600"
+   ],
    "notes": [
     "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages cycling-road .. koga. Main97's split: Koga 1:31:42 (video-analysis/wr-3.25.25-main97.md).",
     "Safari Zone: HM03 Surf from the secret house (decompiled/data/maps/SafariZone_SecretHouse/scripts.inc:9) and the Gold Teeth; Safari battles are the controller's Safari driver (BALL / BAIT / ROCK / RUN), the playbook says only catch or run.",
@@ -2111,7 +2146,19 @@
    "controller_fallback": true,
    "trainers": [],
    "shops": [],
-   "logistics": [],
+   "logistics": [
+    "As played in ext-A-smoke2-s89 (the controller, seed-specific):",
+    "Mansion B1F: TM14 Blizzard",
+    "Mansion B1F: hidden Elixir",
+    "Mansion B1F: Secret Key",
+    "bought 29 Great Ball for $17400",
+    "bought 5 Hyper Potion for $6000",
+    "deposited Nidoqueen Lv30 in box 1",
+    "Pikachu -> Raichu: evolved (24 caught)",
+    "trade Electrode: obtained (26 species owned)",
+    "Blastoise forgets Mega Kick for TM14",
+    "taught TM14 to Blastoise"
+   ],
    "notes": [
     "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages teach-surf .. blaine. Main97's split: Blaine 1:42:54 (video-analysis/wr-3.25.25-main97.md).",
     "Power Plant and Cinnabar by Surf; the Mansion's Secret Key opens the gym (Mansion switches, forced-audit.md).",
@@ -2139,7 +2186,18 @@
    "controller_fallback": true,
    "trainers": [],
    "shops": [],
-   "logistics": [],
+   "logistics": [
+    "As played in ext-A-smoke2-s89 (the controller, seed-specific):",
+    "bought 1 X Speed for $350",
+    "bought 9 X Special for $3150",
+    "bought 2 X Accuracy for $1900",
+    "bought 1 Guard Spec for $700",
+    "bought 4 Hyper Potion for $4800",
+    "Silph 11F: the president's Master Ball",
+    "gift Lapras: obtained (32 species owned)",
+    "bought 3 Great Ball for $1800",
+    "bought 3 Hyper Potion for $3600"
+   ],
    "notes": [
     "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages celadon-shopping .. sabrina. Main97's split: Sabrina 2:11:54 (video-analysis/wr-3.25.25-main97.md).",
     "Silph Co.: the Card Key, the rival on 7F (decompiled/data/maps/SilphCo_7F/scripts.inc:71) and Lapras Lv 25 (decompiled/data/maps/SilphCo_7F/scripts.inc:121), Giovanni 2 (decompiled/data/maps/SilphCo_11F/scripts.inc:68) and the Master Ball (decompiled/data/maps/SilphCo_11F/scripts.inc:16).",
@@ -2153,7 +2211,12 @@
    "controller_fallback": true,
    "trainers": [],
    "shops": [],
-   "logistics": [],
+   "logistics": [
+    "As played in ext-A-smoke2-s89 (the controller, seed-specific):",
+    "deposited Electrode Lv24 in box 1",
+    "Lapras forgets Mist for HM04",
+    "taught HM04 to Lapras"
+   ],
    "notes": [
     "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages erika, giovanni. Main97's split: Erika 2:14:50, Giovanni 3 2:23:53 (video-analysis/wr-3.25.25-main97.md).",
     "Erika (decompiled/data/maps/CeladonCity_Gym/scripts.inc:6), any two of the ring trainers (forced-audit.md); Giovanni at Viridian (decompiled/data/maps/ViridianCity_Gym/scripts.inc:6)."
@@ -2166,7 +2229,16 @@
    "controller_fallback": true,
    "trainers": [],
    "shops": [],
-   "logistics": [],
+   "logistics": [
+    "As played in ext-A-smoke2-s89 (the controller, seed-specific):",
+    "sold Potion",
+    "sold Super Potion",
+    "sold TM06 from the TM Case",
+    "sold TM19 from the TM Case",
+    "sold TM28 from the TM Case",
+    "sold TM39 from the TM Case",
+    "bought 9 Full Restore for $27000"
+   ],
    "notes": [
     "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages route22 .. indigo-mart. Main97's split: Start E4R1 2:36:05 (video-analysis/wr-3.25.25-main97.md).",
     "The late Route 22 rival (decompiled/data/maps/Route22/scripts.inc:211); Victory Road's boulder puzzle is the controller's.",

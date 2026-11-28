@@ -5,7 +5,17 @@
  "controller_fallback": true,
  "trainers": [],
  "shops": [],
- "logistics": [],
+ "logistics": [
+  "As played in ext-A-smoke2-s89 (the controller, seed-specific):",
+  "Cerulean Rocket beaten: TM28 x1 (picked up, not taught: no_dig)",
+  "hidden Rare Candy at Route6 (19, 5): 34 extra tiles, picked up",
+  "trade Farfetchd: obtained (5 species owned)",
+  "bought 5 Super Potion for $3500",
+  "taught HM01 to Farfetchd",
+  "bought 5 Repel for $1750",
+  "bought 3 Super Potion for $2100",
+  "hidden Rare Candy at Route9 (63, 2): 0 extra tiles, picked up"
+ ],
  "notes": [
   "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages dig-grunt .. rock-tunnel. Main97's split: Bike 46:14, Rock Tunnel 55:39 (video-analysis/wr-3.25.25-main97.md).",
   "The Dig grunt gives TM28 (decompiled/data/maps/CeruleanCity/scripts.inc:172-187).",

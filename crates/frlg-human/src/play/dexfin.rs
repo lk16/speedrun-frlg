@@ -398,6 +398,19 @@ fn plan_from(s: &mut Session, cands: Vec<Action>, need: u32) -> Option<Vec<Actio
         .filter(|b| b.party.is_some())
         .map(|b| b.species)
         .collect();
+    // Every evolution and every trade uses up one body of its species: one Eevee is one of Jolteon,
+    // Vaporeon, Flareon, and a Nidorina evolved with the Moon Stone is not there for the Route 11 trade
+    // (2026-11-28 smoke runs ext-A-smoke2-s83/s87/s89 stopped on "<species> is in no box"). A traded
+    // species counts as a body too (the traded Nidorino -> Nidoking).
+    let mut body_n: std::collections::HashMap<u16, u32> = std::collections::HashMap::new();
+    for b in bodies(s) {
+        *body_n.entry(b.species).or_default() += 1;
+    }
+    for a in &cands {
+        if let Kind::Trade { .. } = a.kind {
+            *body_n.entry(id(&a.target)).or_default() += 1;
+        }
+    }
     let mut best: Option<(u32, Vec<Action>)> = None;
     for mask in 1u32..(1 << places.len()) {
         let inc: Vec<Place> = (0..places.len())
@@ -410,8 +423,19 @@ fn plan_from(s: &mut Session, cands: Vec<Action>, need: u32) -> Option<Vec<Actio
         let mut cash = money;
         let mut got = std::collections::HashSet::new();
         let mut chosen = Vec::new();
+        let mut bodies_left = body_n.clone();
         for a in acts {
             if got.contains(&a.dex) {
+                continue;
+            }
+            let uses = match &a.kind {
+                Kind::Stone { pre, .. } | Kind::BuyStone { pre, .. } | Kind::Candy { pre, .. } => {
+                    Some(*pre)
+                }
+                Kind::Trade { give } => Some(*give),
+                _ => None,
+            };
+            if uses.is_some_and(|u| bodies_left.get(&u).copied().unwrap_or(0) == 0) {
                 continue;
             }
             match &a.kind {
@@ -436,6 +460,9 @@ fn plan_from(s: &mut Session, cands: Vec<Action>, need: u32) -> Option<Vec<Actio
                     cash -= price;
                 }
                 _ => {}
+            }
+            if let Some(u) = uses {
+                *bodies_left.entry(u).or_default() -= 1;
             }
             got.insert(a.dex);
             chosen.push(a.clone());

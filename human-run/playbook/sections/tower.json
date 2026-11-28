@@ -5,7 +5,13 @@
  "controller_fallback": true,
  "trainers": [],
  "shops": [],
- "logistics": [],
+ "logistics": [
+  "As played in ext-A-smoke2-s89 (the controller, seed-specific):",
+  "got HM02 (Fly) in the Route 16 house",
+  "taught HM02 to Farfetchd",
+  "bought 15 Great Ball for $9000",
+  "bought 2 Antidote for $200"
+ ],
  "notes": [
   "Placeholder (base case, EXTEND.md): the controller's stages and policy play this stretch; only what is listed below is the playbook's. Controller stages hm02-trip .. snorlax. Main97's split: Snorlax 1:19:47 (video-analysis/wr-3.25.25-main97.md).",
   "HM02 Fly from the Route 16 house (decompiled/data/maps/Route16_House/scripts.inc:9).",

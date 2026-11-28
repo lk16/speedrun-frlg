@@ -127,32 +127,79 @@ The Cerulean rival is a coord-event fight north of the city. Route 24's five bri
 
 ## 10. Dig grunt, S.S. Anne, Bicycle and Rock Tunnel
 
-The Dig grunt in the robbed house's back yard gives TM28. Vermilion: the Fan Club chairman's Bike Voucher, the S.S. Anne rival and the captain's HM01. Back to Cerulean for the Bicycle, then Route 9 and Rock Tunnel.
+The Dig grunt gives TM28. Vermilion: the Fan Club chairman's Bike Voucher, the S.S. Anne rival and the captain's HM01. Back to Cerulean for the Bicycle, then Route 9 and Rock Tunnel.
 
+- On the way:
+  - As played in ext-A-smoke2-s89 (the controller, seed-specific):
+  - Cerulean Rocket beaten: TM28 x1 (picked up, not taught: no_dig)
+  - hidden Rare Candy at Route6 (19, 5): 34 extra tiles, picked up
+  - trade Farfetchd: obtained (5 species owned)
+  - bought 5 Super Potion for $3500
+  - taught HM01 to Farfetchd
+  - bought 5 Repel for $1750
+  - bought 3 Super Potion for $2100
+  - hidden Rare Candy at Route9 (63, 2): 0 extra tiles, picked up
 - Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
 
 ## 11. Lavender, Celadon and the Rocket Hideout
 
 Celadon: the Dept. Store, the Tea. Rocket Hideout: the Lift Key grunt, Giovanni and the Silph Scope.
 
+- On the way:
+  - As played in ext-A-smoke2-s89 (the controller, seed-specific):
+  - sold Nugget
+  - sold the Nugget for $5000
+  - bought 2 X Speed for $700
+  - bought 8 X Special for $2800
+  - gift Eevee: obtained (6 species owned)
+  - Rare Candy on the carry: Lv32 -> Lv33
+  - Rare Candy on the carry: Lv33 -> Lv34
+  - Rare Candy on the carry: Lv34 -> Lv35
 - Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
 
 ## 12. HM02, Surge, Pokémon Tower and Snorlax
 
 HM02 Fly from the Route 16 house. Lt. Surge. Tower: the rival on 2F, the Marowak ghost, Mr. Fuji's Poké Flute. Snorlax is a Lv 30 static: a wild battle the encounter rules may answer.
 
+- On the way:
+  - As played in ext-A-smoke2-s89 (the controller, seed-specific):
+  - got HM02 (Fly) in the Route 16 house
+  - taught HM02 to Farfetchd
+  - bought 15 Great Ball for $9000
+  - bought 2 Antidote for $200
 - Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
 
 ## 13. Cycling Road, Safari Zone, Warden and Koga
 
 The Warden takes the Gold Teeth for HM04. Koga.
 
+- On the way:
+  - As played in ext-A-smoke2-s89 (the controller, seed-specific):
+  - Safari: Gold Teeth true, HM03 true
+  - Warden: HM04 true
+  - Blastoise forgets Water Gun for HM03
+  - taught HM03 to Blastoise
+  - deposited Gastly Lv17 in box 1
+  - Nidorina -> Nidoqueen: evolved (14 caught)
+  - bought 1 Great Ball for $600
 - Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
 
 ## 14. Surf, Power Plant, Mansion and Blaine
 
 Power Plant and Cinnabar by Surf; the Mansion's Secret Key opens the gym. Blaine.
 
+- On the way:
+  - As played in ext-A-smoke2-s89 (the controller, seed-specific):
+  - Mansion B1F: TM14 Blizzard
+  - Mansion B1F: hidden Elixir
+  - Mansion B1F: Secret Key
+  - bought 29 Great Ball for $17400
+  - bought 5 Hyper Potion for $6000
+  - deposited Nidoqueen Lv30 in box 1
+  - Pikachu -> Raichu: evolved (24 caught)
+  - trade Electrode: obtained (26 species owned)
+  - Blastoise forgets Mega Kick for TM14
+  - taught TM14 to Blastoise
 - Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
 
 ## 15. Sevii Islands 1-3
@@ -165,18 +212,43 @@ One Island with Bill; One Island visited is one of Oak's two National Dex condit
 
 Silph Co.: the Card Key, the rival on 7F and Lapras Lv 25, Giovanni 2 and the Master Ball. Sabrina.
 
+- On the way:
+  - As played in ext-A-smoke2-s89 (the controller, seed-specific):
+  - bought 1 X Speed for $350
+  - bought 9 X Special for $3150
+  - bought 2 X Accuracy for $1900
+  - bought 1 Guard Spec for $700
+  - bought 4 Hyper Potion for $4800
+  - Silph 11F: the president's Master Ball
+  - gift Lapras: obtained (32 species owned)
+  - bought 3 Great Ball for $1800
+  - bought 3 Hyper Potion for $3600
 - Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
 
 ## 17. Erika and Giovanni
 
 Erika, any two of the ring trainers; Giovanni at Viridian.
 
+- On the way:
+  - As played in ext-A-smoke2-s89 (the controller, seed-specific):
+  - deposited Electrode Lv24 in box 1
+  - Lapras forgets Mist for HM04
+  - taught HM04 to Lapras
 - Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
 
 ## 18. Route 22 rival, Victory Road and the Indigo mart
 
 The late Route 22 rival; Victory Road's boulder puzzle is the controller's.
 
+- On the way:
+  - As played in ext-A-smoke2-s89 (the controller, seed-specific):
+  - sold Potion
+  - sold Super Potion
+  - sold TM06 from the TM Case
+  - sold TM19 from the TM Case
+  - sold TM28 from the TM Case
+  - sold TM39 from the TM Case
+  - bought 9 Full Restore for $27000
 - Trainers and wild Pokémon without a line here: as the controller plays them (not yet written down).
 
 ## 19. Elite Four, round 1
