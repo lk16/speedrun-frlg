@@ -1,6 +1,6 @@
 # Handoff for the next session
 
-## START HERE (2026-11-29): the playbook reaches the credits (base case, not optimised)
+## START HERE (2026-11-29; video: `$FRLG_ARTIFACTS/videos/p7ext-fin-br-s2123-full.mp4`, see journal 2026-11-29-06-00-fin-e-campaign.md): the playbook reaches the credits (base case, not optimised)
 
 `playbook.json` (`p7-ext`, commit `ad85bdbb`) now plays from power-on to `hall-of-fame-2`: Misty -> Kanto ->
 Sevii -> League 1 -> Mewtwo/dex fill -> League 2. Journal `journal/2026-11-29-06-00-fin-e-campaign.md`, phase result in
