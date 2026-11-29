@@ -736,7 +736,11 @@ fn pace_pairs(s: &Session, map: &str, water: bool, from: (i16, i16)) -> Vec<[(i1
             if water {
                 is_water(t.behavior)
             } else {
-                t.land && t.collision == 0 && t.behavior < 0x38
+                t.land
+                    && t.collision == 0
+                    // Route 17's Cycling Road grass (`MB_CYCLING_ROAD_PULL_DOWN_GRASS`, 0xD1) pulls
+                    // only a player on a bike (`bike.c:59,116`); on foot it is plain grass.
+                    && (t.behavior < 0x38 || t.behavior == 0xD1)
             }
         }) && !busy
             .iter()
