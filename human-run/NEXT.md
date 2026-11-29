@@ -1,5 +1,46 @@
 # Handoff for the next session
 
+## START HERE (2026-11-29): the playbook reaches the credits (base case, not optimised)
+
+`playbook.json` (`p7-ext`, commit `ad85bdbb`) now plays from power-on to `hall-of-fame-2`: Misty -> Kanto ->
+Sevii -> League 1 -> Mewtwo/dex fill -> League 2. Journal `journal/2026-11-29-06-00-fin-e-campaign.md`, phase result in
+`playbook/EXTEND.md` "Phase 1 result". It is a base case: every number is far from the WR (5:38 on the best
+run against 3:25).
+
+**Status (final campaign, seeds 201-222, no rollback; 222 still running).** Reach: indigo-mart 9/22, hall-of-fame
+(round 1) 5/22, league2-entry 2/22, hall-of-fame-2 on a clean seed 0/22. Round 1 from indigo-mart 5/9. The one finish
+is branch `fin-br-s2123` (seed 212 resumed from `agatha-2` with a different timing seed; 4 branches, 1 passed Lance 2),
+HoF-2 at frame 1212228 = 5:38:03. **The video uses that branch unless a clean seed finishes.** Game time at Hall of
+Fame 1: 3:29:38 (212), 3:29:48 (204), +800 to +1160 s over the model median.
+
+**Ranked killers to fix next** (21 finished seeds: 20 deaths + 1 controller fatal):
+1. Agatha 3 (203, 209, 221), then Bruno 1, Lorelei 2 1, Lance 2 1 plus 3 branch deaths: the League is 6 of 20 deaths (Agatha 3, Bruno, Lorelei 2, Lance 2) and 4
+   of the 5 seeds that reached it never got past; Lance 2 is the last wall (1 of 5 attempts).
+2. Rivals: Cerulean rival 2, S.S. Anne rival 2, Silph rival 1, Tower rival 1 (6 of 20 deaths; each is a scripted
+   fight that can get a decision tree).
+3. Koga 2 (202, 210); Warehouse admin Gideon 1 (218; it died at `dotted-hole`, after Hall of Fame 1, in the dex fill/postgame).
+4. Nugget Bridge / Route 25 lasses (Ali 201, Haley 213), Sammy 219, Berry Forest Violet 207, Cue Ball Paxton 206.
+5. Not reached yet in the data: Champion 2 (nobody got past Lance 2 on a clean seed; the branch run did).
+
+**Known controller gaps.** Route 17 hunt unreachable in the dex fill (seed 211: "no reachable hunting spot on
+MAP_ROUTE17", at `dex-fill-27`, a fatal not a death); 211 and 222 reached the dex fill but none of 22 seeds
+completed it past `dex-fill-27`. Warehouse admin and Rocket Hideout walker rot is documented under Phase 0.
+**Not reached:** the pre-League 60 caught (the playbook goes to the League first and fills the dex after Hall of Fame
+with Poke Balls and money instead; see journal ext-M).
+
+**Optimisation backlog (later).** Everything on the list is open: resets keyed to the timer (placeholder "Main97 +
+15 min"), the rule parameters (Potion budgets, X items, thresholds), route order and skips from the WR, Surf/Fly
+timing, the Safari and Sevii legs, the dex fill's length (it is most of the 5:38), the shopping stops, and the
+sim's validation past Misty. The base-case time is a floor on work, not a target.
+
+**Artifacts hygiene (human rule, noticed late).** This session may only add the final `.mp4` and `.ass` to
+`$FRLG_ARTIFACTS`. Campaign outputs live in `~/fin` (sandbox-local: `runs/`, `states/`, logs). Earlier in the session
+agents wrote run/state dirs to `$FRLG_ARTIFACTS/runs/human-play/` and `$FRLG_ARTIFACTS/states/human-play/` with the
+prefixes `ext-A-*, ext-B-*, ext-C-*, ext-C2-*, ext-D-*, ext-E-*, ext-E2-*, ext-I-*, ext-L1-*, ext-M-*, ext-R-*,
+ext-SS-*, fin-a*, fin-b*, fin-c*, fin-d*, fin-e*, pg-dev-fin*`. Those were not deleted (no rm). Do not write there again.
+
+## OLD START HERE (2026-11-27 and later; kept as history)
+
 ## 2026-11-27 REDESIGN: observable-rule playbook (decided with the human, not built yet)
 
 Everything below the "OLD APPROACH" line is the previous approach: a hidden, full-knowledge policy

@@ -366,3 +366,14 @@ them). Seeds = the run's seed.
 
 These states carry the deaths-as-rollbacks of `--pb-rollback` only in the sense that each is the state of a
 surviving branch; the input log of each run is one pure log from boot (`play-verify` applies).
+
+## Phase 1 result (2026-11-29)
+
+The assembled playbook `p7-ext` (commit `ad85bdbb`) was played from power-on to `hall-of-fame-2`, seeds 201-222, no
+rollback (journal `2026-11-29-06-00-fin-e-campaign.md`). Of 22 seeds: indigo-mart 9, Hall of Fame 1 5,
+`league2-entry` 2, `hall-of-fame-2` none on a clean seed. 20 died (Agatha 3, Koga 2, Cerulean rival 2, S.S. Anne rival
+2, Nugget Bridge lasses 2, one each at Bruno, Lorelei 2, Lance 2, Paxton, Violet, Silph rival, Tower rival, Warehouse
+admin, Sammy), 1 hit a controller fatal (Route 17 hunt, seed 211), 1 (222) was still running. Seed 212 died to Lance
+2; resumed from `agatha-2` with a different timing seed, branch `fin-br-s2123` reached `hall-of-fame-2` at frame
+1212228 (5:38:03), 3 other branches died to Lance 2. The base case reaches the credits only with that one retry.
+Next: the ranked killers in `NEXT.md`.
