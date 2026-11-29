@@ -69,11 +69,51 @@ pub fn answer(s: &mut Session, yes: bool) -> PResult<()> {
 /// (`Observer::start_menu_taking_input`).
 pub fn open_start(s: &mut Session) -> PResult<()> {
     settle(s)?;
+    if on_pull_down(s) {
+        return open_start_held_b(s);
+    }
     s.hf.press(keys::START)?;
     let obs = s.obs.clone();
     wait_until(s, "the start menu", 120, |s| {
         obs.start_menu_taking_input(s.hf.rec.emu())
     })
+}
+
+/// Standing on Cycling Road's pull-down tiles (`MB_CYCLING_ROAD_PULL_DOWN[_GRASS]`) on a bike.
+fn on_pull_down(s: &mut Session) -> bool {
+    let Some(n) = super::walk::here(s) else {
+        return false;
+    };
+    s.graph()
+        .maps
+        .get(&n.0)
+        .and_then(|m| m.tile(n.1, n.2))
+        .is_some_and(|t| t.behavior == 0xD0 || t.behavior == 0xD1)
+}
+
+/// The Cycling Road slope slides a rider south every step unless B is held
+/// (`decompiled/src/bike.c:59-66`, and the rider cannot get off: `item_use.c:261`): hold B
+/// through the START press, or a wild battle starts while the menu is awaited.
+fn open_start_held_b(s: &mut Session) -> PResult<()> {
+    for _ in 0..6 {
+        s.hf.step(keys::B)?;
+    }
+    let obs = s.obs.clone();
+    for i in 0..120 {
+        if obs.start_menu_taking_input(s.hf.rec.emu()) {
+            return Ok(());
+        }
+        // START lands only between steps: press again until the menu is up.
+        s.hf.step(if i % 6 == 0 {
+            keys::B | keys::START
+        } else {
+            keys::B
+        })?;
+    }
+    s.hf.step(0)?;
+    Err(PlayError::Death(
+        "soft-lock: start menu on the slope".into(),
+    ))
 }
 
 /// Start menu rows in FRLG order (`decompiled/src/start_menu.c` `sStartMenuActionTable` /
